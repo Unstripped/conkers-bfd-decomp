@@ -80,14 +80,14 @@ extern f32 D_800A5780;
 extern f32 D_800A5784;
 extern f32 D_800A5788;
 
-void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5) {
+void *func_15149550(Game176A00Emitter *emitter, u8 arg1, u8 arg2, u8 kindSelector, u8 arg4, s32 arg5) {
     void *result;
     Game176A00Packet packet;
     Game176A00MotionInit motion;
     s32 flip;
 
-    packet.mode = arg0->mode | 0x40000000;
-    packet.position = arg0->position;
+    packet.mode = emitter->mode | 0x40000000;
+    packet.position = emitter->position;
     if (arg2) {
         packet.mode |= 0x01000000;
         collisionSelectSet(0);
@@ -96,7 +96,7 @@ void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
         packet.mode &= ~0x01000000;
         packet.region = 0;
     }
-    switch (arg3) {
+    switch (kindSelector) {
     case 1:
         packet.kind = 0x13;
         break;
@@ -113,53 +113,53 @@ void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
         break;
     }
     packet.flags = 0x301;
-    packet.life = arg0->life;
-    packet.color[0] = arg0->color[0];
-    packet.color[1] = arg0->color[1];
-    packet.color[2] = arg0->color[2];
-    packet.color[3] = arg0->color[3];
-    packet.field44 = arg0->field44;
-    packet.field45 = arg0->field45;
+    packet.life = emitter->life;
+    packet.color[0] = emitter->color[0];
+    packet.color[1] = emitter->color[1];
+    packet.color[2] = emitter->color[2];
+    packet.color[3] = emitter->color[3];
+    packet.field44 = emitter->field44;
+    packet.field45 = emitter->field45;
     packet.direction.x = 0.0f;
     packet.direction.y = 0.0f;
     packet.direction.z = 0.0f;
-    packet.scale.x = arg0->scale;
+    packet.scale.x = emitter->scale;
     packet.scale.y = 0.0f;
     packet.scale.z = 1.0f;
-    motion.maxA = arg0->maxA;
-    motion.minA = arg0->minA;
+    motion.maxA = emitter->maxA;
+    motion.minA = emitter->minA;
     motion.targetA = (motion.maxA + motion.minA) * 0.5f;
     motion.timerA = 0;
     motion.rangeA = 6;
     motion.factorA = D_800A5780;
-    motion.maxB = arg0->maxB;
-    motion.minB = arg0->minB;
-    motion.alternateB = arg0->alternateB;
+    motion.maxB = emitter->maxB;
+    motion.minB = emitter->minB;
+    motion.alternateB = emitter->alternateB;
     motion.targetB = (motion.maxB + motion.minB) * 0.5f;
     motion.timerB = 0;
     motion.rangeB = 0x11;
     motion.factorB = D_800A5784;
-    motion.maxC = arg0->maxC;
-    motion.minC = arg0->minC;
+    motion.maxC = emitter->maxC;
+    motion.minC = emitter->minC;
     motion.targetC = 0;
     motion.timerC = 0;
     motion.rangeC = 0xF;
     motion.factorC = D_800A5788;
-    motion.field40 = arg0->field40;
-    motion.field44 = arg0->field44f;
+    motion.field40 = emitter->field40;
+    motion.field44 = emitter->field44f;
     packet.field8 = 0;
     packet.fieldC = (motion.maxC + motion.minC) >> 1;
     packet.range[0] = 0.0f;
     packet.range[1] = 0.0f;
-    motion.effect = arg0->effect;
-    motion.field4C = arg0->field4C;
+    motion.effect = emitter->effect;
+    motion.field4C = emitter->field4C;
     if (randomU32() & 1) {
         flip = 1;
     } else {
         flip = 0;
     }
-    result = effectQuadCreateDefaultColors(&packet, arg0->kindArg, 0xE, arg0->layerArg, arg1, flip | 2,
-                           arg0->size + 0x50, arg4, arg5);
+    result = effectQuadCreateDefaultColors(&packet, emitter->kindArg, 0xE, emitter->layerArg, arg1, flip | 2,
+                           emitter->size + 0x50, arg4, arg5);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x110, &motion, 0x50);
     }
@@ -186,18 +186,18 @@ typedef struct Game176A00Motion {
 f32 randomUnitFloat(void);
 extern s32 frameTicks;
 
-s32 func_15149838(u8 *arg0) {
+s32 func_15149838(u8 *effect) {
     Game176A00Motion *motion;
     u32 random;
     s32 minimumC;
 
-    motion = (Game176A00Motion *)(arg0 + 0x110);
+    motion = (Game176A00Motion *)(effect + 0x110);
     motion->timerA -= frameTicks;
     if (motion->timerA < 0) {
         motion->timerA = randomU32() % (u32)motion->rangeA;
         motion->targetA = randomUnitFloat() * (motion->maxA - motion->minA) + motion->minA;
     }
-    *(f32 *)(arg0 + 0x2C) += (motion->targetA - *(f32 *)(arg0 + 0x2C)) * motion->factorA;
+    *(f32 *)(effect + 0x2C) += (motion->targetA - *(f32 *)(effect + 0x2C)) * motion->factorA;
     motion->timerB -= frameTicks;
     if (motion->timerB < 0) {
         motion->timerB = randomU32() % (u32)motion->rangeB;
@@ -207,7 +207,7 @@ s32 func_15149838(u8 *arg0) {
             motion->targetB = randomUnitFloat() * (motion->alternateB - motion->maxB) + motion->maxB;
         }
     }
-    *(f32 *)(arg0 + 0x30) += (motion->targetB - *(f32 *)(arg0 + 0x30)) * motion->factorB;
+    *(f32 *)(effect + 0x30) += (motion->targetB - *(f32 *)(effect + 0x30)) * motion->factorB;
     motion->timerC -= frameTicks;
     if (motion->timerC < 0) {
         motion->timerC = randomU32() % (u32)motion->rangeC;
@@ -215,75 +215,75 @@ s32 func_15149838(u8 *arg0) {
         minimumC = motion->minC;
         motion->targetC = random % (u32)(motion->maxC - minimumC + 1) + minimumC;
     }
-    *(s32 *)(arg0 + 0x24) += (s32)(((f32)motion->targetC - (f32)*(s32 *)(arg0 + 0x24)) * motion->factorC);
-    if (*(s16 *)(arg0 + 0x1C) < 5) {
-        effectGeneratedQuadSetCallbacks(arg0, arg0[0x70], motion->effect, arg0[0x72], arg0[0x73]);
-        *(s16 *)(arg0 + 0x1C) = 0x12C;
-        *(s32 *)(arg0 + 0x58) &= ~1;
+    *(s32 *)(effect + 0x24) += (s32)(((f32)motion->targetC - (f32)*(s32 *)(effect + 0x24)) * motion->factorC);
+    if (*(s16 *)(effect + 0x1C) < 5) {
+        effectGeneratedQuadSetCallbacks(effect, effect[0x70], motion->effect, effect[0x72], effect[0x73]);
+        *(s16 *)(effect + 0x1C) = 0x12C;
+        *(s32 *)(effect + 0x58) &= ~1;
     }
     return 1;
 }
 extern f32 D_800A578C;
 extern f32 D_800A5790;
 
-s32 func_15149A94(u8 *arg0) {
-    Game176A00Motion *motion = (Game176A00Motion *)(arg0 + 0x110);
-    s32 flags = arg0[0x74];
+s32 func_15149A94(u8 *effect) {
+    Game176A00Motion *motion = (Game176A00Motion *)(effect + 0x110);
+    s32 flags = effect[0x74];
     s32 ready = TRUE;
 
     if (!(flags & 2)) {
-        *(f32 *)(arg0 + 0x2C) += (motion->targetA - *(f32 *)(arg0 + 0x2C)) * motion->factor44;
-        if (motion->targetA * D_800A578C < *(f32 *)(arg0 + 0x2C)) {
-            flags = arg0[0x74] |= 2;
+        *(f32 *)(effect + 0x2C) += (motion->targetA - *(f32 *)(effect + 0x2C)) * motion->factor44;
+        if (motion->targetA * D_800A578C < *(f32 *)(effect + 0x2C)) {
+            flags = effect[0x74] |= 2;
         } else {
             ready = FALSE;
-            flags = arg0[0x74];
+            flags = effect[0x74];
         }
     }
     if (!(flags & 8)) {
-        *(f32 *)(arg0 + 0x30) += (motion->targetB - *(f32 *)(arg0 + 0x30)) * motion->factor44;
-        if (motion->targetB * D_800A5790 < *(f32 *)(arg0 + 0x30)) {
-            arg0[0x74] |= 8;
+        *(f32 *)(effect + 0x30) += (motion->targetB - *(f32 *)(effect + 0x30)) * motion->factor44;
+        if (motion->targetB * D_800A5790 < *(f32 *)(effect + 0x30)) {
+            effect[0x74] |= 8;
         } else {
             ready = FALSE;
         }
     }
     if (ready) {
-        effectGeneratedQuadSetCallbacks(arg0, arg0[0x70], 0xD, arg0[0x72], arg0[0x73]);
+        effectGeneratedQuadSetCallbacks(effect, effect[0x70], 0xD, effect[0x72], effect[0x73]);
     }
-    if (*(s16 *)(arg0 + 0x1C) < 5) {
-        effectGeneratedQuadSetCallbacks(arg0, arg0[0x70], motion->effect, arg0[0x72], arg0[0x73]);
-        *(s16 *)(arg0 + 0x1C) = 100;
-        *(s32 *)(arg0 + 0x58) &= ~1;
+    if (*(s16 *)(effect + 0x1C) < 5) {
+        effectGeneratedQuadSetCallbacks(effect, effect[0x70], motion->effect, effect[0x72], effect[0x73]);
+        *(s16 *)(effect + 0x1C) = 100;
+        *(s32 *)(effect + 0x58) &= ~1;
     }
     return 1;
 }
-s32 func_15149BF4(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x2C) -= *(f32 *)((u8 *)arg0 + 0x2C) * *(f32 *)((u8 *)arg0 + 0x150);
-    *(f32 *)((u8 *)arg0 + 0x30) -= *(f32 *)((u8 *)arg0 + 0x30) * *(f32 *)((u8 *)arg0 + 0x150);
-    if ((*(f32 *)((u8 *)arg0 + 0x2C) < 2.0f) || (*(f32 *)((u8 *)arg0 + 0x30) < 2.0f)) {
+s32 func_15149BF4(void *effect) {
+    *(f32 *)((u8 *)effect + 0x2C) -= *(f32 *)((u8 *)effect + 0x2C) * *(f32 *)((u8 *)effect + 0x150);
+    *(f32 *)((u8 *)effect + 0x30) -= *(f32 *)((u8 *)effect + 0x30) * *(f32 *)((u8 *)effect + 0x150);
+    if ((*(f32 *)((u8 *)effect + 0x2C) < 2.0f) || (*(f32 *)((u8 *)effect + 0x30) < 2.0f)) {
         return 0;
     }
     return 1;
 }
 extern f32 frameDelta;
 
-s32 func_15149C58(void *arg0) {
+s32 func_15149C58(void *effect) {
     f32 temp_fa0;
     f32 temp_fv0;
     f32 temp_fv1;
 
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x2C);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x150);
-    temp_fa0 = *(f32 *)((u8 *)arg0 + 0x30);
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (temp_fv0 - (temp_fv0 * temp_fv1));
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (temp_fa0 - (temp_fa0 * temp_fv1));
-    *(f32 *)((u8 *)arg0 + 0x50) += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
-    if (*(f32 *)((u8 *)arg0 + 0x15C) < *(f32 *)((u8 *)arg0 + 0x38)) {
+    temp_fv0 = *(f32 *)((u8 *)effect + 0x2C);
+    temp_fv1 = *(f32 *)((u8 *)effect + 0x150);
+    temp_fa0 = *(f32 *)((u8 *)effect + 0x30);
+    *(f32 *)((u8 *)effect + 0x2C) = (f32) (temp_fv0 - (temp_fv0 * temp_fv1));
+    *(f32 *)((u8 *)effect + 0x30) = (f32) (temp_fa0 - (temp_fa0 * temp_fv1));
+    *(f32 *)((u8 *)effect + 0x50) += *(f32 *)((u8 *)effect + 0x4C) * frameDelta;
+    *(f32 *)((u8 *)effect + 0x38) += *(f32 *)((u8 *)effect + 0x50) * frameDelta;
+    if (*(f32 *)((u8 *)effect + 0x15C) < *(f32 *)((u8 *)effect + 0x38)) {
         return 0;
     }
-    if ((*(f32 *)((u8 *)arg0 + 0x2C) < 4.0f) || (*(f32 *)((u8 *)arg0 + 0x30) < 4.0f)) {
+    if ((*(f32 *)((u8 *)effect + 0x2C) < 4.0f) || (*(f32 *)((u8 *)effect + 0x30) < 4.0f)) {
         return 0;
     }
     return 1;
