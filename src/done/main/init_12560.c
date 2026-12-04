@@ -15,7 +15,7 @@ typedef struct {
 extern Mp3TextTransport D_800427A0;
 s32 func_85043BB8(Mp3TextTransport *, s32 *, s32);
 
-void func_80012560(s32 arg0, u8 *text, s32 length) {
+void func_80012560(s32 unused, u8 *text, s32 length) {
     func_85043BB8(&D_800427A0, (s32 *)text, length);
 }
 void func_85016170(s32);
@@ -34,11 +34,11 @@ void func_851F2D6C(s32, s32);
 void func_851F2BA8(void);
 extern s32 previousLevel;
 
-void func_800125CC(s32 arg0) {
+void func_800125CC(s32 level) {
     s32 state;
 
     state = func_851F2CDC();
-    if ((arg0 != 0x1E) || (previousLevel != 0x1B)) {
+    if ((level != 0x1E) || (previousLevel != 0x1B)) {
         if (state == 1) {
             func_851F2D6C(0, 0x2B02);
             return;
@@ -54,17 +54,17 @@ void func_851F2DFC(s32, s32);
 void func_851F2E4C(s32, s32);
 extern s16 mp3ClipId;
 
-void func_8001263C(s32 arg0, s32 volume, s32 pan) {
+void func_8001263C(s32 clipId, s32 volume, s32 pan) {
     void *resource;
     s32 size;
 
     size = 0;
-    resource = func_8502B020(&size, 2, 0x16, arg0);
-    mp3ClipId = arg0;
+    resource = func_8502B020(&size, 2, 0x16, clipId);
+    mp3ClipId = clipId;
     if ((resource != 0) && (size != 0)) {
         func_851F2D6C(volume, 0);
         func_851F2DFC(pan, 1);
-        if (arg0 != 0xD2) {
+        if (clipId != 0xD2) {
             func_851F2E4C(0xA, 0x2AF8);
         } else {
             func_851F2E4C(0, 0);
@@ -88,19 +88,19 @@ typedef struct {
 
 s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 
-s32 func_80012718(u16 arg0, u8 *arg1, s32 arg2, s16 arg3, s32 arg4) {
+s32 func_80012718(u16 clipId, u8 *actor, s32 arg2, s16 nearDistance, s32 farDistance) {
     s32 pan;
     s32 volume;
     s32 spatial;
 
-    if (((Mp3SpatialState *)arg1)->field318 != 0) {
-        func_8001263C(arg0, arg2, 0x40);
+    if (((Mp3SpatialState *)actor)->field318 != 0) {
+        func_8001263C(clipId, arg2, 0x40);
     } else {
-        soundListenerPanVolume((s32)((Mp3SpatialState *)arg1)->x,
-                     (s32)((Mp3SpatialState *)arg1)->y,
-                     (s32)((Mp3SpatialState *)arg1)->z,
-                     arg2, (u16)arg4, arg3, &pan, &volume, &spatial);
-        func_8001263C(arg0, volume, pan);
+        soundListenerPanVolume((s32)((Mp3SpatialState *)actor)->x,
+                     (s32)((Mp3SpatialState *)actor)->y,
+                     (s32)((Mp3SpatialState *)actor)->z,
+                     arg2, (u16)farDistance, nearDistance, &pan, &volume, &spatial);
+        func_8001263C(clipId, volume, pan);
     }
     return 1;
 }
