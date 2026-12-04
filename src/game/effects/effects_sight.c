@@ -880,7 +880,7 @@ typedef struct SightSpawnCommands {
     SightSpawnCommand entries[2];
 } SightSpawnCommands;
 
-void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 arg5, u8 arg6,
+void func_151C9198(void **parts, f32 *position, s16 *triangle, f32 *unused, s32 surface, u8 arg5, u8 arg6,
                    u8 arg7, s32 arg8) {
     Sight8FCCVector vector0, vector1, vector2;
     SightSpawnDescriptor descriptor;
@@ -890,7 +890,7 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
     s32 flags;
     struct Game15F680TransformState *effect;
 
-    if (triangleGetBasis(arg2, &vector0, &vector1, &vector2) != 0) {
+    if (triangleGetBasis(triangle, &vector0, &vector1, &vector2) != 0) {
         directionToYawPitch(&vector2, &descriptor.yaw, &descriptor.pitch);
         descriptor.scale0 = 1.0f;
         descriptor.scale1 = 1.0f;
@@ -901,7 +901,7 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
         descriptor.pitch += 90.0f;
         descriptor.field08 = D_800AAC7C;
         descriptor.roll = 0.0f;
-        descriptor.position = *(Sight8FCCVector *)arg1;
+        descriptor.position = *(Sight8FCCVector *)position;
         descriptor.motion[0] = 0.0f;
         descriptor.motion[1] = 0.0f;
         descriptor.motion[2] = 0.0f;
@@ -918,7 +918,7 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
         descriptor.lifetime = 0x12C;
         descriptor.kind = 0x36;
         descriptor.field58 = 0;
-        descriptor.owner = arg4;
+        descriptor.owner = surface;
         descriptor.channels[0] = 0xFF;
         descriptor.channels[1] = 0;
         descriptor.channels[2] = 0;
@@ -935,10 +935,10 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
         descriptor.field74 = 0xFF;
         descriptor.field69 = -1;
         result = effectSpawn(&descriptor, 3, 0xFF, 0, arg7, arg8);
-        arg0[0] = result;
+        parts[0] = result;
         if (result != 0) {
             for (offset = 0; offset < 2; offset++) {
-                effect = arg0[0];
+                effect = parts[0];
                 func_15133760((s32)((u8 *)effect + offset * 0x40 + 0x90), effect);
             }
         }
@@ -958,13 +958,13 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
         descriptor.kind = 0x37;
         descriptor.field68 = 0;
         result = effectSpawn(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
-        arg0[1] = result;
+        parts[1] = result;
         if (result != 0) {
             for (offset = 0; offset < 2; offset++) {
-                effect = arg0[1];
+                effect = parts[1];
                 func_15133760((s32)((u8 *)effect + offset * 0x40 + 0x90), effect);
             }
-            func_10022EC0((u8 *)arg0[1] + 0x170, &commands, 0x14);
+            func_10022EC0((u8 *)parts[1] + 0x170, &commands, 0x14);
         }
         descriptor.kind = 0x38;
         if (arg5) {
@@ -975,13 +975,13 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
             commands.entries[1].id = 0x8E;
         }
         result = effectSpawn(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
-        arg0[2] = result;
+        parts[2] = result;
         if (result != 0) {
             for (offset = 0; offset < 2; offset++) {
-                effect = arg0[2];
+                effect = parts[2];
                 func_15133760((s32)((u8 *)effect + offset * 0x40 + 0x90), effect);
             }
-            func_10022EC0((u8 *)arg0[2] + 0x170, &commands, 0x14);
+            func_10022EC0((u8 *)parts[2] + 0x170, &commands, 0x14);
         }
     }
 }
@@ -1436,7 +1436,7 @@ extern f32 D_800AAE90;
 extern f32 D_800AAE94;
 extern f32 D_800AAE98;
 
-void sightRingReticleSpawn(u8 *arg0, u8 arg1) {
+void sightRingReticleSpawn(u8 *view, u8 arg1) {
     struct {
         f32 x;
         f32 y;
@@ -1490,7 +1490,7 @@ void sightRingReticleSpawn(u8 *arg0, u8 arg1) {
     payload.bytes[0] = 0;
     spawn.height = 25.0f;
     spawn.width = 25.0f;
-    payload.owner = arg0;
+    payload.owner = view;
     payload.zero = 0.0f;
     payload.scale = 130.0f;
     if (maxPlayerIndex > 0) {
@@ -1499,7 +1499,7 @@ void sightRingReticleSpawn(u8 *arg0, u8 arg1) {
         spawn.type = 0x5D;
     }
     spawn.angle = 300;
-    spawn.flags = (1 << (arg0[0x23D] + 11)) | 0x50;
+    spawn.flags = (1 << (view[0x23D] + 11)) | 0x50;
     spawn.count = 1;
     spawn.color = 0xFF;
     spawn.mode = 7;
@@ -1521,7 +1521,7 @@ void sightRingReticleSpawn(u8 *arg0, u8 arg1) {
     spawn.field3C = 0x20;
     spawn.field40 = 0;
     spawn.field41 = 10;
-    spawn.field44 = arg0[0x23D];
+    spawn.field44 = view[0x23D];
     spawn.flags &= ~6;
     spawn.flags |= 6;
     spawn.x = 25.0f;
@@ -1562,7 +1562,7 @@ void sightRingReticleSpawn(u8 *arg0, u8 arg1) {
         spawn.height = 3.0f;
         spawn.width = 3.0f;
         spawn.type = 0x99;
-        spawn.flags = (1 << (arg0[0x23D] + 11)) | 0x50;
+        spawn.flags = (1 << (view[0x23D] + 11)) | 0x50;
         spawn.field30 = 8;
         spawn.field34 = 0x44;
         payload.field28 = D_800AAE8C;
@@ -1710,7 +1710,7 @@ void sightDotReticleSpawn(u8 *arg0, u8 arg1) {
 extern s32 framebufferWidth;
 extern u8 multiplayerActive;
 
-void sightLensReticleSpawn(u8 *arg0, u8 arg1) {
+void sightLensReticleSpawn(u8 *view, u8 arg1) {
     struct {
         f32 x;
         f32 y;
@@ -1771,7 +1771,7 @@ void sightLensReticleSpawn(u8 *arg0, u8 arg1) {
     payload.bytes[0] = 0;
     spawn.height = 25.0f;
     spawn.width = 25.0f;
-    payload.owner = arg0;
+    payload.owner = view;
     payload.zero = 0.0f;
     payload.scale = 130.0f;
     if (maxPlayerIndex > 0) {
@@ -1780,7 +1780,7 @@ void sightLensReticleSpawn(u8 *arg0, u8 arg1) {
         spawn.type = 0x65;
     }
     spawn.angle = 300;
-    spawn.flags = (1 << (arg0[0x23D] + 11)) | 0x50;
+    spawn.flags = (1 << (view[0x23D] + 11)) | 0x50;
     spawn.count = 1;
     spawn.color = 0xFF;
     spawn.mode = 7;
@@ -1802,7 +1802,7 @@ void sightLensReticleSpawn(u8 *arg0, u8 arg1) {
     spawn.field3C = 0x20;
     spawn.field40 = 0;
     spawn.field41 = 10;
-    spawn.field44 = arg0[0x23D];
+    spawn.field44 = view[0x23D];
     spawn.flags &= ~6;
     spawn.flags |= 6;
     spawn.x = 25.0f;
@@ -1838,8 +1838,8 @@ void sightLensReticleSpawn(u8 *arg0, u8 arg1) {
     if (multiplayerActive == 0) {
         void *func_1515FF74(void *, s32, u8, s32);
 
-        warp.owner = arg0;
-        warp.screen = &renderViews[arg0[0x23D]];
+        warp.owner = view;
+        warp.screen = &renderViews[view[0x23D]];
         warp.x = (s32)(warp.screen->center_x - 12.0f);
         warp.y = (s32)(warp.screen->center_y - 12.0f) * framebufferWidth;
         icon.type = 0xE;
@@ -1868,7 +1868,7 @@ f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern u8 gamePaused, pauseRequested, D_800BEAC2;
 
-void func_151CB110(u8 *arg0, void *arg1) {
+void func_151CB110(u8 *effect, void *framebuffer) {
     SightWarpState *state;
     u8 *center;
     s32 row;
@@ -1885,14 +1885,14 @@ void func_151CB110(u8 *arg0, void *arg1) {
     if ((gamePaused == 0) && (pauseRequested == 0)) {
         row = 0;
         if (D_800BEAC2 == 0) {
-            state = (SightWarpState *)(arg0 + 0x18);
+            state = (SightWarpState *)(effect + 0x18);
             center = state->center;
             {
                 s32 srcOffset = state->rowOffset + state->columnOffset;
 
                 dstOffset = 0;
                 do {
-                    func_10022EC0(state->pixels + dstOffset, (u16 *)arg1 + srcOffset, 0x30);
+                    func_10022EC0(state->pixels + dstOffset, (u16 *)framebuffer + srcOffset, 0x30);
                     row++;
                     dstOffset += 0x18;
                     srcOffset += framebufferWidth;
@@ -1920,10 +1920,10 @@ void func_151CB110(u8 *arg0, void *arg1) {
                         src[1] = (s32)(sampleY + 12.0f) * 0x18;
                         src[2] = (s32)(12.0f - sampleX);
                         src[3] = (s32)(12.0f - sampleY) * 0x18;
-                        *((u16 *)arg1 + dst[1] + dst[0]) = *(state->pixels + src[0] + src[1]);
-                        *((u16 *)arg1 + dst[1] + dst[2]) = *(state->pixels + src[2] + src[1]);
-                        *((u16 *)arg1 + dst[3] + dst[2]) = *(state->pixels + src[2] + src[3]);
-                        *((u16 *)arg1 + dst[3] + dst[0]) = *(state->pixels + src[0] + src[3]);
+                        *((u16 *)framebuffer + dst[1] + dst[0]) = *(state->pixels + src[0] + src[1]);
+                        *((u16 *)framebuffer + dst[1] + dst[2]) = *(state->pixels + src[2] + src[1]);
+                        *((u16 *)framebuffer + dst[3] + dst[2]) = *(state->pixels + src[2] + src[3]);
+                        *((u16 *)framebuffer + dst[3] + dst[0]) = *(state->pixels + src[0] + src[3]);
                         x += 0.083333336f;
                     }
                 }
@@ -2036,7 +2036,7 @@ typedef struct SightCrosshairSpawn {
 extern f32 D_800AAD84[];
 extern f32 D_800AADAC[];
 
-void sightCrosshairSpawn(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
+void sightCrosshairSpawn(s32 view, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     SightCrosshairSpawn spawn;
     s32 mode;
     SightCrosshairPayload payload;
@@ -2047,7 +2047,7 @@ void sightCrosshairSpawn(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     payload.alpha = alpha;
     payload.targetAlpha = alpha;
     payload.arg1 = arg1;
-    payload.owner = (u8 *)arg0;
+    payload.owner = (u8 *)view;
     if (arg3 == -1) {
         mode = 0;
     } else {
@@ -2065,7 +2065,7 @@ void sightCrosshairSpawn(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     } else {
         mode = 0;
     }
-    spawn.flags = (mode | 0x32) | (1 << (((SightESAView *)arg0)->player + 11));
+    spawn.flags = (mode | 0x32) | (1 << (((SightESAView *)view)->player + 11));
     spawn.count = 1;
     spawn.color = 255;
     spawn.mode = 7;
@@ -2086,7 +2086,7 @@ void sightCrosshairSpawn(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     spawn.field3C = 0x20;
     spawn.field40 = 0;
     spawn.field41 = 7;
-    spawn.field44 = ((SightESAView *)arg0)->player;
+    spawn.field44 = ((SightESAView *)view)->player;
     payload.side = 0;
     spawn.time = 255;
     spawn.type = 0x7B;
@@ -2353,7 +2353,7 @@ extern f32 D_800AAEC8;
 extern f32 D_800AAECC;
 extern f32 D_800AAED0;
 
-void func_151CC524(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
+void func_151CC524(s32 view, u8 red, u8 green, u8 blue,
                    u8 arg4, u8 arg5) {
     SightTwinSpawn spawn;
     void *object;
@@ -2364,17 +2364,17 @@ void func_151CC524(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
     payload.flags = 0;
     spawn.value_50 = 0.0f;
     spawn.value_54 = 0.0f;
-    payload.owner = (u8 *)arg0;
+    payload.owner = (u8 *)view;
     spawn.lifetime = 300;
     payload.value_08 = 130.0f;
     spawn.flags = ((arg4 != 0) ? 0x40 : 0) | 0x200 | 0x100 | 0x80 | 0x10 |
-                  (1 << (((SightESAView *)arg0)->player + 11));
+                  (1 << (((SightESAView *)view)->player + 11));
     spawn.value_16 = 1;
     spawn.value_18 = 255;
     spawn.value_1A = 7;
-    spawn.red = arg1;
-    spawn.green = arg2;
-    spawn.blue = arg3;
+    spawn.red = red;
+    spawn.green = green;
+    spawn.blue = blue;
     spawn.value_1E = 0x82;
     spawn.value_1F = 255;
     spawn.value_20 = 255;
@@ -2390,7 +2390,7 @@ void func_151CC524(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
     spawn.value_3C = 0x20;
     spawn.value_40 = 0;
     spawn.value_41 = 10;
-    spawn.value_44 = ((SightESAView *)arg0)->player;
+    spawn.value_44 = ((SightESAView *)view)->player;
     spawn.kind = 0x9A;
     spawn.x = 0.0f;
     spawn.value_48 = D_800AAEC4;
@@ -2445,7 +2445,7 @@ s32 func_151CC77C(void *effect) {
     }
     return 1;
 }
-void func_151CC840(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5) {
+void func_151CC840(s32 view, u8 red, u8 green, u8 blue, u8 arg4, u8 arg5) {
     SightTwinSpawn spawn;
     void *object;
     SightTwinPayload payload;
@@ -2453,16 +2453,16 @@ void func_151CC840(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5) {
     payload.value_04 = 0.0f;
     payload.selector = 0;
     payload.flags = 0;
-    payload.owner = (u8 *)arg0;
+    payload.owner = (u8 *)view;
     spawn.lifetime = 300;
     payload.value_08 = 130.0f;
-    spawn.flags = ((arg4 != 0) ? 0x40 : 0) | 0x10 | (1 << (((SightESAView *)arg0)->player + 11));
+    spawn.flags = ((arg4 != 0) ? 0x40 : 0) | 0x10 | (1 << (((SightESAView *)view)->player + 11));
     spawn.value_16 = 1;
     spawn.value_18 = 255;
     spawn.value_1A = 7;
-    spawn.red = arg1;
-    spawn.green = arg2;
-    spawn.blue = arg3;
+    spawn.red = red;
+    spawn.green = green;
+    spawn.blue = blue;
     spawn.value_1E = 0xB4;
     spawn.value_1F = 255;
     spawn.value_20 = 255;
@@ -2480,7 +2480,7 @@ void func_151CC840(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5) {
     spawn.value_41 = 10;
     spawn.x = 0.0f;
     spawn.y = 0.0f;
-    spawn.value_44 = ((SightESAView *)arg0)->player;
+    spawn.value_44 = ((SightESAView *)view)->player;
     spawn.kind = 100;
     spawn.value_0C = 12.0f;
     spawn.z = 12.0f;
