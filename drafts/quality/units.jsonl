@@ -275,3 +275,4 @@
 {"type": "unit", "t": "2026-12-04T00:24:05Z", "unit": "2026-12-03: cleanup Cleanfunc_151EB06C", "commit": "9a39e5bdbd5ff3cff57383a005f8a6245eee7d4b"}
 {"type": "unit", "t": "2026-12-04T00:37:04Z", "unit": "2026-12-03: cleanup Polishgame981E0n", "commit": "f8aa750054ebed5670cd68cbe42b0726c46b9f9a"}
 {"type": "unit", "t": "2026-12-04T00:48:00Z", "unit": "2026-12-03: cleanup CleanscriptEvalActorCondition", "commit": "f530b175291d08af63a17baa332035b4a0ae51a2"}
+{"type": "unit", "t": "2026-12-04T00:57:12Z", "unit": "2026-12-03: cleanup Polishgame1483E0n", "commit": "573adc48dc48856e3d5228f9d7f0afaebf408597"}
