@@ -29,18 +29,18 @@ extern s32 D_8003BE70;
 extern s32 D_8003BE74;
 
 void clear_bootstrap_region(void) {
-    s32 a = 0;
-    s32 b = 0;
-    s32 cnt = 4064;
+    s32 a = 0; // FAKE: zero-valued local coloured v0 ahead of p, so p lands in a1
+    s32 b = 0; // FAKE: zero-valued local coloured v1 ahead of p, so p lands in a1
+    s32 size = 4064; // FAKE: constant local coloured a0 ahead of p, so p lands in a1
     s32 occ;
     s32 occ2;
-    s32 *tmp = (s32 *)&bootstrap_region;
-    if (1) {
-        occ = 0;
-        occ2 = 0;
+    s32 *p = bootstrap_region;
+    if (1) { // FAKE: splits the entry block so occ and occ2, not a/b/size, overlap the end address, which then lands in a0
+        occ = 0; // FAKE: zero-valued local coloured v0 beside the end address
+        occ2 = 0; // FAKE: zero-valued local coloured v1 beside the end address
         do {
-            *tmp++ = 0;
-        } while ((u32)tmp < ((u32)&bootstrap_region + cnt + a + b + occ + occ2));
+            *p++ = 0;
+        } while ((u32)p < (u32)bootstrap_region + size + a + b + occ + occ2); // FAKE: adds the zero-valued locals to the end address p + 4064
     }
 }
 

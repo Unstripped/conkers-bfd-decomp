@@ -46,7 +46,7 @@ void func_80002E50(void *argument) {
     message = 0;
     manager = argument;
     while (1) {
-        func_80023440(manager->commandQueue, (void **) &message, 1);
+        func_80023440(manager->commandQueue, (OSMesg *)&message, 1);
         switch (message->type) {
         case 0xB:
             if (directCartCopyActive != 0) {

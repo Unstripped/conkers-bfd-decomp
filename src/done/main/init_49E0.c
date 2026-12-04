@@ -66,7 +66,7 @@ void func_800049E0(void *arg0) {
     gfxTaskRunning = 0;
     *(s16 *)retraceMessage = 1;
     message = 0;
-    arg0 = 0;
+    arg0 = 0; // FAKE: thread argument reused as a scratch flag; a separate local grows the frame 0x68 to 0x70 (Q0233)
     D_8003A5C8 = 4;
     while (1) {
         func_80023440(&schedulerEventQueue, &message, 1);
@@ -85,9 +85,9 @@ void func_800049E0(void *arg0) {
             if (D_8003B23A != 0) {
                 D_8003B23A--;
             }
-            arg0 = (void *)(u32)audioTaskRunning;
+            arg0 = (void *)(u32)audioTaskRunning; // FAKE: audioTaskRunning read into the reused thread argument (Q0233)
             if ((arg0 == 0) && (audioStartPending == 0)) {
-                if (func_80023440(&audioTaskQueue, (void **)&currentAudioTask, 0) == 0) {
+                if (func_80023440(&audioTaskQueue, (OSMesg *)&currentAudioTask, 0) == 0) {
                     delay = 200000;
                     if ((gfxSchedulerState != 0) || ((func_80024A30() & 0x80000000U) == 0)) {
                         delay = 20000;
@@ -99,7 +99,7 @@ void func_800049E0(void *arg0) {
             if (audioTaskRunning == 0) {
                 func_80004DB0();
             }
-            arg0 = 0;
+            arg0 = 0; // FAKE: resets the reused thread argument (Q0233)
             break;
         case 2:
             if (gfxSchedulerState == 3) {
@@ -138,7 +138,7 @@ void func_800049E0(void *arg0) {
             }
             break;
         case 3:
-            audioStartPending = (s32)arg0;
+            audioStartPending = (s32)arg0; // FAKE: stores the reused thread argument, always 0 here (target sb zero at 0x328)
             if (gfxTaskRunning != 0) {
                 func_80024BA0();
                 gfxSchedulerState = 3;
@@ -166,7 +166,7 @@ extern u8 D_8003B23A;
 
 void func_80004DB0(void) {
     if (gfxSchedulerState == 0) {
-        if (func_80023440(&gfxTaskQueue, (void **)&currentGfxTask, 0) == 0) {
+        if (func_80023440(&gfxTaskQueue, (OSMesg *)&currentGfxTask, 0) == 0) {
             if ((func_80024E20() != currentGfxTask->framebuffer) &&
                 (func_80024E60() != currentGfxTask->framebuffer) &&
                 ((D_8003B23A == 0) || (retracesSinceFrameStart >= D_8003B239))) {

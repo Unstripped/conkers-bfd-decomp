@@ -91,7 +91,7 @@ void func_80004514(u32 source, void *destination, u32 size, s32 blocking) {
         message = &request;
         queue = &dmaBlockingQueues[index];
     }
-    func_80022D10(destination, ((s32 *)&size)[0]);
+    func_80022D10(destination, size);
     func_80024920(message, 0, 0, source, destination, size, queue);
     if (blocking != 0) {
         func_80023440(queue, 0, 1);

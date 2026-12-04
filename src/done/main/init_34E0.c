@@ -128,7 +128,7 @@ void func_80003658(void *argument) {
     }
     manager = argument;
     while (1) {
-        func_80023440(manager->eventQueue, (void **) &message, 1);
+        func_80023440(manager->eventQueue, (OSMesg *)&message, 1);
         switch (message->type) {
         case 0xD:
             func_80024410();
