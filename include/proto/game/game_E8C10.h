@@ -17,6 +17,9 @@ s32 func_150BCBBC(u8 *);
 #ifndef PROTO_SKIP_func_150BCFB8
 s32 func_150BCFB8(void *, s32, s32, s32, f32);
 #endif
+#ifndef PROTO_SKIP_func_150BD070
+void func_150BD070(u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150BD740
 void func_150BD740(u8 *, u8, s32);
 #endif

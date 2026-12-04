@@ -53,3 +53,19 @@ With func_150BBB5C matched, `game_E8C10.o` has 0x50 bytes of `.rodata` (the five
 payload), no alignment bytes and no data relocations; every word equals the ROM at `0x8009FEA8..0x8009FEF7`. The INFO
 mapping now starts at `0x8009FEA8` with a 0x50 extent assertion and a 0x50 payload, and the owner record in
 `config/data/us.json` moves to `0x8009FEA8`.
+
+## The whole unit's pool (mapping moved to `0x8009FE90`)
+
+With func_150BD070 matched (continue unit 2026-12-03, D9AE), every word from `0x8009FE90` to `0x8009FF3B` belongs to
+`game_E8C10.o`: `func_150BD070`'s two-byte id template `const u8 ids[2] = {0x4C, 0x4D}` (ROM `4C4D0000`; a
+function-local `const` aggregate goes to the head of the object's `.rodata`, Q1823/Q0834), `func_150BB760`'s literals
+`0.05f 0.01f 0.05f 0.01f 0.2f` (`3D4CCCCD 3C23D70A 3D4CCCCD 3C23D70A 3E4CCCCD` at `0x8009FE94..0x8009FEA4`), the
+existing `0x8009FEA8..0x8009FEF7` pool, `func_150BCFB8`'s `1.1f` (`3F8CCCCD` at `0x8009FEF8`) and `func_150BD070`'s 16
+literals `0x8009FEFC..0x8009FF38` (`C1B5DD30 4235DD30 3E7CED92 3E4FDF3C 41AE6667 41F1999A 3F908313 BFF45A1D 3F819AD0
+3F6AC17F 42366667 449DC000 443CC000 41966667 3F0F1AA0 BF46E979`; five are hoisted into callee-saved FP registers before
+its loops, the rest are interleaved in first-load order, so all are literals). The earlier functions keep identical
+text with these words written as literals instead of externs.
+
+`game_E8C10.o` now has 0xB0 bytes of `.rodata`: a 0xAC payload and one zero alignment word, which equals the ROM word at
+`0x8009FF3C`; `0x8009FF40` (`C3870000`) is another unit's. The INFO mapping starts at `0x8009FE90` with a 0xB0 extent
+assertion and a 0xAC payload, and the owner record in `config/data/us.json` moves to `0x8009FE90`.

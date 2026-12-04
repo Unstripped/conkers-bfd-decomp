@@ -4,12 +4,6 @@
 /*
  * Reviewed source unit: src/game/game_E8C10.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dense_pointer_families_continued.md
- *
- * TODO: Implement these source-unit functions:
- * - func_150BBB5C
- * - func_150BD070
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 typedef struct GameE8C10Particle {
@@ -62,11 +56,6 @@ typedef struct GameE8C10Particle {
 
 f32 randomUnitFloat(void);
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
-extern f32 D_8009FE94;
-extern f32 D_8009FE98;
-extern f32 D_8009FE9C;
-extern f32 D_8009FEA0;
-extern f32 D_8009FEA4;
 
 s32 func_150BB760(u8 *arg0) {
     GameE8C10Particle particle;
@@ -137,8 +126,8 @@ s32 func_150BB760(u8 *arg0) {
             speed = randomUnitFloat() * 5.0f + 3.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
-            size = randomUnitFloat() * D_8009FE94 + D_8009FE98;
-            distance = randomUnitFloat() * D_8009FE9C + D_8009FEA0;
+            size = randomUnitFloat() * 0.05f + 0.01f;
+            distance = randomUnitFloat() * 0.05f + 0.01f;
             particle.field8 = size;
             particle.fieldC = distance;
             particle.field0 = (size + distance) * 0.5f;
@@ -154,7 +143,7 @@ s32 func_150BB760(u8 *arg0) {
             particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
             particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             particle.field54 = (randomU32() & 0x1F) + 0x3C;
-            particle.field4 = randomUnitFloat() * D_8009FEA4 + 0.25f;
+            particle.field4 = randomUnitFloat() * 0.2f + 0.25f;
             effectSpawn(&particle, 3, 0xFF, 0, 0xFF, 0);
         }
     }
@@ -666,13 +655,12 @@ s32 func_150BCBBC(u8 *arg0) {
         }
     }
 }
-extern f32 D_8009FEF8;
 
 s32 func_150BCFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) ((*(f32 *)((u8 *)arg0 + 0x10) * D_8009FEF8) + arg4);
+    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) ((*(f32 *)((u8 *)arg0 + 0x10) * 1.1f) + arg4);
     if (-2.0f < (temp_fv0 = *(f32 *)((u8 *)arg0 + 0x48))) {
         *(f32 *)((u8 *)arg0 + 0x44) = 0.0f;
         *(s32 *)((u8 *)arg0 + 0x60) = (s32) (*(s32 *)((u8 *)arg0 + 0x60) & ~0x6F);
@@ -689,12 +677,6 @@ s32 func_150BCFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     }
     return 1;
 }
-#ifdef NON_MATCHING
-typedef union D9RPointIds {
-    u16 value;
-    u8 bytes[2];
-} D9RPointIds;
-
 typedef struct D9RScenePoint {
     s16 x, y, z;
 } D9RScenePoint;
@@ -723,17 +705,15 @@ void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 void func_151D5334(void *, f32, f32, f32, u8, u8, s32);
-extern D9RPointIds D_8009FE90;
 extern s32 scenePointTable;
 extern Vec3f D_800A5480;
 
 void func_150BD070(u8 arg0, s32 arg1) {
     D9RScenePoint *points[2];
-    D9RPointIds ids;
+    const u8 ids[2] = {0x4C, 0x4D};
 
-    ids = D_8009FE90;
-    points[0] = (D9RScenePoint *)(ids.bytes[0] * 0x34 + scenePointTable);
-    points[1] = (D9RScenePoint *)(ids.bytes[1] * 0x34 + scenePointTable);
+    points[0] = (D9RScenePoint *)(ids[0] * 0x34 + scenePointTable);
+    points[1] = (D9RScenePoint *)(ids[1] * 0x34 + scenePointTable);
     {
         s16 i;
         GameE8C10Particle particle;
@@ -805,8 +785,8 @@ void func_150BD070(u8 arg0, s32 arg1) {
         packet.field20 = 7;
         packet.field24 = 1.012537f;
         packet.velocity = D_800A5480;
-        packet.flags = 7 | ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0) | 0xCE00 |
-                       0x20000 | 0x800000;
+        packet.flags = 7 | ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0) | 0x8000 | 0x4000 |
+                       0x800 | 0x400 | 0x200 | 0x20000 | 0x800000;
         packet.field5C = 0;
         packet.controls[0] = 8;
         packet.controls[1] = 6;
@@ -849,10 +829,6 @@ void func_150BD070(u8 arg0, s32 arg1) {
         func_151D5404(&origin, 506.0f, 1013.0f, 0.0009871669f, 0xF, 0x14, arg0, arg1);
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_E8C10/func_150BD070.s")
-#endif
 void matrixTransformOffset(f32 *, f32 *, s32);
 void func_1514C470(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, s32, u8);
 extern f32 D_8009FF40[12];
