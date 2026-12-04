@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_EFFECTS_HOLTENROPE_H
 #define PROTO_GAME_EFFECTS_HOLTENROPE_H
 #include "types.h"
+#include "PR/gbi.h"
 struct HoltenRopeEffect;
 struct HoltenRopePair;
 #ifndef PROTO_SKIP_func_151B30B0
@@ -9,6 +10,9 @@ struct HoltenRopeEffect *func_151B30B0(void *, f32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151B3184
 void func_151B3184(struct HoltenRopeEffect *);
+#endif
+#ifndef PROTO_SKIP_func_151B32C8
+Gfx *func_151B32C8(Gfx *, struct HoltenRopeEffect *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151B3A34
 void func_151B3A34(struct HoltenRopeEffect *, s32, u8);
