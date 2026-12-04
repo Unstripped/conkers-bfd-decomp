@@ -33,7 +33,7 @@ void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, 
 s32 func_15081E78(void *, void *, s32);
 extern u8 D_800A213C[];
 
-void func_150FF840(Game12CCF0Actor *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
+void func_150FF840(Game12CCF0Actor *actor, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     Vec3f position, direction, third, fourth;
     f32 motion[2];
     Vec3f end, middle, start;
@@ -43,15 +43,15 @@ void func_150FF840(Game12CCF0Actor *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     u32 random2;
     u32 random1;
 
-    func_150FFCC8(arg0, &position, &direction, &third, &fourth);
-    func_151D5148(arg0);
-    if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0 && (arg0->pad0[0x74] & 15) != 15) {
+    func_150FFCC8(actor, &position, &direction, &third, &fourth);
+    func_151D5148(actor);
+    if (*(s32 *)((u8 *)actor + 0x1D4) != 0 && (actor->pad0[0x74] & 15) != 15) {
         func_151D3F14(&position, arg3, arg4);
         motion[1] = (randomUnitFloat() * 3400.0f + 4800.0f) * 0.001f;
         motion[0] = (randomUnitFloat() * 220.0f + 320.0f) * 0.1f;
         random1 = randomU32();
         random2 = randomU32();
-        func_15102B38((s32)arg0, D_80088BB0, (s32)&D_800A2130, (s32)D_800A213C,
+        func_15102B38((s32)actor, D_80088BB0, (s32)&D_800A2130, (s32)D_800A213C,
                      motion, random1 % 3U + 4, (random2 & 127) + 128,
                      randomUnitFloat() * 450.0f + 780.0f, (s32)&position,
                      255, 0, -1, arg3, arg4);
@@ -68,33 +68,33 @@ void func_150FF840(Game12CCF0Actor *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
         end.x = direction.x * 0.81000006f + position.x;
         end.y = direction.y * 0.81000006f + position.y;
         end.z = direction.z * 0.81000006f + position.z;
-        func_150FFB6C(&start, &position, arg0, 0x32);
-        func_150FFB6C(&middle, &position, arg0, 0x30);
-        func_150FFB6C(&end, &position, arg0, 0x31);
+        func_150FFB6C(&start, &position, actor, 0x32);
+        func_150FFB6C(&middle, &position, actor, 0x30);
+        func_150FFB6C(&end, &position, actor, 0x31);
     }
     if (arg2 != 0) {
-        state = *(u8 **)((u8 *)arg0 + 0x31C);
+        state = *(u8 **)((u8 *)actor + 0x31C);
         if (state != 0) result = state + 0xB0;
         else result = scratch;
-        func_15081690(arg0, position.x, position.y, position.z,
+        func_15081690(actor, position.x, position.y, position.z,
                      direction.x * 0.001f, direction.y * 0.001f,
                      direction.z * 0.001f, result, 2000.0f,
                      0, 0, 0, -1, 0, 0);
-        func_15081E78(arg0, result, 0x10);
+        func_15081E78(actor, result, 0x10);
     }
-    func_150FFC3C(arg0);
+    func_150FFC3C(actor);
 }
 
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 extern u8 actors;
 
-void func_150FFB6C(Vec3f *arg0, void *arg1, Game12CCF0Actor *arg2, s32 arg3) {
+void func_150FFB6C(Vec3f *position, void *arg1, Game12CCF0Actor *actor, s32 arg3) {
     s32 actor_index;
     u16 actor_id;
 
-    actor_index = ((u8 *)arg2 - &actors) / 0x32C;
-    actor_id = arg2->field_7A;
-    func_1505D1C4(arg0->x, arg0->y, arg0->z, arg3 | 0x60000,
+    actor_index = ((u8 *)actor - &actors) / 0x32C;
+    actor_id = actor->field_7A;
+    func_1505D1C4(position->x, position->y, position->z, arg3 | 0x60000,
                   actor_index, actor_id, 0, (s32)arg1);
 }
 void func_150FFBDC(Game12CCF0State *actor, s32 unused, f32 *out) {
@@ -108,7 +108,7 @@ void func_150FFBDC(Game12CCF0State *actor, s32 unused, f32 *out) {
 }
 void *func_151D8868(s8 *, s32, u8, s32);
 
-void func_150FFC3C(void *arg0) {
+void func_150FFC3C(void *actor) {
     struct {
         s8 field_0;
         s8 pad1;
@@ -118,11 +118,11 @@ void func_150FFC3C(void *arg0) {
         s8 field_6;
     } sp18;
 
-    if (*(void **)((u8 *)arg0 + 0x318) != 0) {
+    if (*(void **)((u8 *)actor + 0x318) != 0) {
         sp18.field_0 = 1;
-        sp18.field_2 = (s16) ((randomU32(arg0) % 11U) + 0x14);
-        sp18.field_5 = (s8) (1 << *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 0x318) + 0x23D));
-        sp18.field_4 = (s8) ((randomU32(arg0) & 1) + 7);
+        sp18.field_2 = (s16) ((randomU32(actor) % 11U) + 0x14);
+        sp18.field_5 = (s8) (1 << *(u8 *)((u8 *)*(void **)((u8 *)actor + 0x318) + 0x23D));
+        sp18.field_4 = (s8) ((randomU32(actor) & 1) + 7);
         sp18.field_6 = -1;
         func_151D8868(&sp18.field_0, 0, 0xFF, 1);
     }
@@ -132,18 +132,18 @@ void func_151D5A18(void *, void *, void *, void *, void *, s32, s32);
 extern s32 D_8008FC8C;
 extern u8 *D_8008FC94;
 
-void func_150FFCC8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    func_151D5A18(arg0, arg1, arg2, arg3, arg4, D_8008FC8C, *D_8008FC94);
-    func_151D3E6C(arg0, arg1, arg1, 0x8003A);
+void func_150FFCC8(void *actor, void *position, void *direction, void *arg3, void *arg4) {
+    func_151D5A18(actor, position, direction, arg3, arg4, D_8008FC8C, *D_8008FC94);
+    func_151D3E6C(actor, position, position, 0x8003A);
 }
 void func_15081E0C(void *, u16, u8);
 
-void func_150FFD2C(s32 arg0, void *arg1, s32 arg2) {
+void func_150FFD2C(s32 arg0, void *object, s32 arg2) {
     u8 temp_v0;
 
-    temp_v0 = *(u8 *)((u8 *)arg1 + 4);
-    if (((temp_v0 == 0x9F) || (temp_v0 == 0xA0)) && !(*(s32 *)((u8 *)arg1 + 0x94) & 0x80)) {
-        func_15081E0C(arg1, 4, 0);
+    temp_v0 = *(u8 *)((u8 *)object + 4);
+    if (((temp_v0 == 0x9F) || (temp_v0 == 0xA0)) && !(*(s32 *)((u8 *)object + 0x94) & 0x80)) {
+        func_15081E0C(object, 4, 0);
     }
 }
 typedef struct Game12CCF0Particle {
@@ -175,7 +175,7 @@ void directionToYawPitch(void *, f32 *, f32 *);
 extern Game12CCF0Colors D_800A2160;
 extern Vec3f D_800A5480;
 
-void func_150FFD84(f32 *arg0, f32 *arg1, u8 arg2, s32 arg3) {
+void func_150FFD84(f32 *position, f32 *direction, u8 arg2, s32 arg3) {
     u32 random1;
     u32 random0;
     Game12CCF0Particle packet;
@@ -199,7 +199,7 @@ void func_150FFD84(f32 *arg0, f32 *arg1, u8 arg2, s32 arg3) {
     packet.color1[1] = 0xFF;
     packet.color1[2] = 0xFF;
     packet.field1C = 0xFF;
-    packet.position = *(Vec3f *)arg0;
+    packet.position = *(Vec3f *)position;
     packet.field3C = D_800A5480;
     packet.field1E = 7;
     packet.field20 = 0x24;
@@ -214,7 +214,7 @@ void func_150FFD84(f32 *arg0, f32 *arg1, u8 arg2, s32 arg3) {
     packet.field5C = 0;
     packet.field66 = 0xFF;
     packet.field24 = 1.0f;
-    directionToYawPitch(arg1, &angles.y, &angles.x);
+    directionToYawPitch(direction, &angles.y, &angles.x);
     angles.x = 0.0f;
     x = angles.y * 182.04445f;
     y = angles.x * 182.04445f;
