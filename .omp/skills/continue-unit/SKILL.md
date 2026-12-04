@@ -25,8 +25,9 @@ file when its stream first gets a slot, and again after a context compaction.
 
 ## 0. Model
 
-Use the model the user named for every worker spawn (none named: ask once, with the stream mix).
-Fallback checks and `--model` selectors: `skill://cleanup-unit` §0.
+Use the model the user named for every worker spawn (none named: ask once, with the stream mix); fallback checks and
+`--model` selectors: `skill://cleanup-unit` §0. A fast-model lead hits its per-turn request budget every ~3–10 files:
+brief it for one batch per turn (one bundle, review set or window step, then report).
 
 ## 1. Measure
 
@@ -70,8 +71,9 @@ own report is enough between full runs):
   it when the merge lands or the copy is dropped; names workers check out nothing. The decomp lead may run one
   hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the holds. A lead without the task tool
   writes briefs; the director spawns them as sibling sessions and relays the reports.
-Refill a slot the moment its worker reports and its merge lands; nothing waits for the slowest worker.
-Names yield ends once every file has had a reader (leftovers: held items, macro uses, rulings).
+Refill a slot the moment its worker reports and its merge lands; nothing waits for the slowest worker. Round reports
+count matches from git (`GLOBAL_ASM` pragmas removed since the unit start), never by adding to an earlier report's
+total (2026-12-03: 55 reported, 48 landed). Names yield ends once every file has had a reader (leftovers: held items, macro uses, rulings).
 - hack: first every open `uv run tools/fakehunt.py hits` line (one apply item per function: the worker
   diffs the hit against src, merges through `merge_record`, records `diagnose fixed note="fakehunt
   <recipe|remove|plain> hit <path>"`; a ZERO-PERMUTE dir goes to a worker that rewrites the permuter
@@ -121,25 +123,23 @@ its match's gate-lock script, which commits it with the match or restores it.
 
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
-1. No new dispatches; merge what lands. Once every worker is idle, each lead runs its part in this order, each step a
-   gate-lock script: the placement windows and carves the rounds left; `quality.py carry --rev <unit start>` over every
-   file a match merge touched (a match changes its file's top level, so every review there goes stale; carry pairs
-   functions by address since a0edbc0e; `tools/restore_split_asm.sh <unit start>` first; a TU merge adds `--merged-from
-   OLD.c` per old file; a split's new file reports `not at HEAD under its address`, harmless without a prior review),
-   plus `--rev <merge>` for cleanup reviews a later match in the same file staled; ledger-only re-review workers (no
-   copies) for stale reviews the carry skips, `review nohit` only (a view queued in `pending.md`: `views=<n> left` citing
-   it; a needed edit leaves the function stale and its finding in `pending.md`; `blocked` is for another stream's
-   deliverable); the knowledge queue (drafting workers per finding range write manifest, bodies and an `entries.py`
-   that resolves merge commits from worker tags at filing, validated in a scratch store after the previous range's
-   `apply.sh`; filed in order); a ledger check (every function whose pragma left `src/` since the start has a `matched`
-   record); the drafts/ledger commit. Then, with no copy held, the single names window (§2: the whole queue, in 2–3
-   detached runs if large), then cleanup-unit §6 steps 2, 4, 5 (carry, ROADMAP `## Code quality` row, `sessions.md` row).
-2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
-   [run-log.md](run-log.md) (keep the last ~10). FAKE rises when matches keep honest tags and cleanup tags
-   pre-existing steers: read hack progress from sites open.
-3. Fold procedure lessons into the file that owns them (this skill for allocation; the stream skills
-   for their own procedure), within the size caps (SKILL.md and references ≤ 150 lines, briefs ≤ 180);
-   commit `continue-unit skill: <what changed>`.
+1. No new dispatches; merge what lands. Once every worker is idle and the types slot has reported "types done" (a types
+   batch restales the reviews a carry stamps), each lead runs its part in this order, each step a gate-lock script: the
+   placement windows and carves the rounds left; `quality.py carry --rev <unit start>` over every file a match merge
+   touched (a match stales every review in its file; carry pairs functions by address; `tools/restore_split_asm.sh
+   <unit start>` first; a TU merge adds `--merged-from OLD.c` per old file; a split's new file reports `not at HEAD under
+   its address`, harmless without a prior review), plus `--rev <merge>` for cleanup reviews a later match in the same file
+   staled; ledger-only re-review workers (no copies) for stale reviews the carry skips, `review nohit` only (a view queued
+   in `pending.md`: `views=<n> left` citing it; a needed edit leaves the function stale and its finding in `pending.md`;
+   `blocked` is for another stream's deliverable); the knowledge queue (drafting workers per finding range write manifest,
+   bodies and an `entries.py` that resolves merge commits from worker tags at filing, validated in a scratch store after
+   the previous range's `apply.sh`; filed in order); a ledger check (every function whose pragma left `src/` since the
+   start has a `matched` record); the drafts/ledger commit. Then, with no copy held, the single names window (§2: the whole
+   queue, in 2–3 detached runs if large), then cleanup-unit §6 steps 2, 4, 5 (carry, ROADMAP `## Code quality` row, `sessions.md` row).
+2. `bash autoresearch.sh` again: start → end debt and each stream's delta in one [run-log.md](run-log.md) row (last ~10
+   kept); FAKE rises when matches keep honest tags and cleanup tags pre-existing steers: read hack from sites open.
+3. Fold procedure lessons into their owning file (this skill for allocation, stream skills for their procedure) within
+   the size caps (SKILL.md and references ≤ 150 lines, briefs ≤ 180); commit `continue-unit skill: <what changed>`.
 
 ## Invariants
 
