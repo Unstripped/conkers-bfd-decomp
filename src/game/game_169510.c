@@ -12,7 +12,6 @@
  * TODO: Implement these source-unit functions:
  * - func_1513D6FC
  * - func_1513E2AC
- * - func_1513F114
  * - func_1513FAB4
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -1134,58 +1133,53 @@ f32 sqrtf(f32);
 extern f32 D_800A51BC, D_800A51C0;
 extern f32 frameDeltaInverse;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1513F114 CURRENT (5472) */
 void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
     Game169510ScaledVertex *vertices;
     void *result;
     f32 directionZ, directionX;
     f32 lower, upper;
     f32 sine, cosine;
-    f32 width, widthCosine, widthSine;
-    f32 lowerSine, lowerCosine, offset;
-    f32 upperSine, upperCosine, angle;
+    f32 lateralSpeed, widthCosine, widthSine;
+    f32 upperSine, upperCosine, lowerSine, lowerCosine;
+    f32 offset, angle;
     u8 fresh;
-    u8 *slot;
-    void *template;
 
-    doubleBufferAcquire((u8 *)owner + 0x100, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(owner->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
-            slot = (u8 *)owner + arg1 * 4;
-            template = (u8 *)owner + 0xC0;
-            func_10022EC0(*(void **)(slot + 0x100), template, 0x40);
-            func_10022EC0(*(u8 **)(slot + 0x100) + 0x40, template, 0x40);
+            func_10022EC0(owner->buffers[arg1], owner->templateData, 0x40);
+            func_10022EC0(owner->buffers[arg1] + 0x40, owner->templateData, 0x40);
         }
     } else {
         return NULL;
     }
-    width = owner->height;
     directionZ = cameraAngleSine[arg1];
     directionX = cameraAngleCosine[arg1];
-    lower = -(owner->sy * width);
-    upper = width + lower;
+    lower = -(owner->sy * owner->height);
+    upper = owner->height + lower;
+    lateralSpeed = ((owner->rx - owner->x) * directionX -
+                    directionZ * (owner->rz - owner->z)) * frameDeltaInverse;
     cosine = -1.0f;
-    angle = ((owner->rx - owner->x) * directionX -
-             directionZ * (owner->rz - owner->z)) * frameDeltaInverse;
-    if (angle < 0.0f) {
+    if (lateralSpeed < 0.0f) {
         cosine = 1.0f;
-        angle = -angle;
+        lateralSpeed = -lateralSpeed;
     }
-    angle = sqrtf(angle) * owner->sx;
+    angle = sqrtf(lateralSpeed) * owner->sx;
     if (D_800A51BC < angle) {
         angle = D_800A51C0;
     }
     angle *= cosine;
     sine = func_15047D60(angle);
     cosine = func_15047C00(angle);
-    width = owner->width;
-    widthCosine = width * cosine;
-    widthSine = width * sine;
+    widthCosine = owner->width * cosine;
+    widthSine = owner->width * sine;
+    upperSine = upper * sine;
+    upperCosine = upper * cosine;
     lowerSine = lower * sine;
+    lowerCosine = lower * cosine;
     offset = widthCosine - lowerSine;
     vertices[0].x = (s32)(owner->x + offset * directionX);
-    lowerCosine = lower * cosine;
     vertices[0].y = (s32)(owner->y + lowerCosine + widthSine);
     vertices[0].z = (s32)(owner->z - offset * directionZ);
     vertices[0].flag = 0;
@@ -1194,10 +1188,8 @@ void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
     vertices[1].y = (s32)((owner->y + lowerCosine) - widthSine);
     vertices[1].z = (s32)(owner->z - offset * directionZ);
     vertices[1].flag = 0;
-    upperSine = upper * sine;
     offset = -(widthCosine + upperSine);
     vertices[2].x = (s32)(owner->x + offset * directionX);
-    upperCosine = upper * cosine;
     vertices[2].y = (s32)((owner->y + upperCosine) - widthSine);
     vertices[2].z = (s32)(owner->z - offset * directionZ);
     vertices[2].flag = 0;
@@ -1208,8 +1200,6 @@ void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
     vertices[3].flag = 0;
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1513F114 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513F114.s")
 
 s32 effectQuadVerticesFromAxes(s32, s32, s32, s16);
 
@@ -1297,7 +1287,7 @@ s32 effectQuadIntegrateDampedMotion(Game169510ScaledOwner *owner) {
     return 1;
 }
 
-extern void func_1513FAB4(void *arg0, s32 arg1, f32 *arg2, s16 arg3);
+extern void *func_1513FAB4(void *arg0, s32 arg1, f32 *arg2, s16 arg3);
 
 void func_1513FA2C(void *owner, s16 viewport) {
     f32 scale[2];
