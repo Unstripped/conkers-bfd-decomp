@@ -20,7 +20,7 @@ extern u8 D_800DDF5C[];
 extern u8 D_800CC2E4[];
 extern struct108 *cameras;
 
-s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8,
+s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 type, s32 arg5, s32 view, s32 arg7, s32 arg8,
                   s32 arg9, s32 arg10) {
     s32 i;
     struct127 *target;
@@ -36,8 +36,8 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     arg7 *= 16;
     arg8 *= 16;
     arg9 *= 16;
-    target = cameras[arg6].targetActor;
-    switch (arg4) {
+    target = cameras[view].targetActor;
+    switch (type) {
     case 0:
         func_15177F90(arg3, 0, 0xFE, arg0, arg1, arg2, 0, 0x7FFF, 0xFF, 1, 0);
         break;
@@ -46,12 +46,12 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
         break;
     case 2:
         func_151838B0(0);
-        func_15175390(arg3, i, arg0, arg1, arg2, 0x3F, arg6, 0x1E, 0, 0x30003, 0xA, 0, 0, 1, 2, 0.8f, 0.5f,
+        func_15175390(arg3, i, arg0, arg1, arg2, 0x3F, view, 0x1E, 0, 0x30003, 0xA, 0, 0, 1, 2, 0.8f, 0.5f,
                       arg10);
         break;
     case 3:
         if (func_15184118(target)) {
-            func_15174BF0(arg3, i, arg0, arg1, arg2, arg6, 0.8f, 0.5f, arg10);
+            func_15174BF0(arg3, i, arg0, arg1, arg2, view, 0.8f, 0.5f, arg10);
             break;
         }
         return -1;
@@ -59,18 +59,18 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
         return -1;
     case 4:
         func_151839F0(7, 10);
-        func_15174FA4(arg3, i, arg0, arg1, arg2, arg7 * 4, arg6, 0, 0.8f, 0.5f);
+        func_15174FA4(arg3, i, arg0, arg1, arg2, arg7 * 4, view, 0, 0.8f, 0.5f);
         break;
     case 10:
         func_15183ACC(7);
-        func_15174FA4(arg3, i, arg0, arg1, arg2, arg7 * 4, arg6, 1, 0.8f, 0.5f);
+        func_15174FA4(arg3, i, arg0, arg1, arg2, arg7 * 4, view, 1, 0.8f, 0.5f);
         break;
     case 11:
         func_15183ACC(2);
         func_15183ACC(3);
         func_15183ACC(4);
         func_15183ACC(5);
-        func_15175390(arg3, i, arg0, arg1, arg2, arg7, arg6, arg8, arg9, 0x4D, 0x15, 3, 2, -1, 0, 0.8f, 0.5f,
+        func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x4D, 0x15, 3, 2, -1, 0, 0.8f, 0.5f,
                       arg10);
         break;
     case 5:
@@ -78,24 +78,24 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
         func_15183ACC(3);
         func_15183ACC(4);
         func_15183ACC(5);
-        func_15175390(arg3, i, arg0, arg1, arg2, arg7, arg6, arg8, arg9, 0x4D, 0x15, 3, 2, -1, 2, 0.8f, 0.5f,
+        func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x4D, 0x15, 3, 2, -1, 2, 0.8f, 0.5f,
                       arg10);
         break;
     case 6:
         func_15183974(8);
-        func_15175390(arg3, i, arg0, arg1, arg2, arg7, arg6, arg8, arg9, 0x7D, 0x44, 2, 8, -1, 2, 0.8f, 0.5f,
+        func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x7D, 0x44, 2, 8, -1, 2, 0.8f, 0.5f,
                       arg10);
         break;
     case 7:
         func_15183ACC(6);
-        func_15175390(arg3, i, arg0, arg1, arg2, arg7, arg6, arg8, arg9, 0x4D, 0x14, 0, 6, 0, 2, 0.04f, 0.025f,
+        func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x4D, 0x14, 0, 6, 0, 2, 0.04f, 0.025f,
                       arg10);
         break;
     case 9:
         func_1517AA20(target->xz_velocity, target->x_position, target->y_position, target->z_position, arg3);
         break;
     }
-    if (arg4 != 9) {
+    if (type != 9) {
         D_800DDF5C[i] = 1;
     }
     return i;
@@ -132,13 +132,13 @@ void func_151838B0(s32 slot) {
     }
 }
 
-void func_15183974(s32 arg0) {
-    if (D_800DDE80[arg0].field0 == 0) {
-        func_15183ACC(arg0);
+void func_15183974(s32 slot) {
+    if (D_800DDE80[slot].field0 == 0) {
+        func_15183ACC(slot);
     }
-    if ((&D_800DDE80[arg0])[1].field0 == 0) {
-        func_15183ACC(arg0 + 1);
-        (&D_800DDE80[arg0])[1].fieldC = D_800DDE80[arg0].fieldC;
+    if ((&D_800DDE80[slot])[1].field0 == 0) {
+        func_15183ACC(slot + 1);
+        (&D_800DDE80[slot])[1].fieldC = D_800DDE80[slot].fieldC;
     }
 }
 extern s8 resourceSlotKeepAlive[];
@@ -190,20 +190,20 @@ typedef struct Game1B0740Command {
     u32 w1;
 } Game1B0740Command;
 
-Game1B0740Command *func_15183BA4(Game1B0740Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
+Game1B0740Command *func_15183BA4(Game1B0740Command *gdl, s32 id, s32 unusedA, s32 unusedB) {
     s32 index = -1;
     s32 i;
 
     for (i = 0; i < 11; i++) {
-        if (arg1 == D_800A72D0[i]) {
+        if (id == D_800A72D0[i]) {
             index = i;
             break;
         }
     }
     if (index != -1 && effectDisplayLists[index] != 0) {
-        { Game1B0740Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = effectDisplayLists[index]; }
+        { Game1B0740Command *command = gdl++; command->w0 = 0xDE000000; command->w1 = effectDisplayLists[index]; }
     }
-    return arg0;
+    return gdl;
 }
 void func_10004074(s32);
 extern void *D_800DDF20;
@@ -211,26 +211,26 @@ extern s8 D_800DDF70;
 extern s8 D_800DDF71;
 extern s32 D_800DDF98;
 
-void func_15183C28(s32 arg0) {
-    if (D_800DDE80[arg0].field10 != 0) {
-        func_1510D630(D_800DDE80[arg0].field10);
-        D_800DDE80[arg0].field10 = 0;
+void func_15183C28(s32 slot) {
+    if (D_800DDE80[slot].field10 != 0) {
+        func_1510D630(D_800DDE80[slot].field10);
+        D_800DDE80[slot].field10 = 0;
     }
-    if (arg0 == 8) {
+    if (slot == 8) {
         if (D_800DDF71 != -2) {
             return;
         }
-    } else if ((arg0 == 9) && (D_800DDF70 == -2)) {
+    } else if ((slot == 9) && (D_800DDF70 == -2)) {
         if (D_800DDF20 != 0) {
             func_10004074((s32)D_800DDF20);
             D_800DDF20 = 0;
             D_800DDF98 = 0;
         }
     }
-    if (D_800DDE80[arg0].field0 != 0) {
-        func_10004074((s32)D_800DDE80[arg0].field0);
-        D_800DDE80[arg0].field0 = 0;
-        effectDisplayLists[arg0] = 0;
+    if (D_800DDE80[slot].field0 != 0) {
+        func_10004074((s32)D_800DDE80[slot].field0);
+        D_800DDE80[slot].field0 = 0;
+        effectDisplayLists[slot] = 0;
     }
 }
 typedef struct Game1B0740Wave {
@@ -311,10 +311,10 @@ void func_15183D28(void) {
         }
     }
 }
-s32 func_15184118(void *arg0) {
+s32 func_15184118(void *actor) {
     void *temp_v0;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x31C);
+    temp_v0 = *(void **)((u8 *)actor + 0x31C);
     if ((temp_v0 != 0) && (*(u8 *)((u8 *)temp_v0 + 0x57) != 0)) {
         return 1;
     }
