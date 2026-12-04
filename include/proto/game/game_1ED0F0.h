@@ -8,13 +8,13 @@ struct Game1ED0F0Burst;
 void func_151BFC40(struct Game1ED0F0Burst *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_151BFDA0
-void func_151BFDA0(void *, f32 *, s32, u8, s32);
+void func_151BFDA0(void *, f32 *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151BFE84
-void func_151BFE84(void *, void *, void *, s32, u8, s32);
+void func_151BFE84(void *, void *, Vec3f *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C0098
-void func_151C0098(Vec3f *, void *, s32, u8, s32);
+void func_151C0098(Vec3f *, void *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C02E4
 s32 func_151C02E4(void *, void *, s32, void **);
@@ -23,7 +23,7 @@ s32 func_151C02E4(void *, void *, s32, void **);
 void func_151C0360(s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C0418
-void func_151C0418(void *, u8, s32);
+void func_151C0418(f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C04F8
 void func_151C04F8(f32 *, u8, s32);
@@ -56,7 +56,7 @@ void func_151C1654(void *, s32, s32, u8, s32);
 void func_151C1814(u8 *, u8 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151C1860
-void func_151C1860(void *, u8, s32);
+void func_151C1860(f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C1940
 void func_151C1940(void *, void *, s32 *);

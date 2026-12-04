@@ -59,10 +59,10 @@ void func_151BFC40(Game1ED0F0Burst *burst, f32 *scale) {
     burst->field50 = ((maxPlayerIndex >= 2) || (playerActorCount >= 8)) ? -1 : 0;
 }
 void func_151BFC40(Game1ED0F0Burst *, f32 *);
-void func_151C0418(void *, u8, s32);
+void func_151C0418(f32 *, u8, s32);
 void func_1514FB98(void *, u8, s32);
 
-void func_151BFDA0(void *position, f32 *normal, s32 spawnBurst, u8 screen, s32 layer) {
+void func_151BFDA0(void *position, f32 *normal, u8 spawnBurst, u8 screen, s32 layer) {
     struct {
         Vec3f velocity;
         f32 scale;
@@ -73,7 +73,7 @@ void func_151BFDA0(void *position, f32 *normal, s32 spawnBurst, u8 screen, s32 l
     func_151C04F8(position, screen, layer);
     func_151C05A4(position, screen, layer);
     func_151C05F0(position, screen, layer);
-    if ((u8)spawnBurst != 0) {
+    if (spawnBurst) {
         effect.velocity.x = -normal[0];
         effect.velocity.y = -normal[1];
         effect.velocity.z = -normal[2];
@@ -87,8 +87,8 @@ void func_151C0644(s32, u8, s32);
 void func_151C0360(s32, s32, u8, s32);
 void func_1514FBFC(void *, u8, s32);
 
-void func_151BFE84(void *triangle, void *position, void *velocity,
-                   s32 spawnBurst, u8 screen, s32 layer) {
+void func_151BFE84(void *triangle, void *position, Vec3f *velocity,
+                   u8 spawnBurst, u8 screen, s32 layer) {
     typedef struct { s16 values[9]; } Triangle;
     typedef struct {
         Vec3f velocity;
@@ -106,7 +106,7 @@ void func_151BFE84(void *triangle, void *position, void *velocity,
     func_151C04F8(position, screen, layer);
     func_151C05A4(position, screen, layer);
     func_151C05F0(position, screen, layer);
-    if (triangle != 0 && (u8)spawnBurst != 0) {
+    if (triangle != 0 && spawnBurst) {
         Vec3f first;
         Vec3f second;
         Vec3f third;
@@ -115,16 +115,16 @@ void func_151BFE84(void *triangle, void *position, void *velocity,
             func_151C0644((s32)position, screen, layer);
         }
     }
-    if (triangle != 0 && (u8)spawnBurst != 0) {
+    if (triangle != 0 && spawnBurst) {
         func_151C0360((s32)triangle, (s32)position, screen, layer);
     }
-    if (((u8 *)&spawnBurst)[3] != 0) { // FAKE: byte view of the s32 flag arg (a plain u8 test scores worse)
+    if (spawnBurst) {
         if (triangle != 0) {
             Upper upper;
 
-            upper.velocity.x = -((f32 *)velocity)[0];
-            upper.velocity.y = -((f32 *)velocity)[1];
-            upper.velocity.z = -((f32 *)velocity)[2];
+            upper.velocity.x = -velocity->x;
+            upper.velocity.y = -velocity->y;
+            upper.velocity.z = -velocity->z;
             upper.triangle = *(Triangle *)triangle;
             upper.config.position = *(Vec3f *)position;
             func_151BFC40(&upper.config, &upper.scale);
@@ -132,9 +132,9 @@ void func_151BFE84(void *triangle, void *position, void *velocity,
         } else {
             Lower lower;
 
-            lower.velocity.x = -((f32 *)velocity)[0];
-            lower.velocity.y = -((f32 *)velocity)[1];
-            lower.velocity.z = -((f32 *)velocity)[2];
+            lower.velocity.x = -velocity->x;
+            lower.velocity.y = -velocity->y;
+            lower.velocity.z = -velocity->z;
             func_151BFC40(&lower.config, &lower.scale);
             lower.config.position = *(Vec3f *)position;
             func_1514FB98(&lower, screen, layer);
@@ -158,17 +158,17 @@ void collisionHitFromState(Game1C0098Hit *, void *);
 s32 collisionFindGround(Vec3f *, u16, f32, Game1C0098Hit *);
 extern f32 D_800AA990, D_800AA994, D_800AA998;
 
-void func_151C0098(Vec3f *origin, void *surface, s32 spawnBurst, u8 screen, s32 layer) {
+void func_151C0098(Vec3f *origin, void *surface, u8 spawnBurst, u8 screen, s32 layer) {
     Game1C0098Config config;
     Vec3f start;
     Game1C0098Hit hit;
     Vec3f position;
 
-    func_151C0418(origin, screen, layer);
+    func_151C0418(&origin->x, screen, layer);
     func_151C04F8(&origin->x, screen, layer);
     func_151C05A4(&origin->x, screen, layer);
     func_151C05F0(&origin->x, screen, layer);
-    if (((u8 *)&spawnBurst)[3] != 0) { // FAKE: byte view of the s32 flag arg (a plain u8 test scores worse)
+    if (spawnBurst) {
         config.angleBase = 0;
         config.angleRange = 0xFF;
         config.pitchBase = -0x40;
@@ -197,7 +197,7 @@ void func_151C0098(Vec3f *origin, void *surface, s32 spawnBurst, u8 screen, s32 
         config.burst.field40 = D_800AA998;
         func_1514FCE8(&config.angleBase, screen, layer);
     }
-    if ((u8)spawnBurst != 0 && surface != 0) {
+    if (spawnBurst && surface != 0) {
         start.x = origin->x;
         start.y = origin->y + 100.0f;
         start.z = origin->z;
@@ -245,28 +245,21 @@ void func_151C0360(s32 surface, s32 position, u8 screen, s32 layer) {
                   (random.duration % 205U) + 0x12B,
                   1, 1, 0, 0, 0, (s32)screen, 0);
 }
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-typedef struct Game1ED0F0Particle {
-    u8 type;
-    s8 subtype;
-    s16 duration;
-    s8 flags;
-} Game1ED0F0Particle;
-
-void func_151C0418(void *origin, u8 screen, s32 layer) {
-    Game1ED0F0Particle particle;
+void func_151C0418(f32 *origin, u8 screen, s32 layer) {
+    GameLightDescriptor descriptor;
     Vec3i position;
 
-    particle.type = 3;
-    particle.subtype = -1;
-    particle.duration = (randomU32() % 11U) + 0x14;
-    particle.flags = 0;
-    position.x = (s32)((Vec3f *)origin)->x;
-    position.y = (s32)((Vec3f *)origin)->y;
-    position.z = (s32)((Vec3f *)origin)->z;
-    lightEffectCreate((u8 *)&particle, &position.x,
-                   (randomU32(origin) % 121U) + 0x3C,
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = (randomU32() % 11U) + 0x14;
+    descriptor.typeIndex = 0;
+    position.x = origin[0];
+    position.y = origin[1];
+    position.z = origin[2];
+    lightEffectCreate(&descriptor, &position.x,
+                   (randomU32() % 121U) + 0x3C,
                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, screen, layer);
 }
 void *func_151541B8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, s32 arg6);
@@ -372,8 +365,8 @@ typedef struct {
 void func_15055A2C(s32, f32, f32, f32, s32);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
 void func_151C1654(void *, s32, s32, u8, s32);
-void func_151BFDA0(void *, f32 *, s32, u8, s32);
-void func_151BFE84(void *, void *, void *, s32, u8, s32);
+void func_151BFDA0(void *, f32 *, u8, u8, s32);
+void func_151BFE84(void *, void *, Vec3f *, u8, u8, s32);
 void func_151ABE40(void *, void *, s32, s32, s32);
 extern f32 frameDelta;
 extern s32 (*D_800E0930)(void *, f32 *, f32 *);
@@ -556,19 +549,19 @@ void func_151C1814(u8 *effect, u8 *payload, u8 code) {
         }
     }
 }
-void func_151C1860(void *origin, u8 screen, s32 layer) {
-    Game1ED0F0Particle particle;
+void func_151C1860(f32 *origin, u8 screen, s32 layer) {
+    GameLightDescriptor descriptor;
     Vec3i position;
 
-    particle.type = 3;
-    particle.subtype = -1;
-    particle.duration = (randomU32() % 5U) + 5;
-    particle.flags = 0;
-    position.x = (s32)((Vec3f *)origin)->x;
-    position.y = (s32)((Vec3f *)origin)->y;
-    position.z = (s32)((Vec3f *)origin)->z;
-    lightEffectCreate((u8 *)&particle, &position.x,
-                   (randomU32(origin) % 11U) + 5,
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = (randomU32() % 5U) + 5;
+    descriptor.typeIndex = 0;
+    position.x = origin[0];
+    position.y = origin[1];
+    position.z = origin[2];
+    lightEffectCreate(&descriptor, &position.x,
+                   (randomU32() % 11U) + 5,
                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, screen, layer);
 }
 s32 func_151C02E4(void *arg0, void *arg1, s32 arg2, void **arg3);

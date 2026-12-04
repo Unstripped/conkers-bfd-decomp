@@ -405,7 +405,8 @@ void placedObjectsBuildMatrices(void) {
                 placedObjectBuildTransform(matrix, object);
                 func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
             } else if (attachKind > 100 && attachKind < 125) {
-                actor = (struct127 *)((attachKind - 100) * sizeof(struct127) + (s32)actors); // FAKE: integer-address actor pointer; &actors[attachKind - 100] and actors + (attachKind - 100) fold -100 * 0x32C into the load displacements
+                actor = actors;
+                actor += attachKind - 100;
                 if (actor->matrices == NULL) {
                     func_150A7CB0(matrix, object->scaleX, object->scaleY, object->scaleZ);
                     matrix[3][0] = actor->x_position;
@@ -496,7 +497,7 @@ Gfx *placedObjectDraw(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 un
         return gdl;
     }
     flags = object->effectFlags;
-    if (object->effectFlags != 0) { // FAKE: re-read of effectFlags beside the local copy
+    if (flags) {
         if (flags & 1) {
             gdl = func_1511FC2C(gdl, object->position[0], object->position[1] + object->verticalOffset, object->position[2], object->rotationYDegrees, view);
         } else if (flags & 0x10) {
@@ -732,7 +733,7 @@ void placedObjectMovePoint(s32 objectIndex, f32 *x, f32 *y, f32 *z) {
     dy = *y - placedObjects[objectIndex].position[1];
     dz = *z - placedObjects[objectIndex].position[2];
     if (placedObjects[objectIndex].rotationXDegrees != 0.0f) {
-        func_15048190(matrix, placedObjects[objectIndex].rotationXDegrees, 1.0, 0.0, 0.0); // FAKE: double literals so the 1.0 and 0.0 constants are not shared with the axes initialisers
+        func_15048190(matrix, placedObjects[objectIndex].rotationXDegrees, 1, 0, 0);
         matrixTransformPoint(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
         matrixTransformPoint(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
@@ -836,7 +837,7 @@ void placedObjectDelete(u32 index) {
         placedObjects[index].stateFlags |= 8;
         placedObjects[index].disabled = 1;
     }
-    index = placedObjectCount - 1; // FAKE: the parameter is reused as the trailing-object cursor; a separate local changes the register allocation
+    index = placedObjectCount - 1;
     groupedStart = placedObjectCount - groupedPlacedObjectCount;
     while (placedObjectCount != 0 && (placedObjects[index].stateFlags & 8)) {
         if (index >= groupedStart && groupedPlacedObjectCount != 0) {
