@@ -306,7 +306,7 @@ void func_15024130(s32, s32);
 void func_150241B4(u8 *, s32 *, s32, s32, s32, s32, s32);
 extern s32 cutscenePreviousTime[];
 extern u8 cutsceneEventsDispatched[], D_800C35EA[], cutsceneTrackCount[], cutsceneEndHoldState;
-extern s8 cutsceneTrackedActorsOnly;
+extern u8 cutsceneTrackedActorsOnly;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150242F8 CURRENT (4995) */
 void func_150242F8(s32 mode, s32 owner) {

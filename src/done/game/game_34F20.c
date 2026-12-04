@@ -357,7 +357,7 @@ extern s32 healthDebrisNodes;
 extern s32 D_800D2548;
 extern s32 D_800D3668;
 extern s32 glowNodes;
-extern s32 D_800DF7C8;
+extern void *D_800DF7C8[2];
 
 void func_150081E4(void) {
     s32 i;
@@ -366,7 +366,7 @@ void func_150081E4(void) {
     triggerVolumeList = 0;
     glowNodes = 0;
     for (i = 0; i < 2; i++) {
-        (&D_800DF7C8)[i] = 0;
+        D_800DF7C8[i] = 0;
     }
     healthDebrisNodes = 0;
     D_800D2548 = 0;
@@ -378,7 +378,7 @@ void func_15008230(void) {
     pendingCutscene = 0;
     cutsceneSkipState = 0;
 }
-extern s8 cutsceneTrackedActorsOnly;
+extern u8 cutsceneTrackedActorsOnly;
 extern s8 cutsceneStartOverrideSet;
 extern s8 cutsceneViewedOverride;
 extern s8 D_800C3671;
@@ -414,7 +414,7 @@ void func_15008248(s32 unused) {
     cutscenePauseDisabled = 0;
 }
 
-void func_1501D348(s32, s32, s32, u8, s32);
+void func_1501D348(s32, s32, s32, s32, s32);
 extern u8 pendingCutsceneFromIdle;
 extern u8 cutsceneStartMode;
 extern s32 D_800C3C94;

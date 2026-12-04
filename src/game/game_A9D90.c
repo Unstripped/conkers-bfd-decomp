@@ -49,7 +49,7 @@ typedef struct GameA9D90Spawn {
 } GameA9D90Spawn;
 
 void func_1501C730(s32, s32, s32, s32, s32);
-void func_1501D348(s32, s32, s32, u8, s32);
+void func_1501D348(s32, s32, s32, s32, s32);
 void func_150054C4(u8 *, u32, s16, s32);
 void func_15022190(s16, s16, s16, f32);
 void func_1504BAF0(struct127 *);
