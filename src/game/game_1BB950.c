@@ -160,18 +160,17 @@ void *func_1518E73C(D8RGame1BB950Ribbon *effect, s16 viewIndex) {
         flip = 0;
     }
     sway = sqrtf(speed) * effect->swayScale;
-    if (1.5707964f < sway) {
+    if (sway > 1.5707964f) {
         sway = 1.5707964f;
     }
     if (flip != 0) {
         sway = -sway;
     }
-    { // FAKE: storage-less block closing on the calls keeps the sine reload first after the jal (Q2081)
-        f32 func_15048A40(u8);
-        f32 func_150489B0(u8);
+    {
+        u8 angle = sway * 40.743664f;
 
-        swaySine = func_15048A40(sway * 40.743664f);
-        swayCosine = func_150489B0(sway * 40.743664f);
+        swaySine = func_15048A40(angle);
+        swayCosine = func_150489B0(angle);
     }
     acrossX = effect->width * swayCosine;
     acrossY = effect->width * swaySine;
