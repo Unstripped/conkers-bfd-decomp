@@ -1,5 +1,5 @@
-// func_15086364 (src/game/game_B3020.c): stage 6: full=6 text=6 reloc=0 shape=0; frame/callee-saved/flow exact, only loop1 (start-node neighbours) regalloc: target lbu a3 (links[i] load) + &open[openCount] in t0 + other from a3, ours load t0 / &open a3 / other from the v1 avoid copy (uilod cand 66 adj 4.3 coloured after &open cand 94 adj 6.7). Keys found: cur=i reuse with walk/relax copies, n as selection counter+walk+relax var, relax tests on n but avoid on node->links[i], openCount - 1 == k (Q2238), for (i = 0, k = 0;...) relax head, one-line flags for.
-/* D9AK: needs GameB3020Point.pad7[7] split into `u8 pad7[2]; u8 links[5];` (links at 0x9). */
+// func_15086364 (src/game/game_B3020.c): stage 6 -> MATCHED in .scratch/D9AO/game_B3020.c: full=0 text=0 reloc=0 shape=0 (fdiff TEXT OK = reloc order only, --reloc-ok RELOC-EQUIV OK); loop1 fix: other = (GameB3020Point *)pathNodes + node->links[i] (index reads the raw u8 load, not its s32 cvt) and openCount++ moved to the end of the loop1 arm (&open[openCount] adjsave 6.67 -> 3.33, raw load 5.71 colours first -> a3); prune once merged
+/* D9AO: needs GameB3020Point.pad7[7] split into `u8 pad7[2]; u8 links[5];` (links at 0x9) and game_B4080.c func_15086C70 returning s32. */
 extern u8 D_80087298;
 s32 func_15086C70(s32);
 f32 pathNodeDistance(s32, s32);
@@ -63,14 +63,14 @@ s32 func_15086364(s32 start, s8 numTargets, s8 numAvoid, u8 *targets, u8 *avoid)
                     penalty = 5000;
                 }
             }
-            other = (GameB3020Point *)(pathNodes + (node->links[i] << 4));
+            other = (GameB3020Point *)pathNodes + node->links[i];
             open[openCount] = node->links[i];
             prev[node->links[i]] = start;
-            openCount++;
             dx = node->x - other->x;
             dy = node->y - other->y;
             dz = node->z - other->z;
             dist[node->links[i]] = (s16)sqrtf(dx * dx + dy * dy + dz * dz) + penalty;
+            openCount++;
         }
     }
     pathLen = 0;

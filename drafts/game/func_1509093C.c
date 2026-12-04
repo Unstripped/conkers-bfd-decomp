@@ -1,4 +1,4 @@
-// func_1509093C (src/game/game_BC510.c): stage 3: full=192 text=169 reloc=12 shape=94 (D9D, base 4f79cba1; was 232; 626 vs 625 insns, frame 152 vs 160). LEVERS (unchanged, apply first): 'void func_1509093C(void);' above hudUpdate; literals 0.02f/3.2f/0.2f/0.2f/0.6f/0.2f = own .rodata D_8009DD28..DD3C. Rule derived: the target computes all six colour factors before the loop (negu at + shift chains, kept in v0/a1/a2/a3/t2/t3); our draft's redB/greenB/blueB are copy-propagated into the loop's else-arm (uopt find_replacements) and recomputed there with -97/-94/-91 coloured as constants (multu). A kill of the leaf between the definitions and the loop stops it: fade folded into i (this draft: the for-init i = 0 kills it) or a dead 'fade = 0;' before the loop (195) both give the target's pre-loop block. BUT the target's colour-loop i = 0 is PRE-placed on the blend-loop exit (0x1d5c), so in the original fade != i and the real blocker is still unknown; it also keeps blueA = 255 a separate non-propagated variable (li a2,255 at 0x1d74) while value*255 (sll/subu) and fade = 255 (li v1) use their own constants (ours shares one coloured 255: multu/move). The base draft's frame 160 came from the propagated expressions' temploc words; without them the frame is 152, so the target's 2 bottom temp words have another source. Tried without effect: colour vars u8 (263)/s16 (268)/all u8 (312), block-scoped colour vars (232), defs moved into the loop top (232), blueA assigned before the resource chain (192), ticks*fieldAC operand swap (192, cfe puts the field load left). Remaining D5F2 items untouched: resource-chain loads in v0 (a cross-block variable in the target), copy-loop IV a0 vs v0 (Q1996), level in ra, 0.0f placement, FPR temps.
+// func_1509093C (src/game/game_BC510.c): stage 5: full=74 text=62 reloc=12 shape=27 (D9AL, base c91e2c9a; was 192; 625 vs 625 insns, frame 160 = target; 2 FAKEs). LEVERS (unchanged): 'void func_1509093C(void);' above hudUpdate; literals 0.02f/3.2f/0.2f/0.2f/0.6f/0.2f = own .rodata D_8009DD28..DD3C; addiu a0,%lo(D_800D2558) vs D_800D24C8+144 is reloc-only. Fixes this pass: fade separate local (frame 160 needs it); resource chain through an s32 local (v0 variable, was t-ring); reflect pairs written blend/fieldA8 first then step/fieldAC negate (FP ring); fieldA8 = frameTicks * fieldAC and step = fieldAC * frameTicks (mul.s operand order, no ticks local); points[0] = call(); base = points[0]; (copy-loop IV in v0, Q1996); blend loop (base + i)->x (target IV v0). Rule: uopt copy propagation (uoptcopy find_replacements) needs the assignment ichain available at the use: the target's six colour values stay pre-loop variables (blueA's li a2,255 at the chain start, value*255 shift, clamp li) only when fade is killed before the loop (FAKE dead fade = 0) and blueA's def is an operation on fade (FAKE ((fade * 0) >> 8) + 255). Remaining: alpha-init mtc1 zero,$f0 placed at block start (uopt rldc; target materialises it at first use after swc1 $f4,148); regalloc: colour base[i] address (cand uixa base,i*10, adjsave 65.5) takes v0 (target v1), so buffer IV v1/a0, base/buffer vars t4/t5, E_div/fade v1/v0, redA a0 (target v0) all swap.
 typedef struct D5F2Vtx {
     s16 x, y, z;
     u16 flag;
@@ -49,7 +49,8 @@ void func_1509093C(void) {
     f32 blend;
     s32 value;
     s32 level;
-    f32 ticks;
+    s32 fade;
+    s32 resource;
     s32 *lists;
     u8 count;
     D5F2Vtx *data;
@@ -98,16 +99,16 @@ void func_1509093C(void) {
             limit = 0.0f;
         }
         if (D5F2_STATE->blend <= limit) {
-            D5F2_STATE->blendStep = -D5F2_STATE->blendStep;
             D5F2_STATE->blend = 2.0f * limit - D5F2_STATE->blend;
+            D5F2_STATE->blendStep = -D5F2_STATE->blendStep;
         } else {
             limit = D5F2_STATE->blendLimit + 0.2f;
             if (limit > 1.0f) {
                 limit = 1.0f;
             }
             if (limit <= D5F2_STATE->blend) {
-                D5F2_STATE->blendStep = -D5F2_STATE->blendStep;
                 D5F2_STATE->blend = 2.0f * limit - D5F2_STATE->blend;
+                D5F2_STATE->blendStep = -D5F2_STATE->blendStep;
             }
         }
     }
@@ -119,8 +120,8 @@ void func_1509093C(void) {
         buffer = func_10003C40(D5F2_STATE->count * 16, 1, 2, 0);
         D5F2_STATE->buffers[1] = buffer;
         func_10023A10(data, buffer, D5F2_STATE->count * 16);
-        base = func_10003C40(D5F2_STATE->count * 10, 1, 0, 0);
-        D5F2_STATE->points[0] = base;
+        D5F2_STATE->points[0] = func_10003C40(D5F2_STATE->count * 10, 1, 0, 0);
+        base = D5F2_STATE->points[0];
         for (i = 0; i < D5F2_STATE->count; i++) {
             base[i].x = data[i].x;
             base[i].y = data[i].y;
@@ -139,36 +140,45 @@ void func_1509093C(void) {
     target = D5F2_STATE->points[1];
     blend = D5F2_STATE->blend;
     for (i = 0; i < D5F2_STATE->count; i++) {
-        buffer[i].x = (f32)base[i].x + ((f32)target[i].x - (f32)base[i].x) * blend;
-        buffer[i].y = (f32)base[i].y + ((f32)target[i].y - (f32)base[i].y) * blend;
-        buffer[i].z = (f32)base[i].z + ((f32)target[i].z - (f32)base[i].z) * blend;
+        buffer[i].x = (f32)(base + i)->x + ((f32)target[i].x - (f32)(base + i)->x) * blend;
+        buffer[i].y = (f32)(base + i)->y + ((f32)target[i].y - (f32)(base + i)->y) * blend;
+        buffer[i].z = (f32)(base + i)->z + ((f32)target[i].z - (f32)(base + i)->z) * blend;
     }
     if (value < 0x1E0) {
-        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = D_8009026E;
-        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = D_8009025A;
+        resource = D_8009026E;
+        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = resource;
+        resource = D_8009025A;
+        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = resource;
     } else if (value < 0x3C0) {
-        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = D_80090272;
-        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = D_8009025A;
+        resource = D_80090272;
+        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = resource;
+        resource = D_8009025A;
+        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = resource;
     } else if (value < 0x4B0) {
-        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = D_80090272;
-        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = D_80090266;
+        resource = D_80090272;
+        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = resource;
+        resource = D_80090266;
+        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = resource;
     } else {
-        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = D_80090272;
-        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = D_80090262;
+        resource = D_80090272;
+        D5F2_STATE->resources[2] = D5F2_STATE->resources[3] = resource;
+        resource = D_80090262;
+        D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = resource;
     }
     level = value * 255 - 0x2CD30;
-    i = level / 480;
-    if (i < 0) {
-        i = 0;
-    } else if (i > 255) {
-        i = 255;
+    fade = level / 480;
+    if (fade < 0) {
+        fade = 0;
+    } else if (fade > 255) {
+        fade = 255;
     }
-    redA = ((i * -151) >> 8) + 255;
-    greenA = ((i * -164) >> 8) + 255;
-    blueA = 255;
-    redB = ((i * -97) >> 8) + 255;
-    greenB = ((i * -94) >> 8) + 255;
-    blueB = ((i * -91) >> 8) + 255;
+    redA = ((fade * -151) >> 8) + 255;
+    greenA = ((fade * -164) >> 8) + 255;
+    blueA = ((fade * 0) >> 8) + 255; // FAKE: an operation-valued def (folded to 255 later) keeps blueA a variable instead of a propagated 255 constant
+    redB = ((fade * -97) >> 8) + 255;
+    greenB = ((fade * -94) >> 8) + 255;
+    blueB = ((fade * -91) >> 8) + 255;
+    fade = 0; // FAKE: kills fade so the six factors are not copy-propagated into the loop arms
     for (i = 0; i < D5F2_STATE->count; i++) {
         if (i < 208) {
             buffer[i].r = (base[i].r * redA) >> 8;
@@ -184,7 +194,6 @@ void func_1509093C(void) {
             buffer[i].b = blueB;
         }
     }
-    ticks = frameTicks;
     if (level >= 0x2CE2F) {
         D5F2_STATE->fieldAC = 0.0f;
     } else if (level >= 0x1DF1F) {
@@ -196,18 +205,18 @@ void func_1509093C(void) {
         if (timer <= 0) {
             timer = 0;
             D5F2_STATE->fieldAC = 0.2f;
-            D5F2_STATE->fieldA8 = D5F2_STATE->fieldAC * ticks;
+            D5F2_STATE->fieldA8 = frameTicks * D5F2_STATE->fieldAC;
         }
         D5F2_STATE->timer = timer;
     }
-    step = D5F2_STATE->fieldAC * ticks;
+    step = D5F2_STATE->fieldAC * frameTicks;
     D5F2_STATE->fieldA8 += step;
     if (D5F2_STATE->fieldA8 > 2.0f) {
-        D5F2_STATE->fieldAC = -D5F2_STATE->fieldAC;
         D5F2_STATE->fieldA8 = 4.0f - D5F2_STATE->fieldA8;
-    } else if (D5F2_STATE->fieldA8 < -2.0f) {
         D5F2_STATE->fieldAC = -D5F2_STATE->fieldAC;
+    } else if (D5F2_STATE->fieldA8 < -2.0f) {
         D5F2_STATE->fieldA8 = -4.0f - D5F2_STATE->fieldA8;
+        D5F2_STATE->fieldAC = -D5F2_STATE->fieldAC;
     } else if (D5F2_STATE->timer == 0 && level < 0x1DE20 && D5F2_STATE->fieldA8 >= 0.0f &&
                D5F2_STATE->fieldA8 < step) {
         D5F2_STATE->timer = (randomU32() & 0x3F) + 0x3C;
