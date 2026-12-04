@@ -10,7 +10,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_dispatcher_callback_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1513D6FC
  * - func_1513E2AC
  * - func_1513FAB4
  *
@@ -670,7 +669,119 @@ void *func_1513D668(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     return func_1513D594(descriptor, vertexColors, updateCallback, updateCallback2, (s32)expireCallback, (s32)flipFlags, (s32)arg6,
                          arg7, arg8, arg9, arg10, 0, 0, (s32)arg11, payloadSize, (s32)arg13, arg14);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513D6FC.s")
+f32 sqrtf(f32);
+f32 fabsf(f32);
+#pragma intrinsic(sqrtf, fabsf)
+s32 func_1510E388(s16 **, s16 (*)[3], f32 *, f32 *);
+s32 triangleGetBasis(void *, void *, void *, void *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
+
+s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    f32 slopeX;
+    f32 slopeZ;
+    f32 sinA;
+    f32 cosA;
+    f32 ax;
+    f32 x = arg3;
+    f32 az;
+    f32 z;
+    f32 zy;
+    f32 pad94[2];
+    f32 zs;
+    f32 xy;
+    f32 xs;
+    f32 zy2;
+    f32 pad80;
+    f32 s;
+    f32 c;
+    Vec3f right;
+    Vec3f forward;
+    Vec3f up;
+    f32 length;
+    f32 inverse;
+
+    if ((u8)arg6 != 0) {
+        f32 *out = arg0;
+
+        sinA = byteAngleSin(arg1 - 0x40);
+        cosA = byteAngleSin(arg1);
+        ax = arg2 * cosA;
+        az = arg3 * cosA;
+        if (func_1510E388((s16 **)arg4, (s16 (*)[3])arg5, &slopeX, &slopeZ) == 0) {
+            return 0;
+        }
+        z = az;
+        zy = z * slopeZ;
+        zs = fabsf(z) / sqrtf(z * z + zy * zy); // FAKE: dead; the z arm reuses its |z| and length as uopt PRE temps, and cfe's fabsf temp numbers before the x arm
+        x *= sinA;
+        if (x) {
+            xy = x * slopeX;
+            xs = fabsf(x) / sqrtf(x * x + xy * xy);
+        } else {
+            xy = 0.0f;
+            xs = 0.0f;
+        }
+        if (z) {
+            zy2 = zy;
+            zs = fabsf(z) / sqrtf(z * z + zy * zy);
+        } else {
+            zs = 0.0f;
+            zy2 = 0.0f;
+        }
+        out[0] = xs * x;
+        out[1] = xs * xy + zs * zy2 + 0.5f;
+        out[2] = zs * z;
+        z = -(arg2 * sinA);
+        zy = z * slopeZ;
+        zs = fabsf(z) / sqrtf(z * z + zy * zy); // FAKE: dead; the z arm reuses its |z| and length as uopt PRE temps, and cfe's fabsf temp numbers before the x arm
+        x = ax;
+        if (x) {
+            xy = x * slopeX;
+            xs = fabsf(x) / sqrtf(x * x + xy * xy);
+        } else {
+            xy = 0.0f;
+            xs = 0.0f;
+        }
+        if (z) {
+            zy2 = zy;
+            zs = fabsf(z) / sqrtf(z * z + zy * zy);
+        } else {
+            zs = 0.0f;
+            zy2 = 0.0f;
+        }
+        out[3] = xs * x;
+        out[4] = xs * xy + zs * zy2 + 0.5f;
+        out[5] = zs * z;
+    } else {
+        f32 *out = arg0;
+
+        s = byteAngleSin(arg1 - 0x40);
+        c = byteAngleSin(arg1);
+        if (triangleGetBasis((void *)arg5, &right, &forward, &up) == 0) {
+            return 0;
+        }
+        if (vec3Normalize(&right.x, &right.x, &length, &inverse) == 0) {
+            return 0;
+        }
+        if (vec3Normalize(&forward.x, &forward.x, &length, &inverse) == 0) {
+            return 0;
+        }
+        {
+            f32 widthCos = arg2 * c;
+            f32 widthSin = arg2 * s;
+            f32 heightSin = -arg3 * s;
+
+            out[0] = widthCos * right.x + widthSin * forward.x;
+            out[1] = widthCos * right.y + widthSin * forward.y;
+            out[2] = widthCos * right.z + widthSin * forward.z;
+            out[3] = heightSin * right.x + arg3 * c * forward.x;
+            out[4] = heightSin * right.y + arg3 * c * forward.y;
+            out[5] = heightSin * right.z + arg3 * c * forward.z;
+        }
+        return 1;
+    }
+    return 1;
+}
 typedef struct R169510Motion {
     u8 pad0[8];
     f32 velocity[3];
@@ -1128,8 +1239,6 @@ void *effectQuadVerticesRotated(Game169510ScaledOwner *owner, s16 viewport) {
 }
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-f32 sqrtf(f32);
-#pragma intrinsic(sqrtf)
 extern f32 D_800A51BC, D_800A51C0;
 extern f32 frameDeltaInverse;
 

@@ -88,6 +88,9 @@ void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32,
 #ifndef PROTO_SKIP_func_1513D668
 void *func_1513D668(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, u8, s32, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_1513D6FC
+s32 func_1513D6FC(void *, s16, f32, f32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_effectDrawGeneratedQuad
 Gfx *effectDrawGeneratedQuad(Gfx *, struct R169510Quad *, s16);
 #endif
