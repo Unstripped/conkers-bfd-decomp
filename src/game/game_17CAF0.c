@@ -351,7 +351,7 @@ typedef struct R5BBurstConfig {
     f32 radius;
     u8 flags, variant;
     u8 pad5A[2];
-    s32 size;
+    u32 size;
     void *data;
 } R5BBurstConfig;
 
@@ -359,7 +359,6 @@ void *func_10003C40(s32, s32, s32, s32);
 void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
-#ifdef NON_MATCHING
 void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     s32 count;
     R5BPacket packet;
@@ -371,7 +370,7 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     packet.scale.y = 1.0f;
     packet.scale.z = 1.0f;
     packet.field44 = 0.0f;
-    packet.field50 = ((arg0->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000;
+    packet.field50 = ((arg0->flags & 1) ? 0x800 : 0) | 0x21E8 | 1 | 0x10000; // ORIG: two 16-bit OR terms; as1 merges them into one ori and keeps the first as move t8,a1 at 0x150480
     packet.field58 = 0;
     packet.field5C = 0;
     packet.field60 = 0xFF;
@@ -391,8 +390,8 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     count = randomU32() % (u32)(arg0->countRange + 1) + arg0->countBase;
     if (count != 0) {
         do {
-            yaw = randomU32() % (u32)(arg1[1] + 1) + arg1[0];
-            pitch = randomU32() % (u32)(arg1[3] + 1) + arg1[2];
+            yaw = arg1[0] + randomU32() % (u32)(arg1[1] + 1);
+            pitch = arg1[2] + randomU32() % (u32)(arg1[3] + 1);
             if (randomUnitFloat() < arg0->variantChance) {
                 packet.field61 = 0xD;
                 packet.field63 = arg0->variant;
@@ -424,17 +423,13 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
                 packet.field00 = arg0->field44 * packet.field0C;
             }
             result = effectSpawnWithParams(&packet, (arg0->flags & 1) ? 3 : 0, 0xFF, arg0->field34, arg0->size, arg2, arg3);
-            if (arg0->size > 0 && result != NULL) {
+            if ((s32)arg0->size > 0 && result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, arg0->data, arg0->size);
             }
             count--;
         } while (count != 0);
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_17CAF0/func_15150400.s")
-#endif
 typedef struct R5BSpawnConfig {
     s32 countBase, countRange;
     Vec3f position;

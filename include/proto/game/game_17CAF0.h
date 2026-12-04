@@ -7,6 +7,7 @@ struct Game150D1CConfig;
 struct Game151D6CConfig;
 struct Game152190Config;
 struct Game17CAF0SpreadConfig;
+struct R5BBurstConfig;
 struct R5BSpawnConfig;
 #ifndef PROTO_SKIP_func_1514F640
 void func_1514F640(s32, u8 *);
@@ -28,6 +29,9 @@ void func_1514FBFC(void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1514FCE8
 void func_1514FCE8(s16 *, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_15150400
+void func_15150400(struct R5BBurstConfig *, s16 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1515080C
 void func_1515080C(struct R5BSpawnConfig *, s32 *, f32 *, s32, void *, s32, u8, u8, s8, s32, f32, u8, u8, u8, s32);
