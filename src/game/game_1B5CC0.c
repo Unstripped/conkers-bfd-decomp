@@ -14,13 +14,12 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern void *D_800DF7C8;
+extern void *D_800DF7C8[2];
 void *func_10003C40(s32, s32, s32, s32);
 void func_10004074(s32);
 void func_100226F0(void *, s32);
 void func_15188A58(void *, void **);
 void func_10023A10(void *, void *, s32);
-extern void *D_800DF7CC;
 extern u8 drawBufferIndex;
 
 void func_15188810(void *owner, s32 timer, s32 arg2) {
@@ -30,7 +29,7 @@ void func_15188810(void *owner, s32 timer, s32 arg2) {
     void *buffer;
     s32 pad;
 
-    for (node = D_800DF7C8; node != 0; node = *(u8 **)(node + 0xC)) {
+    for (node = D_800DF7C8[0]; node != 0; node = *(u8 **)(node + 0xC)) {
         if (owner == *(void **)(node + 0x10)) {
             if (*(s16 *)(node + 6) < timer) {
                 *(s16 *)(node + 6) = timer;
@@ -63,14 +62,14 @@ void func_15188810(void *owner, s32 timer, s32 arg2) {
         *(void **)(node + 0x10) = owner;
         *(s32 *)(node + 0x14) = 0;
         func_100226F0(buffer, size);
-        func_15188A58(node, &D_800DF7C8);
+        func_15188A58(node, &D_800DF7C8[0]);
     }
 }
 void func_1518894C(s32 owner, s32 timer, s32 arg2) {
     u8 *node;
     void *buffer;
 
-    for (node = D_800DF7CC; node != 0; node = *(u8 **)(node + 0xC)) {
+    for (node = D_800DF7C8[1]; node != 0; node = *(u8 **)(node + 0xC)) {
         if (owner == *(s32 *)(node + 0x10)) {
             if (*(s16 *)(node + 6) < timer) {
                 *(s16 *)(node + 6) = timer;
@@ -95,7 +94,7 @@ void func_1518894C(s32 owner, s32 timer, s32 arg2) {
         *(void **)(node + 8) = buffer;
         *(s32 *)(node + 0x10) = owner;
         func_100226F0(buffer, 0x180);
-        func_15188A58(node, &D_800DF7CC);
+        func_15188A58(node, &D_800DF7C8[1]);
     }
 }
 void func_15188A58(void *node, void **head) {
@@ -119,12 +118,10 @@ void func_15188A58(void *node, void **head) {
     }
     *head = node;
 }
-extern void *D_800DF7C8;
-
 void func_15188A9C(s32 owner) {
     void *node;
 
-    node = D_800DF7C8;
+    node = D_800DF7C8[0];
     if (node != 0) {
         do {
             if (owner == *(s32 *)((u8 *)node + 0x10)) {
@@ -148,19 +145,15 @@ void func_15188AD0(s32 key) {
     Game1B5CC0Node *next;
     Game1B5CC0Node *node;
     Game1B5CC0Node *previous;
-    s32 target;
-    Game1B5CC0Node *head;
 
-    target = key;
-    head = (Game1B5CC0Node *)D_800DF7C8;
     previous = 0;
-    node = head;
+    node = D_800DF7C8[0];
     if (node != 0) {
         do {
             next = node->next;
-            if (target == node->key) {
+            if (key == node->key) {
                 if (previous == 0) {
-                    D_800DF7C8 = next;
+                    D_800DF7C8[0] = next;
                 } else {
                     previous->next = next;
                 }
@@ -188,13 +181,13 @@ extern void (*D_8008D588[])(Game1B5CC0Item *);
 extern s32 frameTicks;
 
 void func_15188B74(s32 list) {
-    Game1B5CC0Item **head;
+    void **head;
     Game1B5CC0Item *node;
     Game1B5CC0Item *next;
     Game1B5CC0Item *previous;
     s32 fade;
 
-    head = (Game1B5CC0Item **)&D_800DF7C8 + list;
+    head = &D_800DF7C8[list];
     node = *head;
     previous = 0;
     if (node != 0) {
@@ -248,9 +241,9 @@ typedef struct Game1B5CC0Command {
 } Game1B5CC0Command;
 
 Game1B5CC0Command *func_15188D00(Game1B5CC0Command *commands, s32 list, s16 view) {
-    u8 *node;
+    Game1B5CC0Item *node;
 
-    node = ((u8 **)&D_800DF7C8)[list];
+    node = D_800DF7C8[list];
     if (node == 0) {
         return commands;
     }
@@ -261,8 +254,8 @@ Game1B5CC0Command *func_15188D00(Game1B5CC0Command *commands, s32 list, s16 view
     { Game1B5CC0Command *command = commands++; command->w0 = 0xE2001E01; command->w1 = 0; }
     { Game1B5CC0Command *command = commands++; command->w0 = 0xEC000000; command->w1 = 0xFF; }
     while (node != 0) {
-        commands = D_8008D590[*node](commands, node, view);
-        node = *(u8 **)(node + 0xC);
+        commands = D_8008D590[node->type](commands, node, view);
+        node = node->next;
     }
     return commands;
 }
@@ -452,7 +445,7 @@ s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
 void func_151898C0(s32 owner, s32 value) {
     void *node;
 
-    for (node = D_800DF7C8; node != 0; node = *(void **)((u8 *)node + 0xC)) {
+    for (node = D_800DF7C8[0]; node != 0; node = *(void **)((u8 *)node + 0xC)) {
         if (owner == *(s32 *)((u8 *)node + 0x10)) {
             *(s32 *)((u8 *)node + 0x14) = value;
             return;

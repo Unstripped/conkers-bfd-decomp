@@ -2,9 +2,13 @@
 #ifndef PROTO_GAME_GAME_1D4E00_H
 #define PROTO_GAME_GAME_1D4E00_H
 #include "types.h"
+#include "game_vec.h"
 struct Game1D4E00Beam;
+struct Game1D4E00Colour;
+struct Game1D4E00Descriptor;
+struct Game1D4E00Owner;
 #ifndef PROTO_SKIP_func_151A7950
-void *func_151A7950(u8 *, s32, u8, s32);
+void *func_151A7950(struct Game1D4E00Descriptor *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151A8560
 void func_151A8560(s32);
@@ -14,6 +18,9 @@ void func_151A8584(s32);
 #endif
 #ifndef PROTO_SKIP_func_151A85D4
 void func_151A85D4(s32);
+#endif
+#ifndef PROTO_SKIP_func_151A8624
+void *func_151A8624(struct Game1D4E00Owner *, Vec3f *, u8, s16, f32, f32, struct Game1D4E00Colour *, f32, Vec3f *, u8, u8, s8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151A87F8
 s32 func_151A87F8(struct Game1D4E00Beam *);

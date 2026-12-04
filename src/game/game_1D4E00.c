@@ -20,32 +20,45 @@
 void *func_10022EC0(void *, const void *, u32);
 void func_100226F0(void *, s32);
 
-typedef struct D5B2TrailDesc {
+typedef struct Game1D4E00Colour { u8 bytes[4]; } Game1D4E00Colour;
+typedef struct Game1D4E00Descriptor {
     s16 lifetime;
     s16 count;
-    u8 pad4[0x4C];
-} D5B2TrailDesc;
+    f32 field04;
+    f32 field08;
+    u8 timed;
+    u8 pad0D[3];
+    f32 field10;
+    Game1D4E00Colour colour;
+    f32 field18;
+    u8 mode;
+    s8 type;
+    u8 pad1E[2];
+    f32 field20[10];
+    f32 field48;
+    u8 field4C;
+    u8 pad4D[3];
+} Game1D4E00Descriptor;
 
 typedef struct D5B2Trail {
     u8 pad0[0x10];
-    D5B2TrailDesc desc; /* 0x10: copy of the 0x50-byte descriptor */
+    Game1D4E00Descriptor desc; /* 0x10: copy of the 0x50-byte descriptor */
     f32 (*end)[6];      /* 0x60 */
     f32 (*points)[6];   /* 0x64 */
     f32 timer;          /* 0x68 */
-    u8 pad6C[0x10];     /* 0x6C */
-    s32 field7C;        /* 0x7C */
+    u8 buffers[0x10];   /* 0x6C */
+    s32 size;           /* 0x7C */
     f32 data[1][6];     /* 0x80 */
 } D5B2Trail;
 
-void *func_151A7950(u8 *arg0, s32 extraSize, u8 arg2, s32 arg3) {
+void *func_151A7950(Game1D4E00Descriptor *desc, s32 extraSize, u8 arg2, s32 arg3) {
     D5B2Trail *trail;
-    D5B2TrailDesc *desc = (D5B2TrailDesc *)arg0;
 
     trail = func_15167A68(0x2D, arg3, desc->count * sizeof(f32[6]) + extraSize + 0x80, 1, arg2, 1);
     if (trail == 0) {
         return 0;
     }
-    func_10022EC0(&trail->desc, desc, sizeof(D5B2TrailDesc));
+    func_10022EC0(&trail->desc, desc, sizeof(Game1D4E00Descriptor));
     trail->points = trail->data;
     trail->end = trail->points + desc->count;
     trail->timer = 0.0f;
@@ -55,8 +68,8 @@ void *func_151A7950(u8 *arg0, s32 extraSize, u8 arg2, s32 arg3) {
     trail->points[desc->count - 1][0] = 0.0f;
     trail->points[desc->count - 1][1] = 0.0f;
     trail->points[desc->count - 1][2] = 1.0f;
-    func_100226F0(trail->pad6C, 0x10);
-    trail->field7C = (trail->desc.count << 6) + 0x140;
+    func_100226F0(trail->buffers, 0x10);
+    trail->size = (trail->desc.count << 6) + 0x140;
     return trail;
 }
 typedef struct {
@@ -178,7 +191,7 @@ typedef struct {
 
 
 Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *effect, s16 viewIndex) {
-    Game1D4E00Bolt *self = effect;
+    Game1D4E00Bolt *self = effect; // FAKE: redundant alias of effect in its own register s4 (move s4,s3 at 0x454) for the loop-count reload lh 0x12(s4)
     Vtx_t *vtx;
     Vec3f dir;
     Vec3f closest;
@@ -355,25 +368,17 @@ void func_151A85D4(s32 effect) {
     func_151A8560(effect);
     effectNodeFree((void *)effect);
 }
-typedef struct { u8 bytes[4]; } Game1D4E00Colour;
-typedef struct {
-    s16 lifetime;
-    s16 count;
-    f32 field04;
-    f32 field08;
-    u8 timed;
-    u8 pad0D[3];
-    f32 field10;
-    Game1D4E00Colour colour;
-    f32 field18;
-    u8 mode;
-    s8 type;
-    u8 pad1E[2];
-    f32 field20[10];
-    f32 field48;
-    u8 field4C;
-    u8 pad4D[3];
-} Game1D4E00Descriptor;
+typedef struct Game1D4E00Owner {
+    s32 active;
+    u8 type;
+    u8 pad5[0xF];
+    Vec3f position;
+    u8 pad20[0x1B];
+    u8 generation;
+    u8 pad3C[0x198];
+    u8 *transform;
+} Game1D4E00Owner;
+
 typedef struct {
     void *owner;
     u8 generation;
@@ -388,54 +393,53 @@ typedef struct {
 } Game1D4E00OwnerData;
 
 extern f32 D_800A8DE0;
-void *func_151A7950(u8 *, s32, u8, s32);
 
-void *func_151A8624(u8 *arg0, Vec3f *arg1, u8 arg2, s16 arg3,
-                   f32 arg4, f32 arg5, Game1D4E00Colour *arg6, f32 arg7,
-                   Vec3f *arg8, u8 arg9, u8 arg10, s8 arg11,
-                   s32 arg12, u8 arg13, s32 arg14) {
-    void *result;
+void *func_151A8624(Game1D4E00Owner *actor, Vec3f *position, u8 style, s16 lifetime,
+                   f32 arg4, f32 arg5, Game1D4E00Colour *colour, f32 arg7,
+                   Vec3f *offset, u8 mode, u8 arg10, s8 type,
+                   s32 extraSize, u8 arg13, s32 arg14) {
+    D5B2Trail *result;
     Game1D4E00Descriptor descriptor;
     Game1D4E00OwnerData owner;
     u8 timed;
 
-    if (arg0 == 0) {
+    if (actor == 0) {
         return 0;
     }
-    if (arg9 >= 2) {
-        arg9 = 0;
+    if (mode >= 2) {
+        mode = 0;
     }
-    owner.position = *arg1;
-    owner.style = arg2;
+    owner.position = *position;
+    owner.style = style;
     owner.flag25 = 0;
-    owner.owner = arg0;
-    owner.generation = arg0[0x3B];
+    owner.owner = actor;
+    owner.generation = actor->generation;
     owner.flag24 = arg10;
-    if (arg8 != 0) {
-        owner.offset = *arg8;
+    if (offset != 0) {
+        owner.offset = *offset;
     } else {
         owner.offset.x = 0.0f;
         owner.offset.y = 0.0f;
         owner.offset.z = 0.0f;
     }
-    if (arg3 == -1) {
+    if (lifetime == -1) {
         descriptor.lifetime = 300;
     } else {
-        descriptor.lifetime = arg3;
+        descriptor.lifetime = lifetime;
     }
     descriptor.count = 9;
     descriptor.field04 = arg4;
     descriptor.field08 = arg5;
-    if (arg3 == -1) {
+    if (lifetime == -1) {
         timed = 0;
     } else {
         timed = 1;
     }
     descriptor.timed = timed;
     descriptor.field10 = D_800A8DE0;
-    descriptor.colour = *arg6;
+    descriptor.colour = *colour;
     descriptor.field18 = arg7;
-    if (arg9 != 0 && arg9 == 1) { // ORIG: both arms store 1 (sb at 0x151A8764 and 0x151A876C)
+    if (mode != 0 && mode == 1) { // ORIG: both arms store 1 (sb at 0x151A8764 and 0x151A876C)
         descriptor.mode = 1;
     } else {
         descriptor.mode = 1;
@@ -450,26 +454,15 @@ void *func_151A8624(u8 *arg0, Vec3f *arg1, u8 arg2, s16 arg3,
     descriptor.field20[7] = 0.0f;
     descriptor.field20[8] = 0.0f;
     descriptor.field20[9] = 0.0f;
-    descriptor.type = arg11;
+    descriptor.type = type;
     descriptor.field4C = 2;
     descriptor.field48 = 1.0f;
-    result = func_151A7950((u8 *)&descriptor, arg12 + 0x28, arg13, arg14);
+    result = func_151A7950(&descriptor, extraSize + 0x28, arg13, arg14);
     if (result != 0) {
-        func_10022EC0(*(void **)((u8 *)result + 0x60), &owner, sizeof(owner));
+        func_10022EC0(result->end, &owner, sizeof(owner));
     }
     return result;
 }
-typedef struct Game1D4E00Owner {
-    s32 active;
-    u8 type;
-    u8 pad5[0xF];
-    Vec3f position;
-    u8 pad20[0x1B];
-    u8 generation;
-    u8 pad3C[0x198];
-    u8 *transform;
-} Game1D4E00Owner;
-
 typedef struct Game1D4E00Beam {
     u8 pad0[0x1C];
     u8 flags;

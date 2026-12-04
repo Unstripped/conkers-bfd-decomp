@@ -4,11 +4,15 @@
 #include "types.h"
 #include "PR/gbi.h"
 struct Game1FEA80Object;
+struct Game1FEA80TrailActor;
 #ifndef PROTO_SKIP_func_151D15D0
-s32 func_151D15D0(u8 *);
+s32 func_151D15D0(struct Game1FEA80TrailActor *);
+#endif
+#ifndef PROTO_SKIP_func_151D197C
+s32 func_151D197C(struct Game1FEA80TrailActor *);
 #endif
 #ifndef PROTO_SKIP_func_151D1C98
-Gfx *func_151D1C98(u8 *, Gfx *, s16);
+Gfx *func_151D1C98(struct Game1FEA80TrailActor *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151D223C
 void func_151D223C(struct Game1FEA80Object *);

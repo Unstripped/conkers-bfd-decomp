@@ -38,6 +38,19 @@ typedef struct Game1FC830RibbonTarget {
     s32 active;
 } Game1FC830RibbonTarget;
 
+typedef struct Game1FC830Ribbon {
+    u8 pad0[0x25];
+    u8 capacity;
+    u8 pad26[6];
+    s8 count;
+    s8 head;
+    s8 tail;
+    u8 pad2F[0x55];
+    u8 buffers[0x10];
+    Game1FC830RibbonPoint *points;
+    Game1FC830RibbonTarget **target;
+} Game1FC830Ribbon;
+
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
@@ -46,7 +59,7 @@ Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
+Gfx *func_151CF380(Game1FC830Ribbon *ribbon, Gfx *gdl, s16 viewIndex) {
     Game1FC830RibbonTarget **state;
     Vec3f next;
     Vec3f first;
@@ -64,27 +77,27 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
     Game1FC830RibbonOffset firstOffset;
     Vtx_t *vtx;
 
-    if (*(s8 *)(arg0 + 0x2C) < 2) {
-        return arg1;
+    if (ribbon->count < 2) {
+        return gdl;
     }
-    state = *(Game1FC830RibbonTarget ***)(arg0 + 0x98);
-    points = *(Game1FC830RibbonPoint **)(arg0 + 0x94);
+    state = ribbon->target;
+    points = ribbon->points;
     if (*state != NULL && (*state)->active == 0) {
-        return arg1;
+        return gdl;
     }
-    doubleBufferAcquire(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    doubleBufferAcquire(ribbon->buffers, viewIndex, (ribbon->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     flag = 1;
-    arg1 = effectGfxSetEnvColor(arg1, 0xED, 0xD2, 0x85, 0xC8, &flag);
-    arg1 = effectGfxSetGeometryMode(arg1, 0x200005, 0x1F0600);
-    arg1 = effectGfxSetCombine(arg1, 0x54, &flag);
-    arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
-    previous = *(s8 *)(arg0 + 0x2E) - 1;
+    gdl = effectGfxSetEnvColor(gdl, 0xED, 0xD2, 0x85, 0xC8, &flag);
+    gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+    gdl = effectGfxSetCombine(gdl, 0x54, &flag);
+    gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
+    previous = ribbon->tail - 1;
     if (previous < 0) {
-        previous = arg0[0x25] - 1;
+        previous = ribbon->capacity - 1;
     }
     index = previous - 1;
     if (index < 0) {
-        index = arg0[0x25] - 1;
+        index = ribbon->capacity - 1;
     }
     first = points[previous].position;
     firstWidth = points[previous].width;
@@ -117,14 +130,14 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
         vtx->ob[2] = next.z - nextOffset.z + nextZ;
         vtx->flag = 0;
         vtx++;
-        gSPVertex(arg1++, vtx - 4, 4, 0);
-        gSP2Triangles(arg1++, 0, 1, 2, 0, 1, 3, 2, 0);
+        gSPVertex(gdl++, vtx - 4, 4, 0);
+        gSP2Triangles(gdl++, 0, 1, 2, 0, 1, 3, 2, 0);
         previous = index;
         index--;
         if (index < 0) {
-            index = arg0[0x25] - 1;
+            index = ribbon->capacity - 1;
         }
-        if (previous != *(s8 *)(arg0 + 0x2D)) {
+        if (previous != ribbon->head) {
             first = points[previous].position;
             firstWidth = points[previous].width;
             firstX = firstWidth * points[previous].directionX;
@@ -136,8 +149,8 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
             nextOffset = points[index].offset;
             firstOffset = points[previous].offset;
         }
-    } while (previous != *(s8 *)(arg0 + 0x2D));
-    return arg1;
+    } while (previous != ribbon->head);
+    return gdl;
 }
 void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 

@@ -5,8 +5,9 @@
 #include "PR/gbi.h"
 #include "game_vec.h"
 struct Game1FC830ActorContext;
+struct Game1FC830Ribbon;
 #ifndef PROTO_SKIP_func_151CF380
-Gfx *func_151CF380(u8 *, Gfx *, s16);
+Gfx *func_151CF380(struct Game1FC830Ribbon *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151CF844
 void func_151CF844(void *, s32, u8);
