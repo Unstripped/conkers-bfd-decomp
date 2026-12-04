@@ -1,39 +1,39 @@
-// func_15190898 (src/game/game_1BDC20.c): stage 5: full=229 text=221 reloc=6 shape=34; D9AJ: frame 0x188 and 449 insns now match. Lever: flip spelled inline like the matched sibling func_151B0B88 ((randomU32() % 1) ? 1 : 0) | (D_800AB404[c] ? 0 : 2): the ternary's 3 extra uopt blocks put the do-loop at 25 blocks, so bucket(25)=7 for constant 12 (10/7) vs bucket(26)=8 for delay+4 (11/8): 12 now colours s5 (andi a1,s5,0xff follows), delay+4/+0xC spill to 0x74/0x70. count-- after the timer randomU32 (sibling order). Remaining: delay ptr s2 vs s0 across collisionHitFromState, setup-block schedule, owner-id load order, first-loop blez/lw schedule.
-typedef struct D9UPair {
+// func_15190898 (src/game/game_1BDC20.c): TEXT MATCH (D9AJ, in .scratch/D9AJ/game_1BDC20.c): full=2 text=0 reloc=2 shape=2; the only diff is the C literal 0.2f (ROM word 0x3E4CCCCD at D_800A8014, loaded at the if-body node start = coloured literal, D7 rule) -> needs the file's rodata placement (0x800A8010..0x800A802F = [0x00000020 func_15191B8C init, 0.2f, pi/2 func_1519108C, 0.15f + 0.05f func_15191520, pad]). Levers that took it from stage 3 (full=310): flip inline as in the matched sibling func_151B0B88 ((randomU32() % 1) ? 1 : 0) | (D_800AB404[c] ? 0 : 2) (+3 uopt blocks: do-loop 25 blocks, so constant 12 (savings 10/bucket 7) beats delay+4/+0xC (11/bucket(26)=8) for s5); count-- after the timer randomU32; owner->unique_id != effect->ownerId; separate spawnDelay (target s0) from loop-1 delay (s2); no particle variable in loop 1 (it took t0 out of the ugen ring); for (i = 0, slot = effect->slots; ...); quad/state block-scoped in the if-body (.bgnb barrier after the literal load); do-body block locals skip/index/result (sibling style) give the 0x188 frame; extern D_800A8014 instead of 0.2f leaves 6 schedule lines.
+typedef struct D9AJPair {
     f32 a;
     f32 b;
-} D9UPair;
+} D9AJPair;
 
-typedef struct D9UDelay {
+typedef struct D9AJDelay {
     s16 base;
     s16 range;
-    D9UPair spreadA;
-    D9UPair spreadB;
-} D9UDelay;
+    D9AJPair spreadA;
+    D9AJPair spreadB;
+} D9AJDelay;
 
-typedef struct D9UAnchor {
+typedef struct D9AJAnchor {
     f32 offset[3];
     u8 matrix;
     u8 padD[3];
-} D9UAnchor;
+} D9AJAnchor;
 
-typedef struct D9UEmitterType {
+typedef struct D9AJEmitterType {
     /* 0x00 */ u8 delayIndex;
     /* 0x04 */ s32 count;
-    /* 0x08 */ D9UAnchor *anchors;
+    /* 0x08 */ D9AJAnchor *anchors;
     /* 0x0C */ f32 rate;
     /* 0x10 */ s32 max;
     /* 0x14 */ s16 base;
     /* 0x16 */ s16 range;
-} D9UEmitterType;
+} D9AJEmitterType;
 
-typedef struct D9USlot {
-    u8 *particle;
+typedef struct D9AJSlot {
+    struct D9AJParticle *particle;
     s32 timer;
-    struct D9USlot *next;
-} D9USlot;
+    struct D9AJSlot *next;
+} D9AJSlot;
 
-typedef struct D9UEmitter {
+typedef struct D9AJEmitter {
     /* 0x00 */ u8 pad0[0x10];
     /* 0x10 */ struct127 *owner;
     /* 0x14 */ u8 ownerId;
@@ -44,12 +44,12 @@ typedef struct D9UEmitter {
     /* 0x1A */ u8 type;
     /* 0x1C */ f32 accum;
     /* 0x20 */ s32 count;
-    /* 0x24 */ D9USlot *slots;
+    /* 0x24 */ D9AJSlot *slots;
     /* 0x28 */ u8 pad28[4];
     /* 0x2C */ u8 colorIndex;
-} D9UEmitter;
+} D9AJEmitter;
 
-typedef struct D9UParticleState {
+typedef struct D9AJParticleState {
     /* 0x00 */ f32 velocity[3];
     /* 0x0C */ f32 unkC;
     /* 0x10 */ f32 unk10;
@@ -62,13 +62,13 @@ typedef struct D9UParticleState {
     /* 0x22 */ u8 unk22;
     /* 0x23 */ u8 unk23;
     /* 0x24 */ u8 unk24;
-    /* 0x28 */ D9UPair spreadA;
-    /* 0x30 */ D9UPair spreadB;
+    /* 0x28 */ D9AJPair spreadA;
+    /* 0x30 */ D9AJPair spreadB;
     /* 0x38 */ u8 hit[0x24];
     /* 0x5C */ u8 colorIndex;
-} D9UParticleState;
+} D9AJParticleState;
 
-typedef struct D9UQuadDesc {
+typedef struct D9AJQuadDesc {
     /* 0x00 */ u8 colorIndex;
     /* 0x02 */ s16 unk2;
     /* 0x04 */ s16 unk4;
@@ -86,9 +86,9 @@ typedef struct D9UQuadDesc {
     /* 0x40 */ s32 unk40;
     /* 0x44 */ u8 unk44;
     /* 0x45 */ u8 unk45;
-} D9UQuadDesc;
+} D9AJQuadDesc;
 
-typedef struct D9UParticle {
+typedef struct D9AJParticle {
     /* 0x000 */ u8 pad0[0x1C];
     /* 0x01C */ s16 delay;
     /* 0x01E */ u8 pad1E[0x16];
@@ -97,43 +97,37 @@ typedef struct D9UParticle {
     /* 0x04C */ u8 pad4C[0xC];
     /* 0x058 */ s32 flags;
     /* 0x05C */ u8 pad5C[0xB4];
-    /* 0x110 */ D9UParticleState state;
-} D9UParticle;
+    /* 0x110 */ D9AJParticleState state;
+} D9AJParticle;
 
 extern s32 frameTicks;
-extern f32 frameDelta;
-extern f32 frameDeltaInverse;
-extern D9UEmitterType D_8008FA70[];
-extern f32 D_800A8014;
+extern f32 D_800A8018, frameDeltaInverse;
 extern u8 D_800A9D40[];
+extern f32 frameDelta, D_800A801C, D_800A8020;
+extern D9AJEmitterType D_8008FA70[];
 extern u8 D_800AB310[];
 extern u8 D_800AB404[];
 void matrixTransformOffset(f32 *, f32 *, s32);
 void collisionHitFromState(void *, void *);
 void *effectQuadCreateDefaultColors(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 
-void func_15190898(D9UEmitter *effect) {
-    D9UEmitter *self;
+void func_15190898(D9AJEmitter *effect) {
+    D9AJEmitter *self;
     u8 destroy;
     struct127 *owner;
-    D9UEmitterType *type;
-    D9USlot *slot;
-    D9USlot *prev;
-    D9USlot *first;
+    D9AJEmitterType *type;
+    D9AJSlot *slot;
+    D9AJSlot *prev;
+    D9AJSlot *first;
     s32 i;
     u32 free;
     u32 count;
-    D9UDelay *delay;
-    D9UParticle *particle;
-    u32 skip;
-    s32 index;
-    u32 flip;
+    D9AJDelay *delay;
+    D9AJParticle *particle;
     s16 duration;
     u8 timed;
-    s32 pad[3];
-    D9UQuadDesc quad;
-    D9UParticleState state;
-    s32 pad2[2];
+    D9AJDelay *spawnDelay;
+    s32 pad[2];
 
     self = effect;
     destroy = 0;
@@ -145,7 +139,7 @@ void func_15190898(D9UEmitter *effect) {
     }
     if (!destroy) {
         owner = effect->owner;
-        if (owner->interaction_state == 0 || effect->ownerId != owner->unique_id) {
+        if (owner->interaction_state == 0 || owner->unique_id != effect->ownerId) {
             destroy = 1;
         }
     }
@@ -155,32 +149,28 @@ void func_15190898(D9UEmitter *effect) {
             prev = NULL;
             first = NULL;
             count = 0;
-            slot = effect->slots;
-            for (i = 0; i < type->count; i++, slot++) {
+            for (i = 0, slot = effect->slots; i < type->count; i++, slot++) {
                 if (slot->particle != NULL) {
-                    particle = (D9UParticle *)slot->particle;
-                    particle->previous = particle->position;
-                    matrixTransformOffset((f32 *)&type->anchors[i], &((D9UParticle *)slot->particle)->position.x,
+                    slot->particle->previous = slot->particle->position;
+                    matrixTransformOffset((f32 *)&type->anchors[i], &slot->particle->position.x,
                                           type->anchors[i].matrix * 64 + (s32)effect->owner->matrices);
                     slot->timer -= frameTicks;
                     if (slot->timer < 0) {
-                        D9UParticleState *st;
+                        D9AJParticleState *st;
                         f32 velocityX;
                         f32 velocityZ;
 
-                        st = &((D9UParticle *)slot->particle)->state;
-                        velocityX = (((D9UParticle *)slot->particle)->position.x -
-                                     ((D9UParticle *)slot->particle)->previous.x) * frameDeltaInverse;
-                        velocityZ = (((D9UParticle *)slot->particle)->position.z -
-                                     ((D9UParticle *)slot->particle)->previous.z) * frameDeltaInverse;
-                        delay = (D9UDelay *)&D_800A9D40[st->delayIndex * 0x14];
+                        st = &slot->particle->state;
+                        delay = (D9AJDelay *)&D_800A9D40[st->delayIndex * 0x14];
+                        velocityX = (slot->particle->position.x - slot->particle->previous.x) * frameDeltaInverse;
+                        velocityZ = (slot->particle->position.z - slot->particle->previous.z) * frameDeltaInverse;
                         st->velocity[1] = 0.0f;
                         st->velocity[0] = velocityX;
                         st->velocity[2] = velocityZ;
                         effectGeneratedQuadSetCallbacks(slot->particle, 0xD, 0x12, 0, 0xD);
                         free = 1;
-                        ((D9UParticle *)slot->particle)->delay = (randomU32() % (u32)(delay->range + 1)) + delay->base;
-                        ((D9UParticle *)slot->particle)->flags |= 1;
+                        slot->particle->delay = (randomU32() % (u32)(delay->range + 1)) + delay->base;
+                        slot->particle->flags |= 1;
                         slot->particle = NULL;
                         effect->count--;
                     } else {
@@ -201,16 +191,20 @@ void func_15190898(D9UEmitter *effect) {
             if (count != 0) {
                 effect->accum += type->rate * frameDelta;
                 if (1.0f < effect->accum) {
-                    delay = (D9UDelay *)&D_800A9D40[type->delayIndex * 0x14];
+                    D9AJQuadDesc quad;
+                    D9AJParticleState state;
+                    s32 pad2[2];
+
+                    spawnDelay = (D9AJDelay *)&D_800A9D40[type->delayIndex * 0x14];
                     first->next = prev;
                     state.velocity[0] = 0.0f;
                     state.velocity[1] = 0.0f;
                     state.velocity[2] = 0.0f;
-                    state.unk10 = D_800A8014;
+                    state.unk10 = 0.2f;
                     state.unk14 = 0xF;
                     state.unk16 = 0x11;
                     state.unk18 = 0.0f;
-                    state.unk1C = D_800A8014;
+                    state.unk1C = 0.2f;
                     state.unkC = -1.0f;
                     state.delayIndex = type->delayIndex;
                     collisionHitFromState(state.hit, effect->owner);
@@ -235,6 +229,10 @@ void func_15190898(D9UEmitter *effect) {
                     state.unk21 = 0;
                     state.unk22 = 0;
                     do {
+                        u32 skip;
+                        s32 index;
+                        D9AJParticle *result;
+
                         skip = randomU32() % count;
                         while (skip--) {
                             first = prev;
@@ -244,18 +242,21 @@ void func_15190898(D9UEmitter *effect) {
                         quad.unk44 = (randomU32() % 101) + 100;
                         quad.unk14 = 0.0f;
                         quad.unk18 = 0.0f;
-                        state.spreadA = delay->spreadA;
-                        state.spreadB = delay->spreadB;
+                        state.spreadA = spawnDelay->spreadA;
+                        state.spreadB = spawnDelay->spreadB;
                         state.unk23 = (randomU32() % 5) + 4;
                         state.unk24 = (randomU32() % 5) + 4;
                         matrixTransformOffset((f32 *)&type->anchors[index], &quad.position.x,
                                               type->anchors[index].matrix * 64 + (s32)effect->owner->matrices);
                         quad.origin = quad.position;
                         if (effect->owner->groundY < quad.position.y - state.spreadA.b - state.spreadB.b) {
-                            prev->particle = effectQuadCreateDefaultColors(
-                                &quad, 12, 0, 0, 0xD, ((randomU32() % 1) ? 1 : 0) | (D_800AB404[effect->colorIndex] ? 0 : 2), 0x60, 0xFF, 0);
-                            if (prev->particle != NULL) {
-                                func_10022EC0(&((D9UParticle *)prev->particle)->state, &state, 0x60);
+                            result = effectQuadCreateDefaultColors(&quad, 12, 0, 0, 0xD,
+                                                                   ((randomU32() % 1) ? 1 : 0) |
+                                                                       (D_800AB404[effect->colorIndex] ? 0 : 2),
+                                                                   0x60, 0xFF, 0);
+                            prev->particle = result;
+                            if (result != NULL) {
+                                func_10022EC0(&result->state, &state, 0x60);
                                 prev->timer = (randomU32() % (u32)(type->range + 1)) + type->base;
                                 prev = prev->next;
                                 count--;
