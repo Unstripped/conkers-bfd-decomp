@@ -42,8 +42,6 @@ typedef struct D9HLookup {
     u8 mode;
 } D9HLookup;
 
-extern f32 D_800A8CFC;
-
 s32 func_1519F7F0(D9HTrailEffect *effect) {
     Game1CC440Config *config;
     D9HTrailPoint *base;
@@ -70,9 +68,7 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
     D9HTrailVelocity vel;
     s32 index;
     s32 prevIndex;
-    D9HTrailPoint *point;
     D9HTrailPoint *prev;
-    Vec3f probe;
 
     config = effect->config;
     base = effect->points;
@@ -141,25 +137,25 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
         if (index < 0) {
             index = effect->capacity - 1;
         }
-        if (index != effect->tail) {
+        if (index != effect->tail && effect->count != 0) {
             prevIndex = index - 1;
-            if (effect->count != 0) {
-                if (prevIndex < 0) {
-                    prevIndex = effect->capacity - 1;
-                }
-                prev = &base[prevIndex];
-                prev->velocity.x = (prev->velocity.x + vel.x) * 0.5f;
-                prev->velocity.z = (prev->velocity.z + vel.z) * 0.5f;
+            if (prevIndex < 0) {
+                prevIndex = effect->capacity - 1;
             }
+            prev = &base[prevIndex];
+            prev->velocity.x = (prev->velocity.x + vel.x) * 0.5f;
+            prev->velocity.z = (prev->velocity.z + vel.z) * 0.5f;
         }
         do {
+            D9HTrailPoint *point;
+
             ok = 1;
             point = &base[effect->head];
             point->velocity = vel;
             point->x = pos.x;
             point->z = pos.z;
-            point->width = width;
             point->life = config->field2E;
+            point->width = width;
             point->size = config->field30;
             point->delay = config->field32;
             point->alpha = 0xFF;
@@ -167,19 +163,23 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
             config->field28 += config->field44 + randomU32() % (config->field45 + 1);
             point->x += point->velocity.x * t;
             point->z += point->velocity.z * t;
-            probe.x = point->x;
-            if (actor->groundY < D_800A8CFC) {
-                probe.y = actor->y_position + 100.0f;
-            } else {
-                probe.y = actor->groundY + 100.0f;
-            }
-            probe.z = point->z;
-            if (20000.0f < fabsf(probe.x) || 20000.0f < fabsf(probe.z)) {
-                ok = 0;
-            } else if (func_15045800(&probe, 0, probe.y - 200.0f, &effect->groundY) != 0) {
-                point->y = effect->groundY;
-            } else {
-                ok = 0;
+            {
+                Vec3f probe;
+
+                probe.x = point->x;
+                if (actor->groundY < -9500.0f) {
+                    probe.y = actor->y_position + 100.0f;
+                } else {
+                    probe.y = actor->groundY + 100.0f;
+                }
+                probe.z = point->z;
+                if (20000.0f < fabsf(probe.x) || 20000.0f < fabsf(probe.z)) {
+                    ok = 0;
+                } else if (func_15045800(&probe, 0, probe.y - 200.0f, &effect->groundY) != 0) {
+                    point->y = effect->groundY;
+                } else {
+                    ok = 0;
+                }
             }
             if (ok) {
                 effect->head++;
