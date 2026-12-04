@@ -1,4 +1,4 @@
-// func_1509629C (src/game/game_C2350.c): stage 3: full=296 text=296 reloc=0 shape=103; frame 0x158 and callee-saved set match, 424 vs 423 insns; texture/flags/scaleX params not in s0/s1/f12 at entry, x mov.s missing; height reused as inner counter, columnWidth-first defs keep cols/rows/lastH unpropagated; i+1U compare (Q2238)
+// func_1509629C (src/game/game_C2350.c): stage 3 (424 vs 423 insns, frame 0x158 and callee-saved set match): full=254 text=254 reloc=0 shape=85; loop bodies match at mnemonic level; left: params texture/flags/scaleX not kept in s0/s1/f12 at entry (stored to homes), x missing mov.s, early offsetS load/lastH+2 placement; levers used: height param as inner counter + columnWidth-first defs keep cols/rows/lastH unpropagated (Q2256), i+1U compare (Q2238), 32 int vs 32.0f split constants, tile.data via u32 data local, w/h locals keep x+(nx-x) association
 /* This file includes the F3D gbi.h; the original was built with F3DEX2 opcodes. */
 #undef G_RDPHALF_1
 #define G_RDPHALF_1 0xE1
@@ -56,15 +56,15 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
     }
     cols = (width + columnWidth - 1) / columnWidth;
     rows = (height + tileH - 1) / tileH;
-    x -= (f32)width * scaleX / 8192;
-    y -= (f32)height * scaleY / 8192;
     data = texture->data;
     tile.data = data;
+    tile.data = data + frame * cols * rows;
+    x -= (f32)width * scaleX / 8192;
+    y -= (f32)height * scaleY / 8192;
     tile.width = texture->width;
     tile.format = texture->format;
     tile.animated = 1;
     tile.texelSize = texture->texelSize;
-    tile.data = data + frame * cols * rows;
     lastH = height - (rows - 1) * tileH;
     for (i = 0; i < cols; i++) {
         rowH = (f32)lastH * scaleY / 4096;
@@ -80,8 +80,9 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
         s = originS;
         nextX = x + (f32)columnWidth * scaleX / 4096;
         if (flags & 1) {
-            s = originS + (s32)(32 - (x - (s32)x) * 32.0f * (4096 / scaleX));
+            s += (s32)(32 - (x - (s32)x) * 32.0f * (4096 / scaleX));
         }
+        s += offsetS;
         if (flags & 1) {
             tile.height += 2;
         }
@@ -96,7 +97,7 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
             w = (s32)nextX - (s32)x;
             h = (s32)nextY - (s32)curY;
             gSPScisTextureRectangle(list++, (s32)x << 2, (s32)curY << 2, ((s32)x + w + extraW) << 2,
-                                    ((s32)curY + h) << 2, 0, s + offsetS, t, dsdx, dtdy);
+                                    ((s32)curY + h) << 2, 0, s, t, dsdx, dtdy);
             if (height == 0) {
                 tile.height = texture->height;
                 rowH = (f32)tileH * scaleY / 4096;
