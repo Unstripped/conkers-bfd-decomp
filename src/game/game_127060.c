@@ -154,13 +154,13 @@ typedef struct Game127060BurstGlow {
     u8 pad15[3];
 } Game127060BurstGlow;
 
-void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
+void func_150F9BB0(u8 *actor, u8 arg1, s32 arg2) {
     void *object;
     Game127060BurstData burst;
     Game127060BurstData *data;
 
-    burst.owner = arg0;
-    burst.id = arg0[0x3B];
+    burst.owner = actor;
+    burst.id = actor[0x3B];
     burst.sparks[0] = 0;
     burst.sparks[1] = 0;
     burst.glows[0] = 0;
@@ -174,9 +174,9 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
             Game127060BurstEffect sparkEffect;
 
             spark.field58 = 0;
-            spark.field54 = (*(f32 *)(arg0 + 0x150) + *(f32 *)(arg0 + 0x14C)) * 0.5f;
-            spark.owner = arg0;
-            spark.id = arg0[0x3B];
+            spark.field54 = (*(f32 *)(actor + 0x150) + *(f32 *)(actor + 0x14C)) * 0.5f;
+            spark.owner = actor;
+            spark.id = actor[0x3B];
             spark.field08 = 15.045272f;
             spark.field10 = 5.8676558f;
             spark.field18 = 12.111444f;
@@ -234,9 +234,9 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
 
             glow.field00 = 0;
             glow.field04 = 1.0f;
-            glow.owner = arg0;
+            glow.owner = actor;
             glow.object = object;
-            glow.id = arg0[0x3B];
+            glow.id = actor[0x3B];
             shape.field00 = 50.3f;
             shape.field04 = 50.3f;
             shape.field08 = 30.9f;
@@ -308,7 +308,7 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
         event.field6 = -1;
         func_151D8868(&event, 0, arg1, arg2);
     }
-    lightEffectCreateFollowActorJoint((struct127 *)arg0, 1, D_800A1CC0, 3, 0x46, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, arg1, arg2);
+    lightEffectCreateFollowActorJoint((struct127 *)actor, 1, D_800A1CC0, 3, 0x46, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, arg1, arg2);
 }
 typedef struct {
     u8 pad0[0x48];
@@ -454,22 +454,22 @@ void func_150FA1B8(Game127060Effect *effect) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_127060/func_150FA1B8.s")
 void lightSetDefaultColor(s32, s32, s32, u8);
 
-void func_150FA468(void *arg0, s32 arg1, u8 arg2) {
-    if (arg2 == 0x4C) {
-        *(s8 *)((u8 *)arg0 + 0x11) = -1;
+void func_150FA468(void *effect, s32 unused, u8 message) {
+    if (message == 0x4C) {
+        *(s8 *)((u8 *)effect + 0x11) = -1;
         lightSetDefaultColor(0, 0, 0, 0xFF);
         return;
     }
-    if (arg2 == 0x4D) {
-        *(s8 *)((u8 *)arg0 + 0x11) = 0x1E;
+    if (message == 0x4D) {
+        *(s8 *)((u8 *)effect + 0x11) = 0x1E;
         return;
     }
-    if (arg2 == 0x4E) {
-        *(s8 *)((u8 *)arg0 + 0x11) = -1;
+    if (message == 0x4E) {
+        *(s8 *)((u8 *)effect + 0x11) = -1;
         return;
     }
-    if (arg2 == 0x4F) {
-        *(s8 *)((u8 *)arg0 + 0x11) = -1;
+    if (message == 0x4F) {
+        *(s8 *)((u8 *)effect + 0x11) = -1;
         lightSetDefaultColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
 }
@@ -728,9 +728,9 @@ void func_150FAAEC(u8 *arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_150FAAEC */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_127060/func_150FAAEC.s")
 
-void func_150FACE4(void *arg0, s32 arg1, u8 arg2) {
-    if ((arg2 == 0x4E) || (arg2 == 0x4F)) {
-        effectNodeDestroy(arg0);
+void func_150FACE4(void *effect, s32 unused, u8 message) {
+    if ((message == 0x4E) || (message == 0x4F)) {
+        effectNodeDestroy(effect);
     }
 }
 
@@ -746,14 +746,14 @@ void func_150FAD78(void) {
     func_151494E0(scenePointTable + 0x514, 0x31);
     func_151494E0(0, 0x4C);
 }
-void func_150FADC8(void *arg0, s32 arg1, u8 arg2) {
+void func_150FADC8(void *effect, s32 unused, u8 message) {
 
-    if (arg2 == 0x53) {
-        *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
+    if (message == 0x53) {
+        *(s32 *)((u8 *)effect + 0x58) = (s32) (*(s32 *)((u8 *)effect + 0x58) | 2);
         return;
     }
-    if (arg2 == 0x54) {
-        *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+    if (message == 0x54) {
+        *(s32 *)((u8 *)effect + 0x58) = (s32) (*(s32 *)((u8 *)effect + 0x58) & ~2);
     }
 }
 typedef struct {
@@ -879,18 +879,18 @@ void func_150FAE18(s16 arg0, u8 arg1, s32 arg2) {
     }
 }
 
-s32 func_150FB188(Game127060State *arg0) {
+s32 func_150FB188(Game127060State *state) {
     Game127060Transform transform;
 
-    arg0->field5C = 0.0f;
-    arg0->field54 = -95.0f;
-    arg0->field58 = -80.0f;
+    state->field5C = 0.0f;
+    state->field54 = -95.0f;
+    state->field58 = -80.0f;
     transform.field0 = 0.0f;
     transform.field4 = 0.0f;
     transform.field8 = 0.0f;
     transform.fieldC = 0.3f;
     transform.field10 = 0.3f;
-    func_15157DEC((u8 *)arg0, (u8 *)&transform);
+    func_15157DEC((u8 *)state, (u8 *)&transform);
     return 1;
 }
 
