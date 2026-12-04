@@ -2,6 +2,8 @@
 #ifndef PROTO_GAME_GAME_1D9F10_H
 #define PROTO_GAME_GAME_1D9F10_H
 #include "types.h"
+#include "PR/gbi.h"
+struct Game1D9F10Line;
 struct Game1D9F10Owner;
 struct Game1D9F10Record;
 #ifndef PROTO_SKIP_func_151ACA60
@@ -15,6 +17,9 @@ void func_151ACB60(struct Game1D9F10Owner *);
 #endif
 #ifndef PROTO_SKIP_func_151ACB94
 void func_151ACB94(s32, s32, u8);
+#endif
+#ifndef PROTO_SKIP_func_151AD92C
+Gfx *func_151AD92C(Gfx *, struct Game1D9F10Line *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151AE0E4
 void func_151AE0E4(void *, u8);

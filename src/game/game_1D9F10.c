@@ -236,7 +236,131 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_151ACBD4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/func_151ACBD4.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/func_151AD174.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/func_151AD92C.s")
+
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+
+struct GameC2350Texture;
+struct GameC2350Sprite;
+Gfx *spriteLoadTextureRegion(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32, s32, s32);
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+extern u8 drawBufferIndex;
+extern s32 textureLutMode;
+
+Gfx *func_151AD92C(Gfx *gdl, Game1D9F10Line *line, s32 arg2) {
+    s32 pad0;
+    s32 i;
+    s32 count;
+    s32 width;
+    s32 tstep;
+    s32 shift;
+
+    count = line->count;
+    width = effectTextureDescriptors[line->texture].width;
+    tstep = effectTextureDescriptors[line->texture].height - 1;
+    if (line->texture == 0x36) {
+        shift = 5;
+    } else {
+        shift = 4;
+    }
+    for (i = 0; i < count; i++) {
+        f32 dx;
+        f32 dy = 0.0f; // FAKE: dead initializer numbers dy's uopt candidate before the y/z loads (adjsave tie: dy f2, loads f12/f14)
+        f32 dz;
+        f32 x;
+        f32 y;
+        f32 z;
+        Game1D9F10LinePoint *p;
+        f32 len;
+        f32 inv;
+        f32 nx;
+        f32 ny;
+        f32 nz;
+        s32 pad;
+
+        p = &line->points[i];
+        x = p->x;
+        y = p->y;
+        z = p->z;
+        if (i != count - 1) {
+            dx = p[1].x - p->x;
+            dy = p[1].y - p->y;
+            dz = p[1].z - p->z;
+        } else {
+            dy = 1.0f;
+            dx = 0.0f;
+            dz = 0.0f;
+        }
+        len = sqrtf(dz * dz + -dy * -dy);
+        if (len != 0.0f) {
+            nx = 0.0f;
+            inv = 1.0f / len;
+            ny = dz * inv;
+            nz = -dy * inv;
+        } else {
+            nx = 100.0f;
+            ny = 0.0f;
+            nz = 0.0f;
+        }
+        nx *= 4.0f;
+        ny *= 4.0f;
+        nz *= 4.0f;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 0].ob[0] = x + nx;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 0].ob[1] = y + ny;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 0].ob[2] = z + nz;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 2].ob[0] = x - nx;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 2].ob[1] = y - ny;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 2].ob[2] = z - nz;
+        len = sqrtf(-dy * -dy + dx * dx);
+        if (len != 0.0f) {
+            nz = 0.0f;
+            inv = 1.0f / len;
+            nx = -dy * inv;
+            ny = dx * inv;
+        } else {
+            nx = 1.0f;
+            nz = 1.0f;
+            ny = 0.0f;
+        }
+        nx *= 4.0f;
+        ny *= 4.0f;
+        nz *= 4.0f;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 1].ob[0] = x + nx;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 1].ob[1] = y + ny;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 1].ob[2] = z + nz;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 3].ob[0] = x - nx;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 3].ob[1] = y - ny;
+        line->vertices[(drawBufferIndex * count + i) * 4 + 3].ob[2] = z - nz;
+    }
+    gSPSetGeometryMode(gdl++, G_CULL_BACK);
+    gSPClearGeometryMode(gdl++, G_CULL_FRONT);
+    gSPTexture(gdl++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+    gDPPipeSync(gdl++);
+    gdl = spriteLoadTextureRegion(gdl, (struct GameC2350Texture *)&effectTextureDescriptors[line->texture], 0, NULL, 0, 0, 0, 0, 0x100, 0x100, 0x3E);
+    gDPSetCombineMode(gdl++, G_CC_MODULATERGBA, G_CC_MODULATERGBA);
+    gDPSetOtherMode(gdl++, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0xF, G_AC_NONE | G_ZS_PIXEL | G_RM_AA_ZB_OPA_SURF | G_RM_AA_ZB_OPA_SURF2);
+    for (i = 0; i < count - 1; i++) {
+        gSPVertex(gdl++, &line->vertices[(drawBufferIndex * count + i) * 4], 8, 0);
+        gSP1Triangle(gdl++, 0, 1, 4, 0);
+        gSP1Triangle(gdl++, 1, 5, 4, 0);
+        gSP1Triangle(gdl++, 1, 2, 5, 0);
+        gSP1Triangle(gdl++, 2, 6, 5, 0);
+        gSP1Triangle(gdl++, 2, 3, 7, 0);
+        gSP1Triangle(gdl++, 2, 7, 6, 0);
+        gSPModifyVertex(gdl++, 0, G_MWO_POINT_ST, (((width + 0x100) << 5) << 16) | ((0x100 + i * tstep) << shift));
+        gSPModifyVertex(gdl++, 4, G_MWO_POINT_ST, (((width + 0x100) << 5) << 16) | ((0x100 + (i + 1) * tstep) << shift));
+        gSP1Triangle(gdl++, 3, 0, 7, 0);
+        gSP1Triangle(gdl++, 0, 4, 7, 0);
+        if (i == 0) {
+            gSP1Triangle(gdl++, 2, 1, 0, 0);
+            gSP1Triangle(gdl++, 3, 2, 0, 0);
+        }
+    }
+    return gdl;
+}
 typedef struct Game1D9F10MotionKey {
     f32 x, y, z;
     u8 other[12];
