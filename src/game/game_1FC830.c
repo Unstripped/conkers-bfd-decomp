@@ -361,7 +361,7 @@ void collisionHitFromState(Game71820Hit *, void *);
 void func_1514FF44(void *, D8APParticleConfig *, s32, u8, s32);
 void func_15153CCC(void *, D8APSprayConfig *, void *, u8, s32);
 s32 func_1514F6E8(void *);
-void func_1514F808(u8 *, f32, f32 *);
+void func_1514F808(void *, f32, f32 *);
 void *func_151CEAAC(void *, s32, u8, u8, s32);
 
 void func_151D09A8(void *effect, u8 arg1, s32 arg2) {
@@ -484,7 +484,7 @@ void func_151D09A8(void *effect, u8 arg1, s32 arg2) {
                 f32 speed;
 
                 speed = randomUnitFloat() * 0.04f + 0.049999997f;
-                func_1514F808((u8 *)&emitter, speed, &packet.velocity.x);
+                func_1514F808(&emitter, speed, &packet.velocity.x);
                 packet.field54 = randomUnitFloat() * 1.34f + -2.329f;
                 spawned = func_15130280(&packet, 1, NULL, 4, arg1, arg2);
                 if (spawned != NULL) {
