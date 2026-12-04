@@ -22,6 +22,11 @@ typedef struct GameE4070Payload {
             s16 targetX;
             s16 targetY;
         } lerp;
+        struct {
+            s32 start; /* (startX << 16) | (startY & 0xFFFF) */
+            s32 duration;
+            s32 target; /* (targetX << 16) | (targetY & 0xFFFF) */
+        } lerpPacked;
     } u;
     /* 0x14 */ s16 lifetime;
     /* 0x16 */ s16 frame;
@@ -244,44 +249,37 @@ void effectSlideIn(GameE4070Effect *effect) {
         progress = 0x1E;
     }
     effect->payload.u.slide.progress = progress;
-    effect->payload.x = (f32) (((s32) (progress * -0x54) / 30) + 0xE6);
-    effect->payload.y = (f32) (((s32) (progress * -0x32) / 30) + 0xAA);
+    effect->payload.x = (f32) ((progress * -0x54 / 30) + 0xE6);
+    effect->payload.y = (f32) ((progress * -0x32 / 30) + 0xAA);
 }
 void effectGrowToFull(GameE4070Effect *effect) {
-    s32 height;
-    s32 limit;
-
-    limit = 0x1000;
-    if (limit != effect->payload.width) {
-        effect->payload.width = (s16) (effect->payload.width + ((u32)frameTicks << 8));
-        if (effect->payload.width >= 0x1001) {
-            effect->payload.width = limit;
+    if (effect->payload.width != 0x1000) {
+        effect->payload.width = (s16) (effect->payload.width + (frameTicks << 8));
+        if (effect->payload.width > 0x1000) {
+            effect->payload.width = 0x1000;
         }
-    } else {
-        height = effect->payload.height;
-        if (limit != height) {
-            effect->payload.height = (s16) (height + ((u32)frameTicks << 8));
-            if (effect->payload.height >= 0x1001) {
-                effect->payload.height = limit;
-            }
+    } else if (effect->payload.height != 0x1000) {
+        effect->payload.height = (s16) (effect->payload.height + (frameTicks << 8));
+        if (effect->payload.height > 0x1000) {
+            effect->payload.height = 0x1000;
         }
     }
 }
 extern u8 D_80091924;
 extern s32 viewportLayoutWidths;
 
-void func_150B7220(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_150B7220(s32 centerX, s32 centerY, s32 duration, s32 arg3) {
     GameE4070Payload descriptor;
     s32 extent;
     s32 y;
     s32 x;
 
     descriptor.image = &D_80091924;
-    *(s32 *)&descriptor.u.lerp.startX = (arg0 << 16) | (arg1 & 0xFFFF);
+    descriptor.u.lerpPacked.start = (centerX << 16) | (centerY & 0xFFFF);
     descriptor.width = 0x1000;
     descriptor.height = 0x1000;
-    descriptor.u.lerp.duration = arg2;
-    descriptor.lifetime = arg2;
+    descriptor.u.lerpPacked.duration = duration;
+    descriptor.lifetime = duration;
     descriptor.frameStep = 0;
     descriptor.scaleS = 0;
     descriptor.scaleT = 0;
@@ -295,34 +293,34 @@ void func_150B7220(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     descriptor.alpha = 0xFF;
     descriptor.mode = 7;
     descriptor.material = 0x11;
-    if (arg0 < (viewportLayoutWidths >> 1)) {
-        extent = viewportLayoutWidths - arg0;
+    if (centerX < (viewportLayoutWidths >> 1)) {
+        extent = viewportLayoutWidths - centerX;
     } else {
-        extent = arg0;
+        extent = centerX;
     }
-    x = arg0;
-    y = arg1 - extent;
-    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    x = centerX;
+    y = centerY - extent;
+    descriptor.u.lerpPacked.target = (x << 16) | (y & 0xFFFF);
     descriptor.flags = 0;
     descriptor.frame = 0;
     descriptor.x = x;
     descriptor.y = y;
     func_15169900(&descriptor, arg3);
-    y = arg1 + extent;
-    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    y = centerY + extent;
+    descriptor.u.lerpPacked.target = (x << 16) | (y & 0xFFFF);
     descriptor.flags = 8;
     descriptor.y = y;
     func_15169900(&descriptor, arg3);
-    x = arg0 - extent;
-    y = arg1;
+    x = centerX - extent;
+    y = centerY;
     descriptor.x = x;
-    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    descriptor.u.lerpPacked.target = (x << 16) | (y & 0xFFFF);
     descriptor.flags = 4;
     descriptor.frame = 0x100;
     descriptor.y = y;
     func_15169900(&descriptor, arg3);
-    x = arg0 + extent;
-    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    x = centerX + extent;
+    descriptor.u.lerpPacked.target = (x << 16) | (y & 0xFFFF);
     descriptor.flags = 0;
     descriptor.x = x;
     func_15169900(&descriptor, arg3);
@@ -343,8 +341,8 @@ void effectLerpPosition(GameE4070Effect *effect) {
     divisor = effect->payload.u.lerp.duration;
     scale = effect->payload.lifetime;
     fraction = (scale * 0x10000) / divisor;
-    effect->payload.x = (f32) (((s32) ((target_x - start_x) * fraction) >> 0x10) + start_x);
-    effect->payload.y = (f32) (((s32) ((target_y - start_y) * fraction) >> 0x10) + start_y);
+    effect->payload.x = (f32) ((((target_x - start_x) * fraction) >> 0x10) + start_x);
+    effect->payload.y = (f32) ((((target_y - start_y) * fraction) >> 0x10) + start_y);
 }
 
 
@@ -554,6 +552,7 @@ void func_150B791C(void) {
     descriptor.y = 170.0f;
     descriptor.u.march.targetY = (s32)descriptor.y;
     descriptor.alpha = 0xFF;
+    /* Slots 6 and 7 are tested but slot 5 is destroyed (target: a0 = the slot 5 node at 0xE98 and 0xEE4). */
     if (overlayNodes[6] != 0) {
         effectNodeDestroy(overlayNodes[5]);
     }
