@@ -319,13 +319,6 @@ void func_1516D2D8(void) {
 
 }
 
-void func_1516D2E0(void *arg0) {
-    if ((arg0 != 0) && (*(u8 *)((u8 *)arg0 + 0) == 0x51)) {
-        *(s8 *)(*(u8 **)((u8 *)arg0 + 0x10) + 8) = 0;
-        effectNodeDestroy(arg0);
-        *(s8 *)((u8 *)arg0 + 0x15) = 0;
-    }
-}
 typedef struct {
     s32 field_0;
     u8 pad_4[4];
@@ -336,9 +329,21 @@ typedef struct {
     u8 field_0;
     u8 pad_1[0xF];
     Game197F20Data *field_10;
-    u8 pad_14[0xC];
+    u8 pad_14;
+    u8 active;
+    u8 pad_16[0xA];
     u8 field_20;
 } Game197F20State;
+
+void func_1516D2E0(void *arg0) {
+    Game197F20State *state = arg0;
+
+    if ((state != NULL) && (state->field_0 == 0x51)) {
+        state->field_10->field_8 = 0;
+        effectNodeDestroy(state);
+        state->active = 0;
+    }
+}
 
 void func_1516D328(Game197F20State *arg0) {
     if ((arg0 != 0) && (arg0->field_0 == 0x51)) {
@@ -348,24 +353,21 @@ void func_1516D328(Game197F20State *arg0) {
     }
 }
 void *func_1516D378(void *arg0) {
-    s32 *temp_v1;
+    Game197F20State *state = arg0;
 
-    if ((arg0 != 0) && (*(u8 *)((u8 *)arg0 + 0) == 0x51)) {
-        temp_v1 = *(s32 **)((u8 *)arg0 + 0x10);
-        *temp_v1 |= 0x100;
-        temp_v1 = *(s32 **)((u8 *)arg0 + 0x10);
-        *temp_v1 &= ~0x400;
-        return arg0;
+    if ((state != NULL) && (state->field_0 == 0x51)) {
+        state->field_10->field_0 |= 0x100;
+        state->field_10->field_0 &= ~0x400;
+        return state;
     }
-    return 0;
+    return NULL;
 }
 void *func_1516D3C4(void *arg0) {
-    s32 *temp_v1;
+    Game197F20State *state = arg0;
 
-    if ((arg0 != 0) && (*(u8 *)((u8 *)arg0 + 0) == 0x51)) {
-        temp_v1 = *(s32 **)((u8 *)arg0 + 0x10);
-        *temp_v1 |= 0x500;
-        return arg0;
+    if ((state != NULL) && (state->field_0 == 0x51)) {
+        state->field_10->field_0 |= 0x500;
+        return state;
     }
-    return 0;
+    return NULL;
 }

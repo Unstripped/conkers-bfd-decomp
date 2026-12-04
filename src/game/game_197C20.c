@@ -11,25 +11,17 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-s32 func_1516A770(u8 *arg0) {
-    s32 var_v1;
-    s32 var_v0;
-    s32 delimiter;
+s32 func_1516A770(u8 *text) {
+    s32 count = 1;
 
-    var_v0 = *arg0;
-    var_v1 = 1;
-    delimiter = 0xBD;
-    if (var_v0 != 0) {
-        do {
-            if (delimiter == var_v0) {
-                *(u8 *)((u8 *)arg0 + 0) = 0;
-                var_v1 += 1;
-            }
-            var_v0 = *(u8 *)((u8 *)arg0 + 1);
-            arg0 += 1;
-        } while (var_v0 != 0);
+    while (*text != 0) {
+        if (*text == 0xBD) {
+            *text = 0;
+            count++;
+        }
+        text++;
     }
-    return var_v1;
+    return count;
 }
 /* Descriptor fields and eight-byte bank entries follow the raw loads. */
 typedef struct Game197C20Descriptor {

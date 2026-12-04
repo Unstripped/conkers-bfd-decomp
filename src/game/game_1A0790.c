@@ -12,10 +12,7 @@
  */
 
 typedef struct Game1A0790Output {
-    u8 field0;
-    u8 field1;
-    u8 field2;
-    u8 field3;
+    u8 color[4];
     s16 field4;
     s16 field6;
     s16 field8;
@@ -26,38 +23,38 @@ typedef struct Game1A0790Output {
 
 void func_151733E4(s32, s32, s32, s32, s32);
 extern s8 *levelSettings;
-extern Game1A0790Output fogPresets;
+extern Game1A0790Output fogPresets[];
 extern s8 D_800DD2E0;
 
 void fogPresetsInit(s32 arg0) {
-    s8 temp_a0;
+    s8 preset;
 
     if ((*(s16 *)(levelSettings + 0x40) == *(s16 *)(levelSettings + 0x3C)) && (*(s16 *)(levelSettings + 0x3C) == 0)) {
         *(s16 *)(levelSettings + 0x40) = 0x64;
     }
-    fogPresets.field0 = ((u8 *)levelSettings)[0x42];
-    fogPresets.field1 = ((u8 *)levelSettings)[0x43];
-    fogPresets.field2 = ((u8 *)levelSettings)[0x44];
-    fogPresets.field3 = ((u8 *)levelSettings)[0x45];
-    fogPresets.field4 = *(s16 *)(levelSettings + 0x3A);
-    fogPresets.field6 = *(s16 *)(levelSettings + 0x3C);
-    fogPresets.field8 = *(s16 *)(levelSettings + 0x3E);
-    fogPresets.fieldA = *(s16 *)(levelSettings + 0x40);
-    fogPresets.fieldC = *(u16 *)(levelSettings + 2);
-    fogPresets.fieldE = *(u16 *)levelSettings;
+    fogPresets[0].color[0] = ((u8 *)levelSettings)[0x42];
+    fogPresets[0].color[1] = ((u8 *)levelSettings)[0x43];
+    fogPresets[0].color[2] = ((u8 *)levelSettings)[0x44];
+    fogPresets[0].color[3] = ((u8 *)levelSettings)[0x45];
+    fogPresets[0].field4 = *(s16 *)(levelSettings + 0x3A);
+    fogPresets[0].field6 = *(s16 *)(levelSettings + 0x3C);
+    fogPresets[0].field8 = *(s16 *)(levelSettings + 0x3E);
+    fogPresets[0].fieldA = *(s16 *)(levelSettings + 0x40);
+    fogPresets[0].fieldC = *(u16 *)(levelSettings + 2);
+    fogPresets[0].fieldE = *(u16 *)levelSettings;
     if (levelSettings[0x46] != -1) {
         D_800DD2E0 = 1;
-        temp_a0 = levelSettings[0x46];
-        func_151733E4((s32)temp_a0, (s32)temp_a0, arg0, 0, -1);
+        preset = levelSettings[0x46];
+        func_151733E4(preset, preset, arg0, 0, -1);
         return;
     }
     D_800DD2E0 = 0;
     func_151733E4(0, 0, arg0, 0, -1);
 }
 
-void *func_151733D8(void *arg0, s32 arg1) {
-    if (1) { // FAKE: the target fills the jr delay slot with the return move (jr ra; move v0,a0 at 0x151733DC); under -g3 a plain `return arg0;` leaves it empty, and the TU needs -g3 (fogPresetsInit changes without it)
-        return arg0;
+void *func_151733D8(void *gdl, s32 arg1) {
+    if (1) { // FAKE: the target fills the jr delay slot with the return move (jr ra; move v0,a0 at 0x151733DC); under -g3 a plain `return gdl;` (also in a bare or scoped block) leaves it empty, and the TU needs -g3 (fogPresetsInit changes without it)
+        return gdl;
     }
 }
 s8 levelFogPresetIndex(s32);
@@ -70,7 +67,7 @@ extern s16 D_800DD2F0;
 extern s16 D_800DD2F2;
 extern s16 D_800DD2F4;
 
-void func_151733E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_151733E4(s32 fromPreset, s32 toPreset, s32 arg2, s32 blend, s32 slot) {
     s32 i;
     s32 *index;
     u8 *out;
@@ -85,8 +82,8 @@ void func_151733E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 *nearClip;
     s16 *farClip;
 
-    D_800DD2F0 = arg3;
-    if (arg4 == -1) {
+    D_800DD2F0 = blend;
+    if (slot == -1) {
         out = fogColor;
         near = &D_800DD2EC;
         far = &D_800DD2EE;
@@ -95,19 +92,19 @@ void func_151733E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         nearClip = &D_800DD2F2;
         farClip = &D_800DD2F4;
     } else {
-        out = (u8 *)&(&fogPresets)[arg4];
-        near = &(&fogPresets)[arg4].field4;
-        far = &(&fogPresets)[arg4].field6;
-        field8 = &(&fogPresets)[arg4].field8;
-        fieldA = &(&fogPresets)[arg4].fieldA;
-        nearClip = &(&fogPresets)[arg4].fieldC;
-        farClip = &(&fogPresets)[arg4].fieldE;
+        out = fogPresets[slot].color;
+        near = &fogPresets[slot].field4;
+        far = &fogPresets[slot].field6;
+        field8 = &fogPresets[slot].field8;
+        fieldA = &fogPresets[slot].fieldA;
+        nearClip = &fogPresets[slot].fieldC;
+        farClip = &fogPresets[slot].fieldE;
     }
     for (i = 0; i < 2; i++) {
         if (i == 0) {
-            index = &arg0;
+            index = &fromPreset;
         } else {
-            index = &arg1;
+            index = &toPreset;
         }
         switch (*index) {
         case 0x7C:
@@ -125,36 +122,36 @@ void func_151733E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
     }
     for (i = 0; i < 4; i++) {
-        from = (&(&fogPresets)[arg0].field0)[i];
-        to = (&(&fogPresets)[arg1].field0)[i];
-        out[i] = (to - from) * arg3 / 4096 + from;
+        from = fogPresets[fromPreset].color[i];
+        to = fogPresets[toPreset].color[i];
+        out[i] = (to - from) * blend / 4096 + from;
     }
-    *near = ((u16)(&fogPresets)[arg1].field4 - (u16)(&fogPresets)[arg0].field4) * arg3 / 4096 + (u16)(&fogPresets)[arg0].field4;
-    *far = ((u16)(&fogPresets)[arg1].field6 - (u16)(&fogPresets)[arg0].field6) * arg3 / 4096 + (u16)(&fogPresets)[arg0].field6;
-    *field8 = ((u16)(&fogPresets)[arg1].field8 - (u16)(&fogPresets)[arg0].field8) * arg3 / 4096 + (u16)(&fogPresets)[arg0].field8;
-    *fieldA = ((u16)(&fogPresets)[arg1].fieldA - (u16)(&fogPresets)[arg0].fieldA) * arg3 / 4096 + (u16)(&fogPresets)[arg0].fieldA;
-    if ((&fogPresets)[arg0].fieldC == -1) {
+    *near = ((u16)fogPresets[toPreset].field4 - (u16)fogPresets[fromPreset].field4) * blend / 4096 + (u16)fogPresets[fromPreset].field4;
+    *far = ((u16)fogPresets[toPreset].field6 - (u16)fogPresets[fromPreset].field6) * blend / 4096 + (u16)fogPresets[fromPreset].field6;
+    *field8 = ((u16)fogPresets[toPreset].field8 - (u16)fogPresets[fromPreset].field8) * blend / 4096 + (u16)fogPresets[fromPreset].field8;
+    *fieldA = ((u16)fogPresets[toPreset].fieldA - (u16)fogPresets[fromPreset].fieldA) * blend / 4096 + (u16)fogPresets[fromPreset].fieldA;
+    if (fogPresets[fromPreset].fieldC == -1) {
         clipFrom = *(s16 *)(levelSettings + 2);
     } else {
-        clipFrom = (&fogPresets)[arg0].fieldC;
+        clipFrom = fogPresets[fromPreset].fieldC;
     }
-    if ((&fogPresets)[arg1].fieldC == -1) {
+    if (fogPresets[toPreset].fieldC == -1) {
         clipTo = *(s16 *)(levelSettings + 2);
     } else {
-        clipTo = (&fogPresets)[arg1].fieldC;
+        clipTo = fogPresets[toPreset].fieldC;
     }
-    *nearClip = (clipTo - clipFrom) * arg3 / 4096 + clipFrom;
-    if ((&fogPresets)[arg0].fieldE == -1) {
+    *nearClip = (clipTo - clipFrom) * blend / 4096 + clipFrom;
+    if (fogPresets[fromPreset].fieldE == -1) {
         clipFrom = *(s16 *)levelSettings;
     } else {
-        clipFrom = (&fogPresets)[arg0].fieldE;
+        clipFrom = fogPresets[fromPreset].fieldE;
     }
-    if ((&fogPresets)[arg1].fieldE == -1) {
+    if (fogPresets[toPreset].fieldE == -1) {
         clipTo = *(s16 *)levelSettings;
     } else {
-        clipTo = (&fogPresets)[arg1].fieldE;
+        clipTo = fogPresets[toPreset].fieldE;
     }
-    *farClip = (clipTo - clipFrom) * arg3 / 4096 + clipFrom;
+    *farClip = (clipTo - clipFrom) * blend / 4096 + clipFrom;
 }
 extern void *cameras;
 extern u8 viewClearColor[];

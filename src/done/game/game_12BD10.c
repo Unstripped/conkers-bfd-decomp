@@ -7,7 +7,13 @@
  */
 
 typedef struct Game12BD10State {
-    u8 pad0[0x1D4];
+    u8 pad0[0x14];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0x74 - 0x20];
+    u8 field74;
+    u8 pad75[0x1D4 - 0x75];
     s32 field1D4;
 } Game12BD10State;
 
@@ -17,9 +23,9 @@ extern u8 D_80088BA0;
 extern s32 D_800A2000;
 
 f32 randomUnitFloat(void);
-void func_150FEC28(void *, s32, void *, void *, void *, s32, s32);
+void func_150FEC28(void *, u8, void *, void *, void *, u8, s32);
 void actorGetFacingBasis(void *, void *, void *, void *, f32);
-void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
+void func_151D4408(Vec3f *, Vec3f *, s32, void *, f32, u8, s32);
 void func_151D5148(void *);
 void *func_151C229C(void *, void *, void *, void *, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern u8 D_800A200C[];
@@ -47,7 +53,7 @@ void func_150FE860(Game12BD10State *arg0, u8 arg1, s32 arg2) {
         s32 sources[3];
         s32 destinations[3];
 
-        matrix = (s32)((u8 *)arg0->field1D4 + (D_80088BA0 << 6));
+        matrix = arg0->field1D4 + (D_80088BA0 << 6);
         sources[0] = (s32)&D_800A2000;
         sources[1] = (s32)D_800A2018;
         sources[2] = (s32)D_800A2024;
@@ -73,15 +79,15 @@ void func_150FE860(Game12BD10State *arg0, u8 arg1, s32 arg2) {
             sideZ = 1.0f;
             sideX = 0.0f;
         }
-        position.x = *(f32 *)((u8 *)arg0 + 0x14) + 34.0f * sideX;
-        position.y = *(f32 *)((u8 *)arg0 + 0x18) + 49.0f;
-        position.z = *(f32 *)((u8 *)arg0 + 0x1C) + 34.0f * sideZ;
+        position.x = arg0->x + 34.0f * sideX;
+        position.y = arg0->y + 49.0f;
+        position.z = arg0->z + 34.0f * sideZ;
     }
     func_151C229C(&position, &direction, 0, 0, 0, 0, 300.0f, 0.0033333334f,
                    randomUnitFloat() * 10.0f + 25.0f, randomUnitFloat() * 200.0f + 400.0f, 50.0f,
                    randomU32() % 156U + 0x64, arg0, 1, 1, 0, 0, 1, 1,
-                   0, 0x35, 0.0f, 0xFF, -1, 0, *(u8 *)&arg1, arg2); // FAKE: address-taken read keeps u8 arg1 in its home, every use reloads lbu 0x117(sp)
-    if (arg0->field1D4 != 0 && (*((u8 *)arg0 + 0x74) & 0xF) != 0xF) {
+                   0, 0x35, 0.0f, 0xFF, -1, 0, arg1, arg2);
+    if (arg0->field1D4 != 0 && (arg0->field74 & 0xF) != 0xF) {
         func_151D3F14(&position, arg1, arg2);
         func_151D4408(&origin, &delta, matrix, arg0, 1.0f, arg1, arg2);
         if (randomU32() & 1) {
@@ -108,18 +114,18 @@ extern f32 D_800A2044;
 extern f32 D_800A2048;
 extern f32 D_800A204C;
 
-void func_150FEC28(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4,
-                   s32 arg5, s32 arg6) {
+void func_150FEC28(void *arg0, u8 arg1, void *arg2, void *arg3, void *arg4,
+                   u8 arg5, s32 arg6) {
     f32 speed[2];
-    s32 unused;
+    s32 pad;
     s32 random[2];
 
     speed[1] = (randomUnitFloat() * D_800A203C) + D_800A2040;
     speed[0] = (randomUnitFloat() * D_800A2044) + D_800A2048;
     random[0] = randomU32();
     random[1] = randomU32();
-    func_15102B38((s32)arg0, (u8)arg1, (s32)arg2, (s32)arg3, speed,
+    func_15102B38((s32)arg0, arg1, (s32)arg2, (s32)arg3, speed,
                   (random[0] & 3) + 6, 0xFF,
                   (randomUnitFloat() * 270.0f) + D_800A204C, (s32)arg4, 0xFF, 0,
-                  -1, (u8)arg5, arg6);
+                  -1, arg5, arg6);
 }

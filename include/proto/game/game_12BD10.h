@@ -10,6 +10,6 @@ void func_150FE860(struct Game12BD10State *, u8, s32);
 void func_150FEBC8(struct Game12BD10State *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150FEC28
-void func_150FEC28(void *, s32, void *, void *, void *, s32, s32);
+void func_150FEC28(void *, u8, void *, void *, void *, u8, s32);
 #endif
 #endif
