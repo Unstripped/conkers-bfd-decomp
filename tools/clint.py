@@ -539,6 +539,29 @@ def record_layout(t):
                             type_sig(f.type)) for f in t.get_fields()], t.get_align())
 
 
+def record_layouts(t, name):
+    """{NAME: `record_layout` of T, ...} with every named field of an unnamed record type spelled by its kind
+    only (`struct {...}`, `union {...}`) and that record's own layouts added under `NAME.<field>`, recursively,
+    so `layout_diff` compares unnamed nested records member by member (a union gaining a variant that fits)
+    rather than by their spelled-out `type_sig`; None when T or a nested record is incomplete. Anonymous
+    members and arrays of unnamed records keep their full `type_sig`."""
+    lay = record_layout(t)
+    if lay is None:
+        return None
+    out, fields = {}, []
+    for f, (fname, off, bits, sig) in zip(t.get_canonical().get_fields(), lay[1]):
+        ft = f.type.get_canonical()
+        if fname and ft.kind == TypeKind.RECORD and UNNAMED.search(ft.spelling):
+            inner = record_layouts(ft, f"{name}.{fname}")
+            if inner is None:
+                return None
+            out.update(inner)
+            sig = sig.split(" ", 1)[0] + " {...}"
+        fields.append((fname, off, bits, sig))
+    out[name] = (lay[0], fields, lay[2])
+    return out
+
+
 def records(args, rel):
     """{type name: `record_layout`} of every complete named record of a TU that includes the
     umbrella header (types.h) and REL (a path under the include roots of ARGS)."""

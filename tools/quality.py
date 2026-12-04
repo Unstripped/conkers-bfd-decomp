@@ -58,13 +58,30 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          the .c or an include/ header) compare as the literals, the
                                          constants left out of the body's reach (automatic results
                                          carry too): "(literals respelled as enum constants (NAME = v,
-                                         ...))".
+                                         ...))". A record of the .c itself changed by a layout-keeping
+                                         carve (--header-carve's record rule: size, alignment and every
+                                         surviving field's offset and type kept; padding carved into
+                                         named fields, a padding array shortened around them unless
+                                         `sizeof` is reached or one shortened to a scalar is accessed;
+                                         unnamed records nested in named fields, e.g. a union gaining a
+                                         variant that fits, compared member by member) is unchanged for
+                                         a function whose body tokens are (renames above aside),
+                                         automatic results too: "(record <name> carved, same layout)";
+                                         so is one changed only in size at its tail (every old field and
+                                         the alignment kept) when every reached declaration naming it is
+                                         a record holding it only behind pointer fields and neither the
+                                         body nor a reached non-record declaration names it or such a
+                                         field (no sizeof, by-value object, copy, pointer arithmetic or
+                                         indexing on it is then possible): "(record <name> size 0xA ->
+                                         0xB, only behind pointers the function does not name)". A body
+                                         using a carved field (new name, respelled access) is skipped.
                                          --header-carve: instead carry the automatic results of functions
                                          whose fp_local and sites are unchanged and whose reached include/
                                          declarations changed only by record carves keeping size, offsets,
-                                         alignment and field types (clint layout_diff; REV parsed with REV's
-                                         headers); any other reached change (prototype, macro, typedef,
-                                         enum, layout) is listed as skipped. Only files holding
+                                         alignment and field types (clint layout_diff; an unnamed nested
+                                         record compared by its whole signature, no size change; REV parsed
+                                         with REV's headers); any other reached change (prototype, macro,
+                                         typedef, enum, layout) is listed as skipped. Only files holding
                                          automatic results (their events' `file`, or the function's
                                          name when that file is gone) are parsed.
                                          --file-renames (no --func/files): instead carry every result
@@ -2970,6 +2987,11 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
     (the current headers may already hold a declaration moved into them, or no longer one moved out).
     A file-local typedef, record or enum renamed with an otherwise identical declaration
     (`type_renames`) maps old name to new in the body and closures: 'type OLD renamed NEW, identical'.
+    A record of PATH's own file scope changed by a layout-keeping carve (`local_carve`: 'record NAME
+    carved, same layout'; unnamed nested records compared member by member) counts as unchanged when the
+    padding arrays it shortened pass `carve_guard` over the body and every reached declaration, and one
+    that only changed its size at the tail ('record NAME size 0xA -> 0xB, ...') when `pointee_only` holds
+    for it in both versions; names reached only through such records may appear or vanish too.
     MERGE (`carry --merged-from`): a function or variable declaration changed otherwise is described
     by `merged_decl`."""
     tr = type_renames(path, old_body, new_body, old_closure, new_closure,
@@ -2983,7 +3005,7 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
             rev = (rev[0], renamer(rev[0], rev[1]))
         old_body = new_body
     moved = {n: f"type {o} renamed {n}, identical" for o, n in renamed.items()}
-    oneside, failed, vleaves, vnames = [], [], set(), set()
+    oneside, failed, vleaves, vnames, carved, resized = [], [], set(), set(), {}, []
     for name in sorted(set(old_closure) | set(new_closure)):
         ov, nv, oscope = old_closure.get(name), new_closure.get(name), old_scope
         if ov == nv:
@@ -3014,7 +3036,12 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
             # compare as unchanged, and the declaration is a leaf (its new names reached through it only)
             vr = value_respelled(oscope, name, new_scope, name)
             if vr is None:
-                failed.append((name, why or ""))
+                # a record of the .c itself carved keeping its layout, or changed only at its tail (`local_carve`)
+                carve, info = local_carve(path, name, oscope, new_scope, renamed, resized)
+                if carve is None:
+                    failed.append((name, info or why or ""))
+                    continue
+                moved[name], carved[name] = carve, info
                 continue
             resp = vr[0]
             vleaves.add(name)
@@ -3023,12 +3050,24 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
     failed = [why for name, why in failed if name not in vnames]
     if failed:
         return None, failed[0]
+    if carved:
+        # the arrays the carves shortened compile the same in the function's text and reach, and a record whose
+        # size changed stays out of the function's reach (both versions)
+        sides = [rev if rev is not None else (old_scope, old_closure), (new_scope, new_closure)]
+        why = carve_guard(resized, [" ".join(t.spelling for t in b) for b in (old_body, new_body)] + [
+            t for cl in (old_closure, *(cl for _, cl in sides)) for v in cl.values() for _, t in v])
+        names = {t.spelling for b in (old_body, new_body) for t in b if t.kind == TokenKind.IDENTIFIER}
+        for n in sorted(n for n, grew in carved.items() if grew):
+            for sc, cl in sides:
+                why = why or pointee_only(n, sc, cl, names)
+        if why:
+            return None, why
     for name in vnames & (set(old_closure) | set(new_closure)):
         moved.setdefault(name, None)
     oneside = [(name, new_only) for name, new_only in oneside if name not in vnames]
     if oneside:
-        # a name on one side only is unchanged when only respelled declarations reach it there
-        leaves = {n for n, m in moved.items() if m and m.endswith((", same type", MERGED))} | vleaves
+        # a name on one side only is unchanged when only respelled declarations or carved records reach it there
+        leaves = {n for n, m in moved.items() if m and m.endswith((", same type", MERGED))} | vleaves | set(carved)
         if not leaves:
             return None, ""
         roots = {t.spelling for t in old_body if t.kind == TokenKind.IDENTIFIER}
@@ -3139,8 +3178,10 @@ def carry_renames(a, emit):
     with the same value, their enum otherwise identical (`enum_constant_renames`), or by any other
     literal, enum constant or object-like macro respelled as another of the same value (`value_pairs`:
     `AL_MIDI_Stop` -> `CSP_CTRL_FADE_SET`), in its body or in a declaration it reaches
-    (`value_respelled`: `s32 gInitialMap = 0x28;` -> `= MAP_STARTUP;`), with HEAD's fingerprints and
-    site keys.
+    (`value_respelled`: `s32 gInitialMap = 0x28;` -> `= MAP_STARTUP;`), or by a record of the .c itself
+    it reaches changed by a layout-keeping carve or only in size at its tail behind pointers it never
+    names (`local_carve`, `carve_guard`, `pointee_only` in `scope_equivalent`), with HEAD's fingerprints
+    and site keys.
     REV's text is analysed (parsed, fingerprinted and compiled for its warning sites) with REV's
     headers. A.func: only functions so named at REV or HEAD. A.merged_from (`carry --merged-from OLD.c...`
     with the one merged src file): a TU merge; the functions of each OLD.c at REV (and of the merged
@@ -3592,17 +3633,135 @@ def carve_changes(old_scope, new_scope, old_names, new_names, body, types=None):
             lo, ln = respell(clint.record_layout(ot), types), clint.record_layout(nt)
             if lo is None or ln is None:
                 return changed, f"record {name} incomplete", renames
-            diff = clint.layout_diff({name: lo}, {name: ln}, types=True, resized=resized)
-            if diff:
-                return changed, "layout changed: " + "; ".join(diff), renames
+            why = carve_layout({name: lo}, {name: ln}, resized)
+            if why:
+                return changed, why, renames
         changed.append(name)
     texts = [body] + [t for cl in (ocl, ncl) for v in cl.values() for _, t in v]
+    return changed, carve_guard(resized, texts), renames
+
+
+def carve_layout(olay, nlay, resized):
+    """`carve_changes`' record rule over the layouts OLAY and NLAY ({name: `clint.record_layout`}, REV's
+    respelled with `renamed_types`): None when every record keeps its size, alignment and each surviving
+    field's offset and type (`clint.layout_diff` with types: padding carved into named fields; an array only
+    shortened, to a shorter array or to a scalar of its element type, is appended to RESIZED for
+    `carve_guard`), else 'layout changed: ...'."""
+    diff = clint.layout_diff(olay, nlay, types=True, resized=resized)
+    return "layout changed: " + "; ".join(diff) if diff else None
+
+
+def carve_guard(resized, texts):
+    """None when the arrays a carve shortened (RESIZED, `carve_layout`'s) compile the same in TEXTS (the
+    function's text and every declaration it reaches): no `sizeof` anywhere, and no access to an array
+    that became a scalar; else why."""
     if resized and any(SIZEOF.search(t) for t in texts):
-        return changed, f"array {resized[0][0]}.{resized[0][1]} resized and sizeof reached", renames
+        return f"array {resized[0][0]}.{resized[0][1]} resized and sizeof reached"
     for rec, f, scalar in resized:
         if scalar and any(re.search(rf"(?:->|\.)\s*{f}\b", t) for t in texts):
-            return changed, f"array {rec}.{f} became a scalar and is accessed", renames
-    return changed, None, renames
+            return f"array {rec}.{f} became a scalar and is accessed"
+    return None
+
+
+def own_record(scope, name, path):
+    """The record type NAME's top-level declarations in SCOPE define (`record_type`) when every one of
+    them sits in PATH's own text (a .c-local record), else None."""
+    cs = scope.idx.get(name, [])
+    want = os.path.realpath(os.path.join(ROOT, path))
+    if not cs or any(c.location.file is None or os.path.realpath(c.location.file.name) != want for c in cs):
+        return None
+    return record_type(cs)
+
+
+def local_carve(path, name, old_scope, new_scope, types, resized):
+    """Plain `carry`'s carve rule (`scope_equivalent`) for NAME, a record of PATH's own file scope in both
+    versions (`own_record`) whose text changed: (description, False) when `carve_changes`' record rule
+    holds for it (`carve_layout`: size, alignment and every surviving field's offset and type kept;
+    padding carved into named fields; a padding array shortened around them is appended to RESIZED for
+    `carve_guard`), with the unnamed records nested in its named fields compared member by member by the
+    same rule (`clint.record_layouts`: a union gaining a variant that fits keeps its field's offset and
+    its own size and alignment) instead of by their spelled-out `clint.type_sig`; (description, True)
+    when the record's size is its only other change (every old field and the alignment kept: grown or
+    shrunk at the tail), which `scope_equivalent` accepts only with `pointee_only`; else (None, why),
+    why None when NAME is no such record. TYPES: `type_renames`' renames, applied to REV's field types.
+    Safe for a function whose body tokens are unchanged (the caller's condition): every field it reaches
+    keeps its offset and type, so each access compiles the same; objects, copies and frames of the record
+    keep their size and alignment; it names no new field; a shortened array differs only in `sizeof` and,
+    once a scalar, in subscripts (`carve_guard` rejects both); a nested unnamed record is held to the
+    same rule at its own offset, so a new union variant changes nothing an unchanged body reads.
+    `carry --header-carve` (`carve_changes`) compares nested unnamed records by signature and never
+    accepts a size change."""
+    ot, nt = own_record(old_scope, name, path), own_record(new_scope, name, path)
+    if ot is None or nt is None:
+        return None, None
+    olay, nlay = clint.record_layouts(ot, name), clint.record_layouts(nt, name)
+    if olay is None or nlay is None:
+        return None, f"record {name} incomplete"
+    olay, found = {k: respell(v, types) for k, v in olay.items()}, []
+    why = carve_layout(olay, nlay, found)
+    if why is None:
+        resized += found
+        return f"record {name} carved, same layout", False
+    (osize, fields, align), nsize, found = olay[name], nlay[name][0], []
+    if osize != nsize and carve_layout({**olay, name: (nsize, fields, align)}, nlay, found) is None:
+        resized += found
+        return f"record {name} size 0x{osize:X} -> 0x{nsize:X}, only behind pointers the function does not name", True
+    return None, why
+
+
+def pointee_only(name, scope, closure, body_names):
+    """None when the size of record NAME (`local_carve`: changed at its tail only) cannot reach the code
+    of a function whose body names BODY_NAMES and whose reach in SCOPE is CLOSURE (`Scope.closure`):
+    every reached declaration naming NAME's record (its typedef name, tag or another typedef of the same
+    record), those aside, is a record holding it only behind pointers (never by value, in an array or
+    in a record nested by value: that holder's layout is unaffected), and neither the body nor any
+    reached declaration other than a record names NAME or a field holding such a pointer (fields of
+    records nested by value included). Safe: the function then never obtains a pointer to NAME or an
+    object of it (a cast, `sizeof`, local, parameter, return or global would name NAME or a non-record
+    declaration naming it; a field access would name the pointer field; a macro would name either), so
+    no `sizeof`, by-value object, struct copy, pointer arithmetic or indexing on NAME can occur, and
+    the records it does use keep their layouts. Else why."""
+    rt = record_type(scope.idx.get(name, []))
+    if rt is None:
+        return f"record {name} not found"
+    tnames = {name} | (set() if clint.UNNAMED.search(rt.spelling) else {rt.spelling.split()[-1]}) | {
+        n for n in closure if (t := record_type(scope.idx.get(n, []))) is not None and t.spelling == rt.spelling}
+    mention = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(tnames))) + r")\b")
+    used, fields = set(body_names), {}  # names the function's text uses; field -> record holding it
+
+    def walk(holder, t):  # why when T holds NAME by value; collects the fields naming it behind a pointer
+        for f in t.get_fields():
+            ft = f.type.get_canonical()
+            while ft.kind in (TypeKind.CONSTANTARRAY, TypeKind.INCOMPLETEARRAY):
+                ft = ft.element_type.get_canonical()
+            if ft.kind == TypeKind.RECORD:
+                if ft.spelling == rt.spelling:
+                    return f"{holder} holds {name} by value"
+                why = walk(holder, ft)
+                if why:
+                    return why
+            elif mention.search(clint.type_sig(f.type)):
+                fields[clint.field_name(f)] = holder
+        return None
+
+    for n in closure:
+        cs = scope.idx.get(n, [])
+        if n in tnames or not cs:
+            continue
+        ids, holder = scope.direct(n)[1], record_type(cs)
+        if holder is None:
+            if ids & tnames:
+                return f"{n} names {name}"
+            used |= ids
+        elif ids & tnames:
+            why = walk(n, holder)
+            if why:
+                return why
+    named = sorted(used & tnames)
+    if named:
+        return f"the body names {named[0]}" + (f" ({name})" if named[0] != name else "")
+    hit = sorted(set(fields) & used)
+    return f"{fields[hit[0]]}.{hit[0]} (a pointer to {name}) is used" if hit else None
 
 
 def _carve_job(job):

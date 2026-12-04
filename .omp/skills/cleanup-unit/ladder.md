@@ -120,8 +120,11 @@ A function with 3+ non-kept sites (warning sites not counted) also needs a fresh
 - `carry` re-stamps a body that differs only by renames (local/param/global, beside unrelated file-scope edits;
   layout-keeping `include/` fields; a re-keyed site; the function itself renamed, identified through REV's symbol file)
   or by same-value respellings (literal <-> enum constant or macro, enum renamed in place, an enum that only gained
-  constants); `--func NAME` avoids duplicate events; `--file-renames` carries
-  `rename.py files` TU renames. Never carried: a fold (`D_x` → `base.field`), a reached type change, and ANY comment
+  constants), or whose body is unchanged while a record of its own `.c` was carved keeping its layout (padding carved
+  into named fields, a union gaining a variant that fits; automatic rungs too) or grew at its tail behind a pointer
+  field the body never names; `--func NAME` avoids duplicate events; `--file-renames` carries
+  `rename.py files` TU renames. Never carried: a fold (`D_x` → `base.field`), a reached type change, a body using a
+  carved field, and ANY comment
   edit in the body (lead tag, FAKE->ORIG: "sites changed"): every agent rung goes stale, so a tag belongs in the worker's own merge.
 
 ## Function state
