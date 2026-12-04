@@ -2,7 +2,9 @@
 #ifndef PROTO_GAME_GAME_1897A0_H
 #define PROTO_GAME_GAME_1897A0_H
 #include "types.h"
+#include "PR/gbi.h"
 struct D8CEffect;
+struct D9ATRibbon;
 struct Game1897A0EmitterOwner;
 struct Game1897A0Trail;
 #ifndef PROTO_SKIP_func_1515C2F0
@@ -13,6 +15,9 @@ s32 func_1515C388(struct D8CEffect *);
 #endif
 #ifndef PROTO_SKIP_func_1515C534
 s32 func_1515C534(void *);
+#endif
+#ifndef PROTO_SKIP_func_1515C6F4
+Gfx *func_1515C6F4(struct D9ATRibbon *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1515CF9C
 s32 func_1515CF9C(struct Game1897A0Trail *, u8 *);
