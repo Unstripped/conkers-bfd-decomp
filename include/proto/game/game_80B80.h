@@ -36,6 +36,9 @@ void func_15054A94(u8 *);
 #ifndef PROTO_SKIP_func_15055260
 void func_15055260(void *, void *, s32);
 #endif
+#ifndef PROTO_SKIP_func_1505528C
+void func_1505528C(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_15055A2C
 void func_15055A2C(s32, f32, f32, f32, s32);
 #endif
