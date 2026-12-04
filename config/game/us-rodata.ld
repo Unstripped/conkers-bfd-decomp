@@ -1610,8 +1610,8 @@ __game_rodata_1355d0_payload_size = 0x10;
 ASSERT(SIZEOF(.game_rodata_135780) == 0x20, "game_135780 constant pool extent changed")
 __game_rodata_135780_payload_size = 0x18;
 
-ASSERT(SIZEOF(.game_rodata_191c30) == 0x20, "game_191C30 constant pool extent changed")
-__game_rodata_191c30_payload_size = 0x18;
+ASSERT(SIZEOF(.game_rodata_191c30) == 0x150, "game_191C30 constant pool, preset table and literal extent changed")
+__game_rodata_191c30_payload_size = 0x144;
 ASSERT(SIZEOF(.game_rodata_197120) == 0x20, "game_197120 constant pool extent changed")
 __game_rodata_197120_payload_size = 0x1C;
 

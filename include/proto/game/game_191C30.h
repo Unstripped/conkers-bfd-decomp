@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_191C30_H
 #include "types.h"
 #include "game_vec.h"
+struct Game191C30Falloff;
 struct Game191C30Header;
 struct Game191C30Motion;
 struct Game191C30Object;
@@ -17,6 +18,9 @@ void func_1516489C(struct Game191C30Object *);
 #endif
 #ifndef PROTO_SKIP_func_15164EE4
 void func_15164EE4(void);
+#endif
+#ifndef PROTO_SKIP_func_15164F0C
+void *func_15164F0C(u8, u8, struct Game191C30Falloff *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15165628
 void *func_15165628(struct Game191C30Motion *, u8, s8, s32, u8, s32);

@@ -2,8 +2,13 @@
 #ifndef PROTO_GAME_GAME_182140_H
 #define PROTO_GAME_GAME_182140_H
 #include "types.h"
+#include "PR/gbi.h"
+struct D9VEffectRect;
 #ifndef PROTO_SKIP_func_15154C90
 void func_15154C90(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_15154D80
+Gfx *func_15154D80(Gfx *, struct D9VEffectRect *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1515548C
 void *func_1515548C(void *, u8, s32, s32, s32, u8, s32);

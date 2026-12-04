@@ -20,3 +20,14 @@ INFO section at `0x800A6B20` with a 0x20 extent assertion and a 0x18 payload
 size; `config/data/us.json` records the owner. `verify_game_rodata.py`
 compares only the payload with ROM. No reference assembly, compiler flag or
 verifier change is involved.
+
+## func_15164F0C's switch table and literals (extent 0x150)
+
+`func_15164F0C` dispatches its eight motion presets through `jtbl_800A6B38_game` (8 words, `R_MIPS_32` against
+`.text`) and reads 67 float words `0x800A6B58..0x800A6C60` through raw HI16/LO16 pairs; no other reference function or
+`src/` file names them. Cases 5 and 6 store the same nine values from separate pool words, so these are the function's
+own literals (IDO does not merge literal pool words across cases; the jump table precedes the literals in the object).
+With func_15164F0C matched, `game_191C30.o` has 0x150 bytes of `.rodata`: the existing 0x18-byte pool, the 0x20-byte
+table and the 0x10C bytes of literals (0x144 payload) plus 0xC zero alignment bytes; every literal word equals the ROM
+and every table word plus the unit's text base equals the ROM word. The INFO mapping keeps `0x800A6B20` and now asserts a
+0x150 extent with a 0x144 payload.
