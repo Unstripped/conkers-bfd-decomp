@@ -1,4 +1,4 @@
-// func_151E2834 (src/game/game_20AE20.c): stage 3: full=297 text=330 reloc=7 shape=21 (D9AP first pass 2026-12-04, base 6b591951). Frame 0x50 and no s-registers only with the tagged dead 'if (level) {}' FAKE (one more -1 use or ~2 fewer CFG nodes and the -1 web takes s0, frame 0x58: Q1764 first-use cost = curstaticno*0.25; natural node sources tried and rejected: nested ifs, ternaries, break/continue loops, switch (sorts cases), return;). Needs D_80087270 as s8[] (pointer SR), D_8008FDBC u16, shift loop with per-iteration source index (Q1819) and a dest index var not shared with the later D_800E0C00[i] loops (else the C00+i IV candidate interferes with next/used), else-arm count=0 (gives the target's b-to-join), fill loop as do-while (one .loc). Remaining: copy loop end bound gets its own lui/addiu D_800E0C00 (+2 insns; target ugen reuses the t6 base; sibling func_151DE8F0's draft does reuse it), choice-loop D_80087270 base placement, spill slot of the D_80087270 cursor 0x20 vs 0x24, ~230 register-ring renames.
+// func_151E2834 (src/game/game_20AE20.c): stage 3: full=297 text=330 reloc=7 shape=21 (D9AT lever pass, base 3c7aae32; needs the file-level levers in the comment: D_80087270 s8[], D_8008FDBC u16, moved declarations; frame 0x50 only with the tagged dead 'if (level) {}' FAKE). Derived rule: most of the ~230 register renames are ONE extra ugen ring temp - the target reuses the shift loop's 'la D_800E0C00' temp (t6) for the LFTR end bound (addu a2,t0,t6); this C emits a second la (t.G la $15), so every later ring temp is one off (the ring before the loop matches). The uopt ucode of both address uses is identical either way, so ugen register state decides (mini repro .scratch/D9AT/mini m4/m5: identical ucode reuses or not depending on preceding statements). Target loop allocation: C00 dest IV v0, n/slot a3, C00 base v1, source IV a0; here 'from' (adjsave 30, one block) colours v0 first and pushes the IV to v1. Tried: source index i/level/next/used and dest from/next/used grid (i or level gives IV v0 but shifts n/bound/base, no la reuse; level also puts level in s0, frame 0x58), pre-loop from + from++ (all four accesses become pointers), boolean ternary for D_8008FDC8 (adds branches). No natural replacement for the FAKE found: the function has no local if-without-else assignment that a self-assigning ternary could carry (the node source that removed func_1515C6F4's FAKE).
 /* func_151E2834 (D9AP first pass). File-level changes in the copy this draft needs:
  * D_80087270 declared `extern s8 D_80087270[];` (src majority; other users respelled D_80087270[0]/[slot]),
  * D_8008FDBC declared u16 (src majority; lhu at 0x2AB0), and the existing declarations of
@@ -15,7 +15,18 @@ typedef struct Game20F9A0SpawnConfig {
 
 void func_100226F0(void *, u32);
 extern Game20F9A0SpawnConfig previewActorConfigs[];
-typedef struct D9APModeEntry {
+/* D9AT lever pass (base 3c7aae32): the levers above reproduce D9AP's score (full=297). Derived:
+ * (1) Most of the ~230 register renames are ONE extra ugen ring temp: the target reuses the shift loop's
+ * `la D_800E0C00` temp (t6) for the LFTR end bound (`addu a2,t0,t6`); this C emits a second `la` (ugen t.G
+ * `la $15, D_800E0C00`), so every later ring temp is one register off (the ring before the loop matches).
+ * The uopt ucode of the two address uses is the same either way (`lda;lod;ixa` / `lod t0;lda;add`): ugen's
+ * reuse depends on its own state (.scratch/D9AT/mini m4/m5: identical ucode reuses or not with the preceding
+ * statements). (2) Target allocation in the loop: C00 dest IV v0, n/slot a3, C00 base v1, source IV a0; here
+ * `from` (adjsave 30, one block) colours v0 first and pushes the IV to v1. Source index `i` or `level`
+ * (shared with later code) gives the IV v0 but shifts n/bound/base and still no la reuse; `level` also
+ * moves level to s0 (frame 0x58, diff 255). A pre-loop `from` with `from++` strength-reduces all four
+ * accesses (no index IV). */
+typedef struct D9ATModeEntry {
     s16 field0;
     s16 level;
     s8 rules;
@@ -23,7 +34,7 @@ typedef struct D9APModeEntry {
     s8 pad6[2];
     s8 field8;
     s8 pad9;
-} D9APModeEntry;
+} D9ATModeEntry;
 extern u8 gamePaused;
 extern s8 D_8008FD9C;
 extern s32 D_8008FD78;
@@ -45,11 +56,11 @@ void func_151E2834(void) {
     s32 rowMask;
     s32 mask;
     s32 slot;
-    D9APModeEntry *entry;
+    D9ATModeEntry *entry;
     s32 used;
     s8 value;
 
-    entry = &((D9APModeEntry *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)];
+    entry = &((D9ATModeEntry *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)];
     if (modeOptions[3] < 3) {
         modeOptions[3] = 0;
     }
