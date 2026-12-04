@@ -117,7 +117,7 @@ void func_151DAB58(u8, f32, u8, f32 *, s32, u8, s32);
 void hudLayoutSetPrimaryColor(u8, u8, u8, u8);
 void effectEmbeddedQuadSetCallbacks(void *, u8, u8);
 void effectBroadcastObjectColumn(s32, void *, u8);
-s32 func_1506196C(u8 *, s32);
+s32 actorViewOpacity(u8 *, s32);
 void actorSetScale(u8 *, f32, f32);
 u8 func_151464B8(s16 *);
 void effectGeneratedQuadSetCallbacks(void *, u8, u8, u8, u8);
@@ -217,7 +217,7 @@ void warpStart(struct Game1A0100Actor *, s32, s32);
 struct Game1BD8B0Inner *func_15190454(struct Game1BD8B0Object *);
 void func_15192800(void *, s32);
 void func_151937F4(void *, s32, s32);
-void func_15196318(struct CharacterFlamethrowerControl *, s32, s32);
+void textureScrollControlSetSpeed(struct CharacterFlamethrowerControl *, s32, s32);
 struct CharacterFlamethrowerPanel *func_15195FB0(struct CharacterFlamethrowerDispatch *, s32, s32, s32, s32, s32, s32);
 void func_15138BC0(s32, u8, s32);
 void func_1514BF50(void *);
@@ -247,7 +247,7 @@ s32 tunableParamMidpoint(s32, void *, s32, s32, void *, s32);
 s32 tunableParamInt(s32, void *, s32, s32, s32, void *, s32);
 void collisionSetBegin(s32);
 void collisionSetAddCommands(s32);
-struct Game1D9F10Record *func_151ACA60(void *, f32, s32);
+struct Game1D9F10Record *actorCurveFollowCreate(void *, f32, s32);
 /* Game RNG. The raw callee overwrites $a0 at 0x150ADA20 and takes no input.
  * Most callers pass nothing, but some matched callers pass a value, and
  * idleAdvancePhase and idleRollDelay (game_AC030.c) match only with it, so this

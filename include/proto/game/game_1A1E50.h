@@ -3,16 +3,16 @@
 #define PROTO_GAME_GAME_1A1E50_H
 #include "types.h"
 union Game1A1E50DisplayCommand;
-#ifndef PROTO_SKIP_func_151749A0
-void func_151749A0(s32, s32);
+#ifndef PROTO_SKIP_levelTextureFrameAdvance
+void levelTextureFrameAdvance(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151749F8
-void func_151749F8(s32, s32);
+#ifndef PROTO_SKIP_levelAnimationsUpdate
+void levelAnimationsUpdate(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15174AA4
-union Game1A1E50DisplayCommand *func_15174AA4(union Game1A1E50DisplayCommand *, s32, s32);
+#ifndef PROTO_SKIP_levelFirstDrawCallbackEmit
+union Game1A1E50DisplayCommand *levelFirstDrawCallbackEmit(union Game1A1E50DisplayCommand *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15174B48
-union Game1A1E50DisplayCommand *func_15174B48(union Game1A1E50DisplayCommand *, s32, s32);
+#ifndef PROTO_SKIP_levelSecondDrawCallbackEmit
+union Game1A1E50DisplayCommand *levelSecondDrawCallbackEmit(union Game1A1E50DisplayCommand *, s32, s32);
 #endif
 #endif

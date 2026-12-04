@@ -15,7 +15,7 @@
 /* Call context: wrapDegrees: unique active project prototype */
 f32 wrapDegrees(f32);
 
-f32 func_150ED1D0(f32 arg0, f32 arg1) {
+f32 angleDifferenceDegrees(f32 arg0, f32 arg1) {
     f32 temp_fv0;
     f32 var_fv1;
 
@@ -39,7 +39,7 @@ typedef struct {
 s32 yawFromXZDelta(f32, f32, s32);
 
 void func_150ED234(Game11A680Position *source, Game11A680Position *target) {
-    func_150ED1D0((f32)(yawFromXZDelta(target->field_14 - source->field_14,
+    angleDifferenceDegrees((f32)(yawFromXZDelta(target->field_14 - source->field_14,
                                      source->field_1C - target->field_1C, 0) + 0x4000) * 0.005493164f,
                   source->field_40);
 }

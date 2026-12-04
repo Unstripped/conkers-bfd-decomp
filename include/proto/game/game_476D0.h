@@ -12,11 +12,11 @@ void func_1501A39C(void);
 #ifndef PROTO_SKIP_viewScissorEmit
 union Game476D0DisplayCommand *viewScissorEmit(union Game476D0DisplayCommand *, s16, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1501A680
-union Game476D0DisplayCommand *func_1501A680(union Game476D0DisplayCommand *);
+#ifndef PROTO_SKIP_drawBufferColorImageEmit
+union Game476D0DisplayCommand *drawBufferColorImageEmit(union Game476D0DisplayCommand *);
 #endif
-#ifndef PROTO_SKIP_func_1501A6CC
-union Game476D0DisplayCommand *func_1501A6CC(union Game476D0DisplayCommand *, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_fillRectEmit
+union Game476D0DisplayCommand *fillRectEmit(union Game476D0DisplayCommand *, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1501A764
 void func_1501A764(s16, f32, f32, f32, f32 *, f32 *, f32 *);

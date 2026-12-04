@@ -88,7 +88,7 @@ extern Gfx *D_800B0E04;
 extern Gfx *D_800B0E08;
 
 void func_1510CB10(s32);
-Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+Gfx *viewPrimEnvColorEmit(Gfx *, s32, s32, s32);
 Gfx *func_151733D8(Gfx *, s32);
 Gfx *func_150C8600(Gfx *);
 Gfx *func_15100464(Gfx *);
@@ -120,7 +120,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     gSPLookAtX(gdl++, &D_800D9B90[drawBufferIndex].l[0]);
     gSPLight(gdl++, &D_800D9B90[drawBufferIndex].l[1], 1);
     func_1510CB10(arg1);
-    gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);
+    gdl = viewPrimEnvColorEmit(gdl, 0xFF, 0xFF, arg1);
     gdl = func_151733D8(gdl, 1);
     gSPMatrix(gdl++, identityMtx, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     if (skip == 0) {
@@ -162,7 +162,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                     }
                     if (D_800B0E04 != NULL) {
                         gDPPipeSync(gdl++);
-                        gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);
+                        gdl = viewPrimEnvColorEmit(gdl, 0xFF, 0xFF, arg1);
                         gdl = func_151733D8(gdl, 1);
                         if (currentLevel == 0x35) {
                             gdl = func_150CF5E8(gdl);
@@ -186,7 +186,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
         gdl = (Gfx *)func_1515E544((u32 *)gdl, D_800D9E10[arg1], D_800D9E20, D_800D9E21, (s32)D_800D9BD0[arg1][drawBufferIndex]);
         if (D_800B0E08 != NULL) {
             gDPPipeSync(gdl++);
-            gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);
+            gdl = viewPrimEnvColorEmit(gdl, 0xFF, 0xFF, arg1);
             gSPDisplayList(gdl++, D_800B0E08);
         }
     }

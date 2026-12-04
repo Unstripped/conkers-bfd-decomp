@@ -28,7 +28,7 @@ typedef struct Game1A11B0View {
 } Game1A11B0View;
 
 Game1A11B0Command *viewScissorEmit(Game1A11B0Command *, s16, s32, s32, s32, s32);
-Game1A11B0Command *func_1501A680(Game1A11B0Command *);
+Game1A11B0Command *drawBufferColorImageEmit(Game1A11B0Command *);
 extern s32 framebuffers[];
 extern s16 D_80082FA6;
 extern s32 framebufferWidth;
@@ -52,7 +52,7 @@ Game1A11B0Command *func_15173D00(Game1A11B0Command *arg0, s32 arg1, s32 arg2, s3
     { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(1 - 1, 0, 12); command->w1 = framebuffers[drawBufferIndex] + arg2 * framebufferWidth * 2; } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(0, 9, 9) | _SHIFTL(0, 0, 9); command->w1 = _SHIFTL(7, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(0, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(0, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xE6, 24, 8); command->w1 = 0; } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xF3, 24, 8) | _SHIFTL(0, 12, 12) | _SHIFTL(0, 0, 12); command->w1 = _SHIFTL(7, 24, 3) | _SHIFTL(MIN((((s32)renderViews[arg6].width * 1) + 0 >> 0) - 1, 0x7FF), 12, 12) | _SHIFTL(CALC_DXT((s32)renderViews[arg6].width, 2), 0, 12); } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL((((s32)renderViews[arg6].width * 2) + 7) >> 3, 9, 9) | _SHIFTL(0, 0, 9); command->w1 = _SHIFTL(0, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(0, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(0, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xF2, 24, 8) | _SHIFTL(0, 12, 12) | _SHIFTL(0, 0, 12); command->w1 = _SHIFTL(0, 24, 3) | _SHIFTL(((s32)renderViews[arg6].width - 1) << 2, 12, 12) | _SHIFTL((1 - 1) << 2, 0, 12); }
     { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(4 - 1, 0, 12); command->w1 = arg5; }
     { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xE4, 24, 8) | _SHIFTL(3 << 2, 12, 12) | _SHIFTL(1 << 2, 0, 12); command->w1 = _SHIFTL(0, 24, 3) | _SHIFTL(0 << 2, 12, 12) | _SHIFTL(0 << 2, 0, 12); } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xE1, 24, 8); command->w1 = _SHIFTL(arg1 << 5, 16, 16) | _SHIFTL(0, 0, 16); } { Game1A11B0Command *command = arg0++; command->w0 = _SHIFTL(0xF1, 24, 8); command->w1 = _SHIFTL(4 << 10, 16, 16) | _SHIFTL(1 << 10, 0, 16); }
-    arg0 = viewScissorEmit(func_1501A680(arg0), D_80082FA6, 0, 0, 0, 0);
+    arg0 = viewScissorEmit(drawBufferColorImageEmit(arg0), D_80082FA6, 0, 0, 0, 0);
     { Game1A11B0Command *command = arg0++; command->w0 = 0xE3000C00; command->w1 = 0x80000; }
     return arg0;
 }

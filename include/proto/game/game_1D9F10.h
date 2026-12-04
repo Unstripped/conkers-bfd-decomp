@@ -6,14 +6,14 @@
 struct Game1D9F10Line;
 struct Game1D9F10Owner;
 struct Game1D9F10Record;
-#ifndef PROTO_SKIP_func_151ACA60
-struct Game1D9F10Record *func_151ACA60(void *, f32, s32);
+#ifndef PROTO_SKIP_actorCurveFollowCreate
+struct Game1D9F10Record *actorCurveFollowCreate(void *, f32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151ACB38
 s32 func_151ACB38(void *, s8 *);
 #endif
-#ifndef PROTO_SKIP_func_151ACB60
-void func_151ACB60(struct Game1D9F10Owner *);
+#ifndef PROTO_SKIP_actorCurveFollowUpdate
+void actorCurveFollowUpdate(struct Game1D9F10Owner *);
 #endif
 #ifndef PROTO_SKIP_func_151ACB94
 void func_151ACB94(s32, s32, u8);
@@ -27,14 +27,14 @@ void func_151AE0E4(void *, u8);
 #ifndef PROTO_SKIP_func_151AE264
 void func_151AE264(void *);
 #endif
-#ifndef PROTO_SKIP_func_151AE2BC
-void func_151AE2BC(void *, void *, f32, f32, f32);
+#ifndef PROTO_SKIP_curveProgressFromY
+void curveProgressFromY(void *, void *, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_151AE3A8
-void func_151AE3A8(s32);
+#ifndef PROTO_SKIP_actorCurveFollowPlace
+void actorCurveFollowPlace(s32);
 #endif
-#ifndef PROTO_SKIP_func_151AE590
-void *func_151AE590(u8);
+#ifndef PROTO_SKIP_effectNodeFindById
+void *effectNodeFindById(u8);
 #endif
 #ifndef PROTO_SKIP_func_151AE640
 void func_151AE640(void *, void *, u8);

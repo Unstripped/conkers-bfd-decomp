@@ -12,20 +12,20 @@ struct Game1483E0WaveMesh;
 #ifndef PROTO_SKIP_func_1511AF30
 void func_1511AF30(void *);
 #endif
-#ifndef PROTO_SKIP_func_1511B07C
-void func_1511B07C(struct Game1483E0Mover *);
+#ifndef PROTO_SKIP_placedObjectSlideUpdate
+void placedObjectSlideUpdate(struct Game1483E0Mover *);
 #endif
-#ifndef PROTO_SKIP_func_1511B51C
-void func_1511B51C(struct Game1483E0Rotation *);
+#ifndef PROTO_SKIP_objectSwingUpdate
+void objectSwingUpdate(struct Game1483E0Rotation *);
 #endif
-#ifndef PROTO_SKIP_func_1511BA24
-void func_1511BA24(void *);
+#ifndef PROTO_SKIP_objectAlphaFromLightWave
+void objectAlphaFromLightWave(void *);
 #endif
-#ifndef PROTO_SKIP_func_1511BB04
-void func_1511BB04(struct Game1483E0State *, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_meshPlanarUvUpdate
+void meshPlanarUvUpdate(struct Game1483E0State *, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1511BDF4
-void func_1511BDF4(struct Game1483E0State *);
+#ifndef PROTO_SKIP_meshPlanarUvUpdateFromReference
+void meshPlanarUvUpdateFromReference(struct Game1483E0State *);
 #endif
 #ifndef PROTO_SKIP_func_1511BE5C
 void func_1511BE5C(void *);
@@ -42,11 +42,11 @@ void func_1511C638(void *);
 #ifndef PROTO_SKIP_func_1511CB2C
 void func_1511CB2C(s32, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1511D394
-void func_1511D394(struct D8BNPulseMesh *);
+#ifndef PROTO_SKIP_meshUvPulseFollowObject
+void meshUvPulseFollowObject(struct D8BNPulseMesh *);
 #endif
-#ifndef PROTO_SKIP_func_1511D7BC
-void func_1511D7BC(struct Game1483E0WaveMesh *);
+#ifndef PROTO_SKIP_meshUvWaveUpdate
+void meshUvWaveUpdate(struct Game1483E0WaveMesh *);
 #endif
 #ifndef PROTO_SKIP_func_1511D9E4
 void func_1511D9E4(struct Game1483E0Mesh *);
@@ -54,8 +54,8 @@ void func_1511D9E4(struct Game1483E0Mesh *);
 #ifndef PROTO_SKIP_func_1511DBC4
 void func_1511DBC4(void *);
 #endif
-#ifndef PROTO_SKIP_func_1511DD98
-void func_1511DD98(u8 *, u8 *);
+#ifndef PROTO_SKIP_objectKindSoundPlay
+void objectKindSoundPlay(u8 *, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1511DF6C
 void func_1511DF6C(struct D9AQBobObject *);

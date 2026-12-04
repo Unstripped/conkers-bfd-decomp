@@ -191,7 +191,7 @@ extern s32 D_80089520;
 extern f32 D_800D2DB0;
 extern u8 actors[];
 extern s32 D_800DC310[][26];
-s32 func_15084000(s32);
+s32 findActorIndexBySpawnIndex(s32);
 void func_151254F4(void *, s32);
 void cameraSetFocusActor(void *, s32);
 void func_1512A390(void *);
@@ -328,10 +328,10 @@ s32 cameraCommandHandler(s32 arg0, s32 arg1, s32 *arg2) {
         }
         return 0;
     case 18:
-        func_151254F4(actor, func_15084000(arg2[2] & 0xFFF));
+        func_151254F4(actor, findActorIndexBySpawnIndex(arg2[2] & 0xFFF));
         break;
     case CAMERA_CMD_SET_FOCUS_ACTOR:
-        cameraSetFocusActor(actor, func_15084000(arg2[2] & 0xFFF));
+        cameraSetFocusActor(actor, findActorIndexBySpawnIndex(arg2[2] & 0xFFF));
         break;
     case CAMERA_CMD_SET_FOV_OFFSET:
         *(f32 *)(actor + 0x1A4) = (f32)arg2[2] * (1.0f / 65536.0f);

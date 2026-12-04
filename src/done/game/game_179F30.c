@@ -747,7 +747,7 @@ void func_1514D978(s32 actor) {
 
 void func_1514D9F4(s32 actor) {
     func_1514D978(actor);
-    actorAddEffect((s32) func_151ACA60((void *) actor, 20.0f, 0), actor, 0x14);
+    actorAddEffect((s32) actorCurveFollowCreate((void *) actor, 20.0f, 0), actor, 0x14);
 }
 
 typedef struct Game179F30Packet {
@@ -1785,7 +1785,7 @@ typedef struct Game179F30EffectPacket {
 } Game179F30EffectPacket;
 
 extern f32 D_800A5E5C;
-void *func_150C0AC0(Game179F30EffectPacket *, u8, s32);
+void *trailEmitterCreate(Game179F30EffectPacket *, u8, s32);
 
 void func_1514F5CC(struct127 *actor) {
     Game179F30EffectPacket packet;
@@ -1798,5 +1798,5 @@ void func_1514F5CC(struct127 *actor) {
     packet.field_14 = 0x14;
     packet.field_16 = 0x12C;
     packet.field_18 = 4;
-    func_150C0AC0(&packet, 0xFF, 1);
+    trailEmitterCreate(&packet, 0xFF, 1);
 }

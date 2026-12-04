@@ -19,7 +19,7 @@ void func_151A9390(u8, u8, void *, f32 *, f32, f32, s16, u8, s32);
 #ifndef PROTO_SKIP_func_151A9634
 void func_151A9634(struct Game1D6570Actor *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151A9834
-void func_151A9834(f32 *, f32, f32, f32 *, s32, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_effectScatterOnGround
+void effectScatterOnGround(f32 *, f32, f32, f32 *, s32, u8, s32, u8, s32);
 #endif
 #endif

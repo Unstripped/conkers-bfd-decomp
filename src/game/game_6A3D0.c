@@ -34,7 +34,7 @@ s32 *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
 void assetRelocateUntaggedOffset(u32 *, s32);
 void func_1503D368(s8 *, s32);
 s32 modelLoadDescriptorFlatTextures(s32);
-void func_1510CE60(s32, s32, s32, s32, void *);
+void textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 void func_1503D984(s32);
 s32 func_1503D804(s32);
 s32 func_150028BC(s32);
@@ -109,7 +109,7 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
         result |= modelLoadDescriptorFlatTextures(modelIndex);
         if (result == 0) {
             for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
-                func_1510CE60((s32)modelDisplayLists[modelIndex][i], 0, 0, 0x3E, 0);
+                textureResourceLoadDisplayList((s32)modelDisplayLists[modelIndex][i], 0, 0, 0x3E, 0);
             }
         }
     }
@@ -439,7 +439,7 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
             result = modelLoadDescriptorFlatTextures(modelIndex);
             for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
                 dl = (u32 *)modelDisplayLists[modelIndex][i];
-                func_1510CE60((s32)dl, 0, 0, 0x3E, 0);
+                textureResourceLoadDisplayList((s32)dl, 0, 0, 0x3E, 0);
             }
         }
     }

@@ -7,11 +7,11 @@ struct Game139FC0Command;
 #ifndef PROTO_SKIP_func_1510CB10
 void func_1510CB10(s32);
 #endif
-#ifndef PROTO_SKIP_func_1510CDB8
-struct Game139FC0Command *func_1510CDB8(struct Game139FC0Command *, s32, s32, s32);
+#ifndef PROTO_SKIP_viewPrimEnvColorEmit
+struct Game139FC0Command *viewPrimEnvColorEmit(struct Game139FC0Command *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1510CE60
-s32 func_1510CE60(Gfx *, s32, s32, s32, s16 **);
+#ifndef PROTO_SKIP_textureResourceLoadDisplayList
+s32 textureResourceLoadDisplayList(Gfx *, s32, s32, s32, s16 **);
 #endif
 #ifndef PROTO_SKIP_func_1510D374
 u8 *func_1510D374(s32);

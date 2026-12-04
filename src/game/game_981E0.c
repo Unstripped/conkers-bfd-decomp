@@ -100,7 +100,7 @@ f32 actorRunEventTimeline(Game6AD30Actor *actor, f32 time, u8 filterIds) {
 /* Call context: actorStartAnimation: unique active project prototype */
 void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 extern u8 * currentActor;
-void func_15060A9C();
+void actorPlaySoundDefaultVolume();
 extern f32 D_80099D50;
 extern f32 D_80099C3C;
 void func_1506B634(s32 arg0);
@@ -1390,7 +1390,7 @@ void func_1506DC10(void) {
     } else {
         a0 = 9;
     }
-    func_15060A9C(a0, actor);
+    actorPlaySoundDefaultVolume(a0, actor);
 }
 void func_1506DCA4(void) {
     *(s32 *)(currentActor + 0x2E8) = commandArg;

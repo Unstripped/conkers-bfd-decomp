@@ -115,10 +115,10 @@ void func_150FE0B8(u8 *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
                        (s32)arg1, mask, 0, -1, arg2, arg3);
     }
 }
-void func_151D3E04(void *, f32 *, f32 *, u8, f32);
+void actorBoneOffsetPosition(void *, f32 *, f32 *, u8, f32);
 
 void func_150FE248(void *arg0, s32 arg1, f32 *arg2) {
-    func_151D3E04(arg0, arg2, &D_800A1F70.x, D_80088B80, 0.0f);
+    actorBoneOffsetPosition(arg0, arg2, &D_800A1F70.x, D_80088B80, 0.0f);
 }
 /* The 8-byte descriptor func_151D8868 takes (game_205C90.c Game205C90Descriptor). */
 typedef struct Game12B250Descriptor {

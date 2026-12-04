@@ -23,7 +23,7 @@ typedef struct Game168A90Allocated {
 
 extern s32 maxPlayerIndex;
 s32 *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
-void func_1510CE60(s32, s32, s32, s32, void *);
+void textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 void *func_10022EC0(void *, const void *, u32);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1513B5E0 CURRENT (2607) */
@@ -81,7 +81,7 @@ void *func_1513B5E0(s8 *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
     }
     result->value = *sp70;
     result->size = sp6C;
-    func_1510CE60(*sp70, 0, 1, 0x3E, 0);
+    textureResourceLoadDisplayList(*sp70, 0, 1, 0x3E, 0);
     return result;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1513B5E0 */

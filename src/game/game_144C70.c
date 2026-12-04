@@ -272,7 +272,7 @@ typedef struct Game189ACSoundRow {
 f32 angleDeltaDegrees(f32, f32);
 void func_15173C60(s32, s32);
 void func_15173C90(s32, s32, s32);
-void func_1518804C(s32, f32);
+void lightWaveSetBlend(s32, f32);
 void func_1511F990(void *, s32);
 s32 cutsceneObjectHasTrack(s32, s32);
 void func_1000E75C(s32);
@@ -404,7 +404,7 @@ void func_151189AC(void *object, s32 requestedMode) {
         }
         if (index != 0) {
             scale = 1.0f - fabsf((fabsf(angle) - (openAngle < 0 ? -openAngle : openAngle)) / (f32)openAngle);
-            func_1518804C(index - 1, scale);
+            lightWaveSetBlend(index - 1, scale);
             func_15173C60(scale * 255.0f, index - 1);
             if (currentLevel == 1 && index - 1 == 0) {
                 func_15173C90(scale * 255.0f, 0, 0xF8);
@@ -414,7 +414,6 @@ void func_151189AC(void *object, s32 requestedMode) {
 }
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15173C60(s32, s32);
-void func_1518804C(s32, f32);
 void func_1511F990(void *, s32);
 extern f32 D_800A3148;
 extern f32 D_800A314C;
@@ -513,7 +512,7 @@ void func_15118F24(u8 *object) {
         index = (*(s32 *)(object + 0x3C) >> 24) & 0xFF;
         if (index != 0 && openAngle != 0) {
             scale = 1.0f - fabsf((angle - (f32)openAngle) / (f32)openAngle);
-            func_1518804C(index - 1, scale);
+            lightWaveSetBlend(index - 1, scale);
             func_15173C60(scale * 255.0f, index - 1);
         }
     }

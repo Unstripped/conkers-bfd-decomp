@@ -2,22 +2,22 @@
 #ifndef PROTO_GAME_GAME_1B5370_H
 #define PROTO_GAME_GAME_1B5370_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15187EC0
-s32 func_15187EC0(s32, f32, u8, u8, u8, u8, u8, u8);
+#ifndef PROTO_SKIP_lightWaveCreate
+s32 lightWaveCreate(s32, f32, u8, u8, u8, u8, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_15187F90
-void func_15187F90(void);
+#ifndef PROTO_SKIP_lightWavesReset
+void lightWavesReset(void);
 #endif
-#ifndef PROTO_SKIP_func_15187FC0
-void func_15187FC0(s32, s32 *);
+#ifndef PROTO_SKIP_lightWaveGetColor
+void lightWaveGetColor(s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_15188010
-void func_15188010(s32, f32 *);
+#ifndef PROTO_SKIP_lightWaveGetBlend
+void lightWaveGetBlend(s32, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1518804C
-void func_1518804C(s32, f32);
+#ifndef PROTO_SKIP_lightWaveSetBlend
+void lightWaveSetBlend(s32, f32);
 #endif
-#ifndef PROTO_SKIP_func_151880C0
-void func_151880C0(void);
+#ifndef PROTO_SKIP_lightWavesUpdate
+void lightWavesUpdate(void);
 #endif
 #endif

@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_record_transform_state_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1501B320
+ * - viewTintLightDirectionUpdate
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -26,7 +26,7 @@ f32 func_15047C00(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_1501B320(s32 arg0) {
+void viewTintLightDirectionUpdate(s32 arg0) {
     f32 sinPitch;
     f32 angle;
     f32 rad;
@@ -86,7 +86,7 @@ void func_1501B320(s32 arg0) {
         viewTintLightDirection[arg0][2] = (s8)(cosYaw * 127.0f);
     }
 }
-void func_1501B320(s32);
-void func_1501B640(s32 arg0) {
-    func_1501B320(arg0);
+void viewTintLightDirectionUpdate(s32);
+void viewTintLightUpdate(s32 arg0) {
+    viewTintLightDirectionUpdate(arg0);
 }

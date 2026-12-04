@@ -127,7 +127,7 @@ Game476D0DisplayCommand *viewScissorEmit(Game476D0DisplayCommand *gdl, s16 viewI
 extern s32 framebuffers[];
 extern u8 drawBufferIndex;
 
-Game476D0DisplayCommand *func_1501A680(Game476D0DisplayCommand *gdl) {
+Game476D0DisplayCommand *drawBufferColorImageEmit(Game476D0DisplayCommand *gdl) {
     {
         Game476D0DisplayCommand *command = gdl++;
 
@@ -137,7 +137,7 @@ Game476D0DisplayCommand *func_1501A680(Game476D0DisplayCommand *gdl) {
     return gdl;
 }
 
-Game476D0DisplayCommand *func_1501A6CC(Game476D0DisplayCommand *gdl, s32 ulx, s32 uly, s32 lrx, s32 lry) {
+Game476D0DisplayCommand *fillRectEmit(Game476D0DisplayCommand *gdl, s32 ulx, s32 uly, s32 lrx, s32 lry) {
     if (ulx < 3) {
         ulx = 2;
     }

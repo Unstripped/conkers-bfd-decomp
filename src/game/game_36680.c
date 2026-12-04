@@ -308,7 +308,7 @@ typedef struct Game36680LightParameters {
     f32 radius;
 } Game36680LightParameters;
 
-s32 func_15187EC0(s32, f32, u8, u8, u8, u8, u8, u8);
+s32 lightWaveCreate(s32, f32, u8, u8, u8, u8, u8, u8);
 /* These callers consume the allocation pointer left by lightNodeCreate. */
 void *lightNodeCreateFromFields(s32, u8, s8, s16, u8, s32, u8, s32);
 
@@ -318,7 +318,7 @@ void func_15009BD0(s32 light, s32 effectId) {
 
     parameters.offset = 0.0f;
     parameters.radius = 90.0f;
-    parameters.index = func_15187EC0(0, 0.0f, 0, 0, 0, 220, 220, 255);
+    parameters.index = lightWaveCreate(0, 0.0f, 0, 0, 0, 220, 220, 255);
     result = lightNodeCreateFromFields(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
@@ -330,7 +330,7 @@ void func_15009C7C(s32 light, s32 effectId) {
 
     parameters.offset = 0.0f;
     parameters.radius = 50.0f;
-    parameters.index = func_15187EC0(0, 0.0f, 0, 0, 0, 220, 220, 255);
+    parameters.index = lightWaveCreate(0, 0.0f, 0, 0, 0, 220, 220, 255);
     result = lightNodeCreateFromFields(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
@@ -373,7 +373,7 @@ void func_15009F74(s32 light, s32 effectId) {
 
     parameters.offset = 0.0f;
     parameters.radius = 60.0f;
-    parameters.index = func_15187EC0(1, 0.1f, 100, 100, 100, 255, 100, 100);
+    parameters.index = lightWaveCreate(1, 0.1f, 100, 100, 100, 255, 100, 100);
     result = lightNodeCreateFromFields(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);

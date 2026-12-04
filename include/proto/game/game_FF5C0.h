@@ -4,25 +4,25 @@
 #include "types.h"
 struct GameFF5C0Controller;
 struct GameFF5C0Params;
-#ifndef PROTO_SKIP_func_150D2110
-void func_150D2110(s16, f32, f32, u8, u8, u8, s32);
+#ifndef PROTO_SKIP_screenFlashCreate
+void screenFlashCreate(s16, f32, f32, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_150D21CC
-void func_150D21CC(void *);
+#ifndef PROTO_SKIP_screenFlashPeriodUpdate
+void screenFlashPeriodUpdate(void *);
 #endif
-#ifndef PROTO_SKIP_func_150D227C
-void func_150D227C(void *);
+#ifndef PROTO_SKIP_screenFlashDestroy
+void screenFlashDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_150D22A8
-void func_150D22A8(void *);
+#ifndef PROTO_SKIP_screenFlashFree
+void screenFlashFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_150D22D4
-void func_150D22D4(u8 *);
+#ifndef PROTO_SKIP_screenFlashCountDecrement
+void screenFlashCountDecrement(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150D22F4
-s32 func_150D22F4(s32, struct GameFF5C0Params *, s16);
+#ifndef PROTO_SKIP_screenFlashOverlayDraw
+s32 screenFlashOverlayDraw(s32, struct GameFF5C0Params *, s16);
 #endif
-#ifndef PROTO_SKIP_func_150D2374
-void func_150D2374(struct GameFF5C0Controller *);
+#ifndef PROTO_SKIP_screenFlashControllerUpdate
+void screenFlashControllerUpdate(struct GameFF5C0Controller *);
 #endif
 #endif

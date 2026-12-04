@@ -859,8 +859,8 @@ void func_150DA5EC(void *actor, f32 value) {
     packet.value = value;
     func_15147D64(&packet, 0x44);
 }
-void func_15131828(s32, s32, s32, s32);
-void func_15131958(void *, f32, s32);
+void particleSwayUpdate(s32, s32, s32, s32);
+void vec3ScalePerTick(void *, f32, s32);
 
 s32 func_150DA628(s32 arg0, s32 unused) {
     struct {
@@ -869,8 +869,8 @@ s32 func_150DA628(s32 arg0, s32 unused) {
     } locals;
 
     locals.state = arg0 + 0xA8;
-    func_15131828(arg0, arg0 + 0xAC, locals.state, arg0 + 0xAA);
-    func_15131958((void *)(arg0 + 0x58), *(f32 *)(locals.state + 0xC), locals.state);
+    particleSwayUpdate(arg0, arg0 + 0xAC, locals.state, arg0 + 0xAA);
+    vec3ScalePerTick((void *)(arg0 + 0x58), *(f32 *)(locals.state + 0xC), locals.state);
     return 1;
 }
 typedef struct D9AHPacket {

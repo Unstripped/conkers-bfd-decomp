@@ -9,7 +9,7 @@ extern s32 frameTicks;
 extern u8 levelTextureFrame;
 extern u8 levelTextureFrameTimer;
 
-void func_151749A0(s32 arg0, s32 arg1) {
+void levelTextureFrameAdvance(s32 arg0, s32 arg1) {
     levelTextureFrameTimer += frameTicks;
     if (levelTextureFrameTimer > arg0) {
         levelTextureFrame++;
@@ -35,9 +35,9 @@ void func_15165F70(void);
 void textureScrollControlsUpdate(s32, s32);
 void vertexWobbleRecordsUpdate(void);
 void func_1517DE5C(void);
-void func_151880C0(void);
+void lightWavesUpdate(void);
 
-void func_151749F8(s32 arg0, s32 arg1) {
+void levelAnimationsUpdate(s32 arg0, s32 arg1) {
     u8 callback;
 
     func_15165F70();
@@ -49,7 +49,7 @@ void func_151749F8(s32 arg0, s32 arg1) {
     }
     if (multiplayerActive == 0) {
         func_1517DE5C();
-        func_151880C0();
+        lightWavesUpdate();
     }
     D_800CBD4E += frameTicks << 6;
 }
@@ -81,7 +81,7 @@ extern Game1A1E50Callback D_8008CD7C[];
     command->words.word1 = (u32)&identityMtx;                     \
 }
 
-Game1A1E50DisplayCommand *func_15174AA4(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {
+Game1A1E50DisplayCommand *levelFirstDrawCallbackEmit(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {
     GAME1A1E50_PIPE_SYNC(arg0++);
     GAME1A1E50_MATRIX(arg0++);
     if (((Game1A1E50State *)levelSettings)->first_draw_callback != 0) {
@@ -91,7 +91,7 @@ Game1A1E50DisplayCommand *func_15174AA4(Game1A1E50DisplayCommand *arg0, s32 arg1
     return arg0;
 }
 
-Game1A1E50DisplayCommand *func_15174B48(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {
+Game1A1E50DisplayCommand *levelSecondDrawCallbackEmit(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {
     GAME1A1E50_PIPE_SYNC(arg0++);
     GAME1A1E50_MATRIX(arg0++);
     if (((Game1A1E50State *)levelSettings)->second_draw_callback != 0) {

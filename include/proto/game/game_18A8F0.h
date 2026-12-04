@@ -61,8 +61,8 @@ void func_1515EC78(struct Game18A8F0Light *, s32, u8 *, s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_1515EF74
 void func_1515EF74(s32);
 #endif
-#ifndef PROTO_SKIP_func_1515F008
-f32 func_1515F008(s32, s32);
+#ifndef PROTO_SKIP_matrixFixedElementToFloat
+f32 matrixFixedElementToFloat(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1515F040
 void func_1515F040(f32, s32);

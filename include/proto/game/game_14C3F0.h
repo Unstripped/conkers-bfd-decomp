@@ -20,7 +20,7 @@ void func_1511F768(s32 *, s32);
 #ifndef PROTO_SKIP_func_1511F788
 void func_1511F788(void *);
 #endif
-#ifndef PROTO_SKIP_func_1511F92C
-void func_1511F92C(void *);
+#ifndef PROTO_SKIP_placedObjectCopyPositionFromObject
+void placedObjectCopyPositionFromObject(void *);
 #endif
 #endif

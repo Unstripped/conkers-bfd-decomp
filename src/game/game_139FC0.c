@@ -7,7 +7,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_call_connected_segments_continued.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1510CE60
+ * - textureResourceLoadDisplayList
  * - textureResourceLoad
  * - func_1510D404
  *
@@ -88,7 +88,7 @@ typedef struct Game139FC0Command {
 } Game139FC0Command;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-Game139FC0Command *func_1510CDB8(Game139FC0Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
+Game139FC0Command *viewPrimEnvColorEmit(Game139FC0Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     { Game139FC0Command *command = arg0++; command->w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0xF2, 8, 8) | _SHIFTL(0, 0, 8); command->w1 = _SHIFTL(viewPrimColor[arg3][0], 24, 8) | _SHIFTL(viewPrimColor[arg3][1], 16, 8) | _SHIFTL(viewPrimColor[arg3][2], 8, 8) | _SHIFTL(arg1, 0, 8); }
     { Game139FC0Command *command = arg0++; command->w0 = _SHIFTL(0xFB, 24, 8); command->w1 = _SHIFTL(viewEnvColor[arg3][0], 24, 8) | _SHIFTL(viewEnvColor[arg3][1], 16, 8) | _SHIFTL(viewEnvColor[arg3][2], 8, 8) | _SHIFTL(arg2, 0, 8); }
     return arg0;
@@ -96,7 +96,7 @@ Game139FC0Command *func_1510CDB8(Game139FC0Command *arg0, s32 arg1, s32 arg2, s3
 void *func_10003C40(s32, s32, s32, s32);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 
-s32 func_1510CE60(Gfx *gfx, s32 skipSegmented, s32 countUse, s32 state, s16 **usedList) {
+s32 textureResourceLoadDisplayList(Gfx *gfx, s32 skipSegmented, s32 countUse, s32 state, s16 **usedList) {
     s32 resourceId;
     s32 index;
     s32 size;

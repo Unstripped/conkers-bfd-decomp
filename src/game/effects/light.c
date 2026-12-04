@@ -1377,8 +1377,8 @@ void *lightNodeCreateFromFields(s32 light, u8 flags, s8 updateIndex, s16 lifetim
     descriptor.typeIndex = typeIndex;
     return lightNodeCreate(&descriptor, light, payloadSize, arg6, arg7);
 }
-void func_15187FC0(s32, void *);
-void func_15188010(s32, f32 *);
+void lightWaveGetColor(s32, void *);
+void lightWaveGetBlend(s32, f32 *);
 
 s32 lightUpdateWaveIntensity(struct225 *effect) {
     struct227 *state;
@@ -1386,8 +1386,8 @@ s32 lightUpdateWaveIntensity(struct225 *effect) {
     f32 wave;
 
     state = (struct227 *)&effect->unk18;
-    func_15187FC0((s32)*(struct227 **)&effect->unk18, vector);
-    func_15188010((s32)*(struct227 **)state, &wave);
+    lightWaveGetColor((s32)*(struct227 **)&effect->unk18, vector);
+    lightWaveGetBlend((s32)*(struct227 **)state, &wave);
     effect->unk14->unk2F = state->unk4 + (state->unk8 * wave);
     return 1;
 }

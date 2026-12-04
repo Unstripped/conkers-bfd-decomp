@@ -466,7 +466,7 @@ void directionToYawPitch(void *, f32 *, f32 *);
 void func_150B5C38(void *, s32, s32);
 void func_150B6754(u8, s32);
 void func_1507DE4C(void *);
-void func_15060A9C(s32, void *);
+void actorPlaySoundDefaultVolume(s32, void *);
 void func_15138C80(void *, u8, s32);
 void actorPlaySound(s32, void *);
 void func_15137610(void *, void *, void *, void *, u8, s32);
@@ -583,7 +583,7 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
                     ((GameAEB40PlayerData *)target->playerData)->alerted = 1;
                 }
                 if (target->id == MODEL_SHC_SOLDIER_VARIANT && hit->sphereIndex == 0 && hit->center.y < hit->hit.y - 5.5f) {
-                    func_15060A9C((randomU32() & 7) + 0x2E3, target);
+                    actorPlaySoundDefaultVolume((randomU32() & 7) + 0x2E3, target);
                 }
                 func_15138C80(target, 0xFF, 1);
                 sound = 0x20;
@@ -1434,7 +1434,7 @@ s32 findActorIndexByUniqueId(u8 uniqueId) {
 }
 struct127 *findActorBySpawnIndex(s32);
 
-s32 func_15084000(s32 spawnIndex) {
+s32 findActorIndexBySpawnIndex(s32 spawnIndex) {
     struct127 *actor;
 
     actor = findActorBySpawnIndex(spawnIndex);

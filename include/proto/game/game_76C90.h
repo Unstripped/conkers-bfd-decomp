@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_76C90_H
 #define PROTO_GAME_GAME_76C90_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150497E0
-f32 func_150497E0(f32 *, s32, f32);
+#ifndef PROTO_SKIP_catmullRomEvaluate
+f32 catmullRomEvaluate(f32 *, s32, f32);
 #endif
-#ifndef PROTO_SKIP_func_150498A4
-f32 func_150498A4(f32 *, s32, f32, f32 *);
+#ifndef PROTO_SKIP_catmullRomEvaluateWithSlope
+f32 catmullRomEvaluateWithSlope(f32 *, s32, f32, f32 *);
 #endif
 #endif

@@ -3,7 +3,7 @@
 #define PROTO_GAME_GAME_76E50_H
 #include "types.h"
 struct D8BJMtx;
-#ifndef PROTO_SKIP_func_150499A0
-void func_150499A0(struct D8BJMtx *, struct D8BJMtx *);
+#ifndef PROTO_SKIP_matrixInverseAffine
+void matrixInverseAffine(struct D8BJMtx *, struct D8BJMtx *);
 #endif
 #endif

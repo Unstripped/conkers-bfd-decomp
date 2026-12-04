@@ -31,7 +31,7 @@ typedef struct LightWave {
 
 extern LightWave lightWaves[5];
 
-s32 func_15187EC0(s32 type, f32 rate, u8 r0, u8 g0, u8 b0, u8 r1, u8 g1, u8 b1) {
+s32 lightWaveCreate(s32 type, f32 rate, u8 r0, u8 g0, u8 b0, u8 r1, u8 g1, u8 b1) {
     if (lightWaveCount < 5) {
         lightWaves[lightWaveCount].type = type;
         lightWaves[lightWaveCount].rate = rate;
@@ -48,12 +48,12 @@ s32 func_15187EC0(s32 type, f32 rate, u8 r0, u8 g0, u8 b0, u8 r1, u8 g1, u8 b1) 
     return -1;
 }
 
-void func_15187F90(void) {
+void lightWavesReset(void) {
     func_100226F0(lightWaves, sizeof(lightWaves));
     lightWaveCount = 0;
 }
 
-void func_15187FC0(s32 index, s32 *rgb) {
+void lightWaveGetColor(s32 index, s32 *rgb) {
     LightWave *wave;
 
     if ((index < lightWaveCount) && (index >= 0)) {
@@ -64,13 +64,13 @@ void func_15187FC0(s32 index, s32 *rgb) {
     }
 }
 
-void func_15188010(s32 index, f32 *t) {
+void lightWaveGetBlend(s32 index, f32 *t) {
     if ((index < lightWaveCount) && (index >= 0)) {
         *t = lightWaves[index].t;
     }
 }
 
-void func_1518804C(s32 index, f32 t) {
+void lightWaveSetBlend(s32 index, f32 t) {
     if ((index < lightWaveCount) && (index >= 0)) {
         if (t > 1.0f) {
             t = 1.0f;
@@ -86,7 +86,7 @@ extern u8 D_800A7390[];
 extern f32 frameDelta;
 extern s32 frameTicks;
 
-void func_151880C0(void) {
+void lightWavesUpdate(void) {
     s32 i;
 
     for (i = 0; i < lightWaveCount; i++) {

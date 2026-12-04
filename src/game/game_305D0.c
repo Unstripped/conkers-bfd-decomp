@@ -76,7 +76,7 @@ void textureResourceCacheReset(void);
 void triangleAttributesSet(s32);
 void displayListRelocateVerticesAndMatrices(void *, s32, s32);
 void *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
-s32 func_1510CE60(s32, s32, s32, s32, void *);
+s32 textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 
 void levelAssetsLoad(s32 level) {
@@ -132,7 +132,7 @@ void levelAssetsLoad(s32 level) {
                         commands = levelAssetCommands[index];
                     }
                     displayListRelocateVerticesAndMatrices((void *)commands, levelAssetVertices[index] + 0xFF000000, (s32)asset);
-                    func_1510CE60(levelAssetCommands[index], 0, 1, 0x3F, 0);
+                    textureResourceLoadDisplayList(levelAssetCommands[index], 0, 1, 0x3F, 0);
                 } else {
                     displayListRelocateVerticesAndMatrices((void *)asset->commands, 0, (s32)asset);
                 }

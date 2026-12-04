@@ -24,7 +24,7 @@ s32 func_15030310(struct127 *actor, s32 type, s32 occurrence);
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_1510CE60(s32, s32, s32, s32, void *);
+void textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 void displayListRelocate(s32, s32 *);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 extern u8 displayListRefCounts[];
@@ -44,7 +44,7 @@ s32 func_1502FE10(s32 asset, void *lists, void *count, void **data, void *arg4, 
         *(u8 *)count = (u32)header[1] >> 2;
         for (i = 0; i < *(u8 *)count; i++) {
             (*(s32 **)lists)[i] += (s32)header;
-            func_1510CE60((*(s32 **)lists)[i], 0, 1, 0x3E, &displayListDependencies[asset]);
+            textureResourceLoadDisplayList((*(s32 **)lists)[i], 0, 1, 0x3E, &displayListDependencies[asset]);
             displayListRelocate((*(s32 **)lists)[i], header);
         }
         displayListObjects[asset] = header;
@@ -569,7 +569,7 @@ s32 func_15030E08(s32 dl, s32 view, s32 arg2) {
                 continue;
             }
         } else {
-            alpha = func_1506196C(actor, view);
+            alpha = actorViewOpacity(actor, view);
             if (arg2 == 1) {
                 if (!(*(u8 *)((u8 *)node + 4) & 2) && (alpha == 0xFF) && (*(u8 *)((u8 *)actor + 5) != 1)) {
                     node = next;
@@ -679,7 +679,7 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
     }
     { Game5D2C0Command *g = dl++; g->w0 = 0xE7000000; g->w1 = 0; }
     alpha = arg1[3];
-    scale = func_1506196C(arg2, view);
+    scale = actorViewOpacity(arg2, view);
     if (scale != 0xFF) {
         alpha = (scale * alpha) >> 8;
     }

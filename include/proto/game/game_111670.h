@@ -4,25 +4,25 @@
 #include "types.h"
 struct Game111670Motion;
 struct Game111670PackedPoint;
-#ifndef PROTO_SKIP_func_150E41C0
-void func_150E41C0(void);
+#ifndef PROTO_SKIP_surfaceEffectAreaOriginUpdate
+void surfaceEffectAreaOriginUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_150E42F8
-void func_150E42F8(s32);
+#ifndef PROTO_SKIP_surfaceEffectsSpawnRandom
+void surfaceEffectsSpawnRandom(s32);
 #endif
-#ifndef PROTO_SKIP_func_150E4514
-void func_150E4514(s32);
+#ifndef PROTO_SKIP_surfaceEffectsUpdate
+void surfaceEffectsUpdate(s32);
 #endif
-#ifndef PROTO_SKIP_func_150E4550
-void func_150E4550(f32, f32, f32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_surfaceEffectSpawn
+void surfaceEffectSpawn(f32, f32, f32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150E4E04
-void func_150E4E04(f32, f32, f32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_surfaceEffectSpawnSecondary
+void surfaceEffectSpawnSecondary(f32, f32, f32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150E5558
 void func_150E5558(f32, f32, f32, f32, f32, f32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150E5810
-s32 func_150E5810(struct Game111670Motion *, s32, s32, s32, f32, struct Game111670PackedPoint *);
+#ifndef PROTO_SKIP_effectBounceOffSurface
+s32 effectBounceOffSurface(struct Game111670Motion *, s32, s32, s32, f32, struct Game111670PackedPoint *);
 #endif
 #endif

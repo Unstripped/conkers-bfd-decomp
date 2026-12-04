@@ -498,7 +498,7 @@ void func_1513164C(s16 *primaryRed, s16 *primaryGreen, s16 *primaryBlue, s16 *pr
     func_15131514(alternateRed, alternateGreen, alternateBlue, alternateAlpha, particle);
     func_1513137C(primaryRed, primaryGreen, primaryBlue, primaryAlpha, particle);
 }
-void func_151318E8(void *, f32);
+void vec3ScaleYPerTick(void *, f32);
 
 typedef struct Game15D730Fade {
     f32 elapsed;
@@ -516,19 +516,19 @@ typedef struct Game15D730Bounce {
 } Game15D730Bounce;
 
 s32 func_151316AC(Game15D730Particle *particle, Vec3f *previous) {
-    func_151318E8(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
+    vec3ScaleYPerTick(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
     return 1;
 }
-void func_15131918(void *, f32);
+void vec3ScaleXZPerTick(void *, f32);
 
 s32 func_151316DC(Game15D730Particle *particle, Vec3f *previous) {
-    func_15131918(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
+    vec3ScaleXZPerTick(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
     return 1;
 }
-void func_15131958(void *, f32);
+void vec3ScalePerTick(void *, f32);
 
 s32 func_1513170C(u8 *particle, s32 unused) {
-    func_15131958(particle + 0x58, *(f32 *)((u8 *)particle + 0xA8));
+    vec3ScalePerTick(particle + 0x58, *(f32 *)((u8 *)particle + 0xA8));
     return 1;
 }
 void func_1513173C(void *particle) {
@@ -566,14 +566,14 @@ s32 func_15131814(s32 unusedParticle, s32 unusedPrevious) {
 }
 /* Call context: byteAngleSin: unique active project prototype */
 
-void func_15131828(void *particle, void *amplitude, void *angle, void *angleStep) {
+void particleSwayUpdate(void *particle, void *amplitude, void *angle, void *angleStep) {
     *(f32 *)((u8 *)particle + 0x4C) = *(f32 *)amplitude * byteAngleSin(*(u8 *)angle - 0x40);
     *(f32 *)((u8 *)particle + 0x54) = *(f32 *)((u8 *)amplitude + 4) * byteAngleSin(*(u8 *)((u8 *)angle + 1) - 0x40);
     *(u8 *)angle += *(u8 *)angleStep * frameTicks;
     *(u8 *)((u8 *)angle + 1) += *(u8 *)((u8 *)angleStep + 1) * frameTicks;
 }
 
-void func_151318E8(void *vector, f32 factor) {
+void vec3ScaleYPerTick(void *vector, f32 factor) {
     s32 ticks;
 
     ticks = frameTicks;
@@ -584,7 +584,7 @@ void func_151318E8(void *vector, f32 factor) {
         } while (ticks > 0);
     }
 }
-void func_15131918(void *vector, f32 factor) {
+void vec3ScaleXZPerTick(void *vector, f32 factor) {
     s32 ticks;
 
     ticks = frameTicks;
@@ -596,7 +596,7 @@ void func_15131918(void *vector, f32 factor) {
         } while (ticks > 0);
     }
 }
-void func_15131958(void *vector, f32 factor) {
+void vec3ScalePerTick(void *vector, f32 factor) {
     s32 ticks;
 
     ticks = frameTicks;
@@ -649,18 +649,18 @@ s32 func_151319C4(Game15D730Particle *particle, Vec3f *previous, Game15D730Bounc
     }
     return result;
 }
-/* Call context: func_15131958: unique active project prototype */
+/* Call context: vec3ScalePerTick: unique active project prototype */
 /* Call context: func_151319C4: unique active project prototype */
 
 void func_15131AFC(Game15D730Particle *particle, Vec3f *previous) {
-    func_15131958(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
+    vec3ScalePerTick(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
     func_151319C4(particle, previous, (Game15D730Bounce *)((u8 *)particle + 0xB0));
 }
-/* Call context: func_15131918: unique active project prototype */
+/* Call context: vec3ScaleXZPerTick: unique active project prototype */
 /* Call context: func_151319C4: unique active project prototype */
 
 void func_15131B3C(Game15D730Particle *particle, Vec3f *previous) {
-    func_15131918(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
+    vec3ScaleXZPerTick(&particle->spawn.velocity, *(f32 *)((u8 *)particle + 0xA8));
     func_151319C4(particle, previous, (Game15D730Bounce *)((u8 *)particle + 0xB0));
 }
 extern f32 D_800A3848;

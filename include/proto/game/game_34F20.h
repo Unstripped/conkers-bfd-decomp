@@ -5,19 +5,19 @@
 #ifndef PROTO_SKIP_func_15007A70
 void func_15007A70(s16, s16, s16);
 #endif
-#ifndef PROTO_SKIP_func_15007B3C
-void func_15007B3C(void);
+#ifndef PROTO_SKIP_levelLoad
+void levelLoad(void);
 #endif
-#ifndef PROTO_SKIP_func_150081E4
-void func_150081E4(void);
+#ifndef PROTO_SKIP_levelNodeListsReset
+void levelNodeListsReset(void);
 #endif
-#ifndef PROTO_SKIP_func_15008230
-void func_15008230(void);
+#ifndef PROTO_SKIP_cutsceneRequestClear
+void cutsceneRequestClear(void);
 #endif
-#ifndef PROTO_SKIP_func_15008248
-void func_15008248(s32);
+#ifndef PROTO_SKIP_cutsceneStateReset
+void cutsceneStateReset(s32);
 #endif
-#ifndef PROTO_SKIP_func_150082CC
-void func_150082CC(void);
+#ifndef PROTO_SKIP_pendingCutsceneStart
+void pendingCutsceneStart(void);
 #endif
 #endif

@@ -657,7 +657,7 @@ void func_15133588(Game15F680TransformState *effect, void *message, u8 messageTy
     }
 }
 s32 *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
-s32 func_1510CE60(s32, s32, s32, s32, void *);
+s32 textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 void displayListRelocate(s8 *, s32);
 extern s32 modelCacheResourceIds[];
 extern u8 D_800DC640[];
@@ -677,7 +677,7 @@ s32 modelCacheLoad(s32 arg0, Game15F680ListNode *arg1, void *arg2) {
     if (arg1->resource == NULL) {
         return 0;
     }
-    func_1510CE60(*(s32 *)arg1->resource, 0, 1, 0x3E, D_800DC640 + arg0 * 4);
+    textureResourceLoadDisplayList(*(s32 *)arg1->resource, 0, 1, 0x3E, D_800DC640 + arg0 * 4);
     displayListRelocate(*(s8 **)arg1->resource, (s32)arg1->resource);
     return 1;
 }

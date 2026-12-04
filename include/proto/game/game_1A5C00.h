@@ -10,25 +10,25 @@ s32 func_15178750(s32, void *, s16);
 #ifndef PROTO_SKIP_func_151787A4
 void func_151787A4(void);
 #endif
-#ifndef PROTO_SKIP_func_151787AC
-void func_151787AC(struct D8AASoundEmitter *);
+#ifndef PROTO_SKIP_soundEmitterUpdate
+void soundEmitterUpdate(struct D8AASoundEmitter *);
 #endif
-#ifndef PROTO_SKIP_func_15178B98
-void *func_15178B98(u8);
+#ifndef PROTO_SKIP_soundEmitterFindById
+void *soundEmitterFindById(u8);
 #endif
-#ifndef PROTO_SKIP_func_15178BE4
-void func_15178BE4(u8, void *, s16);
+#ifndef PROTO_SKIP_soundEmitterSetTargetVector
+void soundEmitterSetTargetVector(u8, void *, s16);
 #endif
-#ifndef PROTO_SKIP_func_15178C34
-void func_15178C34(u8, s32, s32, s32, s16);
+#ifndef PROTO_SKIP_soundEmitterSetTargetPosition
+void soundEmitterSetTargetPosition(u8, s32, s32, s32, s16);
 #endif
-#ifndef PROTO_SKIP_func_15178C9C
-s32 func_15178C9C(u8, s32);
+#ifndef PROTO_SKIP_soundEmitterDistanceToActor
+s32 soundEmitterDistanceToActor(u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15178DA4
-void func_15178DA4(struct Game1A5C00Owner *);
+#ifndef PROTO_SKIP_soundEmitterDestroy
+void soundEmitterDestroy(struct Game1A5C00Owner *);
 #endif
-#ifndef PROTO_SKIP_func_15178E14
-void func_15178E14(u8);
+#ifndef PROTO_SKIP_soundEmitterDestroyById
+void soundEmitterDestroyById(u8);
 #endif
 #endif

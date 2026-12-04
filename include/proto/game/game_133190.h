@@ -115,8 +115,8 @@ struct Game133190Object *func_15107C1C(void *, u8, f32 *, s16, s16, s16, s32, f3
 #ifndef PROTO_SKIP_func_15107E48
 s32 func_15107E48(u8 *, s8 *);
 #endif
-#ifndef PROTO_SKIP_func_15107F54
-void func_15107F54(void *, u8, f32 *, f32 *);
+#ifndef PROTO_SKIP_actorBoneTransformOffset
+void actorBoneTransformOffset(void *, u8, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15107F98
 void func_15107F98(struct Game133190Object *, s32, u8);

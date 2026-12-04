@@ -10,8 +10,8 @@ void func_151D3480(Vec3f *, f32 *, void *, u8, u8, s32);
 #ifndef PROTO_SKIP_func_151D3D50
 s32 func_151D3D50(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151D3E04
-void func_151D3E04(void *, f32 *, f32 *, u8, f32);
+#ifndef PROTO_SKIP_actorBoneOffsetPosition
+void actorBoneOffsetPosition(void *, f32 *, f32 *, u8, f32);
 #endif
 #ifndef PROTO_SKIP_func_151D3E6C
 void func_151D3E6C(void *, f32 *, f32 *, s32);

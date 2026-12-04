@@ -15,7 +15,7 @@ void func_150061B0(void);
 void func_15006234(void);
 void func_15007A20(void);
 void func_15007A70(s16, s16, s16);
-void func_15007B3C(void);
+void levelLoad(void);
 void func_15008A60(void);
 void fontLoadBank(s16);
 void dialogueLoadExistsFlags(void);
@@ -24,9 +24,9 @@ void func_150186D0(void);
 void hudLayoutReset(void);
 void func_1509C120(void);
 void func_150ADACC(s32);
-void func_151DD970(void);
+void modeOptionsResetDefaults(void);
 void func_151E50C8(void);
-void func_151EEFF0(void);
+void unlockFlagsClear(void);
 
 extern u8 levelChangeState;
 extern s8 gfxTaskViewCountPending;
@@ -56,11 +56,11 @@ void func_15007830(void) {
     func_10008180();
     func_15000000();
     dialogueLoadExistsFlags();
-    func_151EEFF0();
+    unlockFlagsClear();
     gfxTasksPending = 0;
     func_150061B0();
     func_15006234();
-    func_151DD970();
+    modeOptionsResetDefaults();
     fontLoadBank(0);
     func_15008A60();
     hudLayoutReset();
@@ -83,7 +83,7 @@ void func_15007830(void) {
             func_15007A70(D_800BEA04, D_800BEA00, nextLevel);
             /* fallthrough */
         case 3:
-            func_15007B3C();
+            levelLoad();
             levelChangeState = 0;
             break;
         case 4:

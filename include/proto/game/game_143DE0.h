@@ -9,19 +9,19 @@ void func_15116930(void *, void *);
 #ifndef PROTO_SKIP_func_15116984
 void func_15116984(void *);
 #endif
-#ifndef PROTO_SKIP_func_151169B4
-void func_151169B4(void *);
+#ifndef PROTO_SKIP_moverPositionStep
+void moverPositionStep(void *);
 #endif
-#ifndef PROTO_SKIP_func_15116BAC
-void func_15116BAC(u8 *);
+#ifndef PROTO_SKIP_moverPositionStepWithEndSound
+void moverPositionStepWithEndSound(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15116D7C
-void func_15116D7C(f32 *);
+#ifndef PROTO_SKIP_moverRotationVelocityStep
+void moverRotationVelocityStep(f32 *);
 #endif
 #ifndef PROTO_SKIP_vertexAnimUpdate
 void vertexAnimUpdate(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151172D8
-f32 func_151172D8(struct Game143DE0Motion *, f32);
+#ifndef PROTO_SKIP_moverAngleSpringStep
+f32 moverAngleSpringStep(struct Game143DE0Motion *, f32);
 #endif
 #endif

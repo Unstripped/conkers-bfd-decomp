@@ -40,7 +40,7 @@ typedef struct Game10CD70Actor {
 void *findActorByUniqueId(u8);
 void scenePointSetDisabled(u32, s32);
 void scenePointSetPosition(s32, s16, s16, s16);
-void func_151749A0(s32, s32);
+void levelTextureFrameAdvance(s32, s32);
 extern Gfx *levelAssetCommands;
 extern s32 frameTicks;
 extern u8 D_800D9950[];
@@ -62,7 +62,7 @@ void func_150DF920(s32 arg0) {
     u8 *scroll;
 
     if (arg0 == 0) {
-        func_151749A0(5, 4);
+        levelTextureFrameAdvance(5, 4);
         actorId = 6;
         slot = 3;
         for (iteration = 0; iteration < 2; iteration++) {

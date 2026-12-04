@@ -7,7 +7,7 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151D2AB0(s32);
+void resourceRefAcquire(s32);
 
 void *func_150B53D0(void *owner, s16 lifetime, u8 arg2, s32 arg3) {
     struct {
@@ -43,7 +43,7 @@ void *func_150B53D0(void *owner, s16 lifetime, u8 arg2, s32 arg3) {
                                   0x23, 0x10, arg2, arg3);
     if (locals.result != 0) {
         func_10022EC0((u8 *)locals.result + 0x28, &locals.owner, 0x10);
-        func_151D2AB0(6);
+        resourceRefAcquire(6);
     }
     return locals.result;
 }
@@ -96,7 +96,7 @@ void func_150B54A8(u8 *effect) {
     }
 }
 void func_150B57C4(u8 *unused) {
-    func_151D2B4C(6);
+    resourceRefRelease(6);
 }
 
 void func_150B57E8(void *effect) {

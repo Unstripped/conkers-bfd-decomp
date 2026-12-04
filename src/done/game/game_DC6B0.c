@@ -140,10 +140,10 @@ void func_150AF328(u8 *emitter) {
     }
 }
 
-/* Call context: func_15131828: unique active project prototype */
-/* Call context: func_15131958: unique active project prototype */
-void func_15131828(s32, s32, s32, s32);
-void func_15131958(void *, f32, s32);
+/* Call context: particleSwayUpdate: unique active project prototype */
+/* Call context: vec3ScalePerTick: unique active project prototype */
+void particleSwayUpdate(s32, s32, s32, s32);
+void vec3ScalePerTick(void *, f32, s32);
 
 s32 func_150AF6E4(s32 particle, s32 arg1) {
     s32 sp20;
@@ -151,8 +151,8 @@ s32 func_150AF6E4(s32 particle, s32 arg1) {
 
     motion = particle + 0xA8;
     sp20 = motion;
-    func_15131828(particle, particle + 0xAC, motion, particle + 0xAA);
-    func_15131958((void *)(particle + 0x58), *(f32 *)((u8 *)motion + 0xC), motion);
+    particleSwayUpdate(particle, particle + 0xAC, motion, particle + 0xAA);
+    vec3ScalePerTick((void *)(particle + 0x58), *(f32 *)((u8 *)motion + 0xC), motion);
     return 1;
 }
 struct ColourFramebufferEffect;
@@ -350,7 +350,7 @@ void func_150AFDB0(void) {
     effectTraversalDepth--;
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+void ribbonEffectCreate(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 void func_150E2DB4(s32, u8, s16, s32, f32, f32, f32, f32, f32, f32, s16, s16, u16, u8);
 extern void *currentActor;
 
@@ -382,7 +382,7 @@ void func_150AFE64(s32 arg0) {
         far_y = 0.0f;
         far_z = -150.0f;
         matrixTransformPoint(matrix[0], 0.0f, 0.0f, -150.0f, &far_x, &far_y, &far_z);
-        func_150E1AB0(0, near_x, near_y, near_z, far_x, far_y, far_z,
+        ribbonEffectCreate(0, near_x, near_y, near_z, far_x, far_y, far_z,
                      40.0f, 0.0f, 2.0f, 120.0f, 60, 35,
                      0, 0, 0, 0, 0, 0, 0, 0, 0,
                      0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);

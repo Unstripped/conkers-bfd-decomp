@@ -374,7 +374,7 @@ s32 func_151D3D50(u8 *node) {
 /* Call context: matrixTransformOffset: unique active project prototype */
 void matrixTransformOffset(f32 *, f32 *, s32);
 
-void func_151D3E04(void *actor, f32 *out, f32 *offset, u8 boneIndex, f32 heightOffset) {
+void actorBoneOffsetPosition(void *actor, f32 *out, f32 *offset, u8 boneIndex, f32 heightOffset) {
     u8 *boneMatrices;
 
     boneMatrices = *(u8 **)((u8 *)actor + 0x1D4);
@@ -763,16 +763,16 @@ void func_151D4C38(u8 *node, void *message, u8 kind) {
         func_15149514((s32)message, kind, (s32)packet, (s32)(packet + 4), (s32)node);
     }
 }
-void func_15131828(s32, s32, s32, s32);
-void func_15131958(void *, f32, s32);
+void particleSwayUpdate(s32, s32, s32, s32);
+void vec3ScalePerTick(void *, f32, s32);
 
 s32 func_151D4D04(s32 node, s32 unused) {
     u8 *pad;
     u8 *data;
 
     data = (u8 *)node + 0xA8;
-    func_15131828(node, node + 0xAC, (s32)data, node + 0xAA);
-    func_15131958((void *)(node + 0x58), *(f32 *)(data + 0xC),
+    particleSwayUpdate(node, node + 0xAC, (s32)data, node + 0xAA);
+    vec3ScalePerTick((void *)(node + 0x58), *(f32 *)(data + 0xC),
                   (s32)data);
     return 1;
 }

@@ -10,13 +10,13 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1501D348
- * - func_1501E81C
- * - func_1501EA18
+ * - cutsceneEnd
+ * - cutsceneRestoreAfterEnd
  * - func_1501EC38
- * - func_15020388
- * - func_15020878
+ * - cutsceneTrackBuildLengths
+ * - cutsceneTrackBuildKeySamples
  * - func_15020EC4
- * - func_1502178C
+ * - cutsceneApplyTrackToActor
  * - func_15022BA4
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -411,7 +411,7 @@ extern Game1FFE8Key *cutsceneTrackKeys[][30];
 void func_150242F8(s32, s32);
 void func_1501EC38(s32);
 void func_15020EC4(s32);
-void func_1501E81C(s32, s32);
+void cutsceneEnd(s32, s32);
 void func_100226F0(void *arg0, s32 arg1);
 void func_1501D348(s32, s32, s32, s32, s32);
 typedef struct D9AFResourceEntry {
@@ -422,12 +422,12 @@ typedef struct D9AFResourceEntry {
 void func_1501C730(s32, s32, s32, s32, s32);
 void *func_10003C40(s32, s32, s32, s32);
 void func_15022BA4(s32);
-void func_15020388(s32, s32);
+void cutsceneTrackBuildLengths(s32, s32);
 void func_150238D0(void);
-void func_15022234(s32);
-void func_15022248(s32);
+void cutsceneSpawnedActorsClear(s32);
+void cutsceneSuspendedObjectsClear(s32);
 void func_15022848(s32);
-void func_15022754(s32);
+void cutsceneSuspendTrackObjects(s32);
 void func_15022528(s32);
 void func_1501DAAC(s32);
 extern u8 pendingCutsceneFromIdle;
@@ -540,20 +540,20 @@ void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
     cutsceneComputeDuration(set);
     func_15022BA4(set);
     for (i = 0; i < cutsceneTrackCount[set]; i++) {
-        func_15020388(i, set);
+        cutsceneTrackBuildLengths(i, set);
     }
     func_150238D0();
     D_800C35EA[set] = 1;
     cutsceneTrackedActorsOnly = 1;
-    func_15022234(set);
-    func_15022248(set);
+    cutsceneSpawnedActorsClear(set);
+    cutsceneSuspendedObjectsClear(set);
     if (cutsceneTrackCount[set] == 0) {
-        func_1501E81C(0, set);
+        cutsceneEnd(0, set);
     }
     func_150242F8(1, set);
     func_1501EC38(set);
     func_15022848(set);
-    func_15022754(set);
+    cutsceneSuspendTrackObjects(set);
     func_15022528(set);
     func_15020EC4(set);
     D_800DBFF4 = 4;
@@ -628,7 +628,7 @@ void func_1501DAAC(s32 set) {
     cutsceneTime[set] = cutsceneStartTime;
 }
 s32 cutsceneActorHasTrack(void *);
-void func_1502178C(void *, s32, s32);
+void cutsceneApplyTrackToActor(void *, s32, s32);
 extern s32 unscaledFrameTicks;
 extern s8 currentActorIndex;
 extern u8 actors[];
@@ -647,10 +647,10 @@ void cutsceneJumpToEnd(s32 set) {
         }
         currentActorIndex = i;
         if (cutsceneActorHasTrack(((u8 (*)[0x32C])actors)[i]) != 0) {
-            func_1502178C(((u8 (*)[0x32C])actors)[i], set, -1);
+            cutsceneApplyTrackToActor(((u8 (*)[0x32C])actors)[i], set, -1);
         }
     }
-    func_1501E81C(1, set);
+    cutsceneEnd(1, set);
 }
 void cutsceneJumpToEnd(s32);
 s32 func_100127D0(void);
@@ -777,7 +777,7 @@ void cutsceneAdvanceTime(s32);
 void cutsceneEndIfFinished(s32 set) {
     if ((D_800C35EA[set] == 1) && (cutsceneTime[set] >= cutsceneDuration[set])) {
         if (cutsceneEndHoldState == 0) {
-            func_1501E81C(0, set);
+            cutsceneEnd(0, set);
             if (D_800C35EA[set] == 1) {
                 cutsceneAdvanceTime(0);
                 func_150242F8(1, 0);
@@ -899,7 +899,7 @@ typedef struct Game49D30TransitionView {
     f32 field1A0;
 } Game49D30TransitionView;
 
-void func_1501EA18(s32);
+void cutsceneRestoreAfterEnd(s32);
 void cutsceneResourceSlotsFree(void);
 void viewSetFovPending(s32, f32, f32, f32);
 void effectBroadcastAll(s32, u8);
@@ -910,7 +910,7 @@ extern void *cameras;
 
 void func_150235DC(s32);
 
-void func_1501E81C(s32 jumpedToEnd, s32 set) {
+void cutsceneEnd(s32 jumpedToEnd, s32 set) {
     Game49D30TransitionView *view;
 
     view = cameras;
@@ -933,7 +933,7 @@ void func_1501E81C(s32 jumpedToEnd, s32 set) {
         cutsceneHidesLevel = 0;
         cutscenePauseDisabled = 0;
         func_150235DC(set);
-        func_1501EA18(set);
+        cutsceneRestoreAfterEnd(set);
         cutsceneFreeTracks(set);
         cutsceneFovOffset = 0.0f;
         cutsceneNearClip = 0.0f;
@@ -989,10 +989,10 @@ typedef struct Game49D30Event {
 extern Game49D30Event D_800C3600;
 extern f32 D_800969C4, D_800969C8;
 void cameraQueueCommand();
-void func_150228E4(s32);
-void func_150227BC(s32);
+void cutsceneSpawnedActorsDestroy(s32);
+void cutsceneRestoreSuspendedObjects(s32);
 
-void func_1501EA18(s32 set) {
+void cutsceneRestoreAfterEnd(s32 set) {
     u8 *cursor;
     u8 *owner;
     s32 i;
@@ -1026,9 +1026,9 @@ void func_1501EA18(s32 set) {
         }
     }
     if (cutsceneKeepsSpawnedActors[set] == 0) {
-        func_150228E4(set);
+        cutsceneSpawnedActorsDestroy(set);
     }
-    func_150227BC(set);
+    cutsceneRestoreSuspendedObjects(set);
     for (i = 0; i < 25; i++) {
         cursor = ((u8 (*)[0x32C])actors)[i];
         if ((*(s32 *)cursor != 0) && (cutsceneActorHasTrack(cursor) != 0)) {
@@ -1048,7 +1048,7 @@ void func_1501EA18(s32 set) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501EC38.s")
-void func_15020878(s32, s32, s32);
+void cutsceneTrackBuildKeySamples(s32, s32, s32);
 void cutsceneTrackSegmentPoints(void *, void *, s32, s32);
 
 s32 cutsceneTrackSampleAtTime(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
@@ -1081,7 +1081,7 @@ s32 cutsceneTrackSampleAtTime(s32 track, f32 time, f32 *positions, s32 set, s32 
     }
     *keyOut = key;
     if (key != trackSplines[set][track].cachedKey) {
-        func_15020878(track, key, set);
+        cutsceneTrackBuildKeySamples(track, key, set);
     }
     interp = cutsceneTrackKeys[set][track][key].flags;
     cutsceneTrackSegmentPoints(points, cutsceneTrackKeys[set][track], key,
@@ -1244,7 +1244,7 @@ void cutsceneTrackSegmentPoints(void *points, void *keys, s32 key, s32 total) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void func_15020388(s32 track, s32 set) {
+void cutsceneTrackBuildLengths(s32 track, s32 set) {
     s32 i;
     s32 k;
     Vec3f points[4];
@@ -1309,7 +1309,7 @@ void func_15020388(s32 track, s32 set) {
     }
 }
 
-void func_15020878(s32 track, s32 key, s32 set) {
+void cutsceneTrackBuildKeySamples(s32 track, s32 key, s32 set) {
     s32 i;
     s32 k;
     Vec3f points[4];
@@ -1385,7 +1385,7 @@ extern f32 D_80096A0C;
 void func_1506160C(u8 *, u8, u8, u8, u8);
 void func_1510E7A4(s32, s32, f32 *, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 
-void func_1502178C(void *trackedActor, s32 set, s32 index) {
+void cutsceneApplyTrackToActor(void *trackedActor, s32 set, s32 index) {
     s32 i;
     f32 outValue;
     s32 start;
@@ -1610,17 +1610,17 @@ void func_150221E8(s16 x, s16 y, s16 z, f32 arg3) {
 }
 extern u8 D_800C3510[];
 
-void func_15022234(s32 set) {
+void cutsceneSpawnedActorsClear(s32 set) {
     D_800C3510[set] = 0;
 }
 extern u8 D_800C354A[];
 
-void func_15022248(s32 set) {
+void cutsceneSuspendedObjectsClear(s32 set) {
     D_800C354A[set] = 0;
 }
 extern u8 cutsceneSpawnedActorIndices[];
 
-void func_1502225C(s32 actorIndex, s32 set) {
+void cutsceneSpawnedActorAdd(s32 actorIndex, s32 set) {
     s32 i;
 
     for (i = 0; i < D_800C3510[set]; i++) {
@@ -1680,7 +1680,7 @@ void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 u8 *findActorBySpawnIndex(s32);
 void actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 s32 findDescriptorIndexById(u8);
-void func_1502225C(s32, s32);
+void cutsceneSpawnedActorAdd(s32, s32);
 extern u8 *actorDescriptors;
 extern u8 actorDescriptorCount;
 
@@ -1711,14 +1711,13 @@ void cutsceneSpawnTrackActor(s32 index, s32 set) {
                     actor = findActorBySpawnIndex(id);
                     if (actor != NULL) {
                         actorStartAnimation(actor, 0, 0.0f, 0.0f, 0.0f, 0.0f, 1);
-                        func_1502225C((actor - actors) / 0x32C, set);
+                        cutsceneSpawnedActorAdd((actor - actors) / 0x32C, set);
                     }
                 }
             }
         }
     }
 }
-void func_1502178C(void *, s32, s32);
 
 void func_15022528(s32 set) {
     s32 i;
@@ -1735,7 +1734,7 @@ void func_15022528(s32 set) {
         if (cutsceneTrackTargets[set][i].kind == 2) {
             actor = findActorByUniqueId(cutsceneTrackTargets[set][i].actor);
             if (actor != NULL) {
-                func_1502178C(actor, set, i);
+                cutsceneApplyTrackToActor(actor, set, i);
             }
         }
         count = *countPtr;
@@ -1744,7 +1743,7 @@ void func_15022528(s32 set) {
 
 extern u8 cutsceneSuspendedObjectIds[][0x1E];
 
-void func_15022640(s32 id, s32 set) {
+void cutsceneSuspendedObjectAdd(s32 id, s32 set) {
     s32 i;
 
     for (i = 0; i < D_800C354A[set]; i++) {
@@ -1756,9 +1755,9 @@ void func_15022640(s32 id, s32 set) {
     D_800C354A[set]++;
 }
 
-void func_15022640(s32, s32);
+void cutsceneSuspendedObjectAdd(s32, s32);
 
-void func_150226BC(s32 index, s32 set) {
+void cutsceneSuspendTrackObject(s32 index, s32 set) {
     void *object;
     void *sp1C;
     Game49D30Selection *selection;
@@ -1769,15 +1768,15 @@ void func_150226BC(s32 index, s32 set) {
             object = placedObjectFindById(selection->actor);
             if ((object != 0) && (*(u8 *)((u8 *)object + 0x6E) == 1)) {
                 sp1C = object;
-                func_15022640(*(u8 *)((u8 *)object + 0x72), set);
+                cutsceneSuspendedObjectAdd(*(u8 *)((u8 *)object + 0x72), set);
                 *(s8 *)((u8 *)sp1C + 0x6E) = 0;
             }
         }
     }
 }
-void func_150226BC(s32, s32);
+void cutsceneSuspendTrackObject(s32, s32);
 
-void func_15022754(s32 set) {
+void cutsceneSuspendTrackObjects(s32 set) {
     s32 index;
     u8 *count;
 
@@ -1785,12 +1784,12 @@ void func_15022754(s32 set) {
     index = 0;
     if (*count > 0) {
         do {
-            func_150226BC(index, set);
+            cutsceneSuspendTrackObject(index, set);
             index++;
         } while (index < *count);
     }
 }
-void func_150227BC(s32 set) {
+void cutsceneRestoreSuspendedObjects(s32 set) {
     s32 i;
     u8 *count;
 
@@ -1821,7 +1820,7 @@ void func_15022848(s32 set) {
     }
 }
 
-void func_150228E4(s32 set) {
+void cutsceneSpawnedActorsDestroy(s32 set) {
     s32 i;
     s32 count;
     u8 *actor;
@@ -2170,7 +2169,7 @@ void func_1502378C(void) {
         func_15022998((s32 *)actor);
         func_1507E73C((s32 *)actor);
         if (cutsceneActorHasTrack(actor) != 0) {
-            func_1502178C(actor, 0, -1);
+            cutsceneApplyTrackToActor(actor, 0, -1);
             func_150627D4(actor);
             idleTick((s32 *)actor);
             *(s8 *)(actor + 0x2FF) = 1;

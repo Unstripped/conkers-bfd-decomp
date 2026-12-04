@@ -465,7 +465,7 @@ Gfx *placedObjectsDrawView(Gfx *gdl, s32 pass, s16 view) {
 
 Gfx *func_1511FC2C(Gfx *, f32, f32, f32, f32, s32);
 Gfx *func_1511FC44(Gfx *, f32, f32, f32, s32);
-Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+Gfx *viewPrimEnvColorEmit(Gfx *, s32, s32, s32);
 Gfx *placedObjectEmitTextureBindings(Gfx *, PlacedObject *);
 Gfx *func_150CF5E8(Gfx *);
 Gfx *func_150A50C0(s32, Gfx *, Matrix4, s32, s32, s32);
@@ -518,7 +518,7 @@ Gfx *placedObjectDraw(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 un
         { Gfx *command = gdl++; command->words.w0 = 0xD9BFFFFF; command->words.w1 = 0; }
     }
     { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
-    gdl = placedObjectEmitTextureBindings(func_1510CDB8(gdl, 0xFF, alpha, view), object);
+    gdl = placedObjectEmitTextureBindings(viewPrimEnvColorEmit(gdl, 0xFF, alpha, view), object);
     if (passFlags == 0) {
         { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x110000; }
     }

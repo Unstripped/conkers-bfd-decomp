@@ -114,7 +114,7 @@ typedef struct Game133190Spawner {
 
 void func_15106610(Game133190Object *arg0);
 void func_15107A20(struct127 *arg0, s16 arg1, s16 arg2, Vec3f *arg3, Vec3f *arg4);
-void func_15107F54(void *, u8, f32 *, f32 *);
+void actorBoneTransformOffset(void *, u8, f32 *, f32 *);
 
 
 
@@ -947,7 +947,7 @@ Game133190Object *func_15107C1C(void *actor, u8 transform, f32 *offset,
     beam.upper = upper;
     beam.color = *color;
     beam.mode = 3;
-    func_15107F54(actor, transform, offset, &beam.position.x);
+    actorBoneTransformOffset(actor, transform, offset, &beam.position.x);
     yawPitchRadiusToVector(first, second, 1.0f, &direction);
     func_15081690(actor, beam.position.x, beam.position.y, beam.position.z,
                   direction.x, direction.y, direction.z,
@@ -985,7 +985,7 @@ s32 func_15107E48(u8 *object, s8 *changed) {
     }
     *changed = 0;
     previous = *(Vec3f *)(object + 0x14);
-    func_15107F54(owner, holder[0x14], (f32 *)(holder + 8), (f32 *)(object + 0x14));
+    actorBoneTransformOffset(owner, holder[0x14], (f32 *)(holder + 8), (f32 *)(object + 0x14));
     if ((previous.x != *(f32 *)(object + 0x14)) || (previous.y != *(f32 *)(object + 0x18)) || (previous.z != *(f32 *)(object + 0x1C))) {
         *changed = 1;
         func_15107AE0((f32 *)(object + 0x14), object + 0x38, object + 0x20, object + 0x2C);
@@ -995,7 +995,7 @@ s32 func_15107E48(u8 *object, s8 *changed) {
 /* Call context: matrixTransformOffset: unique active project prototype */
 void matrixTransformOffset(f32 *, f32 *, s32);
 
-void func_15107F54(void *actor, u8 jointIndex, f32 *offset, f32 *outPosition) {
+void actorBoneTransformOffset(void *actor, u8 jointIndex, f32 *offset, f32 *outPosition) {
     matrixTransformOffset(offset, outPosition, *(s32 *)((u8 *)actor + 0x1D4) + (jointIndex << 6));
 }
 void func_15107F98(Game133190Object *object, s32 payload, u8 message) {

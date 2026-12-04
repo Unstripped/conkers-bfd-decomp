@@ -68,10 +68,10 @@ void func_150F2A60(s32 arg0) {
         } else {
             i = 0;
         }
-        func_15196318(textureScrollControls[0], i, 0);
-        func_15196318(textureScrollControls[1], 0, -i);
-        func_15196318(textureScrollControls[2], i, 0);
-        func_15196318(textureScrollControls[3], -i, 0);
+        textureScrollControlSetSpeed(textureScrollControls[0], i, 0);
+        textureScrollControlSetSpeed(textureScrollControls[1], 0, -i);
+        textureScrollControlSetSpeed(textureScrollControls[2], i, 0);
+        textureScrollControlSetSpeed(textureScrollControls[3], -i, 0);
     }
 }
 void *func_10022EC0(void *, const void *, u32);

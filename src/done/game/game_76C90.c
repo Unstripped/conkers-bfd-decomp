@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_structural_families_continued.md
  */
 
-f32 func_150497E0(f32 *arg0, s32 arg1, f32 arg2) {
+f32 catmullRomEvaluate(f32 *arg0, s32 arg1, f32 arg2) {
     f32 a;
     f32 c;
     f32 b;
@@ -18,7 +18,7 @@ f32 func_150497E0(f32 *arg0, s32 arg1, f32 arg2) {
     result += arg0[arg1 + 1];
     return result;
 }
-f32 func_150498A4(f32 *arg0, s32 arg1, f32 arg2, f32 *arg3) {
+f32 catmullRomEvaluateWithSlope(f32 *arg0, s32 arg1, f32 arg2, f32 *arg3) {
     f32 result;
     f32 c;
     f32 b;

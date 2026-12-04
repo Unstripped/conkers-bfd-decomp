@@ -472,7 +472,7 @@ extern const Game19A8B0Table D_8008CBC4;
 extern const Game19A8B0Table D_8008CBD0;
 extern const Game19A8B0Table D_8008CBDC;
 extern const Game19A8B0Table D_8008CBE8;
-void func_1516F94C(s32, s32);
+void motionVelocityXZDamp(s32, s32);
 
 s32 func_1516F024(Game19A8B0Motion *arg0) {
     s32 pad[2];
@@ -518,7 +518,7 @@ s32 func_1516F024(Game19A8B0Motion *arg0) {
     if (mode == 3) {
         arg0->velocityY = 0x64;
     }
-    func_1516F94C((s32)arg0, damping.value[mode]);
+    motionVelocityXZDamp((s32)arg0, damping.value[mode]);
     return 0;
 }
 
@@ -589,7 +589,7 @@ void func_1516F864(Game19A8B0Motion *arg0) {
     arg0->zFraction = z;
 }
 
-void func_1516F8EC(Game19A8B0Motion *arg0, s32 arg1) {
+void motionVelocityXDamp(Game19A8B0Motion *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->velocityXHigh;
@@ -601,7 +601,7 @@ void func_1516F8EC(Game19A8B0Motion *arg0, s32 arg1) {
     temp_v0 = (u8)temp_v0;
     arg0->velocityXLow = temp_v0;
 }
-void func_1516F91C(Game19A8B0Motion *arg0, s32 arg1) {
+void motionVelocityZDamp(Game19A8B0Motion *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->velocityZHigh;
@@ -613,15 +613,15 @@ void func_1516F91C(Game19A8B0Motion *arg0, s32 arg1) {
     temp_v0 = (u8)temp_v0;
     arg0->velocityZLow = temp_v0;
 }
-void func_1516F94C(s32 arg0, s32 arg1) {
-    func_1516F8EC((Game19A8B0Motion *)arg0, arg1);
-    func_1516F91C((Game19A8B0Motion *)arg0, arg1);
+void motionVelocityXZDamp(s32 arg0, s32 arg1) {
+    motionVelocityXDamp((Game19A8B0Motion *)arg0, arg1);
+    motionVelocityZDamp((Game19A8B0Motion *)arg0, arg1);
 }
 void func_1516F984(Game19A8B0Motion *arg0, s32 arg1) {
     s32 temp_t6;
     s32 temp_v0;
 
-    func_1516F94C((s32)arg0, arg1);
+    motionVelocityXZDamp((s32)arg0, arg1);
     temp_t6 = arg1;
     temp_v0 = arg0->velocityY;
     temp_v0 = (temp_v0 * temp_t6) >> 8;
@@ -899,8 +899,8 @@ s32 func_151707E0(Game19A8B0Motion *arg0) {
     }
     func_1516F864(arg0);
     if (arg0->pad2E[1] != 0) {
-        func_1516F8EC(arg0, (func_151EF610() % 32) + 0xE6);
-        func_1516F91C(arg0, (func_151EF610() % 32) + 0xE6);
+        motionVelocityXDamp(arg0, (func_151EF610() % 32) + 0xE6);
+        motionVelocityZDamp(arg0, (func_151EF610() % 32) + 0xE6);
     } else {
         x = arg0->velocityXHigh;
         x *= 256;
@@ -909,8 +909,8 @@ s32 func_151707E0(Game19A8B0Motion *arg0) {
         z *= 256;
         z += arg0->velocityXLow;
         if (x * x + z * z >= 0x7D1) {
-            func_1516F8EC(arg0, (func_151EF610() % 32) + 0xDC);
-            func_1516F91C(arg0, (func_151EF610() % 32) + 0xDC);
+            motionVelocityXDamp(arg0, (func_151EF610() % 32) + 0xDC);
+            motionVelocityZDamp(arg0, (func_151EF610() % 32) + 0xDC);
         }
     }
     arg0->velocityY = 0;

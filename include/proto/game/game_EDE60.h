@@ -6,22 +6,22 @@ struct GameEDE60Emitter;
 #ifndef PROTO_SKIP_func_150C09B0
 void func_150C09B0(s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_150C09F0
-void func_150C09F0(void *);
+#ifndef PROTO_SKIP_trailEmitterDestroy
+void trailEmitterDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_150C0A1C
-void func_150C0A1C(void *);
+#ifndef PROTO_SKIP_trailEmitterFree
+void trailEmitterFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_150C0A48
-void func_150C0A48(u8 *);
+#ifndef PROTO_SKIP_trailEmitterDestroyParticles
+void trailEmitterDestroyParticles(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150C0AC0
-void *func_150C0AC0(u8 *, u8, s32);
+#ifndef PROTO_SKIP_trailEmitterCreate
+void *trailEmitterCreate(u8 *, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_150C0C38
-void func_150C0C38(struct GameEDE60Emitter *);
+#ifndef PROTO_SKIP_trailEmitterUpdate
+void trailEmitterUpdate(struct GameEDE60Emitter *);
 #endif
-#ifndef PROTO_SKIP_func_150C1198
-void func_150C1198(u8 *);
+#ifndef PROTO_SKIP_trailParticleRelease
+void trailParticleRelease(u8 *);
 #endif
 #endif

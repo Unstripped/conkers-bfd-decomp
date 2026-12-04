@@ -140,7 +140,7 @@ extern u8 D_800C35E8, D_800C35EA;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_150BF21C(Game150BF21CObj *object) {
+void meshVerticalMoverUpdate(Game150BF21CObj *object) {
     Game150BF21CVtx *dst;
     Game150BF21CVtx *src;
     f32 diff;
@@ -246,7 +246,7 @@ void actorDestroy(u8 *, s32);
 void func_150825C0(s32, s32);
 s32 findDescriptorIndexById(u8);
 void *findActorByUniqueId(u8);
-void func_1511B51C(void *);
+void objectSwingUpdate(void *);
 extern s32 D_800902B8;
 extern f32 D_800A0124, D_800A0128, D_800A012C, D_800A0130;
 extern u8 *actorDescriptors;
@@ -259,7 +259,7 @@ void func_150BF760(u8 *object) {
     f32 ratio = 0.0f;
 
     if (D_800C35EA != 1 || D_800C35E8 == 1) {
-        func_1511B51C(object);
+        objectSwingUpdate(object);
         if (*(void **)(object + 0x124) == 0) {
             *(void **)(object + 0x124) = func_15195FB0((struct CharacterFlamethrowerDispatch *)object, D_800902B8, 1, -1, 0, 0, -8);
         }
@@ -564,7 +564,7 @@ typedef struct GameEC420Packet {
     f32 *basePointer;
 } GameEC420Packet;
 
-void func_15150400(s32 *, s16 *, u8, s32);
+void effectSpawnBurst(s32 *, s16 *, u8, s32);
 extern GameEC420Head D_800A0108;
 extern f32 D_800A0170;
 extern f32 D_800A0174;
@@ -617,7 +617,7 @@ void func_150C04C0(void *position, s32 arg1, s32 arg2, u8 enableFlag, u8 arg4, s
     packet.config[1] = 0xFF;
     packet.config[2] = -0x32;
     packet.config[3] = 0x23;
-    func_15150400(&packet.count, packet.config, arg4, arg5);
+    effectSpawnBurst(&packet.count, packet.config, arg4, arg5);
 }
 typedef struct GameEC420CollisionPacket {
     GameEC420Head head;
@@ -708,7 +708,7 @@ s32 func_150C0648(void *hit, f32 arg1, f32 arg2, f32 arg3, f32 y, s32 arg5) {
             packet.config[1] = 0xFF;
             packet.config[2] = -0x2A;
             packet.config[3] = 0x19;
-            func_15150400(&packet.count, packet.config, *((u8 *)hit + 0xC), *((u8 *)hit + 1));
+            effectSpawnBurst(&packet.count, packet.config, *((u8 *)hit + 0xC), *((u8 *)hit + 1));
         }
         {
             GameEC420Spawn spawn;

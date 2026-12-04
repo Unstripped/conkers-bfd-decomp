@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_emission_descriptor_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15150400
+ * - effectSpawnBurst
  * - func_1515080C
  * - func_15152520
  *
@@ -375,7 +375,7 @@ void *func_10003C40(s32, s32, s32, s32);
 void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
-void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
+void effectSpawnBurst(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     s32 count;
     R5BPacket packet;
     s16 yaw;

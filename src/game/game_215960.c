@@ -16,7 +16,7 @@
  * - func_151EC648
  * - func_151EDF4C
  * - func_151EE184
- * - func_151EEFF0
+ * - unlockFlagsClear
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -669,7 +669,7 @@ s32 func_151EB96C(s32 dl) {
     }
     return dl;
 }
-void *func_1501A6CC(void *, s32, s32, s32, s32);
+void *fillRectEmit(void *, s32, s32, s32, s32);
 void hudLayoutSetScale(f32);
 Game215960Command *func_151ED430(Game215960Command *, void *, s32, s32, s32, s32, f32, s32);
 extern s32 framebufferWidth;
@@ -696,7 +696,7 @@ Game215960Command *func_151EBB50(Game215960Command *dl) {
     { Game215960Command *command = dl++; command->w0 = 0xEF082C3F; command->w1 = 0x504340; }
     { Game215960Command *command = dl++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFEFB7D; }
     { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = 0xFF; }
-    dl = func_1501A6CC(dl, 0, 0, framebufferWidth, framebufferHeight);
+    dl = fillRectEmit(dl, 0, 0, framebufferWidth, framebufferHeight);
     if (D_80000300 == 0) {
         return dl;
     }
@@ -954,7 +954,6 @@ Game215960Command *func_151ED09C(Game215960Command *dl) {
     { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0x80, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL((menuPulseAlpha * (alpha + 1)) >> 8, 0, 8); }
     return func_15096934(func_151ED430(dl, D_80091828, 146, 108, 8, 3, 1.0f, 0));
 }
-void *func_1501A6CC(void *, s32, s32, s32, s32);
 
 Game215960Command *func_151ED1E0(Game215960Command *dl) {
     if (fadeOverlayAlpha == 0) {
@@ -964,7 +963,7 @@ Game215960Command *func_151ED1E0(Game215960Command *dl) {
     { Game215960Command *command = dl++; command->w0 = 0xEF082C3F; command->w1 = 0x00504340; }
     { Game215960Command *command = dl++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFEFB7D; }
     { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(fadeOverlayAlpha, 0, 8); }
-    return func_1501A6CC(dl, 0, 0, framebufferWidth, framebufferHeight);
+    return fillRectEmit(dl, 0, 0, framebufferWidth, framebufferHeight);
 }
 extern u8 texelSizeBias[];
 extern u8 texelSizeShift[];
@@ -1250,7 +1249,7 @@ typedef struct {
 
 s32 func_10003C40(s32, s32, s32, s32);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, ...);
-s32 func_1510CE60(s32, s32, u32, s32, void *); // ORIG: u32 param 3: the target loads li a2,1 at 0x151EE034 instead of sharing the s32 compare's 1
+s32 textureResourceLoadDisplayList(s32, s32, u32, s32, void *); // ORIG: u32 param 3: the target loads li a2,1 at 0x151EE034 instead of sharing the s32 compare's 1
 extern Game215960Resource *textEntryKeyModels;
 extern Game215960ResourceState *textEntryState;
 extern s8 D_800E0C80;
@@ -1281,7 +1280,7 @@ void func_151EDF4C(void) {
             resource = (Game215960ResourceHeader *)func_1502B6BC(0, 1, 0, 2, 9, resourceId);
             textEntryKeyModels[index].allocation = resource;
             textEntryKeyModels[index].commands = resource->commands;
-            func_1510CE60((s32)textEntryKeyModels[index].commands, 0, 1, 0x3E,
+            textureResourceLoadDisplayList((s32)textEntryKeyModels[index].commands, 0, 1, 0x3E,
                          &textEntryKeyModels[index].dependencies);
             command = textEntryKeyModels[index].commands;
             do {
@@ -1374,6 +1373,6 @@ Game215960Command *func_151EEBE8(Game215960Command *dl, s32 entry) {
 }
 extern s32 unlockFlags;
 
-void func_151EEFF0(void) {
+void unlockFlagsClear(void) {
     unlockFlags = 0;
 }

@@ -6,19 +6,19 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_owner_chain_resource_emitters.md
  */
 
-void func_150C0A48(u8 *arg0);
+void trailEmitterDestroyParticles(u8 *arg0);
 
 void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_150C09B0(s32 arg0, s32 arg1, u8 arg2) {
     effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x20, arg0 + 0x24, arg0);
 }
-void func_150C09F0(void *emitter) {
-    func_150C0A48(emitter);
+void trailEmitterDestroy(void *emitter) {
+    trailEmitterDestroyParticles(emitter);
     effectNodeDestroyDefault(emitter);
 }
-void func_150C0A1C(void *emitter) {
-    func_150C0A48(emitter);
+void trailEmitterFree(void *emitter) {
+    trailEmitterDestroyParticles(emitter);
     effectNodeFree(emitter);
 }
 typedef struct {
@@ -34,7 +34,7 @@ typedef struct {
     s16 last_index;
 } GameEDE60ResourceList;
 
-void func_150C0A48(u8 *emitter) {
+void trailEmitterDestroyParticles(u8 *emitter) {
     GameEDE60ResourceList *list;
     GameEDE60ResourceEntry *entries;
     s32 index;
@@ -55,7 +55,7 @@ void func_150C0A48(u8 *emitter) {
 /* SDK memcpy alias and the matched allocator declaration. */
 void *func_10022EC0(void *, const void *, u32);
 
-void *func_150C0AC0(u8 *config, u8 arg1, s32 arg2) {
+void *trailEmitterCreate(u8 *config, u8 arg1, s32 arg2) {
     u8 *allocated;
     s32 size;
     s16 index;
@@ -144,7 +144,7 @@ extern f32 frameDelta;
 extern s32 frameTicks;
 f32 randomUnitFloat(void);
 
-void func_150C0C38(GameEDE60Emitter *arg0) {
+void trailEmitterUpdate(GameEDE60Emitter *arg0) {
     GameEDE60Emitter *self;
     u8 kill;
     GameEDE60Vec position;
@@ -253,7 +253,7 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
     }
     if (kill) effectNodeDestroy(arg0);
 }
-void func_150C1198(u8 *particle) {
+void trailParticleRelease(u8 *particle) {
     GameEDE60ResourceList *list;
     s16 index;
     s16 previous;

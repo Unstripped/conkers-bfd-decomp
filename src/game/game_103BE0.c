@@ -170,7 +170,7 @@ void func_150D6C98(void *arg0, void *arg1) {
     ((Vec3f *)arg1)->z = *(f32 *)((u8 *)arg0 + 0x1C);
 }
 
-void func_15131958(void *, f32);
+void vec3ScalePerTick(void *, f32);
 extern f32 frameDelta;
 extern f32 frameDeltaInverse;
 
@@ -191,7 +191,7 @@ s32 func_150D6CC4(u8 *arg0, s32 arg1) {
         f32 changeZ;
 
         *(f32 *)(arg0 + 0x5C) += *(f32 *)(arg0 + 0x64) * frameDelta;
-        func_15131958(arg0 + 0x58, *(f32 *)(state + 8));
+        vec3ScalePerTick(arg0 + 0x58, *(f32 *)(state + 8));
         changeX = (*(f32 *)(arg0 + 0x58) - previous.x) * frameDeltaInverse;
         changeY = (*(f32 *)(arg0 + 0x5C) - previous.y) * frameDeltaInverse;
         changeZ = (*(f32 *)(arg0 + 0x60) - previous.z) * frameDeltaInverse;

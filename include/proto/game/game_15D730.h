@@ -55,17 +55,17 @@ void func_151317C8(struct Game15D730Particle *);
 #ifndef PROTO_SKIP_func_15131814
 s32 func_15131814(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15131828
-void func_15131828(void *, void *, void *, void *);
+#ifndef PROTO_SKIP_particleSwayUpdate
+void particleSwayUpdate(void *, void *, void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_151318E8
-void func_151318E8(void *, f32);
+#ifndef PROTO_SKIP_vec3ScaleYPerTick
+void vec3ScaleYPerTick(void *, f32);
 #endif
-#ifndef PROTO_SKIP_func_15131918
-void func_15131918(void *, f32);
+#ifndef PROTO_SKIP_vec3ScaleXZPerTick
+void vec3ScaleXZPerTick(void *, f32);
 #endif
-#ifndef PROTO_SKIP_func_15131958
-void func_15131958(void *, f32);
+#ifndef PROTO_SKIP_vec3ScalePerTick
+void vec3ScalePerTick(void *, f32);
 #endif
 #ifndef PROTO_SKIP_func_151319A4
 void func_151319A4(struct Game15D730Particle *, Vec3f *);

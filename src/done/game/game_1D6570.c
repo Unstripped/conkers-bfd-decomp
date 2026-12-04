@@ -305,7 +305,7 @@ extern Game1D6570ParticleCallback D_8008FA60[];
 extern f32 D_800A8F68;
 extern f32 D_800A8F6C;
 
-void func_151A9834(f32 *center, f32 arg1, f32 radius, f32 *arg3,
+void effectScatterOnGround(f32 *center, f32 arg1, f32 radius, f32 *arg3,
                     s32 arg4, u8 callbackIndex, s32 arg6, u8 arg7, s32 arg8) {
     struct { f32 f0; u8 pad4[0x14]; s32 f18; u8 f1C; u8 f1D; u8 pad1E[2]; s32 f20; } fallback;
     f32 position[3];

@@ -59,7 +59,7 @@ void viewApplyPendingFov(void);
 void viewApplyPendingClipPlanes(void);
 void func_1501905C(void);
 s32 func_15019130(void);
-Game45B80Command *func_1501A680(Game45B80Command *);
+Game45B80Command *drawBufferColorImageEmit(Game45B80Command *);
 void func_1515D69C(void);
 void effectsUpdateAll(void);
 void func_15018F80(s16);
@@ -151,7 +151,7 @@ s32 func_1501878C(void) {
                 }
                 func_1501905C();
                 if (gamePaused != 0 || func_15019130() != 0) {
-                    gfxListCursor = (s32)func_1501A680((Game45B80Command *)gfxListCursor);
+                    gfxListCursor = (s32)drawBufferColorImageEmit((Game45B80Command *)gfxListCursor);
                     func_1515D69C();
                     effectsUpdateAll();
                     for (i = 0; i <= maxPlayerIndex; i++) {
@@ -277,8 +277,8 @@ void func_15018DFC(void) {
 }
 s32 effectsDrawGroup(s32, s32, s16, s32);
 union Game1A1E50DisplayCommand;
-union Game1A1E50DisplayCommand *func_15174B48();
-union Game1A1E50DisplayCommand *func_15174AA4();
+union Game1A1E50DisplayCommand *levelSecondDrawCallbackEmit();
+union Game1A1E50DisplayCommand *levelFirstDrawCallbackEmit();
 void func_1517D7B0(s32 *, s32);
 extern u8 multiplayerActive;
 extern s32 currentLevel;
@@ -289,11 +289,11 @@ s32 func_15018E88(s32 commandCursor, s16 viewIndex) {
     }
     commandCursor = effectsDrawGroup(commandCursor, 0, viewIndex, 0);
     commandCursor = effectsDrawGroup(commandCursor, 0, viewIndex, 1);
-    return (s32)func_15174AA4(commandCursor, currentLevel, viewIndex);
+    return (s32)levelFirstDrawCallbackEmit(commandCursor, currentLevel, viewIndex);
 }
 
 s32 func_15018F08(s32 commandCursor, s16 viewIndex) {
-    commandCursor = (s32)func_15174B48(commandCursor, currentLevel, viewIndex);
+    commandCursor = (s32)levelSecondDrawCallbackEmit(commandCursor, currentLevel, viewIndex);
     commandCursor = effectsDrawGroup(commandCursor, 1, viewIndex, 0);
     commandCursor = effectsDrawGroup(commandCursor, 1, viewIndex, 1);
     func_1517D7B0(&commandCursor, 2);
@@ -301,9 +301,9 @@ s32 func_15018F08(s32 commandCursor, s16 viewIndex) {
 }
 s32 screenFadeIsDone(s32);
 void screenFadeUpdate(s32);
-/* Both callers load a0 before the jal (func_15018F80: or a0,s0,zero; func_15007B3C:
+/* Both callers load a0 before the jal (func_15018F80: or a0,s0,zero; levelLoad:
  * or a0,zero,zero) although the definition in game_487D0.c ignores it. */
-void func_1501B640(s32);
+void viewTintLightUpdate(s32);
 extern s32 activityCode;
 extern s16 D_800D3674;
 extern u8 *cameras;
@@ -315,7 +315,7 @@ void func_15018F80(s16 viewIndex) {
     if ((screenFadeIsDone(viewIndex) == 0) && (gamePaused == 0)) {
         screenFadeUpdate(viewIndex);
     }
-    func_1501B640(viewIndex);
+    viewTintLightUpdate(viewIndex);
     D_800D3674 = (*(f32 *)(camera + 0x388) < 0.0f) ? -0x3E8 : 0x1388;
     warpUpdate(viewIndex);
     activityCode = 0;
@@ -371,7 +371,7 @@ void placedObjectsBuildMatrices(void);
 void func_1502C1A4(void);
 void placedObjectsUpdateEffects(void);
 void func_150636F0(void);
-void func_15183D28(void);
+void effectResourceSlotsUpdate(void);
 void func_151670C0(void);
 void func_15177A94(void);
 void func_151814FC(void);
@@ -394,7 +394,7 @@ void func_1511FC20(s32);
 void func_15188B74(s32);
 void fogSelectPreset(s32);
 void func_150242F8(s32, s32);
-void func_151749F8(s32, s32);
+void levelAnimationsUpdate(s32, s32);
 extern s8 defaultLightPriority;
 extern u8 D_800CC2B0;
 typedef struct { s32 value, counter; } Game45B80Counter;
@@ -441,7 +441,7 @@ s32 func_15019130(void) {
         spriteBuildViewProjection(byteIndex);
     }
     func_15112A80(0);
-    func_151749F8(currentLevel, 0);
+    levelAnimationsUpdate(currentLevel, 0);
     func_1501C860();
     func_1511FC20(drawBufferIndex);
     func_15188B74(0);
@@ -462,7 +462,7 @@ s32 func_15019130(void) {
         func_150636F0();
     }
     if (gamePaused == 0) {
-        func_15183D28();
+        effectResourceSlotsUpdate();
         func_151670C0();
         func_15177A94();
     }
@@ -560,7 +560,6 @@ s32 func_150195A0(Game45B80Command *commands, s16 viewIndex) {
 
 Game45B80Command *func_151D5E90(Game45B80Command *, s32, s32, s32);
 void func_151D61B0(s32);
-Game45B80Command *func_1501A680(Game45B80Command *);
 Game45B80Command *func_1517E28C(Game45B80Command *, s32);
 Game45B80Command *func_15172F70(Game45B80Command *);
 Game45B80Command *func_15181EE0(Game45B80Command *);
@@ -589,7 +588,7 @@ s32 func_150198FC(Game45B80Command *commands) {
         if (D_80082F90 == 0) {
             { Game45B80Command *command = commands++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->w1 = depthBuffer; }
             { Game45B80Command *command = commands++; command->w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)(0.0f * 4.0f), 12, 12) | _SHIFTL((s32)(0.0f * 4.0f), 0, 12); command->w1 = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)framebufferWidth * 4.0f), 12, 12) | _SHIFTL((s32)((f32)framebufferHeight * 4.0f), 0, 12); }
-            commands = func_1501A680(func_151D5E90(commands, framebuffers[1 - drawBufferIndex], 0, 1));
+            commands = drawBufferColorImageEmit(func_151D5E90(commands, framebuffers[1 - drawBufferIndex], 0, 1));
             D_80082F90 = 1;
         } else if (D_80082F90 < 5) {
             D_80082F90++;

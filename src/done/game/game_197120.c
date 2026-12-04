@@ -252,7 +252,7 @@ void func_1516A538(u8 *arg0) {
                       arg0[0xC], arg0[1]);
     }
 }
-void func_1516F94C(s32, s32);
+void motionVelocityXZDamp(s32, s32);
 
 s32 func_1516A648(u8 *arg0) {
     s32 value;
@@ -287,7 +287,7 @@ s32 func_1516A648(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x10) < height) {
         *(s16 *)(arg0 + 0x10) = height;
         *(s16 *)(arg0 + 0x18) = (s32)((f32)*(s16 *)(arg0 + 0x18) * -0.5f);
-        func_1516F94C((s32)arg0, 0xE6);
+        motionVelocityXZDamp((s32)arg0, 0xE6);
     }
     return 0;
 }

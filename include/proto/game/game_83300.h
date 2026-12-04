@@ -29,8 +29,8 @@ void actorStartMoveAnimation(struct Game83300Actor *, f32);
 #ifndef PROTO_SKIP_func_150585F0
 void func_150585F0(u8 *, f32);
 #endif
-#ifndef PROTO_SKIP_func_15058EA4
-void func_15058EA4(void *, f32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_actorLimitVerticalMotion
+void actorLimitVerticalMotion(void *, f32, f32, f32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_actorApplyBuoyancy
 void actorApplyBuoyancy(void *, f32, f32);
@@ -86,8 +86,8 @@ void func_1505A770(void *);
 #ifndef PROTO_SKIP_actorResolveGroundContact
 void actorResolveGroundContact(u8 *, f32);
 #endif
-#ifndef PROTO_SKIP_func_1505C1A4
-void *func_1505C1A4(void *);
+#ifndef PROTO_SKIP_actorModelHeader
+void *actorModelHeader(void *);
 #endif
 #ifndef PROTO_SKIP_func_1505D024
 s32 func_1505D024(void *, s32, u16, s32);
@@ -179,8 +179,8 @@ void func_1506160C(u8 *, u8, u8, u8, u8);
 #ifndef PROTO_SKIP_actorUpdateOpacity
 void actorUpdateOpacity(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1506196C
-s32 func_1506196C(u8 *, s32);
+#ifndef PROTO_SKIP_actorViewOpacity
+s32 actorViewOpacity(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150619A8
 void func_150619A8(void);

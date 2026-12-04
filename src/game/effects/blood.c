@@ -1397,7 +1397,7 @@ s32 func_15134070();
 void func_1513A24C(Vec3f *, s32 *, f32 *, s32, f32, u8, u8, u8 *, void *,
                    u8, s32);
 void func_15150D1C(Blood36C3CSpray *, u8, s32);
-void func_151A9834(Vec3f *, f32, f32, void *, s32, u8, s8 *, u8, s32);
+void effectScatterOnGround(Vec3f *, f32, f32, void *, s32, u8, s8 *, u8, s32);
 void func_151C61A0(s32, s32, u8, s32);
 void func_1513A48C(Vec3i *, u8, s32);
 extern s32 *D_80089A20[];
@@ -1470,7 +1470,7 @@ void actorSpawnHitFragments(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u
         } else {
             heavy = 0;
         }
-        func_151A9834(&position, position.y - 300.0f, 300.0f, &hit,
+        effectScatterOnGround(&position, position.y - 300.0f, 300.0f, &hit,
                       (randomU32() % 6U) + 0x12, 0, &heavy, arg6, arg7);
     }
     if (arg4 != 0) {

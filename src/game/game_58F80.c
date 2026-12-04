@@ -53,10 +53,10 @@ Game58F80Command *func_1502BAD0(Game58F80Command *commands, s32 mode, s16 view) 
             if (!((actor->flags >> 9) & 1)) continue;
         } else if (mode == 1) {
             if (actor->kind == 7 || actor->kind == 1) continue;
-            if (actor->kind == 0 && func_1506196C((u8 *)actor, view) < 0xFF) continue;
+            if (actor->kind == 0 && actorViewOpacity((u8 *)actor, view) < 0xFF) continue;
         } else if (mode == 2 && actor->kind != 2) {
             if (actor->kind == 7 || (actor->kind != 0 && actor->kind != 1)) continue;
-            if (actor->kind == 0 && func_1506196C((u8 *)actor, view) == 0xFF) continue;
+            if (actor->kind == 0 && actorViewOpacity((u8 *)actor, view) == 0xFF) continue;
         }
         if (actor->kind == 2) {
             commands = func_1502C408(commands, index);
@@ -283,7 +283,7 @@ void func_1502C1A4(void) {
                 index = 0;
                 if (maxPlayerIndex >= 0) {
                     do {
-                        if (func_1506196C((u8 *)actor, index) != 0) {
+                        if (actorViewOpacity((u8 *)actor, index) != 0) {
                             needed = 1;
                         }
                         index++;
@@ -567,7 +567,7 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
     if (mask == (RENDER_ACTOR(index)->hiddenViews & mask)) {
         return dl;
     }
-    if (func_1506196C((u8 *)RENDER_ACTOR(index), view) == 0) {
+    if (actorViewOpacity((u8 *)RENDER_ACTOR(index), view) == 0) {
         return dl;
     }
     if (RENDER_ACTOR(index)->model == 0) {
@@ -585,7 +585,7 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
     } else {
         color[3] = 0xFF;
     }
-    opacity = func_1506196C((u8 *)RENDER_ACTOR(index), view);
+    opacity = actorViewOpacity((u8 *)RENDER_ACTOR(index), view);
     if (opacity < 0xFF && RENDER_ACTOR(index)->child != NULL && RENDER_ACTOR(index)->child->kind == 0x100 &&
         view != RENDER_ACTOR(index)->view127) {
         opacity = 0xFF;
@@ -1038,7 +1038,7 @@ void func_1502DF38(s32 index, s32 storeInList) {
         }
         best = 0;
         for (i = 0; i <= renderPlayerIndex; i++) {
-            value = func_1506196C((u8 *)actor, i);
+            value = actorViewOpacity((u8 *)actor, i);
             if (best < value) {
                 best = value;
             }
@@ -1254,7 +1254,7 @@ void func_1502E4C4(s32 index) {
                 if (failed == 0) {
                     actor->hiddenFromPlayerMask &= ~mask;
                 }
-                if (func_1506196C((u8 *)actor, i) == 0) {
+                if (actorViewOpacity((u8 *)actor, i) == 0) {
                     actor->hiddenFromPlayerMask |= mask;
                 }
                 mask *= 2;

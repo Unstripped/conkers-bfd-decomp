@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_singletons_continued.md
  */
 
-void func_1502178C(void *, s32, s32);
+void cutsceneApplyTrackToActor(void *, s32, s32);
 s32 func_150535F4(u8 *);
 void func_15056B08(u8 *);
 void func_150585F0(u8 *, f32);
@@ -68,6 +68,6 @@ void func_150E0BE0(u8 *actor) {
     *(f32 *)(actor + 0xBC) = *(f32 *)(actor + 0x14) - *(f32 *)(actor + 0x2C);
     *(f32 *)(actor + 0x148) = *(f32 *)(actor + 0x1C) - *(f32 *)(actor + 0x34);
     if (func_150535F4(actor) == 0) {
-        func_1502178C(actor, 0, -1);
+        cutsceneApplyTrackToActor(actor, 0, -1);
     }
 }

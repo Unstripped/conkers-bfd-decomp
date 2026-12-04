@@ -9,7 +9,7 @@
  * - func_151ACBD4
  * - func_151AD174
  * - func_151AD92C
- * - func_151AE3A8
+ * - actorCurveFollowPlace
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -29,7 +29,7 @@ typedef struct Game1D9F10Record {
 s32 func_151ACB38(void *, s8 *);
 extern u8 actors;
 
-Game1D9F10Record *func_151ACA60(void *actor, f32 radius, s32 extraSize) {
+Game1D9F10Record *actorCurveFollowCreate(void *actor, f32 radius, s32 extraSize) {
     Game1D9F10Record *record;
 
     if (actor == 0) {
@@ -61,7 +61,7 @@ s32 func_151ACB38(void *actor, s8 *matchedOut) {
     }
     return result;
 }
-void func_151AE3A8(s32 arg0);
+void actorCurveFollowPlace(s32 arg0);
 
 /* Residual: the reference spills arg0 to 0x18(sp) in the jal delay slot. */
 typedef struct Game1D9F10ModelState {
@@ -79,11 +79,11 @@ typedef struct Game1D9F10Owner {
     Game1D9F10ModelHolder *actor;
 } Game1D9F10Owner;
 
-void func_151ACB60(Game1D9F10Owner *record) {
+void actorCurveFollowUpdate(Game1D9F10Owner *record) {
     void *model = record->actor->nested->model;
 
     if (model != 0) {
-        func_151AE3A8((s32)record);
+        actorCurveFollowPlace((s32)record);
     }
     if (record) { // FAKE: dead test keeps record live and homed across the call (target stores it in the jal delay slot; natural form 1, variants.py best 1)
     }
@@ -417,8 +417,8 @@ void func_151AE06C(Game1D9F10Actor *actor, Game1D9F10Event *event) {
         func_151AE0E4(actor, type);
     }
 }
-void *func_151AE590(u8);
-void func_151AE2BC(void *, void *, f32, f32, f32);
+void *effectNodeFindById(u8);
+void curveProgressFromY(void *, void *, f32, f32, f32);
 extern f32 D_800A9290;
 
 void func_151AE0E4(void *actor, u8 type) {
@@ -429,7 +429,7 @@ void func_151AE0E4(void *actor, u8 type) {
     s32 count;
     s32 index;
 
-    record = func_151AE590(type);
+    record = effectNodeFindById(type);
     if (record == 0) {
         for (;;) {
         }
@@ -439,7 +439,7 @@ void func_151AE0E4(void *actor, u8 type) {
         *(u8 *)((u8 *)actor + 0x104) != 0) {
         return;
     }
-    func_151AE2BC(*(u8 **)((u8 *)actor + 0x31C) + 0xA0, record,
+    curveProgressFromY(*(u8 **)((u8 *)actor + 0x31C) + 0xA0, record,
                    *(f32 *)((u8 *)actor + 0x14),
                    *(f32 *)((u8 *)actor + 0x18),
                    *(f32 *)((u8 *)actor + 0x1C));
@@ -490,7 +490,7 @@ typedef struct {
     u8 count;
 } Game1D9F10Curve;
 
-void func_151AE2BC(void *progressOut, void *arg1, f32 x, f32 y, f32 z) {
+void curveProgressFromY(void *progressOut, void *arg1, f32 x, f32 y, f32 z) {
     Game1D9F10Curve *curve = arg1;
     s32 count;
     s32 last;
@@ -537,7 +537,7 @@ void func_151AE2BC(void *progressOut, void *arg1, f32 x, f32 y, f32 z) {
 }
 s32 actorFacingByteAngle(u16 *);
 
-void func_151AE3A8(s32 record) {
+void actorCurveFollowPlace(s32 record) {
     f32 oldZ;
     f32 oldY;
     f32 oldX;
@@ -595,7 +595,7 @@ void func_151AE3A8(s32 record) {
 extern s32 D_800A9270[];
 extern void *effectListHeads[][104];
 
-void *func_151AE590(u8 id) {
+void *effectNodeFindById(u8 id) {
     u8 i;
     void *node;
 

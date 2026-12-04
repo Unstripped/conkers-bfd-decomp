@@ -516,7 +516,7 @@ void func_15001A08(void) {
 void D_15001B08(void) {
 }
 
-s16 *func_15001B10(void) {
+s16 *nodeBufferAllocNode(void) {
     s16 *node;
 
     nodeBufferCursor = (s8 *)(((s32)nodeBufferCursor + 3) & ~3);
@@ -527,11 +527,11 @@ s16 *func_15001B10(void) {
     nodeBufferCursor += 0xE;
     return node;
 }
-void func_15001B5C(u8 value) {
+void nodeBufferPushByte(u8 value) {
     *nodeBufferCursor = value;
     nodeBufferCursor += 1;
 }
-void func_15001B8C(u16 word) {
+void nodeBufferPushHalfword(u16 word) {
     s32 value;
     u16 low;
 
@@ -583,7 +583,7 @@ void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
         *outLeafCount = (s16)D_800B0DD0;
     }
 }
-s16 *func_15001B10(void);
+s16 *nodeBufferAllocNode(void);
 void func_15002008(s32, s32, s32, s32, s16 *);
 
 void func_15001CEC(s32 index) {
@@ -593,7 +593,7 @@ void func_15001CEC(s32 index) {
     s32 i;
 
     collisionSelectSet(index);
-    root = func_15001B10();
+    root = nodeBufferAllocNode();
     D_800DBE08[index] = root;
     root[0] = -0x8000;
     root[1] = 0x7FFF;
@@ -641,7 +641,7 @@ void *func_15001DE0(s32 x, s32 y, s32 w, s32 h, s32 arg4, s16 *list) {
     top = y - h;
     bottom = y + h;
     if (func_15002248(left, right, top, bottom, &count, &flags, list, &sub) < minCount || w < minSize) {
-        node = func_15001B10();
+        node = nodeBufferAllocNode();
         D_800B0DD0++;
         node[0] = count;
         node[1] = flags;
@@ -652,7 +652,7 @@ void *func_15001DE0(s32 x, s32 y, s32 w, s32 h, s32 arg4, s16 *list) {
         node[6] = 0;
         func_15002008(left, right, top, bottom, sub);
     } else {
-        node = func_15001B10();
+        node = nodeBufferAllocNode();
         node[0] = count;
         node[1] = flags;
         node[3] = w;
@@ -709,16 +709,16 @@ void func_15002008(s32 left, s32 right, s32 top, s32 bottom, s16 *list) {
         if (func_15049260(*(Game76710CallArgs *)tri) == 0) {
             delta = index - previous;
             if (previous == -1) {
-                func_15001B8C(index | 0x8000);
+                nodeBufferPushHalfword(index | 0x8000);
             } else if (delta < 0x80) {
-                func_15001B5C(delta);
+                nodeBufferPushByte(delta);
             } else {
-                func_15001B8C(index | 0x8000);
+                nodeBufferPushHalfword(index | 0x8000);
             }
             previous = index;
         }
     }
-    func_15001B5C(0);
+    nodeBufferPushByte(0);
 }
 
 

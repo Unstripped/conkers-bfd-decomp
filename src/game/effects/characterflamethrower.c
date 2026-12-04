@@ -556,7 +556,7 @@ void textureScrollControlsUpdate(s32 listA, s32 listB) {
     }
 }
 
-void func_15196318(CharacterFlamethrowerControl *control, s32 scrollSpeedX, s32 scrollSpeedY) {
+void textureScrollControlSetSpeed(CharacterFlamethrowerControl *control, s32 scrollSpeedX, s32 scrollSpeedY) {
     if (control != 0) {
         control->scrollSpeedX = scrollSpeedX;
         control->scrollSpeedY = scrollSpeedY;
@@ -1693,7 +1693,7 @@ extern u8 effectListHeads[];
 extern s8 effectTraversalDepth;
 extern void *effectTraversalNext[];
 extern u8 effectResourceSlots[];
-void func_15183ACC(u8); // FAKE: callee prototype steer (definition takes s32): li a0,5 instead of reusing the hoisted 5 (Q1674)
+void effectResourceSlotLoad(u8); // FAKE: callee prototype steer (definition takes s32): li a0,5 instead of reusing the hoisted 5 (Q1674)
 s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 
 typedef struct D3YSmallPoint {
@@ -1755,7 +1755,7 @@ s32 jetKeepAliveMoveTouchedEffects(CharacterFlamethrowerActor *arg0) {
                     dy = position.y - y;
                     dz = position.z - z;
                     if (dx * dx + dy * dy + dz * dz < radius * radius + 900.0f) {
-                        func_15183ACC(5);
+                        effectResourceSlotLoad(5);
                         effectListMove(node, 0x18);
                         *(s8 *)((u8 *)node + 0xED) = 5;
                         *(s32 *)((u8 *)node + 0x94) = *(s32 *)(effectResourceSlots + 0x6C);

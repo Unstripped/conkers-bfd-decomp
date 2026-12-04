@@ -2,11 +2,11 @@
 #ifndef PROTO_GAME_GAME_20AE20_H
 #define PROTO_GAME_GAME_20AE20_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_151DD970
-void func_151DD970(void);
+#ifndef PROTO_SKIP_modeOptionsResetDefaults
+void modeOptionsResetDefaults(void);
 #endif
-#ifndef PROTO_SKIP_func_151DD9E4
-void func_151DD9E4(void);
+#ifndef PROTO_SKIP_modeOptionsValidate
+void modeOptionsValidate(void);
 #endif
 #ifndef PROTO_SKIP_func_151DDB94
 s32 func_151DDB94(s32);
@@ -107,8 +107,8 @@ void menuFadeInUpdate(void);
 #ifndef PROTO_SKIP_func_151E53E8
 void func_151E53E8(s32);
 #endif
-#ifndef PROTO_SKIP_func_151E557C
-void func_151E557C(void);
+#ifndef PROTO_SKIP_playerControllerChannelsReset
+void playerControllerChannelsReset(void);
 #endif
 #ifndef PROTO_SKIP_func_151E55A8
 void func_151E55A8(void);
@@ -134,8 +134,8 @@ void textBankReset(void);
 #ifndef PROTO_SKIP_func_151E7DC0
 void func_151E7DC0(void);
 #endif
-#ifndef PROTO_SKIP_func_151E7E9C
-void func_151E7E9C(void);
+#ifndef PROTO_SKIP_soundOutputModeApply
+void soundOutputModeApply(void);
 #endif
 #ifndef PROTO_SKIP_func_151E7EF8
 void func_151E7EF8(void);

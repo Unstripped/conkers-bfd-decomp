@@ -6,9 +6,9 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_state_resource_helpers.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150E4550
+ * - surfaceEffectSpawn
  * - func_150E4928
- * - func_150E5810
+ * - effectBounceOffSurface
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -18,7 +18,7 @@ f32 func_15047C00(f32);
 extern s16 surfaceEffectAreaOrigin[];
 extern void *cameras;
 
-void func_150E41C0(void) {
+void surfaceEffectAreaOriginUpdate(void) {
     s32 x;
     s32 y;
     s32 z;
@@ -50,13 +50,13 @@ void func_150E41C0(void) {
 /* Call context: func_1510F8CC: matched US definition in src/game/game_13BB20.c */
 s32 func_1510F8CC(s32);
 
-void func_150E4550(f32, f32, f32, s32, s32, s32, s32); /* extern */
+void surfaceEffectSpawn(f32, f32, f32, s32, s32, s32, s32); /* extern */
 s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);        /* extern */
 extern s32 collisionTriangles;
 extern s32 lastSlotTriangleCount;
 extern s32 *triangleAttributes;
 
-void func_150E42F8(s32 count) {
+void surfaceEffectsSpawnRandom(s32 count) {
     s32 x;
     s32 y;
     s32 z;
@@ -82,15 +82,15 @@ void func_150E42F8(s32 count) {
             if ((index >= 0) && (index < lastSlotTriangleCount)) {
                 result = func_1510F8CC(triangleAttributes[index]);
                 if (result != 0) {
-                    func_150E4550((f32) x, (f32) y, (f32) z, 0, result, surface, 0xFF);
+                    surfaceEffectSpawn((f32) x, (f32) y, (f32) z, 0, result, surface, 0xFF);
                 }
             }
         }
     }
 }
-void func_150E4514(s32 arg0) {
-    func_150E41C0();
-    func_150E42F8(arg0 / 30);
+void surfaceEffectsUpdate(s32 arg0) {
+    surfaceEffectAreaOriginUpdate();
+    surfaceEffectsSpawnRandom(arg0 / 30);
 }
 typedef struct {
     u16 object, particle;
@@ -111,7 +111,7 @@ typedef struct {
 void func_100226F0(void *, s32);
 s32 func_151EF610(void);
 void func_1516865C(u8 *, u8, u8, u8, u8);
-void func_150E4E04(f32, f32, f32, s32, s32, s32, s32);
+void surfaceEffectSpawnSecondary(f32, f32, f32, s32, s32, s32, s32);
 void func_15171D4C(f32, f32, f32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32);
 void func_15171F04(f32, f32, f32, s32, s16, u16, u8, s32, s32, s32, s32, u8, s32);
 void func_151C329C(Vec3f *, u8, s32);
@@ -120,7 +120,7 @@ extern u16 surfaceEffectObjectSizes[][2];
 extern f32 surfaceEffectCountScale[];
 extern u8 D_800D9963[];
 
-void func_150E4550(f32 x, f32 y, f32 z, s32 sizeClass,
+void surfaceEffectSpawn(f32 x, f32 y, f32 z, s32 sizeClass,
                    s32 material, s32 surface, s32 slot) {
     s32 count;
     s32 lifetime;
@@ -152,7 +152,7 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 sizeClass,
     }
     type = surfaceMaterialEffects[material].secondary;
     if (type != 0) {
-        func_150E4E04(x, y, z, type | special, sizeClass, surface, slot);
+        surfaceEffectSpawnSecondary(x, y, z, type | special, sizeClass, surface, slot);
     }
     if (sizeClass != 0 && func_151EF610() % 100 < surfaceMaterialEffects[material].chance) {
         {
@@ -282,7 +282,7 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_150E4E04(f32 originX, f32 originY, f32 originZ, s32 secondaryType, s32 sizeClass, s32 surface, s32 slot) {
+void surfaceEffectSpawnSecondary(f32 originX, f32 originY, f32 originZ, s32 secondaryType, s32 sizeClass, s32 surface, s32 slot) {
     f32 base;
     f32 range;
     f32 x;
@@ -545,7 +545,7 @@ f32 func_150AD930(void *);
 void func_15049350(Game111670Triangle);
 extern f32 D_800A1160, D_800A1164, D_800A1168;
 
-s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused3,
+s32 effectBounceOffSurface(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused3,
                   f32 height, Game111670PackedPoint *vertices) {
     Game111670Triangle triangle;
     f32 value;

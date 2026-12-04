@@ -60,8 +60,8 @@ struct127 *findActorByUniqueId(u8);
 #ifndef PROTO_SKIP_findActorIndexByUniqueId
 s32 findActorIndexByUniqueId(u8);
 #endif
-#ifndef PROTO_SKIP_func_15084000
-s32 func_15084000(s32);
+#ifndef PROTO_SKIP_findActorIndexBySpawnIndex
+s32 findActorIndexBySpawnIndex(s32);
 #endif
 #ifndef PROTO_SKIP_func_15084044
 s32 func_15084044(struct GameAEB40ModelActor *, s32);

@@ -130,8 +130,8 @@ void *effectQuadVerticesYawBillboardFlipped(void *, s16);
 #ifndef PROTO_SKIP_effectQuadVerticesRotated
 void *effectQuadVerticesRotated(struct Game169510ScaledOwner *, s16);
 #endif
-#ifndef PROTO_SKIP_func_1513F114
-void *func_1513F114(struct Game169510ScaledOwner *, s16);
+#ifndef PROTO_SKIP_effectQuadVerticesYawBillboardBanked
+void *effectQuadVerticesYawBillboardBanked(struct Game169510ScaledOwner *, s16);
 #endif
 #ifndef PROTO_SKIP_effectQuadVerticesFromPayloadAxes
 void effectQuadVerticesFromPayloadAxes(s32, s16);

@@ -7,7 +7,7 @@
  * and game_20F9A0 (docs/evidence/boundaries/game/families/game_20ae20_single_tu.md).
  *
  * TODO: Implement these source-unit functions:
- * - func_151DD970
+ * - modeOptionsResetDefaults
  * - func_151DDC20
  * - func_151DE8F0
  * - func_151DF574
@@ -83,7 +83,7 @@ extern s8 modeOptionDefaults[23];
 extern s8 modeOptionMinimums[23];
 extern s8 modeOptionMaximums[23];
 
-void func_151DD970(void) {
+void modeOptionsResetDefaults(void) {
     s32 i;
 
     for (i = 0; i < 23; i++) {
@@ -91,7 +91,7 @@ void func_151DD970(void) {
     }
 }
 
-void func_151DD9E4(void) {
+void modeOptionsValidate(void) {
     s32 i;
 
     for (i = 0; i < 23; i++) {
@@ -104,7 +104,7 @@ s32 func_151DDB94(s32 arg0) {
     return ~arg0;
 }
 void func_1501C730(s32, s32, s32, s32, s32);
-void func_151E557C(void);
+void playerControllerChannelsReset(void);
 void func_1000E934(void);
 void func_1000F1A8(void);
 extern s8 playerActorCount;
@@ -119,7 +119,7 @@ void func_151DDBA0(void) {
     menuState = 3;
     saveLoadStep = 0;
     pauseRequested = 0;
-    func_151E557C();
+    playerControllerChannelsReset();
     func_1000F1A8();
     func_1000E934();
     playerActorCount = 1;
@@ -220,7 +220,7 @@ void saveRequestSaveOptions(void);
 s32 actorFindScript(s32, s32);
 void *findActorByUniqueId(u8);
 s32 func_151F2CDC(void);
-void func_151E7E9C(void);
+void soundOutputModeApply(void);
 extern f32 menuSlideOffset;
 extern u8 optionsCursor;
 extern s8 D_8008FEF8;
@@ -278,7 +278,7 @@ void func_151DF1BC(void) {
     if (D_8008FEF8 == 0) {
         func_151E3344(0x200200, 0, 1, (u8)alpha, 1);
         if (optionsCursor == 9 && (*(u16 *)(D_8008FDD4 + 0x20) & 0xC)) {
-            func_151E7E9C();
+            soundOutputModeApply();
             func_1000DE1C(D_800E0A97, 0);
             D_800E0A97 = func_1000EA94(D_800E0BE9);
         }
@@ -985,7 +985,7 @@ void func_151E22BC(void) {
     }
     G20A_STATE[0x16] = record[8];
     G20A_STATE[6] = record[9];
-    func_151DD9E4();
+    modeOptionsValidate();
 }
 #undef G20A_STATE
 /* Unprototyped: the raw call passes modeOptions, which the callee ignores. */
@@ -1282,7 +1282,7 @@ void func_151E4BD8(void) {
     }
     D_800D2E40 = 0;
     func_1501C730(6, selection, 0, 0, 1);
-    func_151E557C();
+    playerControllerChannelsReset();
     playerActorCount = 1;
     humanPlayerCount = 1;
 }
@@ -1300,7 +1300,7 @@ extern s16 D_8008FDCC;
 
 void func_151E4E00(void) {
     D_8008FDCC = 0;
-    func_151E557C();
+    playerControllerChannelsReset();
     menuState = 3;
     saveLoadStep = 0;
     D_8008FD80 = 0;
@@ -1503,7 +1503,7 @@ void func_151E53E8(s32 arg0) {
 }
 extern u8 playerControllerChannel[4];
 
-void func_151E557C(void) {
+void playerControllerChannelsReset(void) {
     playerControllerChannel[0] = 0;
     playerControllerChannel[1] = 1;
     playerControllerChannel[2] = 2;
@@ -1674,7 +1674,7 @@ void func_151E7DC0(void) {
 }
 void func_10017870(s32);
 
-void func_151E7E9C(void) {
+void soundOutputModeApply(void) {
     if (D_800E0BE9 == SOUND_OUTPUT_MONO) {
         func_10017870(1);
         return;
@@ -1693,7 +1693,7 @@ void func_151E7EF8(void) {
     u32 checksum;
     u32 end;
 
-    func_151E7E9C();
+    soundOutputModeApply();
     cursor = (u32)func_151DDC20;
     end = (u32)func_151DE7D4;
     checksum = 0;

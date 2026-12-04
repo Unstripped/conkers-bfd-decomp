@@ -279,7 +279,7 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
         alpha = arg1->alpha;
         switch (arg1->mode) {
         case 0:
-            opacity = func_1506196C(arg1->source, arg2);
+            opacity = actorViewOpacity(arg1->source, arg2);
             break;
         case 1:
             opacity = (arg1->source[0x8A] * arg1->source[arg2 + 0x8B] + 0xFF) >> 8;

@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_direct_call_singletons.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150499A0
+ * - matrixInverseAffine
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -17,7 +17,7 @@ typedef struct D8BJMtx {
     f32 wx, wy, wz, ww;
 } D8BJMtx;
 
-void func_150499A0(D8BJMtx *input, D8BJMtx *output) {
+void matrixInverseAffine(D8BJMtx *input, D8BJMtx *output) {
     f32 reciprocal;
 
     reciprocal = input->xx * input->yy * input->zz;

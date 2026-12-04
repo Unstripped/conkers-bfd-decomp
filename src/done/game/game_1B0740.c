@@ -12,9 +12,9 @@ void func_15174FA4(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
 void func_15175390(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u32, s32, s32, s32, f32, f32, s32);
 void func_1517AA20(f32, s32, s32, s32, s32);
 void func_151838B0(s32);
-void func_15183974(s32);
+void effectResourceSlotLoadPair(s32);
 void func_151839F0(s32, s32);
-void func_15183ACC(s32);
+void effectResourceSlotLoad(s32);
 s32 func_15184118(void *);
 extern u8 D_800DDF5C[];
 extern u8 D_800CC2E4[];
@@ -62,32 +62,32 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 type, s32 arg5, s3
         func_15174FA4(arg3, i, arg0, arg1, arg2, arg7 * 4, view, 0, 0.8f, 0.5f);
         break;
     case 10:
-        func_15183ACC(7);
+        effectResourceSlotLoad(7);
         func_15174FA4(arg3, i, arg0, arg1, arg2, arg7 * 4, view, 1, 0.8f, 0.5f);
         break;
     case 11:
-        func_15183ACC(2);
-        func_15183ACC(3);
-        func_15183ACC(4);
-        func_15183ACC(5);
+        effectResourceSlotLoad(2);
+        effectResourceSlotLoad(3);
+        effectResourceSlotLoad(4);
+        effectResourceSlotLoad(5);
         func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x4D, 0x15, 3, 2, -1, 0, 0.8f, 0.5f,
                       arg10);
         break;
     case 5:
-        func_15183ACC(2);
-        func_15183ACC(3);
-        func_15183ACC(4);
-        func_15183ACC(5);
+        effectResourceSlotLoad(2);
+        effectResourceSlotLoad(3);
+        effectResourceSlotLoad(4);
+        effectResourceSlotLoad(5);
         func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x4D, 0x15, 3, 2, -1, 2, 0.8f, 0.5f,
                       arg10);
         break;
     case 6:
-        func_15183974(8);
+        effectResourceSlotLoadPair(8);
         func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x7D, 0x44, 2, 8, -1, 2, 0.8f, 0.5f,
                       arg10);
         break;
     case 7:
-        func_15183ACC(6);
+        effectResourceSlotLoad(6);
         func_15175390(arg3, i, arg0, arg1, arg2, arg7, view, arg8, arg9, 0x4D, 0x14, 0, 6, 0, 2, 0.04f, 0.025f,
                       arg10);
         break;
@@ -109,7 +109,7 @@ typedef struct {
 } Game1B0740Slot;
 
 extern Game1B0740Slot effectResourceSlots[];
-void func_15183ACC(s32); /* extern */
+void effectResourceSlotLoad(s32); /* extern */
 void *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
 extern u8 D_800DDF69[];
 
@@ -117,7 +117,7 @@ void func_151838B0(s32 slot) {
     u8 *allocated;
 
     if (effectResourceSlots[slot].field0 == NULL) {
-        func_15183ACC(slot);
+        effectResourceSlotLoad(slot);
     }
     if (effectResourceSlots[slot + 1].field0 == NULL) {
         allocated = func_1502B6BC(0, 0, 0, 2, 9, slot + 0xAE);
@@ -132,12 +132,12 @@ void func_151838B0(s32 slot) {
     }
 }
 
-void func_15183974(s32 slot) {
+void effectResourceSlotLoadPair(s32 slot) {
     if (effectResourceSlots[slot].field0 == 0) {
-        func_15183ACC(slot);
+        effectResourceSlotLoad(slot);
     }
     if ((&effectResourceSlots[slot])[1].field0 == 0) {
-        func_15183ACC(slot + 1);
+        effectResourceSlotLoad(slot + 1);
         (&effectResourceSlots[slot])[1].fieldC = effectResourceSlots[slot].fieldC;
     }
 }
@@ -147,7 +147,7 @@ void func_151839F0(s32 arg0, s32 arg1) {
 
     second = &effectResourceSlots[arg0];
     if (second->field0 == 0) {
-        func_15183ACC(arg0);
+        effectResourceSlotLoad(arg0);
     }
     if (second->field0 != 0) {
         second = &effectResourceSlots[arg1];
@@ -164,10 +164,10 @@ void func_151839F0(s32 arg0, s32 arg1) {
         }
     }
 }
-void func_1510CE60(s32, s32, s32, s32, void *);
+void textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 extern s32 effectDisplayLists[];
 
-void func_15183ACC(s32 slot) {
+void effectResourceSlotLoad(s32 slot) {
     u8 *allocated;
 
     if (effectResourceSlots[slot].field0 == NULL) {
@@ -178,7 +178,7 @@ void func_15183ACC(s32 slot) {
             effectResourceSlots[slot].field8 = *(u8 **)(allocated + 8);
             effectResourceSlots[slot].fieldC = *(s32 *)(allocated + 0x18);
             effectDisplayLists[slot] = *(s32 *)(allocated + 0x10);
-            func_1510CE60(effectDisplayLists[slot], 0, 1, 0x3E, &effectResourceSlots[slot].field10);
+            textureResourceLoadDisplayList(effectDisplayLists[slot], 0, 1, 0x3E, &effectResourceSlots[slot].field10);
             resourceSlotKeepAlive[slot] = 1;
         }
     }
@@ -190,7 +190,7 @@ typedef struct Game1B0740Command {
     u32 w1;
 } Game1B0740Command;
 
-Game1B0740Command *func_15183BA4(Game1B0740Command *gdl, s32 id, s32 unusedA, s32 unusedB) {
+Game1B0740Command *effectDisplayListEmitById(Game1B0740Command *gdl, s32 id, s32 unusedA, s32 unusedB) {
     s32 index = -1;
     s32 i;
 
@@ -211,7 +211,7 @@ extern s8 D_800DDF70;
 extern s8 D_800DDF71;
 extern s32 D_800DDF98;
 
-void func_15183C28(s32 slot) {
+void effectResourceSlotFree(s32 slot) {
     if (effectResourceSlots[slot].field10 != 0) {
         func_1510D630(effectResourceSlots[slot].field10);
         effectResourceSlots[slot].field10 = 0;
@@ -254,7 +254,7 @@ extern u8 D_800A72E8[];
 extern u8 D_800DDF60[];
 extern s32 frameTicks;
 
-void func_15183D28(void) {
+void effectResourceSlotsUpdate(void) {
     s32 i;
     s32 value;
     Game1B0740Wave *wave;
@@ -300,7 +300,7 @@ void func_15183D28(void) {
     }
     for (i = 0; i < 11; i++) {
         if (resourceSlotKeepAlive[i] == -2 && effectResourceSlots[i].field0 != NULL) {
-            func_15183C28(i);
+            effectResourceSlotFree(i);
         }
     }
     for (i = 0; i < 11; i++) {

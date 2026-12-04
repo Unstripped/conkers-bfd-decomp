@@ -174,7 +174,7 @@ void func_15110360(s32 view, void *matrix, f32 pitch, f32 yaw, f32 roll) {
     matrixBuildYawPitchRoll(matrix, pitch, yaw, roll);
     func_150A7A48(matrix, renderViews[view].payload, matrix);
 }
-void *func_1501A6CC(void *, s32, s32, s32, s32);
+void *fillRectEmit(void *, s32, s32, s32, s32);
 typedef struct Game13D350Command {
     u32 w0;
     u32 w1;
@@ -197,25 +197,24 @@ Game13D350Command *viewClearAndDividers(Game13D350Command *commands, s32 unused1
         { Game13D350Command *command = commands++; command->w0 = 0xE7000000; command->w1 = 0; }
         commands = viewScissorEmit(commands, 0xFF, 0, 0, 0, 0);
         { Game13D350Command *command = commands++; command->w0 = 0xF7000000; command->w1 = 0x10001; }
-        commands = func_1501A6CC(commands, 0, (framebufferHeight >> 1) - 6, framebufferWidth, (framebufferHeight >> 1) + 6);
+        commands = fillRectEmit(commands, 0, (framebufferHeight >> 1) - 6, framebufferWidth, (framebufferHeight >> 1) + 6);
         if (maxPlayerIndex != 1) {
-            commands = func_1501A6CC(commands, (framebufferWidth >> 1) - 1, 0, (framebufferWidth >> 1) + 1, framebufferHeight);
+            commands = fillRectEmit(commands, (framebufferWidth >> 1) - 1, 0, (framebufferWidth >> 1) + 1, framebufferHeight);
         }
     }
     return commands;
 }
 
-void *func_1501A680(void *);
-void *func_1501A6CC(void *, s32, s32, s32, s32);
+void *drawBufferColorImageEmit(void *);
 
 #define GPACK_RGBA5551(r, g, b, a) ((((r) << 8) & 0xF800) | (((g) << 3) & 0x7C0) | (((b) >> 2) & 0x3E) | ((a) & 0x1))
 Game13D350Command *screenFillRect(Game13D350Command *commands, s32 left, s32 top, s32 right,
                                  s32 bottom, s32 red, s32 green, u8 blue) {
     { Game13D350Command *command = commands++; command->w0 = 0xE7000000; command->w1 = 0; }
     { Game13D350Command *command = commands++; command->w0 = 0xEF302C0F; command->w1 = 4; }
-    commands = func_1501A680(commands);
+    commands = drawBufferColorImageEmit(commands);
     { Game13D350Command *command = commands++; command->w0 = 0xF7000000; command->w1 = (GPACK_RGBA5551((u8)red, (u8)green, blue, 1) << 16) | GPACK_RGBA5551((u8)red, (u8)green, blue, 1); }
-    return func_1501A6CC(commands, left, top, right, bottom);
+    return fillRectEmit(commands, left, top, right, bottom);
 }
 extern s32 currentLevel;
 
@@ -233,8 +232,8 @@ s32 viewFillLevelBorders(s32 commands, s32 unused1, s32 unused2, s32 unused3) {
 }
 /* Call context: viewScissorEmit: unique active project prototype */
 void * viewScissorEmit(void *, s16, s32, s32, s32, s32);
-void *func_1501A680(void *);                        /* extern */
-void *func_1501A6CC(void *, s32, s32, s32, s32);    /* extern */
+void *drawBufferColorImageEmit(void *);                        /* extern */
+void *fillRectEmit(void *, s32, s32, s32, s32);    /* extern */
 extern s32 depthBuffer;
 extern u8 D_800BEAC2;
 
@@ -249,17 +248,17 @@ Game13D350Command *func_151106A8(Game13D350Command *commands) {
         commands = viewScissorEmit(commands, 0xFF, 0, 0, 0, 0);
         { Game13D350Command *command = commands++; command->w0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(framebufferWidth - 2, 14, 10) | _SHIFTL(framebufferHeight, 2, 10); command->w1 = _SHIFTL(2, 14, 10) | _SHIFTL(0, 2, 10); }
         { Game13D350Command *command = commands++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
-        commands = func_1501A680(commands);
+        commands = drawBufferColorImageEmit(commands);
         if (maxPlayerIndex != 0) {
             { Game13D350Command *command = commands++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
             commands = viewScissorEmit(commands, 0xFF, 0, 0, 0, 0);
             { Game13D350Command *command = commands++; command->w0 = 0xF7000000; command->w1 = 0x10001; }
-            commands = func_1501A6CC(commands, 0, (framebufferHeight >> 1) - 6, framebufferWidth, (framebufferHeight >> 1) + 6);
+            commands = fillRectEmit(commands, 0, (framebufferHeight >> 1) - 6, framebufferWidth, (framebufferHeight >> 1) + 6);
             if (maxPlayerIndex != 1) {
-                commands = func_1501A6CC(commands, (framebufferWidth >> 1) - 1, 0, (framebufferWidth >> 1) + 1, framebufferHeight);
+                commands = fillRectEmit(commands, (framebufferWidth >> 1) - 1, 0, (framebufferWidth >> 1) + 1, framebufferHeight);
             }
             if (D_800BEAC2 != 0) {
-                commands = func_1501A6CC(commands, 0, 0, framebufferWidth, framebufferHeight);
+                commands = fillRectEmit(commands, 0, 0, framebufferWidth, framebufferHeight);
             }
         }
     }

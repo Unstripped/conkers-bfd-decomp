@@ -217,7 +217,7 @@ void func_150F706C(Game124260Root *effect) {
                 ((Game124260Child *)state->children[1])->mode = 3;
                 return;
             }
-            if (func_1506196C(*(u8 **)state->pad10, 0) < 255) {
+            if (actorViewOpacity(*(u8 **)state->pad10, 0) < 255) {
                 ((Game124260Child *)state->children[0])->mode = -1;
                 ((Game124260Child *)state->children[1])->mode = 3;
                 return;

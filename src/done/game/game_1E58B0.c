@@ -120,7 +120,7 @@ void func_151B863C(void *arg0, s16 arg1) {
 extern f32 D_800AA4C8;
 extern f32 effectDensityScale;
 
-void func_151B8668(s32 actor, u8 arg1, s32 arg2) {
+void actorBloodTrailCreate(s32 actor, u8 arg1, s32 arg2) {
     struct {
         s32 x;
         s32 y;

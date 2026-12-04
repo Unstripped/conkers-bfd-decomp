@@ -21,7 +21,7 @@ typedef struct GameFF5C0Packet {
 extern u8 D_800D9900;
 void *func_10022EC0(void *, const void *, u32);
 
-void func_150D2110(s16 lifetime, f32 flashDuration, f32 gapDuration, u8 arg3, u8 arg4,
+void screenFlashCreate(s16 lifetime, f32 flashDuration, f32 gapDuration, u8 arg3, u8 arg4,
                    u8 arg5, s32 arg6) {
     GameFF5C0Packet packet;
     void *temp_v0;
@@ -42,7 +42,7 @@ void func_150D2110(s16 lifetime, f32 flashDuration, f32 gapDuration, u8 arg3, u8
 extern f32 frameDelta;
 void lightSetDefaultColor(s32, s32, s32, u8);
 
-void func_150D21CC(void *effect) {
+void screenFlashPeriodUpdate(void *effect) {
     GameFF5C0Packet *packet;
 
     packet = (GameFF5C0Packet *)((u8 *)effect + 0x28);
@@ -57,17 +57,17 @@ void func_150D21CC(void *effect) {
         packet->field0 = 0;
     }
 }
-void func_150D22D4(u8 *arg0);
+void screenFlashCountDecrement(u8 *arg0);
 
-void func_150D227C(void *effect) {
-    func_150D22D4(effect);
+void screenFlashDestroy(void *effect) {
+    screenFlashCountDecrement(effect);
     effectNodeDestroyWithViewBuffers(effect);
 }
-void func_150D22A8(void *effect) {
-    func_150D22D4(effect);
+void screenFlashFree(void *effect) {
+    screenFlashCountDecrement(effect);
     effectNodeFreeWithViewBuffers(effect);
 }
-void func_150D22D4(u8 *unused) {
+void screenFlashCountDecrement(u8 *unused) {
     D_800D9900--;
 }
 typedef struct GameFF5C0Params {
@@ -80,7 +80,7 @@ typedef struct GameFF5C0Params {
 
 s32 screenOverlayFill(s32, s32, s32, s32, s32, s32);
 
-s32 func_150D22F4(s32 gdl, GameFF5C0Params *effect, s16 arg2) {
+s32 screenFlashOverlayDraw(s32 gdl, GameFF5C0Params *effect, s16 arg2) {
     if (effect->field_28 == 1) {
         gdl = screenOverlayFill(gdl, effect->field_3C, 0xFF, 0xFF, 0xFF, arg2);
     } else {
@@ -111,7 +111,7 @@ typedef struct GameFF5C0Controller {
 
 extern s32 frameTicks;
 
-void func_150D2374(GameFF5C0Controller *controller) {
+void screenFlashControllerUpdate(GameFF5C0Controller *controller) {
     s16 temp_a0;
     GameFF5C0SpawnParams *temp_v1;
 
@@ -120,7 +120,7 @@ void func_150D2374(GameFF5C0Controller *controller) {
         temp_v1 = &controller->params;
         temp_a0 = (randomU32() % (u32)(temp_v1->random_id + 1))
                 + temp_v1->base_id;
-        func_150D2110(temp_a0, temp_v1->value0, temp_v1->value1,
+        screenFlashCreate(temp_a0, temp_v1->value0, temp_v1->value1,
                        temp_v1->field18, temp_v1->field19, controller->fieldC,
                        controller->field1);
         temp_v1->next_delay =

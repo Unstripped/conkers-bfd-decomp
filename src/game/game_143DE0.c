@@ -25,11 +25,11 @@ void func_15116930(void *object, void *actor) {
     }
 }
 
-void func_151169B4(void *);
+void moverPositionStep(void *);
 
 void func_15116984(void *object) {
     if (*(u8 *)((u8 *)object + 0x73) & 2) {
-        func_151169B4(object);
+        moverPositionStep(object);
     }
 }
 typedef struct Game143DE0Sound {
@@ -43,11 +43,11 @@ extern s32 frameTicks;
 extern Game143DE0Sound moverSounds[];
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 
-void func_15116BAC(u8 *);
+void moverPositionStepWithEndSound(u8 *);
 extern s16 D_80089264[][6];
 extern s16 D_80089268[][6];
 
-void func_151169B4(void *object) {
+void moverPositionStep(void *object) {
     s32 step;
     s32 index;
     s32 i;
@@ -61,7 +61,7 @@ void func_151169B4(void *object) {
         *(s32 *)((u8 *)object + 0x80) != *(s16 *)((u8 *)object + 0x12) ||
         *(s32 *)((u8 *)object + 0x84) != *(s16 *)((u8 *)object + 0x14)) {
         if (index != 0 && D_80089268[index][0] != 0) {
-            func_15116BAC(object);
+            moverPositionStepWithEndSound(object);
             return;
         }
         step = *(s32 *)((u8 *)object + 0x3C) & 0xFFFF03FF;
@@ -106,7 +106,7 @@ void func_151169B4(void *object) {
     }
 }
 
-void func_15116BAC(u8 *object) {
+void moverPositionStepWithEndSound(u8 *object) {
     s32 rate;
     s32 step;
     s32 soundIndex;
@@ -160,7 +160,7 @@ void func_15116BAC(u8 *object) {
     }
 }
 
-void func_15116D7C(f32 *arg0) {
+void moverRotationVelocityStep(f32 *arg0) {
     f32 step = *(s32 *)((u8 *)arg0 + 0x3C) * 0.00390625f;
     f32 rate = frameTicks;
     f32 *vel = (f32 *)((u8 *)arg0 + 0x60);
@@ -284,7 +284,7 @@ void func_15114D24(s32, s32, s32, s16, s32, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-f32 func_151172D8(Game143DE0Motion *object, f32 angle) {
+f32 moverAngleSpringStep(Game143DE0Motion *object, f32 angle) {
     f32 velocity;
     f32 delta;
     f32 target;

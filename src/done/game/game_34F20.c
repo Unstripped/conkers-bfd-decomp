@@ -9,7 +9,7 @@
 
 void func_15000090(void);
 void func_15005270(void);
-void func_15008230(void);
+void cutsceneRequestClear(void);
 void func_15015F40(s16, s32);
 void func_15017300(s16, s16);
 void func_150175E0(void);
@@ -31,7 +31,7 @@ void func_15007A70(s16 arg0, s16 arg1, s16 level) {
     func_1503FB08();
     currentLevel = nextLevel = level;
     warpsReset(warpDestinationEntries);
-    func_15008230();
+    cutsceneRequestClear();
     func_15005270();
     func_15017300(arg0, arg1);
     func_15015F40(D_80087280[D_800D2138], level);
@@ -56,9 +56,9 @@ void func_15004E00(void);
 void actorMatricesAllocate(void);
 void func_15004F00(void);
 void func_15004F10(void);
-void func_150081E4(void);
-void func_15008248(s32);
-void func_150082CC(void);
+void levelNodeListsReset(void);
+void cutsceneStateReset(s32);
+void pendingCutsceneStart(void);
 void func_15008840(void);
 void func_15008870(s32);
 void func_15008930(s32);
@@ -88,7 +88,7 @@ void func_15017578(s32);
 void healthHudInit(void);
 void func_15017868(void);
 void func_1501A220(s32, s32);
-void func_1501B640(s32);
+void viewTintLightUpdate(s32);
 void func_1501BB20(void);
 void rumbleStopAll(void);
 void levelRomRangesLoad(void);
@@ -107,7 +107,7 @@ void func_1511F980(void);
 void func_15125690(void *, s32);
 void fogPresetsInit(s32);
 void func_15181E18(s32);
-void func_15187F90(void);
+void lightWavesReset(void);
 void func_151BF340(s32, s32);
 void func_151D8DE8(void);
 void func_151E562C(void);
@@ -165,7 +165,7 @@ extern u8 D_800E0B99;
 extern u8 D_800E0BD1;
 extern u8 D_800C35EA;
 
-void func_15007B3C(void) {
+void levelLoad(void) {
     s32 i;
     s32 resource;
     s32 slot;
@@ -227,11 +227,11 @@ void func_15007B3C(void) {
     previousLevel = currentLevel;
     currentLevel = nextLevel;
     lightStateReset();
-    func_15187F90();
+    lightWavesReset();
     frameDeltaHistoryIndex = 0;
     frameDeltaHistoryCount = 0;
     slowMotionDivisor = 0;
-    func_150081E4();
+    levelNodeListsReset();
     if (D_800BE9ED != 0) {
         func_10003ACC(0xFF, 0xFF, 0xFF);
         D_800BE9ED = 0;
@@ -271,7 +271,7 @@ void func_15007B3C(void) {
     func_150039B0(currentLevel);
     func_15017578(currentLevel);
     func_150045C4(currentLevel);
-    func_15008248(currentLevel);
+    cutsceneStateReset(currentLevel);
     func_150000B0();
     func_1000F248(currentLevel);
     func_100125CC(currentLevel);
@@ -299,7 +299,7 @@ void func_15007B3C(void) {
     func_15009150(currentLevel);
     pathNodesLoad((void *)currentLevel);
     func_15008DD0();
-    func_1501B640(0);
+    viewTintLightUpdate(0);
     func_15080200();
     frameTicks = 2;
     func_15015910();
@@ -308,7 +308,7 @@ void func_15007B3C(void) {
     func_1500C1E0();
     func_15004E00();
     func_15004D50();
-    func_150082CC();
+    pendingCutsceneStart();
     if (multiplayerActive == 0) {
         func_15085710(0, 9, D_800BE3E4);
     }
@@ -359,7 +359,7 @@ extern s32 D_800D3668;
 extern s32 glowNodes;
 extern void *D_800DF7C8[2];
 
-void func_150081E4(void) {
+void levelNodeListsReset(void) {
     s32 i;
 
     D_800D3668 = 0;
@@ -374,7 +374,7 @@ void func_150081E4(void) {
 extern u8 pendingCutscene;
 extern s8 cutsceneSkipState;
 
-void func_15008230(void) {
+void cutsceneRequestClear(void) {
     pendingCutscene = 0;
     cutsceneSkipState = 0;
 }
@@ -396,7 +396,7 @@ extern Game34F20Slot cutsceneResourceSlots[];
 extern Game34F20Slot D_800C3D48[];
 void cutsceneReset(s32);
 
-void func_15008248(s32 unused) {
+void cutsceneStateReset(s32 unused) {
     s32 i;
 
     cutsceneTrackedActorsOnly = 0;
@@ -419,7 +419,7 @@ extern u8 pendingCutsceneFromIdle;
 extern u8 cutsceneStartMode;
 extern s32 D_800C3C94;
 
-void func_150082CC(void) {
+void pendingCutsceneStart(void) {
     s32 index = pendingCutscene - 1;
 
     if (pendingCutscene != 0) {

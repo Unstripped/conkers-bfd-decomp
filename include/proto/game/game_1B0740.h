@@ -9,23 +9,23 @@ s32 func_15183290(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_151838B0
 void func_151838B0(s32);
 #endif
-#ifndef PROTO_SKIP_func_15183974
-void func_15183974(s32);
+#ifndef PROTO_SKIP_effectResourceSlotLoadPair
+void effectResourceSlotLoadPair(s32);
 #endif
 #ifndef PROTO_SKIP_func_151839F0
 void func_151839F0(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15183ACC
-void func_15183ACC(s32);
+#ifndef PROTO_SKIP_effectResourceSlotLoad
+void effectResourceSlotLoad(s32);
 #endif
-#ifndef PROTO_SKIP_func_15183BA4
-struct Game1B0740Command *func_15183BA4(struct Game1B0740Command *, s32, s32, s32);
+#ifndef PROTO_SKIP_effectDisplayListEmitById
+struct Game1B0740Command *effectDisplayListEmitById(struct Game1B0740Command *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15183C28
-void func_15183C28(s32);
+#ifndef PROTO_SKIP_effectResourceSlotFree
+void effectResourceSlotFree(s32);
 #endif
-#ifndef PROTO_SKIP_func_15183D28
-void func_15183D28(void);
+#ifndef PROTO_SKIP_effectResourceSlotsUpdate
+void effectResourceSlotsUpdate(void);
 #endif
 #ifndef PROTO_SKIP_func_15184118
 s32 func_15184118(void *);

@@ -2147,7 +2147,7 @@ void func_1507B974(void) {
         scriptJump((s32) scriptOperand0);
     }
 }
-void func_15060A9C(s32, void *); // PROTO: the definition takes (s32, Game83300DispatchState *), a game_83300.c actor view; this file's actor is GameA28B0State *
+void actorPlaySoundDefaultVolume(s32, void *); // PROTO: the definition takes (s32, Game83300DispatchState *), a game_83300.c actor view; this file's actor is GameA28B0State *
 
 void func_1507BA48(void) {
     u16 value;
@@ -2156,7 +2156,7 @@ void func_1507BA48(void) {
     if (scriptOperand0 != 0) {
         value += randomU32() % scriptOperand0;
     }
-    func_15060A9C(value, currentActor);
+    actorPlaySoundDefaultVolume(value, currentActor);
 }
 
 void func_1507BAD0(void) {

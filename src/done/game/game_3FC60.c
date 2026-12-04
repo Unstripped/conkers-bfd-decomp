@@ -34,7 +34,7 @@ typedef struct Game3FC60Group {
 
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
-void func_15012C84(u8 *, s32);
+void vertexColorBufferAppend(u8 *, s32);
 void levelCollectEnvColorCommands(u32 *);
 extern Game3FC60Scene *levelSettings;
 extern u32 *levelAssetCommands;
@@ -83,7 +83,7 @@ void func_150127B0(void) {
             for (i = 0; i < 4; i++) {
                 if (levelAssetVertices[i] != NULL) {
                     vertexColorBuffers[i] = vertexColorBuffers[0] + vertexColorCount * 3U;
-                    func_15012C84(levelAssetVertices[i], levelAssetVertexCounts[i]);
+                    vertexColorBufferAppend(levelAssetVertices[i], levelAssetVertexCounts[i]);
                 } else {
                     vertexColorBuffers[i] = NULL;
                 }
@@ -94,7 +94,7 @@ void func_150127B0(void) {
             for (i = 0; i < placedObjectCount; i++) {
                 if (placedObjects[i].count != 0) {
                     vertexColorOffset[i] = vertexColorCount;
-                    func_15012C84(placedObjects[i].colors, placedObjects[i].count);
+                    vertexColorBufferAppend(placedObjects[i].colors, placedObjects[i].count);
                 } else {
                     vertexColorOffset[i] = 0xFFFF;
                 }
@@ -128,7 +128,7 @@ void func_150127B0(void) {
     }
 }
 
-void func_15012C84(u8 *vertices, s32 count) {
+void vertexColorBufferAppend(u8 *vertices, s32 count) {
     u32 i;
 
     for (i = 0; i < count; i++) {

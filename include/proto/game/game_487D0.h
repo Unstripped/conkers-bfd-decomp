@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_487D0_H
 #define PROTO_GAME_GAME_487D0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1501B320
-void func_1501B320(s32);
+#ifndef PROTO_SKIP_viewTintLightDirectionUpdate
+void viewTintLightDirectionUpdate(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501B640
-void func_1501B640(s32);
+#ifndef PROTO_SKIP_viewTintLightUpdate
+void viewTintLightUpdate(s32);
 #endif
 #endif

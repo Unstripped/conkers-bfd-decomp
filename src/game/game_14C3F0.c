@@ -263,7 +263,7 @@ void func_1511F788(void *object) {
 }
 /* Call context: placedObjectFindById: unique active project prototype */
 
-void func_1511F92C(void *object) {
+void placedObjectCopyPositionFromObject(void *object) {
     u8 *temp_v0;
 
     temp_v0 = placedObjectFindById(*(u8 *)((u8 *)object + 0x3F));

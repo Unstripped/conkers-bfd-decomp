@@ -443,7 +443,7 @@ typedef struct D9ABVertexColor {
 void collisionHitFromState(Game71820Hit *, void *);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 void func_1512D748(void *, s32, s32);
-void func_15193CA0(struct127 *, u8, u8, s32);
+void actorSpawnHitEffect(struct127 *, u8, u8, s32);
 void func_151942B0(s32, s32, s32);
 void *func_1513C5B0(void *, void *, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
 void func_150CA930(f32 *);
@@ -489,7 +489,7 @@ void func_150CA150(u8 *actor) {
             pos.y = *(f32 *)(actor + 0x180);
         }
         end = (u32 *)func_151942B0;
-        cursor = (u32 *)func_15193CA0;
+        cursor = (u32 *)actorSpawnHitEffect;
         checksum = 0;
         for (; cursor < end; cursor++) {
             checksum ^= ~*cursor;

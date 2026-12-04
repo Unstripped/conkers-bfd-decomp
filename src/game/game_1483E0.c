@@ -6,11 +6,11 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dense_pointer_families.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1511B51C
+ * - objectSwingUpdate
  * - func_1511B7D4
  * - func_1511BEBC
  * - func_1511CB44
- * - func_1511D394
+ * - meshUvPulseFollowObject
  * - func_1511D9E4
  * - func_1511DF6C
  *
@@ -72,7 +72,7 @@ void func_1511F990(void *, s32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 void func_100111C8(u16);
 
-void func_1511B07C(Game1483E0Mover *mover) {
+void placedObjectSlideUpdate(Game1483E0Mover *mover) {
     f32 speed;
     f32 limit;
     s32 state;
@@ -239,11 +239,11 @@ typedef struct Game1483E0Rotation {
 
 f32 angleDeltaDegrees(f32, f32);
 void func_15173C60(s32, s32);
-void func_1518804C(s32, f32);
+void lightWaveSetBlend(s32, f32);
 extern f32 D_800A31BC, D_800A31C0, D_800A31C4, D_800A31C8;
 extern u8 levelJustLoaded;
 
-void func_1511B51C(Game1483E0Rotation *object) {
+void objectSwingUpdate(Game1483E0Rotation *object) {
     f32 velocity;
     f32 desired;
     f32 angle;
@@ -309,7 +309,7 @@ void func_1511B51C(Game1483E0Rotation *object) {
         sound = (object->flags >> 24) & 0xFF;
         if ((sound != 0) && (target != 0)) {
             fraction = fabsf((angle - target) / target);
-            func_1518804C(sound - 1, fraction);
+            lightWaveSetBlend(sound - 1, fraction);
             func_15173C60((s32)((1.0f - fraction) * 255.0f), sound - 1);
         }
     }
@@ -344,14 +344,14 @@ typedef struct Game1483E0RotateMesh {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511B7D4.s")
 
-/* Call context: func_15188010: unique active project prototype */
-void func_15188010(s32, f32 *);
+/* Call context: lightWaveGetBlend: unique active project prototype */
+void lightWaveGetBlend(s32, f32 *);
 
-void func_1511BA24(void *object) {
+void objectAlphaFromLightWave(void *object) {
     f32 blend;
 
     blend = 0.0f;
-    func_15188010(*(s32 *)((u8 *)object + 0x3C), &blend);
+    lightWaveGetBlend(*(s32 *)((u8 *)object + 0x3C), &blend);
     *(u8 *)((u8 *)object + 0x8A) = (u32) (blend * 255.0f);
     if (*(u8 *)((u8 *)object + 0x8A) == 0) {
         *(s8 *)((u8 *)object + 0x8A) = 1;
@@ -395,7 +395,7 @@ extern f32 D_800A31D4;
 extern f32 D_800A31D8;
 extern f32 D_800A31DC;
 
-void func_1511BB04(Game1483E0State *mesh, f32 referenceX, f32 referenceZ,
+void meshPlanarUvUpdate(Game1483E0State *mesh, f32 referenceX, f32 referenceZ,
                    f32 scaleS, f32 scaleT) {
     Game1483E0UvPair *coords;
     s32 i;
@@ -447,9 +447,9 @@ void func_1511BB04(Game1483E0State *mesh, f32 referenceX, f32 referenceZ,
 
 
 Game1483E0Reference *findActorByUniqueId(u8);
-void func_1511BB04(Game1483E0State *, f32, f32, f32, f32);
+void meshPlanarUvUpdate(Game1483E0State *, f32, f32, f32, f32);
 
-void func_1511BDF4(Game1483E0State *mesh) {
+void meshPlanarUvUpdateFromReference(Game1483E0State *mesh) {
     Game1483E0Reference *reference;
 
     if (mesh->reference != 0) {
@@ -458,7 +458,7 @@ void func_1511BDF4(Game1483E0State *mesh) {
         reference = findActorByUniqueId(mesh->reference_id);
     }
     if (reference != 0) {
-        func_1511BB04(mesh, reference->x, reference->z, 1.0f, 1.0f);
+        meshPlanarUvUpdate(mesh, reference->x, reference->z, 1.0f, 1.0f);
     }
 }
 f32 func_150484A0(f32, f32);                        /* extern */
@@ -653,7 +653,7 @@ typedef struct D8BNPulseMesh {
 
 extern D8BNPulse D_80089444[];
 
-void func_1511D394(D8BNPulseMesh *mesh) {
+void meshUvPulseFollowObject(D8BNPulseMesh *mesh) {
     D8BNPulseTarget *target;
     void *object;
     s32 other;
@@ -760,7 +760,7 @@ typedef struct Game1483E0WaveMesh {
 
 void func_1511A494(void *, void *, void *);
 
-void func_1511D7BC(Game1483E0WaveMesh *mesh) {
+void meshUvWaveUpdate(Game1483E0WaveMesh *mesh) {
     f32 sine;
     s32 index;
     Game1483E0UvPair *coords;
@@ -912,7 +912,7 @@ void func_1511DBC4(void *object) {
 void func_10010630(u16, void *, s32, s32, s32);
 void func_10010558(u16, void *, s32, s32, s32, s32);
 
-void func_1511DD98(u8 *object, u8 *actor) {
+void objectKindSoundPlay(u8 *object, u8 *actor) {
     s32 sound;
     s32 volume;
     s32 type_3B;
@@ -1162,7 +1162,7 @@ void func_1511DF6C(D9AQBobObject *obj) {
                 if (y < actor->unk17C && actor->y < y + radius && y - radius < actor->y + height) {
                     obj->collectorId = actor->id;
                     state->mode = 3;
-                    func_1511DD98((u8 *)obj, (u8 *)actor);
+                    objectKindSoundPlay((u8 *)obj, (u8 *)actor);
                     func_151D6970((s32)actor, (s32)obj);
                     break;
                 }

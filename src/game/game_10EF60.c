@@ -58,7 +58,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 f32 func_150484A0(f32, f32);
 
-void func_150E1AB0(s32 arg0, f32 startX, f32 startY, f32 startZ, f32 targetX, f32 targetY, f32 targetZ, f32 scale,
+void ribbonEffectCreate(s32 arg0, f32 startX, f32 startY, f32 startZ, f32 targetX, f32 targetY, f32 targetZ, f32 scale,
                    f32 speed, f32 range, f32 rate, s16 lifetime, u16 material, s8 mode, s16 arg14,
                    s16 arg15, s32 owner, u8 arg17, u8 arg18, s32 arg19, u8 arg20, u8 arg21,
                    f32 arg22, f32 arg23, f32 arg24, f32 arg25, f32 arg26, f32 arg27) {
@@ -144,7 +144,7 @@ Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 drawBufferIndex;
 extern s32 textureLutMode;
 
-Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 cameraIndex) {
+Gfx *ribbonEffectDraw(Gfx *arg0, Game10EF60Effect *arg1, s16 cameraIndex) {
     Vec3f points[2];
     f32 camera[3];
     f32 normal[3];
@@ -229,14 +229,14 @@ Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 cameraIndex) {
 s32 func_150E2DA4(s32 arg0, s32 arg1) {
     return arg0;
 }
-void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32,
+void ribbonEffectCreate(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32,
                    f32, s16, u16, s8, s16, s16, s32, u8, u8, s32,
                    u8, u8, f32, f32, f32, f32, f32, f32);
 
 void func_150E2DB4(s32 owner, u8 arg1, s16 arg2, s32 arg3,
                    f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8,
                    f32 arg9, s16 arg10, s16 arg11, u16 lifetime, u8 arg13) {
-    func_150E1AB0(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    ribbonEffectCreate(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                   40.0f, 400.0f, (s32)lifetime, 0x27, 1, (s32)arg10,
                   (s32)arg11, owner, (s32)arg1, (s32)arg2, arg3, 0,
                   (s32)arg13, arg4, arg5, arg6, arg7, arg8, arg9);
@@ -246,7 +246,7 @@ void func_150E2EA4(s32 owner, u8 arg1, s16 arg2, s32 arg3,
                    f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8,
                    f32 arg9, s16 arg10, s16 arg11, u16 lifetime,
                    f32 range, f32 rate, u8 arg15, f32 scale) {
-    func_150E1AB0(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, scale, 0.0f,
+    ribbonEffectCreate(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, scale, 0.0f,
                   range, rate, (s32)lifetime, 0x27, 1, (s32)arg10,
                   (s32)arg11, owner, (s32)arg1, (s32)arg2, arg3, 0,
                   (s32)arg15, arg4, arg5, arg6, arg7, arg8, arg9);
@@ -254,7 +254,7 @@ void func_150E2EA4(s32 owner, u8 arg1, s16 arg2, s32 arg3,
 void func_150E2F90(s32 arg0, s32 arg1, s16 arg2) {
     func_150E2DA4(arg0, (s32) arg2);
 }
-void func_150E2FC0(void *effect, void *message, u8 messageType) {
+void ribbonEffectMessage(void *effect, void *message, u8 messageType) {
     s32 temp_v0;
 
     if (messageType == 0x2D) {

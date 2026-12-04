@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_11A680_H
 #define PROTO_GAME_GAME_11A680_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150ED1D0
-f32 func_150ED1D0(f32, f32);
+#ifndef PROTO_SKIP_angleDifferenceDegrees
+f32 angleDifferenceDegrees(f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150ED298
 f32 func_150ED298(struct127 *, f32, f32, f32, f32, f32);

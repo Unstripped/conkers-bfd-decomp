@@ -459,10 +459,10 @@ void func_150E8470(void *effect) {
     }
 }
 
-void func_15131828(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void particleSwayUpdate(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 func_150E8824(s32 effect, s32 unused) {
-    func_15131828(effect, effect + 0xAC, effect + 0xA8, effect + 0xAA);
+    particleSwayUpdate(effect, effect + 0xAC, effect + 0xA8, effect + 0xAA);
     return 1;
 }
 

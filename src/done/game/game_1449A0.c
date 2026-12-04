@@ -5,10 +5,10 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_recovered_pointer_helper_groups_continued.md
  */
 
-f32 func_151172D8(void *, f32);                     /* extern */
+f32 moverAngleSpringStep(void *, f32);                     /* extern */
 
 void func_151174F0(f32 *arg0) {
-    *arg0 = func_151172D8(arg0, *arg0);
+    *arg0 = moverAngleSpringStep(arg0, *arg0);
 }
 typedef struct {
     s16 sound;

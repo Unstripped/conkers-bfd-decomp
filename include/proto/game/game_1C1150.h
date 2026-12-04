@@ -6,8 +6,8 @@
 struct Game1C1150ActorState;
 struct Game1C1150Event;
 struct Game1C1150Position;
-#ifndef PROTO_SKIP_func_15193CA0
-void func_15193CA0(struct127 *, u8, u8, s32);
+#ifndef PROTO_SKIP_actorSpawnHitEffect
+void actorSpawnHitEffect(struct127 *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151942B0
 void func_151942B0(s32, s32, s32);

@@ -188,7 +188,7 @@ void func_10023A10(void *, void *, s32);
 void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150A7A48(void *, void *, void *);
 
-void func_150499A0(void *, void *);
+void matrixInverseAffine(void *, void *);
 f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
 
@@ -211,7 +211,7 @@ void func_1503E3C4(s32 actorIndex, s32 boneIndex, s32 boneOffset, Game6B320Parti
         parentIndex = debrisBoneParents[actorDebrisSlots[actorIndex].type][boneIndex];
     }
     if (parentIndex != -1) {
-        func_150499A0(*(u8 **)(actor + 0x1D4) + (parentIndex << 6), inverse);
+        matrixInverseAffine(*(u8 **)(actor + 0x1D4) + (parentIndex << 6), inverse);
         matrix[1][3] = 0.0f;
         matrix[0][3] = 0.0f;
         matrix[2][3] = 0.0f;

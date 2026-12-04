@@ -49,14 +49,14 @@ void func_1516F548(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s
 #ifndef PROTO_SKIP_func_1516F864
 void func_1516F864(struct Game19A8B0Motion *);
 #endif
-#ifndef PROTO_SKIP_func_1516F8EC
-void func_1516F8EC(struct Game19A8B0Motion *, s32);
+#ifndef PROTO_SKIP_motionVelocityXDamp
+void motionVelocityXDamp(struct Game19A8B0Motion *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1516F91C
-void func_1516F91C(struct Game19A8B0Motion *, s32);
+#ifndef PROTO_SKIP_motionVelocityZDamp
+void motionVelocityZDamp(struct Game19A8B0Motion *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1516F94C
-void func_1516F94C(s32, s32);
+#ifndef PROTO_SKIP_motionVelocityXZDamp
+void motionVelocityXZDamp(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F984
 void func_1516F984(struct Game19A8B0Motion *, s32);

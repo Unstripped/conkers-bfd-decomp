@@ -17,14 +17,14 @@ void func_15001A08(void);
 #ifndef PROTO_SKIP_D_15001B08
 void D_15001B08(void);
 #endif
-#ifndef PROTO_SKIP_func_15001B10
-s16 *func_15001B10(void);
+#ifndef PROTO_SKIP_nodeBufferAllocNode
+s16 *nodeBufferAllocNode(void);
 #endif
-#ifndef PROTO_SKIP_func_15001B5C
-void func_15001B5C(u8);
+#ifndef PROTO_SKIP_nodeBufferPushByte
+void nodeBufferPushByte(u8);
 #endif
-#ifndef PROTO_SKIP_func_15001B8C
-void func_15001B8C(u16);
+#ifndef PROTO_SKIP_nodeBufferPushHalfword
+void nodeBufferPushHalfword(u16);
 #endif
 #ifndef PROTO_SKIP_func_15001BC8
 void func_15001BC8(s32, s16 *, s16 *);

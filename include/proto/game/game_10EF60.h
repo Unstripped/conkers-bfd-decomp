@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_10EF60_H
 #define PROTO_GAME_GAME_10EF60_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150E1AB0
-void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, u16, s8, s16, s16, s32, u8, u8, s32, u8, u8, f32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_ribbonEffectCreate
+void ribbonEffectCreate(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, u16, s8, s16, s16, s32, u8, u8, s32, u8, u8, f32, f32, f32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150E2DA4
 s32 func_150E2DA4(s32, s32);
@@ -17,7 +17,7 @@ void func_150E2EA4(s32, u8, s16, s32, f32, f32, f32, f32, f32, f32, s16, s16, u1
 #ifndef PROTO_SKIP_func_150E2F90
 void func_150E2F90(s32, s32, s16);
 #endif
-#ifndef PROTO_SKIP_func_150E2FC0
-void func_150E2FC0(void *, void *, u8);
+#ifndef PROTO_SKIP_ribbonEffectMessage
+void ribbonEffectMessage(void *, void *, u8);
 #endif
 #endif

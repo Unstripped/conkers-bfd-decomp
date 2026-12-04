@@ -53,9 +53,9 @@ void func_150B10F0(u8 *arg0) {
     }
     actorStartAnimation(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
-void func_1502178C(void *, s32, s32);
+void cutsceneApplyTrackToActor(void *, s32, s32);
 s32 func_150535F4(u8 *);
-void func_15058EA4(void *, f32, f32, f32, f32, f32, f32);
+void actorLimitVerticalMotion(void *, f32, f32, f32, f32, f32, f32);
 void func_15056B08(u8 *);
 void func_15059140(u8 *);
 extern f32 D_8009F8BC;
@@ -71,7 +71,7 @@ void func_150B12FC(u8 *arg0) {
     {
         f32 height = (f32)pathPointTables[arg0[0x13F]][0].y;
 
-        func_15058EA4(arg0, height, 1.0f, height, D_8009F8BC, 12.0f, -16.0f);
+        actorLimitVerticalMotion(arg0, height, 1.0f, height, D_8009F8BC, 12.0f, -16.0f);
     }
     func_15056B08(arg0);
     original -= *(u16 *)(arg0 + 0x76);
@@ -91,7 +91,7 @@ void func_150B12FC(u8 *arg0) {
     *(f32 *)(arg0 + 0x40) = (f32)(s16)(*(u16 *)(arg0 + 0x7A) + 0x4000) * 0.005493164f;
     func_15059140(arg0);
     if (func_150535F4(arg0) == 0) {
-        func_1502178C(arg0, 0, -1);
+        cutsceneApplyTrackToActor(arg0, 0, -1);
     }
 }
 void func_15052760(void *, s16);
@@ -156,7 +156,7 @@ void func_150B1484(u8 *arg0) {
                     positive = 5.0f;
                     range = 35.0f;
                 }
-                func_15058EA4(arg0, height, positive, height, -positive, range, -range);
+                actorLimitVerticalMotion(arg0, height, positive, height, -positive, range, -range);
             }
         }
         func_15056B08(arg0);
@@ -169,7 +169,7 @@ void func_150B1484(u8 *arg0) {
         func_15052760(arg0, (s16)original);
     }
     if (func_150535F4(arg0) == 0) {
-        func_1502178C(arg0, 0, -1);
+        cutsceneApplyTrackToActor(arg0, 0, -1);
     }
 }
 /* Call context: func_15056B08: unique active declaration in the allowed source */
@@ -292,7 +292,7 @@ void func_150B19E0(u8 *arg0) {
     actorTryGetPickedUp(arg0);
     target = 0.0f;
     actorStartAnimation(arg0, 0, 1.0f, 0.0f, target, target, 0);
-    func_1502178C(arg0, 0, -1);
+    cutsceneApplyTrackToActor(arg0, 0, -1);
     if (arg0[0x13D] != 0 && (randomU32() & 0xFF) < 40U) {
         cosine = (f32)(randomU32() % 40U);
         radius = *(f32 *)(arg0 + 0x14C) * cosine;

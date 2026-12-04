@@ -283,7 +283,7 @@ s32 billboardQueueFlush(s32 gdl, s32 textures) {
 }
 extern s32 D_800DDD24;
 extern s32 recordCount;
-Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+Gfx *viewPrimEnvColorEmit(Gfx *, s32, s32, s32);
 #define D9T_VERTS ((Vtx *)((s32 *)billboardVertexBuffers)[drawBufferIndex])
 
 void func_1517D7B0(Gfx **gdlp, s32 pass) {
@@ -311,7 +311,7 @@ void func_1517D7B0(Gfx **gdlp, s32 pass) {
         return;
     }
     gSPDisplayList((*gdlp)++, billboardSetupList);
-    *gdlp = func_1510CDB8(*gdlp, 0xFF, 0xFF, 0);
+    *gdlp = viewPrimEnvColorEmit(*gdlp, 0xFF, 0xFF, 0);
     base = 0;
     while (base < billboardQuadsDrawn) {
         mask = 0;

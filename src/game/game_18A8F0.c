@@ -680,16 +680,16 @@ void func_1515EC78(Game18A8F0Light *light, s32 slot, u8 *output, s32 x, s32 y, s
     output[0xC] = light->intensity;
 }
 
-f32 func_1515F008(s32, s32);
+f32 matrixFixedElementToFloat(s32, s32);
 void func_1515F040(f32, s32);
 void func_1515F0AC(f32, s32);
 void func_1515EF74(s32 matrix) {
-    func_1515F040(1.0f / func_1515F008(matrix, 0), 0);
-    func_1515F040(1.0f / func_1515F008(matrix, 5), 1);
-    func_1515F040(1.0f / func_1515F008(matrix, 0xA), 2);
-    func_1515F0AC(-func_1515F008(matrix, 0xE), 3);
+    func_1515F040(1.0f / matrixFixedElementToFloat(matrix, 0), 0);
+    func_1515F040(1.0f / matrixFixedElementToFloat(matrix, 5), 1);
+    func_1515F040(1.0f / matrixFixedElementToFloat(matrix, 0xA), 2);
+    func_1515F0AC(-matrixFixedElementToFloat(matrix, 0xE), 3);
 }
-f32 func_1515F008(s32 matrix, s32 index) {
+f32 matrixFixedElementToFloat(s32 matrix, s32 index) {
     s32 value;
     s16 *element;
 

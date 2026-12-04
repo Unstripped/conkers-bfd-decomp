@@ -7,7 +7,7 @@
  */
 
 s32 *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
-void func_1510CE60(s32, s32, s32, s32, void *);
+void textureResourceLoadDisplayList(s32, s32, s32, s32, void *);
 void displayListRelocate(s32, s32 *);
 extern u8 displayListRefCounts[];
 extern struct Game13AAE0ValueList *displayListDependencies[];
@@ -21,7 +21,7 @@ s32 displayListAcquire(s32 asset) {
         if (object == NULL) {
             return 0;
         }
-        func_1510CE60(*object, 0, 1, 0x3E, &displayListDependencies[asset]);
+        textureResourceLoadDisplayList(*object, 0, 1, 0x3E, &displayListDependencies[asset]);
         displayListRelocate(*object, object);
         displayListObjects[asset] = object;
     } else {

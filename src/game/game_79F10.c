@@ -13,7 +13,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_15058EA4(void *, f32, f32, f32, f32, f32, f32);
+void actorLimitVerticalMotion(void *, f32, f32, f32, f32, f32, f32);
 
 void func_1504CA60(u8 *arg0) {
     f32 horizontal;
@@ -37,7 +37,7 @@ void func_1504CA60(u8 *arg0) {
             *(f32 *)(arg0 + 0x20) = 25.0f;
         }
     }
-    func_15058EA4(arg0, vertical, 3.8f, vertical, -3.5f, 80.0f,
+    actorLimitVerticalMotion(arg0, vertical, 3.8f, vertical, -3.5f, 80.0f,
                   -horizontal);
     arg0[0x80] = 1;
 }

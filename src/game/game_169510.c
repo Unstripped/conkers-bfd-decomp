@@ -1242,7 +1242,7 @@ f32 func_15047D60(f32);
 extern f32 D_800A51BC, D_800A51C0;
 extern f32 frameDeltaInverse;
 
-void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
+void *effectQuadVerticesYawBillboardBanked(Game169510ScaledOwner *owner, s16 arg1) {
     Game169510ScaledVertex *vertices;
     void *result;
     f32 directionZ, directionX;

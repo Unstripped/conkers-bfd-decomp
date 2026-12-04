@@ -16,9 +16,9 @@ typedef struct Game112F90Camera {
 } Game112F90Camera;
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_150E4514(s32);
+void surfaceEffectsUpdate(s32);
 s32 func_151EF610(void);
-void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32,
+void ribbonEffectCreate(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32,
                   s16, u16, s8, s16, s16, s32, u8, u8, s32, u8, u8,
                   f32, f32, f32, f32, f32, f32);
 extern s32 D_80088A04;
@@ -61,7 +61,7 @@ void func_150E5AE0(void) {
         }
         count = (D_800D9A14 + 10) / 10;
         chance = D_800D9A14 + 1;
-        func_150E4514(D_800D9A14);
+        surfaceEffectsUpdate(D_800D9A14);
         for (i = 0; i < count; i++) {
             if (chance >= 10 || func_151EF610() % 11 - chance == 0) { // FAKE: `- chance == 0` keeps the roll on the left of bnel (0x150E5C48) and burns the ugen ring temp the target has (Q0185)
                 angleInt1 = (func_151EF610() % D_800D9A08) * 2 - D_800D9A08 + D_800D9A04;
@@ -92,7 +92,7 @@ void func_150E5AE0(void) {
                 z2 = z2 * D_800A1184 + z;
                 x2 += x;
                 height2 += y;
-                func_150E1AB0(0, x1, height1, z1, x2, height2, z2,
+                ribbonEffectCreate(0, x1, height1, z1, x2, height2, z2,
                               160.0f, 10.0f, 4.0f, 360.0f, 15, 0x43, 0, 0, 0, 0, 0, 0, -1, 0, 0,
                               0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
             }

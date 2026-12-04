@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dispatch_position_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15193CA0
+ * - actorSpawnHitEffect
  * - func_151951E0
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -24,7 +24,7 @@ void func_151C329C(Vec3f *, u8, s32);
 void func_151DC260(Vec3f *, s32, u8, u8, s32);
 void func_151DC484(Vec3f *, s32, u8, u8, s32);
 
-void func_15193CA0(struct127 *actor, u8 arg1, u8 arg2, s32 arg3) {
+void actorSpawnHitEffect(struct127 *actor, u8 arg1, u8 arg2, s32 arg3) {
     Vec3f position;
     u8 scratch[0x24];
     u8 variant;
@@ -109,10 +109,10 @@ void func_15193CA0(struct127 *actor, u8 arg1, u8 arg2, s32 arg3) {
 }
 
 void func_151942B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_15193CA0((struct127 *)arg1, 0, 0xFF, 1);
+    actorSpawnHitEffect((struct127 *)arg1, 0, 0xFF, 1);
 }
 void func_151942E8(s32 arg0, s32 arg1, s32 arg2) {
-    func_15193CA0((struct127 *)arg1, 1, 0xFF, 1);
+    actorSpawnHitEffect((struct127 *)arg1, 1, 0xFF, 1);
 }
 typedef struct Game1C1150Event {
     u8 pad0[4];

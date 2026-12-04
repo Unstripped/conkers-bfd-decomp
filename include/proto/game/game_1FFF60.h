@@ -4,11 +4,11 @@
 #include "types.h"
 struct Game1FFF60Attachment;
 struct Game1FFF60Motion;
-#ifndef PROTO_SKIP_func_151D2AB0
-void func_151D2AB0(s32);
+#ifndef PROTO_SKIP_resourceRefAcquire
+void resourceRefAcquire(s32);
 #endif
-#ifndef PROTO_SKIP_func_151D2B4C
-void func_151D2B4C(s32);
+#ifndef PROTO_SKIP_resourceRefRelease
+void resourceRefRelease(s32);
 #endif
 #ifndef PROTO_SKIP_func_151D2BA4
 void *func_151D2BA4(s32, void *, s32, u8, s32);

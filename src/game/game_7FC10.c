@@ -64,12 +64,12 @@ extern f32 D_80099364;
 s32 yawFromXZDelta(f32, f32, s32);
 void func_150D7790(u8 *, s32);
 void func_1504CA60(u8 *);
-void func_15058EA4(void *, f32, f32, f32, f32, f32, f32);
+void actorLimitVerticalMotion(void *, f32, f32, f32, f32, f32, f32);
 void func_150585F0(u8 *, f32);
 void func_15056B08(u8 *);
 void func_15059140(u8 *);
 s32 func_150535F4(u8 *);
-void func_1502178C(void *, s32, s32);
+void cutsceneApplyTrackToActor(void *, s32, s32);
 
 void func_150528C8(u8 *arg0) {
     f32 height;
@@ -173,7 +173,7 @@ void func_150528C8(u8 *arg0) {
         if (mode != 2 && value != 0) {
             f32 range = (f32)value * D_80099360;
 
-            func_15058EA4(arg0, height, range, height, -range, speed, -speed);
+            actorLimitVerticalMotion(arg0, height, range, height, -range, speed, -speed);
         }
         if (flag && arg0[4] != 0x49 && !(*(u16 *)(arg0 + 0x22C) & 8)) {
             *(f32 *)(arg0 + 0xB8) += (*(f32 *)(arg0 + 0x20) * -2.5f - *(f32 *)(arg0 + 0xB8)) * D_80099364;
@@ -193,6 +193,6 @@ void func_150528C8(u8 *arg0) {
         *(s32 *)(arg0 + 0x2E4) = 0;
     }
     if ((multiplayerActive && currentActorIndex < humanPlayerCount) || func_150535F4(arg0) == 0) {
-        func_1502178C(arg0, 0, -1);
+        cutsceneApplyTrackToActor(arg0, 0, -1);
     }
 }

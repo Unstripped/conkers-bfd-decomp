@@ -183,7 +183,7 @@ void func_150DECC0(Vec3f *pos, u8 arg1, s32 arg2) {
 
 extern s32 func_1504697C(Vec3f *, u16, f32, Game71820Hit *);
 extern void func_150E83AC(Vec3f *, s16, u8, s32);
-void func_151A9834(Vec3f *, f32, f32, f32 *, s32, u8, s32, u8, s32);
+void effectScatterOnGround(Vec3f *, f32, f32, f32 *, s32, u8, s32, u8, s32);
 
 void func_150DF334(void *arg0) {
     Vec3f *position;
@@ -208,7 +208,7 @@ void func_150DF334(void *arg0) {
                   *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
     result = *(flag ? &alternate : position);
     result.y += 500.0f;
-    func_151A9834(&result, result.y - 1000.0f, 250.0f, &hit.height, (randomU32() % 3U) + 3, 1, 0,
+    effectScatterOnGround(&result, result.y - 1000.0f, 250.0f, &hit.height, (randomU32() % 3U) + 3, 1, 0,
                   *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
 }
 typedef struct Game10C170Particle {

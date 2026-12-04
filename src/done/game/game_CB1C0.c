@@ -39,16 +39,16 @@ s32 func_1509DD50(s32 unused, GameCB1C0Record *record) {
                   0xFF, record->field_1C, 0);
     return 1;
 }
-void func_15178E14(u8 arg0);
+void soundEmitterDestroyById(u8 arg0);
 
 s32 func_1509DDC4(s32 arg0, u16 arg1) {
     arg1 = arg0;
-    func_15178E14(arg1);
+    soundEmitterDestroyById(arg1);
     return 0;
 }
-void func_15178BE4(u8, void *, s16);
-void func_15178C34(u8, s32, s32, s32, s16);
-s32 func_15084000(s32);
+void soundEmitterSetTargetVector(u8, void *, s16);
+void soundEmitterSetTargetPosition(u8, s32, s32, s32, s16);
+s32 findActorIndexBySpawnIndex(s32);
 extern u8 actors;
 
 typedef struct GameCB1C0WordPair { s16 unk0; s16 unk2; } GameCB1C0WordPair;
@@ -58,21 +58,21 @@ s32 func_1509DDFC(s32 id, s32 mode, struct215 *record) {
     switch (mode) {
     case 0: {
         s32 mask = ~0x2000;
-        func_15178BE4(id & 0xFF, &((struct127 *)((u8 *)&actors + func_15084000(record->unk8 & mask) * 0x32C))->x_position, record->unkC.s.unk2);
+        soundEmitterSetTargetVector(id & 0xFF, &((struct127 *)((u8 *)&actors + findActorIndexBySpawnIndex(record->unk8 & mask) * 0x32C))->x_position, record->unkC.s.unk2);
         return 1;
     }
     case 1:
-        func_15178C34(id & 0xFF, record->unk8, record->unkC.i.unk0, record->unk10, record->unk14);
+        soundEmitterSetTargetPosition(id & 0xFF, record->unk8, record->unkC.i.unk0, record->unk10, record->unk14);
         return 1;
     }
     return 0;
 }
-s32 func_15178C9C(u8, s32);                         /* extern */
+s32 soundEmitterDistanceToActor(u8, s32);                         /* extern */
 
 s32 func_1509DEC4(s32 id, s32 mode, struct215 *record) {
     if (mode == 0) {
         s32 mask = ~0x2000;
-        return func_15178C9C(id & 0xFF, func_15084000(record->unk8 & mask));
+        return soundEmitterDistanceToActor(id & 0xFF, findActorIndexBySpawnIndex(record->unk8 & mask));
     }
     return 0;
 }

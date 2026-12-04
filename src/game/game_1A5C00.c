@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_recovered_pointer_helper_groups_final.md
  *
  * TODO: Implement these source-unit functions:
- * - func_151787AC
+ * - soundEmitterUpdate
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -62,7 +62,7 @@ typedef struct D8AASoundEmitter {
     u8 active;
 } D8AASoundEmitter;
 
-void func_151787AC(D8AASoundEmitter *emitter) {
+void soundEmitterUpdate(D8AASoundEmitter *emitter) {
     s32 pad[4];
     s32 mask;
     f32 tx;
@@ -155,7 +155,7 @@ void func_151787AC(D8AASoundEmitter *emitter) {
 
 extern void *D_800DCF38;
 
-void *func_15178B98(u8 id) {
+void *soundEmitterFindById(u8 id) {
     void *var_v1;
     u8 target;
 
@@ -169,25 +169,25 @@ void *func_15178B98(u8 id) {
     }
     return 0;
 }
-/* Call context: func_15178B98: unique active project prototype */
-void * func_15178B98(u8);
+/* Call context: soundEmitterFindById: unique active project prototype */
+void * soundEmitterFindById(u8);
 
-void func_15178BE4(u8 id, void *target, s16 yOffset) {
+void soundEmitterSetTargetVector(u8 id, void *target, s16 yOffset) {
     void *temp_v0;
 
-    temp_v0 = func_15178B98(id);
+    temp_v0 = soundEmitterFindById(id);
     if (temp_v0 != 0) {
         *(void **)((u8 *)temp_v0 + 0x10) = target;
         *(s32 *)((u8 *)temp_v0 + 0x14) = 0x80000000;
         *(s16 *)((u8 *)temp_v0 + 0x30) = yOffset;
     }
 }
-/* Call context: func_15178B98: unique active project prototype */
+/* Call context: soundEmitterFindById: unique active project prototype */
 
-void func_15178C34(u8 id, s32 x, s32 y, s32 z, s16 yOffset) {
+void soundEmitterSetTargetPosition(u8 id, s32 x, s32 y, s32 z, s16 yOffset) {
     void *temp_v0;
 
-    temp_v0 = func_15178B98(id);
+    temp_v0 = soundEmitterFindById(id);
     if (temp_v0 != 0) {
         *(s32 *)((u8 *)temp_v0 + 0x10) = (s32) ((x << 0x10) | (y & 0xFFFF));
         *(s32 *)((u8 *)temp_v0 + 0x14) = (s32) (z << 0x10);
@@ -196,14 +196,14 @@ void func_15178C34(u8 id, s32 x, s32 y, s32 z, s16 yOffset) {
 }
 extern s32 actors;
 
-s32 func_15178C9C(u8 id, s32 actorIndex) {
+s32 soundEmitterDistanceToActor(u8 id, s32 actorIndex) {
     s32 dz;
     s32 dy;
     s32 dx;
     u8 *actor;
     u8 *emitter;
 
-    emitter = func_15178B98(id);
+    emitter = soundEmitterFindById(id);
     if (emitter != 0) {
         actor = (actorIndex * 0x32C) + (u8 *)&actors;
         dx = (s32)(*(f32 *)(actor + 0x14) -
@@ -234,7 +234,7 @@ typedef struct Game1A5C00Node {
 void func_100111C8(s32, Game1A5C00Node *);
 extern Game1A5C00Node *D_800DCF3C;
 
-void func_15178DA4(Game1A5C00Owner *emitter) {
+void soundEmitterDestroy(Game1A5C00Owner *emitter) {
     Game1A5C00Node *next;
     Game1A5C00Node *node;
 
@@ -249,9 +249,9 @@ void func_15178DA4(Game1A5C00Owner *emitter) {
     }
     effectNodeFree(emitter);
 }
-void *func_15178B98(u8);
-void func_15178DA4(Game1A5C00Owner *);
+void *soundEmitterFindById(u8);
+void soundEmitterDestroy(Game1A5C00Owner *);
 
-void func_15178E14(u8 id) {
-    func_15178DA4(func_15178B98(id));
+void soundEmitterDestroyById(u8 id) {
+    soundEmitterDestroy(soundEmitterFindById(id));
 }

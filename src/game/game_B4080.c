@@ -836,8 +836,8 @@ s32 advanceProgressEntry(void *rawEntry, f32 advance) {
 }
 
 void pathProgressControlPoints(f32 *, f32 *, f32 *, f32 *);
-f32 func_150497E0(f32 *, s32, f32);
-f32 func_150498A4(f32 *, s32, f32, f32 *);
+f32 catmullRomEvaluate(f32 *, s32, f32);
+f32 catmullRomEvaluateWithSlope(f32 *, s32, f32, f32 *);
 f32 wrapDegrees(f32);
 extern f32 D_8009DA04;
 
@@ -886,9 +886,9 @@ void pathProgressPlaceActor(GameB4080SearchActor *actor) {
         } while (again != 0);
         entry->phase8 = 0.0f;
         pathProgressControlPoints((f32 *)entry, xs, ys, zs);
-        actor->field14 = func_150498A4(xs, 0, entry->phase8, &x_derivative);
-        actor->field18 = func_150497E0(ys, 0, entry->phase8);
-        actor->field1C = func_150498A4(zs, 0, entry->phase8, &z_derivative);
+        actor->field14 = catmullRomEvaluateWithSlope(xs, 0, entry->phase8, &x_derivative);
+        actor->field18 = catmullRomEvaluate(ys, 0, entry->phase8);
+        actor->field1C = catmullRomEvaluateWithSlope(zs, 0, entry->phase8, &z_derivative);
         angle = wrapDegrees((f32)(yawFromXZDelta(entry->direction10, entry->directionC, 0) + 0x8000) * 0.005493164f);
         actor->angle40 = angle;
         rotation = (s32)(short)(s32)(angle * D_8009DA04) - 0x4000;
@@ -1096,12 +1096,12 @@ void pathCameraRailUpdate(void *entry, void *actor, s32 deactivate) {
         }
     }
     angle = ((GameB4080RailEntry *)entry)->phase;
-    packet->x0 = func_150497E0(xs, 0, angle);
-    packet->y0 = func_150497E0(ys, 0, angle);
-    packet->z0 = func_150497E0(zs, 0, angle);
-    packet->x1 = func_150497E0(xs2, 0, angle);
-    packet->y1 = func_150497E0(ys2, 0, angle);
-    packet->z1 = func_150497E0(zs2, 0, angle);
+    packet->x0 = catmullRomEvaluate(xs, 0, angle);
+    packet->y0 = catmullRomEvaluate(ys, 0, angle);
+    packet->z0 = catmullRomEvaluate(zs, 0, angle);
+    packet->x1 = catmullRomEvaluate(xs2, 0, angle);
+    packet->y1 = catmullRomEvaluate(ys2, 0, angle);
+    packet->z1 = catmullRomEvaluate(zs2, 0, angle);
     packet->field0 = 0;
     packet->field4 = 0;
     packet->field30 = 30.0f;

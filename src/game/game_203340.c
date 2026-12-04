@@ -136,7 +136,7 @@ void func_151D66F0(s32 arg0, s32 arg1) {
         }
     }
 }
-void *func_1501A680(void *);
+void *drawBufferColorImageEmit(void *);
 s32 func_10003C40(s32, s32, s32, s32);
 Game203340Command *func_151D6418(Game203340Command *, s32, s32, s32);
 Game203340Command *func_151D5E90(Game203340Command *, s32, s32, s32);
@@ -167,7 +167,7 @@ Game203340Command *func_151D6778(Game203340Command *arg0) {
         arg0 = func_151D5E90(arg0, framebuffers[drawBufferIndex], 0, 4);
         { Game203340Command *command = arg0++; command->first = 0xEF082C3F; command->second = 0x552230; }
         { Game203340Command *command = arg0++; command->first = 0xD9FFFFFF; command->second = 0x220405; }
-        arg0 = func_1501A680(arg0);
+        arg0 = drawBufferColorImageEmit(arg0);
     }
     return arg0;
 }

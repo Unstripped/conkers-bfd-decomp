@@ -12,7 +12,7 @@ extern s32 D_800E0990[];
 extern u16 D_800AB140[];
 extern s16 D_800E0968[];
 
-void func_151D2AB0(s32 index) {
+void resourceRefAcquire(s32 index) {
     u32 size;
 
     if (++D_800E0950[index] < 2) {
@@ -25,7 +25,7 @@ void func_100043B4(void *, s32);
 extern u8 D_800E0950[];
 extern s32 D_800E0990[];
 
-void func_151D2B4C(s32 index) {
+void resourceRefRelease(s32 index) {
     u8 *refcount;
 
     refcount = &D_800E0950[index];

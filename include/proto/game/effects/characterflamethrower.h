@@ -49,8 +49,8 @@ struct CharacterFlamethrowerPanel *func_15195FB0(struct CharacterFlamethrowerDis
 #ifndef PROTO_SKIP_textureScrollControlsUpdate
 void textureScrollControlsUpdate(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15196318
-void func_15196318(struct CharacterFlamethrowerControl *, s32, s32);
+#ifndef PROTO_SKIP_textureScrollControlSetSpeed
+void textureScrollControlSetSpeed(struct CharacterFlamethrowerControl *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_characterFlamethrowerJetDestroy
 void characterFlamethrowerJetDestroy(void *);

@@ -740,7 +740,7 @@ void func_150585F0(u8 *arg0, f32 arg1) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15058898.s")
-void func_15058EA4(void *actor, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+void actorLimitVerticalMotion(void *actor, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     f32 temp_fv0;
     f32 temp_fv1;
 
@@ -1624,7 +1624,7 @@ s32 actorFacingAngleDifference(Game83300Position *target, Game83300Position *vie
 }
 extern s32 D_8009A9F8;
 
-void *func_1505C1A4(void *actor) {
+void *actorModelHeader(void *actor) {
     void *result;
     void **header;
     u8 index;
@@ -1682,7 +1682,7 @@ s32 func_1505D024(void *actor, s32 flags, u16 angle, s32 sourceSlot) {
     D_800D1292 = angle;
     D_800D1296 = angle;
     if (flags & 0x10000) {
-        record = func_1505C1A4(currentActor);
+        record = actorModelHeader(currentActor);
     }
     index = ((u8 *)actor - (u8 *)actors) / 812;
     result = 1 << index;
@@ -2700,14 +2700,14 @@ void actorPlaySound(s32 arg0, Game83300DispatchState *actor) {
     actorPlayTrackedSound(arg0, actor, 0x5DC0, 0, 0x1F4, 0x9C4, 1);
 }
 
-void func_15060A9C(s32 sound, Game83300DispatchState *actor) {
+void actorPlaySoundDefaultVolume(s32 sound, Game83300DispatchState *actor) {
     if (actor->field_318 == 0) {
         func_10010630((u16)sound, actor, 0x5DC0, 0x1F4, 0x9C4);
         return;
     }
     actorPlayTrackedSound(sound, actor, 0x5DC0, 0, 0x1F4, 0x9C4, 0);
 }
-void func_15060B04(s32 sound, Game83300DispatchState *actor, s32 volume) {
+void actorPlaySoundWithVolume(s32 sound, Game83300DispatchState *actor, s32 volume) {
     if (actor->field_318 == 0) {
         func_10010630((u16)sound, actor, volume, 0x1F4, 0x9C4);
         return;
@@ -3185,7 +3185,7 @@ void actorUpdateOpacity(u8 *actor) {
         }
     }
 }
-s32 func_1506196C(u8 *actor, s32 playerIndex) {
+s32 actorViewOpacity(u8 *actor, s32 playerIndex) {
     s32 var_v1;
 
     var_v1 = *(u8 *)((u8 *)actor + 7) * *(u8 *)((u8 *)(actor + playerIndex) + 0xB);

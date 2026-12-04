@@ -208,7 +208,7 @@ s32 func_1518F51C(void *arg0, u8 variant, s16 duration, s8 updateCallback, s8 en
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1519021C(void *, Game1E2180Actor *, u8, s16, u8, s32);
-void func_151D2AB0(s32);
+void resourceRefAcquire(s32);
 void *func_151D2F00(void *, s32, u8, s32);
 
 s32 func_1518F5D0(Game1E2180Actor *actor, Game1BC650Record *record, s16 duration,
@@ -252,7 +252,7 @@ s32 func_1518F5D0(Game1E2180Actor *actor, Game1BC650Record *record, s16 duration
         } else {
             dest->light = 0;
         }
-        func_151D2AB0(dest->record.model);
+        resourceRefAcquire(dest->record.model);
         func_1000FA64(0x4D, (s16)(s32)actor->x, (s16)(s32)actor->y, (s16)(s32)actor->z,
                       0x3A98, 0x7D0, 0x320, func_1518E298, (s32)result, (s32)actor, 0, 0);
     }

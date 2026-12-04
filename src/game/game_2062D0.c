@@ -1336,9 +1336,9 @@ void *func_151DB5D0(u8 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4,
     }
     return result;
 }
-/* Call context: func_15131918: unique active project prototype */
+/* Call context: vec3ScaleXZPerTick: unique active project prototype */
 /* Call context: byteAngleSin: unique active project prototype */
-void func_15131918(void *, f32);
+void vec3ScaleXZPerTick(void *, f32);
 
 typedef struct {
     u8 flags;
@@ -1364,7 +1364,7 @@ s32 particleUpdateWobbleOffset(Game2062D0Owner *effect, s32 arg1) {
     f32 sineX;
 
     if (m->flags & 2) {
-        func_15131918(effect->unk58, m->unk4);
+        vec3ScaleXZPerTick(effect->unk58, m->unk4);
     }
     if (m->flags & 1) {
         m->angle[0] += m->speed[0] * frameTicks;

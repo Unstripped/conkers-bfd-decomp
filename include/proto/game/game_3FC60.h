@@ -5,8 +5,8 @@
 #ifndef PROTO_SKIP_func_150127B0
 void func_150127B0(void);
 #endif
-#ifndef PROTO_SKIP_func_15012C84
-void func_15012C84(u8 *, s32);
+#ifndef PROTO_SKIP_vertexColorBufferAppend
+void vertexColorBufferAppend(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_levelCollectEnvColorCommands
 void levelCollectEnvColorCommands(u32 *);

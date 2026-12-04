@@ -148,7 +148,7 @@ typedef struct Game1B1600Command {
 } Game1B1600Command;
 
 void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
-void *func_1501A680(void *);
+void *drawBufferColorImageEmit(void *);
 void *actorEmitModelDisplayLists(void *, s32, s32, Game184150Matrix *, s32, s32 *, s32, s32);
 void *func_1510B7B4(void *, s32);
 extern s16 D_80082FA6;
@@ -177,7 +177,7 @@ void func_15184FA4(Game1B1600Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     { Game1B1600Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)(D_800DF2F8 + (arg2 << 7) + (drawBufferIndex << 6)); }
     { Game1B1600Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)D_89470; }
     bounds[0] = bounds[1] = bounds[2] = 0;
-    arg0 = actorEmitModelDisplayLists(arg0, arg1, arg3, actors[arg1].matrices, func_1506196C((u8 *)&actors[arg1], arg3), bounds, 3, 1);
+    arg0 = actorEmitModelDisplayLists(arg0, arg1, arg3, actors[arg1].matrices, actorViewOpacity((u8 *)&actors[arg1], arg3), bounds, 3, 1);
     { Game1B1600Command *command = arg0++; command->w0 = 0xD7000002; command->w1 = 0xFFFFFFFF; }
     { Game1B1600Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     if (count < 2) {
@@ -210,7 +210,7 @@ void func_15184FA4(Game1B1600Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
         { Game1B1600Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     }
     { Game1B1600Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x00200001; }
-    arg0 = func_1501A680(arg0);
+    arg0 = drawBufferColorImageEmit(arg0);
     arg0 = viewScissorEmit(arg0, D_80082FA6, 0, 0, 0, 0);
     func_1510B7B4(arg0, arg3);
     actors[arg1].field_123 = 1;

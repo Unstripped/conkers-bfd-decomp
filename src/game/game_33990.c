@@ -264,7 +264,7 @@ void saveRecordsWrite(void) {
 extern s8 modeOptions[];
 extern s8 D_800E0BFC;
 extern s8 optionsLoaded;
-void func_151DD9E4(void);
+void modeOptionsValidate(void);
 void func_151E7EF8(void);
 
 void saveOptionsRead(void) {
@@ -282,7 +282,7 @@ void saveOptionsRead(void) {
         for (i = 0; i < 0x1C; i++) modeOptions[i] = saveBuffer[i + 2];
     }
     modeOptions[0x10] = saved;
-    func_151DD9E4();
+    modeOptionsValidate();
     func_151E7EF8();
     optionsLoaded = 1;
 }

@@ -237,7 +237,7 @@ typedef struct GameCBDB0Query {
     s32 args[3];
 } GameCBDB0Query;
 
-s32 func_15084000(s32);
+s32 findActorIndexBySpawnIndex(s32);
 s32 placedObjectFirstActorMaskIndex(GameCBDB0Object *);
 s32 placedObjectTestActorMask(GameCBDB0Object *, s32);
 extern GameCBDB0Actor actors[];
@@ -255,7 +255,7 @@ s32 func_1509ED74(s32 arg0, s32 arg1, GameCBDB0Query *arg2) {
     case 19:
         return placedObjectTestActorMask(object, -1);
     case 20:
-        return placedObjectTestActorMask(object, func_15084000(arg2->args[2] & 0xFFFF0FFF));
+        return placedObjectTestActorMask(object, findActorIndexBySpawnIndex(arg2->args[2] & 0xFFFF0FFF));
     case 21:
         for (i = 0; i < 25; i++) {
             if (actors[i].id == arg2->args[2] && placedObjectTestActorMask(object, i) != 0) {
