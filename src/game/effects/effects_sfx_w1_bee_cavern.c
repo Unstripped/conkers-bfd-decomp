@@ -18,12 +18,12 @@ typedef struct {
 
 void *func_10022EC0(void *, const void *, u32);
 
-void func_150BDE90(s32 arg0, u8 arg1, s32 arg2) {
+void func_150BDE90(s32 actor, u8 arg1, s32 arg2) {
     BeeCavernEffectPacket packet;
     u8 *effect;
 
     packet.field4 = 0;
-    packet.value = arg0;
+    packet.value = actor;
     effect = effectTimedCreate(0x12C, -1, 0x4F, -1, 0, 0x3C, 8, arg1, arg2);
     if (effect != 0) {
         func_10022EC0(effect + 0x28, &packet, sizeof(packet));
@@ -120,24 +120,24 @@ typedef struct BeeCavernMessage {
     BeeCavernActor *actor;
 } BeeCavernMessage;
 
-void func_150BE150(BeeCavernEffect *arg0, BeeCavernMessage *arg1, u8 arg2) {
-    if (arg2 == 0x21) {
-        if (arg1->actor == arg0->field_28) {
-            effectNodeDestroy(arg0);
+void func_150BE150(BeeCavernEffect *effect, BeeCavernMessage *message, u8 messageType) {
+    if (messageType == 0x21) {
+        if (message->actor == effect->field_28) {
+            effectNodeDestroy(effect);
         }
-    } else if (arg2 == 0) {
-        BeeCavernActor *actor = arg1->actor;
+    } else if (messageType == 0) {
+        BeeCavernActor *actor = message->actor;
 
-        if (actor->field_318 == arg0->field_28) {
-            effectNodeDestroy(arg0);
+        if (actor->field_318 == effect->field_28) {
+            effectNodeDestroy(effect);
         }
     }
 }
 extern f32 frameDelta;
 
-s32 func_150BE1C4(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x14) = (f32) ((*(f32 *)((u8 *)arg0 + 0x80) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x14));
-    if (*(f32 *)((u8 *)arg0 + 0x14) > 120.0f) {
+s32 func_150BE1C4(void *effect) {
+    *(f32 *)((u8 *)effect + 0x14) = (f32) ((*(f32 *)((u8 *)effect + 0x80) * frameDelta) + *(f32 *)((u8 *)effect + 0x14));
+    if (*(f32 *)((u8 *)effect + 0x14) > 120.0f) {
         return 0;
     }
     return 1;
@@ -145,27 +145,27 @@ s32 func_150BE1C4(void *arg0) {
 void func_1511650C(void *, s32, s32, f32);
 void func_100111C8(u16);
 
-void func_150BE210(void *arg0) {
+void func_150BE210(void *object) {
 
-    if ((*(u8 *)((u8 *)arg0 + 0x73) & 3) != 3) {
-        func_1511650C(arg0, 1, 0x62C, 500.0f);
-        if (*(u8 *)((u8 *)arg0 + 0x4F) & 4) {
-            *(f32 *)((u8 *)arg0 + 0x84) += *(f32 *)((u8 *)arg0 + 0x64);
-        } else if (*(f32 *)((u8 *)arg0 + 0x84) > 270.0f) {
-            *(f32 *)((u8 *)arg0 + 0x84) = 270.0f;
+    if ((*(u8 *)((u8 *)object + 0x73) & 3) != 3) {
+        func_1511650C(object, 1, 0x62C, 500.0f);
+        if (*(u8 *)((u8 *)object + 0x4F) & 4) {
+            *(f32 *)((u8 *)object + 0x84) += *(f32 *)((u8 *)object + 0x64);
+        } else if (*(f32 *)((u8 *)object + 0x84) > 270.0f) {
+            *(f32 *)((u8 *)object + 0x84) = 270.0f;
         }
-        if (*(f32 *)((u8 *)arg0 + 0x84) > 360.0f) {
-            *(u8 *)((u8 *)arg0 + 0x73) &= 0xFFFC;
-            *(u8 *)((u8 *)arg0 + 0x73) |= 3;
-            *(f32 *)((u8 *)arg0 + 0x64) = 0.0f;
-            func_100111C8(*(u16 *)((u8 *)arg0 + 0x74));
-            *(u16 *)((u8 *)arg0 + 0x74) = 0;
+        if (*(f32 *)((u8 *)object + 0x84) > 360.0f) {
+            *(u8 *)((u8 *)object + 0x73) &= 0xFFFC;
+            *(u8 *)((u8 *)object + 0x73) |= 3;
+            *(f32 *)((u8 *)object + 0x64) = 0.0f;
+            func_100111C8(*(u16 *)((u8 *)object + 0x74));
+            *(u16 *)((u8 *)object + 0x74) = 0;
         }
     }
 }
 extern f32 D_800A0068;
 
-void func_150BE2E8(void *arg0) {
+void func_150BE2E8(void *object) {
     f32 temp_fa0;
     f32 temp_fs0;
     f32 temp_fv0;
@@ -175,36 +175,36 @@ void func_150BE2E8(void *arg0) {
     f32 dest_y;
     f32 dest_z;
 
-    temp_fv0 = (f32) *(s16 *)((u8 *)arg0 + 0x7C);
-    temp_fv1 = (f32) *(s16 *)((u8 *)arg0 + 0x7E);
-    temp_fa0 = (f32) *(s16 *)((u8 *)arg0 + 0x80);
-    dest_x = (f32) *(s16 *)((u8 *)arg0 + 0x82);
-    dest_y = (f32) *(s16 *)((u8 *)arg0 + 0x84);
-    dest_z = (f32) *(s16 *)((u8 *)arg0 + 0x86);
-    temp_fs0 = (f32) *(s16 *)((u8 *)arg0 + 0x3C) * 0.000061035156f;
-    var_fs1 = (f32) *(s16 *)((u8 *)arg0 + 0x3E) * 0.000061035156f;
+    temp_fv0 = (f32) *(s16 *)((u8 *)object + 0x7C);
+    temp_fv1 = (f32) *(s16 *)((u8 *)object + 0x7E);
+    temp_fa0 = (f32) *(s16 *)((u8 *)object + 0x80);
+    dest_x = (f32) *(s16 *)((u8 *)object + 0x82);
+    dest_y = (f32) *(s16 *)((u8 *)object + 0x84);
+    dest_z = (f32) *(s16 *)((u8 *)object + 0x86);
+    temp_fs0 = (f32) *(s16 *)((u8 *)object + 0x3C) * 0.000061035156f;
+    var_fs1 = (f32) *(s16 *)((u8 *)object + 0x3E) * 0.000061035156f;
     temp_fs0 -= temp_fs0 * D_800A0068;
     var_fs1 += temp_fs0 * (f32) frameTicks;
-    *(s16 *)((u8 *)arg0 + 0x10) = (s16) (s32) (((dest_x - temp_fv0) * var_fs1) + temp_fv0);
-    *(s16 *)((u8 *)arg0 + 0x12) = (s16) (s32) (((dest_y - temp_fv1) * var_fs1) + temp_fv1);
-    *(s16 *)((u8 *)arg0 + 0x14) = (s16) (s32) (((dest_z - temp_fa0) * var_fs1) + temp_fa0);
+    *(s16 *)((u8 *)object + 0x10) = (s16) (s32) (((dest_x - temp_fv0) * var_fs1) + temp_fv0);
+    *(s16 *)((u8 *)object + 0x12) = (s16) (s32) (((dest_y - temp_fv1) * var_fs1) + temp_fv1);
+    *(s16 *)((u8 *)object + 0x14) = (s16) (s32) (((dest_z - temp_fa0) * var_fs1) + temp_fa0);
     if (var_fs1 > 1.0f) {
         var_fs1 = 1.0;
     }
-    *(s16 *)((u8 *)arg0 + 0x3C) = (s16) (s32) (temp_fs0 * 16384.0f);
-    *(s16 *)((u8 *)arg0 + 0x3E) = (s16) (s32) (var_fs1 * 16384.0f);
+    *(s16 *)((u8 *)object + 0x3C) = (s16) (s32) (temp_fs0 * 16384.0f);
+    *(s16 *)((u8 *)object + 0x3E) = (s16) (s32) (var_fs1 * 16384.0f);
 }
 extern u8 actors;
 
-void *func_150BE438(void *arg0, s32 arg1) {
+void *func_150BE438(void *packet, s32 actorIndex) {
     u8 *temp_v1;
 
-    *(s16 *)arg0 = 0x68;
-    temp_v1 = (arg1 * 0x32C) + &actors;
-    *(s16 *)((u8 *)arg0 + 2) = *(s32 *)((u8 *)temp_v1 + 0x2E8);
-    *(s16 *)((u8 *)arg0 + 4) = 0xE;
-    *(s16 *)((u8 *)arg0 + 6) = *(s32 *)((u8 *)temp_v1 + 0x2E4);
-    return (u8 *)arg0 + 8;
+    *(s16 *)packet = 0x68;
+    temp_v1 = (actorIndex * 0x32C) + &actors;
+    *(s16 *)((u8 *)packet + 2) = *(s32 *)((u8 *)temp_v1 + 0x2E8);
+    *(s16 *)((u8 *)packet + 4) = 0xE;
+    *(s16 *)((u8 *)packet + 6) = *(s32 *)((u8 *)temp_v1 + 0x2E4);
+    return (u8 *)packet + 8;
 }
 typedef struct BeeCavernBounds {
     u8 pad0[0x14C];
