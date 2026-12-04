@@ -332,3 +332,4 @@
 {"type": "unit", "t": "2026-12-04T15:12:19Z", "unit": "2026-12-03: cleanup CleanBundleGame8", "commit": "85a4f1b68707300337ba23720c0fda8063e2b9e8"}
 {"type": "unit", "t": "2026-12-04T15:30:33Z", "unit": "2026-12-03: cleanup CleanBundleGame9", "commit": "6f88a13bd04e932aec65bef0283d562b2fa691ac"}
 {"type": "unit", "t": "2026-12-04T15:47:08Z", "unit": "2026-12-03: cleanup CleanBundleGame5", "commit": "64a60e5fe1538322b4cfb7ed0d24bb9ee792d1cf"}
+{"type": "unit", "t": "2026-12-04T16:21:20Z", "unit": "2026-12-03: continue unit close carry (decomp-lead-4)", "commit": "73dafe22e04aed7bd2462d48f279dbad6dbffdc6"}
