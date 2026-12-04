@@ -335,3 +335,4 @@
 {"type": "unit", "t": "2026-12-04T16:21:20Z", "unit": "2026-12-03: continue unit close carry (decomp-lead-4)", "commit": "73dafe22e04aed7bd2462d48f279dbad6dbffdc6"}
 {"type": "unit", "t": "2026-12-04T16:40:39Z", "unit": "2026-12-03: continue unit close re-review (decomp-lead-4)", "commit": "0493cd09818f3889a043a3539d8c25093af694ed"}
 {"type": "unit", "t": "2026-12-04T17:04:48Z", "unit": "2026-12-03 continue unit names window N1-fields-globals", "commit": "00aee20e74390f80dcb076b740d6039c11780faa"}
+{"type": "unit", "t": "2026-12-04T17:59:45Z", "unit": "2026-12-03 continue unit names window N2-game-funcs", "commit": "8c70812c153c47180bd2f64e0a83fe167923d7e2"}
