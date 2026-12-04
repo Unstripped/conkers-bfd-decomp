@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_139FC0_H
 #define PROTO_GAME_GAME_139FC0_H
 #include "types.h"
+#include "PR/gbi.h"
 struct Game139FC0Command;
 #ifndef PROTO_SKIP_func_1510CB10
 void func_1510CB10(s32);
@@ -10,7 +11,7 @@ void func_1510CB10(s32);
 struct Game139FC0Command *func_1510CDB8(struct Game139FC0Command *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1510CE60
-s32 func_1510CE60(s8 *, s32, s32, s32, s16 **);
+s32 func_1510CE60(Gfx *, s32, s32, s32, s16 **);
 #endif
 #ifndef PROTO_SKIP_func_1510D374
 u8 *func_1510D374(s32);

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_139FC0.c
@@ -95,7 +96,7 @@ Game139FC0Command *func_1510CDB8(Game139FC0Command *arg0, s32 arg1, s32 arg2, s3
 void *func_10003C40(s32, s32, s32, s32);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 
-s32 func_1510CE60(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s16 **arg4) {
+s32 func_1510CE60(Gfx *gfx, s32 skipSegmented, s32 countUse, s32 state, s16 **usedList) {
     s32 resourceId;
     s32 index;
     s32 size;
@@ -108,31 +109,31 @@ s32 func_1510CE60(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s16 **arg4) {
     u8 *byte;
     s16 *list;
     s32 total;
-    s32 mask;
+    s32 segment;
     u8 bitmap[971];
 
     failure = 0;
-    if (arg4 != NULL) {
+    if (usedList != NULL) {
         for (index = 0; index < 971; index++) {
             bitmap[index] = 0;
         }
         count = 0;
     }
     index = 0;
-    while (arg0[index << 3] != -0x21) {
-        switch (arg0[index << 3]) {
-        case -3:
-            resource = *(s32 *)&arg0[(index << 3) + 4];
-            if ((arg1 != 0 && (resource & 0xFF000000)) || (u32)(resource & 0xFF000000) >= 0x06000000U) {
+    while ((gfx + index)->dma.cmd != -0x21) { /* F3DEX2 G_ENDDL (0xDF) as a signed byte */
+        switch ((gfx + index)->dma.cmd) {
+        case -3: /* G_SETTIMG (0xFD) */
+            resource = (gfx + index)->words.w1;
+            if ((skipSegmented != 0 && (resource & 0xFF000000)) || (resource & 0xFF000000) >= 0x06000000U) {
                 break;
             }
             flags = resource >> 22;
-            bit = resource & 0x0F000000;
+            segment = resource & 0x0F000000;
             resource &= 0xF03FFFFF;
-            if (bit == 0) {
-                address = textureResourceLoad(resource, &size, arg3, arg2);
-                *(s32 *)&arg0[(index << 3) + 4] = address;
-                if (arg4 != NULL) {
+            if (segment == 0) {
+                address = textureResourceLoad(resource, &size, state, countUse);
+                (gfx + index)->words.w1 = address;
+                if (usedList != NULL) {
                     bit = 1 << (resource & 7);
                     byte = &bitmap[resource >> 3];
                     if (!(*byte & bit)) {
@@ -148,37 +149,37 @@ s32 func_1510CE60(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s16 **arg4) {
             }
             if (flags != 0) {
                 if (flags & 1) {
-                    *(s32 *)&arg0[(index << 3) + 4] = *(s32 *)&arg0[(index << 3) + 4] + size - 0x200;
+                    (gfx + index)->words.w1 = (gfx + index)->words.w1 + size - 0x200;
                 } else if (flags & 2) {
-                    *(s32 *)&arg0[(index << 3) + 4] = *(s32 *)&arg0[(index << 3) + 4] + size - 0x20;
+                    (gfx + index)->words.w1 = (gfx + index)->words.w1 + size - 0x20;
                 }
-                *(s32 *)&arg0[(index << 3) + 4] |= (flags & 0x3C) << 22;
+                (gfx + index)->words.w1 |= (flags & 0x3C) << 22;
             }
             break;
         }
         index++;
     }
-    total = count + 1;
-    if (arg4 != NULL) {
+    if (usedList != NULL) {
+        total = count + 1;
         list = func_10003C40(total << 1, 1, 0, 2);
-        *arg4 = list;
+        *usedList = list;
         if (list != NULL) {
             *list = count;
             list++;
-            mask = 1;
+            bit = 1;
             index = 0;
             resourceId = 0;
             if (count != 0) {
                 byte = bitmap;
                 do {
-                    if (*byte & mask) {
+                    if (*byte & bit) {
                         list[index] = resourceId;
                         index++;
                     }
-                    if (mask != 0x80) {
-                        mask *= 2;
+                    if (bit != 0x80) {
+                        bit *= 2;
                     } else {
-                        mask = 1;
+                        bit = 1;
                         byte++;
                     }
                     resourceId++;
