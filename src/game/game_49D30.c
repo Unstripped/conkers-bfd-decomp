@@ -764,31 +764,31 @@ extern void *cameras;
 
 void func_150235DC(s32);
 
-void func_1501E81C(s32 arg0, s32 arg1) {
+void func_1501E81C(s32 jumpedToEnd, s32 set) {
     Game49D30TransitionView *view;
 
     view = cameras;
-    if (D_800C35EA[arg1] != 0) {
+    if (D_800C35EA[set] != 0) {
         {
             u8 event[1];
             s32 code;
 
-            event[0] = (&D_800C35E8)[arg1];
-            code = arg0 != 0 ? 0xF : 0x10;
+            event[0] = (&D_800C35E8)[set];
+            code = jumpedToEnd != 0 ? 0xF : 0x10;
             effectBroadcastAll((s32)event, code);
         }
-        cutscenePreviousTime[arg1] = -0x64;
-        cutsceneTime[arg1] = cutsceneStartTime;
-        cutsceneMarkViewed(currentLevel, (&D_800C35E8)[arg1]);
-        D_800C35EA[arg1] = 0;
+        cutscenePreviousTime[set] = -0x64;
+        cutsceneTime[set] = cutsceneStartTime;
+        cutsceneMarkViewed(currentLevel, (&D_800C35E8)[set]);
+        D_800C35EA[set] = 0;
         cutsceneTrackedActorsOnly = 0;
-        func_1501E73C(arg1);
+        func_1501E73C(set);
         cutsceneResourceSlotsFree();
         cutsceneHidesLevel = 0;
         cutscenePauseDisabled = 0;
-        func_150235DC(arg1);
-        func_1501EA18(arg1);
-        cutsceneFreeTracks(arg1);
+        func_150235DC(set);
+        func_1501EA18(set);
+        cutsceneFreeTracks(set);
         cutsceneFovOffset = 0.0f;
         cutsceneNearClip = 0.0f;
         cutsceneFarClip = 0.0f;
@@ -797,7 +797,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
             s32 previousMode;
             s32 mode;
 
-            D_800C35EA[arg1] = 2;
+            D_800C35EA[set] = 2;
             mode = followUpCutsceneLevel;
             if (followUpCutsceneLevel == 0x25) {
                 previousMode = currentLevel;
@@ -805,7 +805,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
                 mode = 0x25;
             }
             D_800C3671 = 0;
-            func_1501D348(mode, followUpCutscene - 1, arg1,
+            func_1501D348(mode, followUpCutscene - 1, set,
                          cutsceneStartMode, D_800C3C94);
             if (followUpCutsceneLevel == 0x25) {
                 currentLevel = previousMode;
@@ -846,14 +846,14 @@ void cameraQueueCommand();
 void func_150228E4(s32);
 void func_150227BC(s32);
 
-void func_1501EA18(s32 arg0) {
+void func_1501EA18(s32 set) {
     u8 *cursor;
     u8 *owner;
     s32 i;
 
     owner = cameras;
     D_800C3600.field0 = 1;
-    D_800C3600.field4 = arg0;
+    D_800C3600.field4 = set;
     D_800C3600.position[0] = *(f32 *)(owner + 0x2F8);
     D_800C3600.position[1] = *(f32 *)(owner + 0x2FC);
     D_800C3600.position[2] = *(f32 *)(owner + 0x300);
@@ -874,15 +874,15 @@ void func_1501EA18(s32 arg0) {
     }
     if ((followUpCutscene == 0) && ((u8)D_800C3671 == 0)) {
         if (cutsceneSkipsCameraRestore == 0) {
-            cameraQueueCommand(owner, 6, arg0);
+            cameraQueueCommand(owner, 6, set);
         } else {
             cutsceneSkipsCameraRestore = 0;
         }
     }
-    if (cutsceneKeepsSpawnedActors[arg0] == 0) {
-        func_150228E4(arg0);
+    if (cutsceneKeepsSpawnedActors[set] == 0) {
+        func_150228E4(set);
     }
-    func_150227BC(arg0);
+    func_150227BC(set);
     for (i = 0; i < 25; i++) {
         cursor = ((u8 (*)[0x32C])actors)[i];
         if ((*(s32 *)cursor != 0) && (cutsceneActorHasTrack(cursor) != 0)) {
@@ -1240,7 +1240,7 @@ extern f32 D_80096A0C;
 void func_1506160C(u8 *, u8, u8, u8, u8);
 void func_1510E7A4(s32, s32, f32 *, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 
-void func_1502178C(void *arg0, s32 set, s32 index) {
+void func_1502178C(void *trackedActor, s32 set, s32 index) {
     s32 i;
     f32 outValue;
     s32 start;
@@ -1270,7 +1270,7 @@ void func_1502178C(void *arg0, s32 set, s32 index) {
                 continue;
             }
             actor = findActorByUniqueId(cutsceneTrackTargets[set][i].actor);
-            if (actor == NULL || actor != arg0) {
+            if (actor == NULL || actor != trackedActor) {
                 continue;
             }
             old[0] = *(f32 *)(actor + 0x14);
@@ -1295,11 +1295,11 @@ void func_1502178C(void *arg0, s32 set, s32 index) {
             *(f32 *)(actor + 0x54) = 0.0f;
             *(u16 *)(actor + 0xCC) = 0;
             flag = 0;
-            D_800D35DC = (((u8 *)arg0 - actors) / 0x32C) + 1;
+            D_800D35DC = (((u8 *)trackedActor - actors) / 0x32C) + 1;
             func_1510E7A4((s32)(actor + 0x188), (s32)(actor + 0x18C), &outValue, (s32)(actor + 0x118),
                           (s32)(actor + 0x184), (s32)(actor + 0x1A2), *(f32 *)(actor + 0x14),
                           *(f32 *)(actor + 0x18), *(f32 *)(actor + 0x1C), *(f32 *)(actor + 0x18), 0, (s32)actor,
-                          -10000.0f, *(f32 *)((u8 *)arg0 + 0x18));
+                          -10000.0f, *(f32 *)((u8 *)trackedActor + 0x18));
             D_800D35DC = flag; // FAKE: copy-propagated 0 gives a direct `sb zero` store, keeps &D_800D35DC uncoloured (Q1154)
             *(f32 *)(actor + 0x180) = outValue;
             actor[0xD0] = 0;
