@@ -1,4 +1,4 @@
-// func_150B963C (src/game/game_E6A10.c): stage 3 (439 vs 438 insns): full=7 text=5 reloc=2 shape=7; frame 0x180, regs and schedule match except the collisionFindGround branch: target beqzl v0,join+4 with the join's addiu a0,sp,0x74 in the likely slot, draft fills a plain beqz slot from the arm (lwc1 0x110(s0)); as1probe scan: a block boundary after the first descriptor store (bnext/label at the sh 0x158) gives full=5. D_8009FE00 written as 0.2f literal (loaded once across the three lerp stores; reloc .rodata vs D_8009FE00). Tried: pos.y placement (before struct copy / after mode), descriptor scope after pos.y, no scope
+// func_150B963C (src/game/game_E6A10.c): stage 6: full=2 text=0 reloc=2 shape=2; text-identical in .scratch/D9S/game_E6A10.c, only reloc D_8009FE00 -> own .rodata: 0.2f literal (0x3E4CCCCD) loaded once across the three lerp stores; the TU .rodata (0.2f + 12 zero bytes) equals ROM 0x8009FE00..0x8009FE0F and needs a reviewed us-rodata.ld placement there. Keys: speed arm declares sine/cosine (its .endb after return 1 sets as1 XBB so the collision beqz takes beqzl + join instr), else-block Vec3f pos, descriptor scope after pos.y, Vec3f p with p.z uncoloured, inline squared diffs keep distSq dead home store
 typedef struct D9SActor {
     s32 id;
     u8 pad04[0x10];
@@ -112,9 +112,6 @@ extern u8 defaultVertexColors[];
 s32 func_150B963C(D9SObject *arg0) {
     f32 distSq;
     Vec3f p;
-    f32 sine;
-    f32 cosine;
-    Vec3f pos;
 
     if (D_80088730 == NULL || ((D9SActor *)D_80088730)->id == 0 || ((D9SActor *)D_80088730)->state != 1) {
         D_80088730 = findActorByUniqueId(1);
@@ -126,6 +123,9 @@ s32 func_150B963C(D9SObject *arg0) {
         distSq = (arg0->origin.x - p.x) * (arg0->origin.x - p.x) + (arg0->origin.y - p.y) * (arg0->origin.y - p.y) + (arg0->origin.z - p.z) * (arg0->origin.z - p.z);
         if (distSq < arg0->radius * arg0->radius + D_8009FDE0) {
             if (((D9SActor *)D_80088730)->speed > 15.0f && (randomU32() & 1)) {
+                f32 sine;
+                f32 cosine;
+
                 sine = byteAngleSin(((D9SActor *)D_80088730)->yaw >> 8);
                 cosine = byteAngleSin((((D9SActor *)D_80088730)->yaw >> 8) + 0x40);
                 arg0->field71 = 1;
@@ -142,51 +142,54 @@ s32 func_150B963C(D9SObject *arg0) {
                 arg0->position.y = 0.0f;
                 arg0->position.z = 0.0f;
                 return 1;
-            }
-            pos.x = arg0->origin.x;
-            pos.y = arg0->origin.y + 100.0f;
-            pos.z = arg0->origin.z;
-            if (collisionFindGround(&pos.x, 0, arg0->origin.y - 2000.0f, &arg0->ground) != 0) {
-                pos.y = arg0->ground;
-                {
-                    D9SDescriptor descriptor;
-                    D9SParticle *object;
-                    f32 rate;
+            } else {
+                Vec3f pos;
 
-                    descriptor.field54 = 0x19;
-                    descriptor.field56 = 0xA;
-                    descriptor.kind = 4;
-                    descriptor.field01 = 0;
-                    descriptor.mode = 0x3B02;
-                    descriptor.lifetime = (randomU32() % 31U) + 0x28;
-                    descriptor.field08 = 0;
-                    descriptor.field0C = 0;
-                    descriptor.color[0] = 0xFF;
-                    descriptor.color[1] = 0xFF;
-                    descriptor.color[2] = 0xFF;
-                    descriptor.color[3] = 0xFF;
-                    descriptor.scale14 = descriptor.scale18 = (randomUnitFloat() * 25.0f + 25.0f) * D_8009FDEC;
-                    descriptor.position = pos;
-                    descriptor.flags = 0x0C5C0001;
-                    descriptor.field44 = 0xFF;
-                    descriptor.field45 = 0xFF;
-                    descriptor.field46 = 0;
-                    descriptor.field47 = 7;
-                    descriptor.velocity.x = 0.0f;
-                    descriptor.velocity.y = 0.0f;
-                    descriptor.velocity.z = 0.0f;
-                    descriptor.acceleration.x = 0.0f;
-                    descriptor.acceleration.y = 0.0f;
-                    descriptor.acceleration.z = 0.0f;
-                    rate = (randomUnitFloat() * 80.0f + 50.0f) * D_8009FDF0;
-                    descriptor.field50 = arg0->field128;
-                    object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
-                                           (randomU32() & 1) * 2 + (randomU32() & 1),
-                                           randomU32() & 0xFF, 500.0f, 500.0f, 0,
-                                           (s32)arg0->field114, arg0->field14C, arg0->field168, 0, 8,
-                                           arg0->field0C, arg0->field01);
-                    if (object != NULL) {
-                        func_10022EC0(object->field128, &rate, 8);
+                pos.x = arg0->origin.x;
+                pos.y = arg0->origin.y + 100.0f;
+                pos.z = arg0->origin.z;
+                if (collisionFindGround(&pos.x, 0, arg0->origin.y - 2000.0f, &arg0->ground) != 0) {
+                    pos.y = arg0->ground;
+                    {
+                        D9SDescriptor descriptor;
+                        D9SParticle *object;
+                        f32 rate;
+
+                        descriptor.field54 = 0x19;
+                        descriptor.field56 = 0xA;
+                        descriptor.kind = 4;
+                        descriptor.field01 = 0;
+                        descriptor.mode = 0x3B02;
+                        descriptor.lifetime = (randomU32() % 31U) + 0x28;
+                        descriptor.field08 = 0;
+                        descriptor.field0C = 0;
+                        descriptor.color[0] = 0xFF;
+                        descriptor.color[1] = 0xFF;
+                        descriptor.color[2] = 0xFF;
+                        descriptor.color[3] = 0xFF;
+                        descriptor.scale14 = descriptor.scale18 = (randomUnitFloat() * 25.0f + 25.0f) * D_8009FDEC;
+                        descriptor.position = pos;
+                        descriptor.flags = 0x0C5C0001;
+                        descriptor.field44 = 0xFF;
+                        descriptor.field45 = 0xFF;
+                        descriptor.field46 = 0;
+                        descriptor.field47 = 7;
+                        descriptor.velocity.x = 0.0f;
+                        descriptor.velocity.y = 0.0f;
+                        descriptor.velocity.z = 0.0f;
+                        descriptor.acceleration.x = 0.0f;
+                        descriptor.acceleration.y = 0.0f;
+                        descriptor.acceleration.z = 0.0f;
+                        rate = (randomUnitFloat() * 80.0f + 50.0f) * D_8009FDF0;
+                        descriptor.field50 = arg0->field128;
+                        object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
+                                               (randomU32() & 1) * 2 + (randomU32() & 1),
+                                               randomU32() & 0xFF, 500.0f, 500.0f, 0,
+                                               (s32)arg0->field114, arg0->field14C, arg0->field168, 0, 8,
+                                               arg0->field0C, arg0->field01);
+                        if (object != NULL) {
+                            func_10022EC0(object->field128, &rate, 8);
+                        }
                     }
                 }
             }
