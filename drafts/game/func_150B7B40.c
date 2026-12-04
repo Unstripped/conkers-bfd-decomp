@@ -1,7 +1,4 @@
-// func_150B7B40 (src/game/game_E4FF0.c): stage 6: full=4 text=4 reloc=0 shape=0; parked NON_MATCHING in D9Z copy. Same 485 insns/frame 0x268/callee-saved; only diff: loop velocity FP temps swapped (target mul.s f10,f2,f24 / lwc1 f4,0x1A0(sp); ours f4/f10, both x and z). uopt emits 'lod Mmt offset[1]' first in the add whatever the written order (cfe/uopt put the array-element load first, Q1069/Q1051); target evaluates the product first. Tried: operand swaps, mul operand swap, inline horizontal, statement order, struct/scalar offsets (colour them: frame+8), decl-order perms of scale/matrix/factor/horizontal; as1probe scan of whole function: no single as1 edit fixes it (ugen-level). Next: pointer/-> form for offset (Q1037), permuter. Needs func_150B82D0 widened to (f32*,f32*,f32*,f32*,u8,s32) and func_150B85C0 arg3 u8 (both codegen-neutral, verified). Uses s32 matrices field + (void*) cast (Q2039), if (radius) zero split, block scopes for matrix arm/ground/loop.
-#include "types.h"
-#include "game_functions.h"
-
+// func_150B7B40 (src/game/game_E4FF0.c): stage 6: full=0 text=0 reloc=0 shape=0; MATCH in .scratch/D9AH/game_E4FF0.c (D9AH, base 0d9e3791), fdiff TEXT OK / RELOC-EQUIV OK (sorted relocations identical, only record order differs from the GLOBAL_ASM-built expected). 1 FAKE: offsets as a one-element struct array read with offset->x: cfe emits an array subscript (offset[1], *(offset+1), (offset+1)[0]) before the product in either written order (Q1069); a decayed array with -> keeps the written product-first order like a pointer local (Q1037) at no frame cost (pointer local, scalars or a plain struct: frame +8). Cast view ((D9AHSide *)offset)->x also matches.
 typedef struct D9ZActor {
     u8 pad0[0x14];
     f32 x, y, z;
@@ -68,6 +65,10 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(sqrtf, fabsf)
 
+typedef struct D9AHSide {
+    f32 z, x;
+} D9AHSide;
+
 void func_150B7B40(D9ZActor *arg0, u8 arg1, s32 arg2) {
     Vec3f pts[2];
     Vec3f pos;
@@ -81,7 +82,7 @@ void func_150B7B40(D9ZActor *arg0, u8 arg1, s32 arg2) {
     s32 matrix;
     f32 factor;
     f32 horizontal;
-    f32 offset[2];
+    D9AHSide offset[1]; // FAKE: `offset->x` keeps cfe's written `product + offset` order (an `offset[1]` subscript is emitted first, swapping the add.s operands)
     Vec3f center;
     f32 height;
     f32 radius;
@@ -108,8 +109,8 @@ void func_150B7B40(D9ZActor *arg0, u8 arg1, s32 arg2) {
     sine = byteAngleSin(arg0->angle >> 8);
     cosine = byteAngleSin((arg0->angle >> 8) + 0x40);
     scale = arg0->scale;
-    offset[1] = scale * sine;
-    offset[0] = scale * cosine;
+    offset->x = scale * sine;
+    offset->z = scale * cosine;
     {
         Vec3f first;
 
@@ -217,9 +218,9 @@ void func_150B7B40(D9ZActor *arg0, u8 arg1, s32 arg2) {
         cosPitch = byteAngleSin(pitch - 0x40);
         packet.position = pts[i];
         horizontal = speed * sinPitch;
-        packet.velocity.x = horizontal * cosYaw + offset[1];
+        packet.velocity.x = horizontal * cosYaw + offset->x;
         packet.velocity.y = -speed * cosPitch;
-        packet.velocity.z = horizontal * sinYaw + offset[0];
+        packet.velocity.z = horizontal * sinYaw + offset->z;
         packet.acceleration.x = 30.0f - randomUnitFloat() * 60.0f;
         packet.acceleration.y = 30.0f - randomUnitFloat() * 60.0f;
         effectSpawn(&packet, 3, 2, 0, arg1, 0);

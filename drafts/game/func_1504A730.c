@@ -1,5 +1,5 @@
-// func_1504A730 (src/game/game_77BE0.c): stage 6: full=12 text=6 reloc=6 shape=12; frame 0x70/s0-s6+fs0 match; only diff: &D_800CC27C coloured into v0 for the clamp (lui v0/addiu v0 + nop) where target uses lui t8/lui at (uopt split piece of const {D_800CC27C} over the lbu/sb blocks gets adjsave 5 -> v0). Frame needed: no player/handler/hook/playerData/camera locals (copy-propagated items reserve temp slots, Q2043). Tried: > 5, (s32), 6U, empty else, unsigned shift spelling
-/* declarations from src/game/game_77BE0.c used by func_1504A730 */
+// func_1504A730 (src/game/game_77BE0.c): stage 6 -> matched in D9AF copy: full=0 text=0 reloc=0 shape=0 with 1 FAKE steer (j = 0 before loop 1 + D_800CC2BA = j: keeps the &D_800CC27C split piece uncoloured); natural parts: delta in a { } scope (as1 boundary before the clamp lbu), no player/handler/hook/playerData/camera locals (frame 0x70). Without the FAKE: full=12 (&D_800CC27C in v0)
+/* declarations from src/game/game_77BE0.c used by func_1504A730 (moved above it in the D9AF copy) */
 void func_100226F0(void *, s32);
 extern s8 playerActorCount;
 extern void **playerPadTable;
@@ -7,33 +7,33 @@ extern s8 currentActorIndex;
 extern struct127 actors[];
 extern void *currentControllerPad;
 extern struct127 *currentActor;
+extern s32 D_800CC2BC;
+extern s32 currentLevel;
+extern u8 D_800CC2B8;
+extern s32 frameTicks;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
+extern u16 D_800CC2BA;
+extern u8 D_800CC27C;
+extern f32 actorFrameDelta;
+extern s32 placedObjects;
 extern u8 D_800BE9EC;
 extern s32 D_800D1548;
 extern s32 D_800CC250;
 extern u8 D_800BE9A0;
-extern s32 D_800CC2BC;
-extern s32 currentLevel;
-extern u8 D_800CC2B8;
 extern u8 multiplayerActive;
-extern s32 frameTicks;
-extern f32 frameDelta;
-extern f32 frameDeltaInverse;
 extern u8 D_800D35DC;
-extern u16 D_800CC2BA;
 extern s32 D_800CC280;
 extern f32 D_800991A8;
 extern f32 D_800991AC;
 extern f32 D_800991B0;
-extern u8 D_800CC27C;
 extern u16 D_8008FDBC;
-extern f32 actorFrameDelta;
 extern s16 actorFrameDeltaPercent;
 extern void *levelSettings;
 extern void (*D_80086004[])(struct127 *);
 extern void (*actorKindUpdateHandlers[])();
 extern void (*D_8008600C[])(struct127 *);
 extern u8 D_800D18A8;
-extern s32 placedObjects;
 extern u32 *placedObjectActorMasks;
 extern u16 actorPlacedObjectIndexPlusOne[];
 void func_1508295C(s32, s32, s32);
@@ -59,7 +59,6 @@ void func_1504A730(void) {
     s32 status;
     u8 idlePad[6];
     f32 maxDelta;
-    f32 delta;
     s32 j;
 
     D_800BE9EC = 0;
@@ -69,6 +68,7 @@ void func_1504A730(void) {
     D_800CC2BC = 0;
     func_1508295C(currentLevel, 0, 0);
     D_800CC2B8 ^= 1;
+    j = 0; // FAKE: j (0) live across this loop, stored to D_800CC2BA below, keeps the &D_800CC27C split piece uncoloured (lui t8/lui at, not v0) at the clamp
     for (i = 0; i < 25; i++) {
         actor = &actors[i];
         if (actor->interaction_state == 0) {
@@ -94,7 +94,7 @@ void func_1504A730(void) {
         currentActor = actor;
         (*(u16 *)&actor->unk12)++;
         D_800D35DC = i + 1;
-        D_800CC2BA = 0;
+        D_800CC2BA = j; // FAKE: see j = 0 above (a literal 0 lets uopt colour &D_800CC27C into v0)
         status = 0;
         if (multiplayerActive != 0) {
             status = func_1504C8BC(actor);
@@ -134,15 +134,18 @@ void func_1504A730(void) {
         actor->old_y_position = actor->y_position;
         actor->old_z_position = actor->z_position;
         D_800CC27C = ((u32)actor->unk184 >> 28) & 7;
-        delta = frameDelta;
-        if (multiplayerActive != 0 && (D_8008FDBC & 0x100)) {
-            maxDelta = 5.0f;
+        {
+            f32 delta = frameDelta;
+
+            if (multiplayerActive != 0 && (D_8008FDBC & 0x100)) {
+                maxDelta = 5.0f;
+            }
+            if (maxDelta < delta) {
+                delta = maxDelta;
+            }
+            actorFrameDelta = actor->unk48 * delta;
+            actorFrameDeltaPercent = actorFrameDelta * 100.0f;
         }
-        if (maxDelta < delta) {
-            delta = maxDelta;
-        }
-        actorFrameDelta = actor->unk48 * delta;
-        actorFrameDeltaPercent = actorFrameDelta * 100.0f;
         if (D_800CC27C >= 6) {
             D_800CC27C = 0;
         }
