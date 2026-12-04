@@ -255,9 +255,9 @@ void func_1511B51C(Game1483E0Rotation *object) {
     s32 target;
     f32 fraction;
 
-    target = ((s16 *)&object->flags)[1];
+    target = (s16)object->flags;
     mode = object->mode & 3;
-    desired = (f32)target;
+    desired = target;
     angle = object->angle;
     velocity = object->velocity;
     if ((mode == 0) || (mode == 1)) {
@@ -300,7 +300,7 @@ void func_1511B51C(Game1483E0Rotation *object) {
         } else if (angle >= 360.0f) {
             angle -= 360.0f;
         }
-        object->mode &= 0xFFFC;
+        object->mode &= ~3;
         object->mode |= mode;
     }
     object->velocity = velocity;
@@ -308,7 +308,7 @@ void func_1511B51C(Game1483E0Rotation *object) {
         object->angle = angle;
         sound = (object->flags >> 24) & 0xFF;
         if ((sound != 0) && (target != 0)) {
-            fraction = fabsf((angle - (f32)target) / (f32)target);
+            fraction = fabsf((angle - target) / target);
             func_1518804C(sound - 1, fraction);
             func_15173C60((s32)((1.0f - fraction) * 255.0f), sound - 1);
         }
