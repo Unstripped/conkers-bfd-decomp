@@ -5,6 +5,9 @@
 #ifndef PROTO_SKIP_func_150BB760
 s32 func_150BB760(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_150BBB5C
+s32 func_150BBB5C(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_150BC488
 s32 func_150BC488(u8 *);
 #endif

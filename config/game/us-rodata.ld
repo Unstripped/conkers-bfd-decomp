@@ -467,7 +467,7 @@ SECTIONS
     .game_rodata_1ef500_0 0x800AAA38 (INFO) : SUBALIGN(4) { *game_1EF500.o(.rodata.1ef500_0) }
     .game_rodata_1ef500_4 0x800AAA7C (INFO) : SUBALIGN(4) { *game_1EF500.o(.rodata.1ef500_4) }
     /* ROM-verified constants: docs/evidence/data-layout/game_e8c10_float_constants.md. */
-    .game_rodata_e8c10 0x8009FEBC (INFO) : SUBALIGN(4)
+    .game_rodata_e8c10 0x8009FEA8 (INFO) : SUBALIGN(4)
     {
         *game_E8C10.o(.rodata)
     }
@@ -1362,9 +1362,9 @@ ASSERT(SIZEOF(.game_rodata_1865d0_0) == 0x20, "game_1865D0 func_15159C08 literal
 ASSERT(SIZEOF(.game_rodata_1865d0_20) == 0xC, "game_1865D0 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1ef500_0) == 0x4, "game_1EF500 func_151C2734 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1ef500_4) == 0x4, "game_1EF500 func_151C436C literal extent changed")
-ASSERT(SIZEOF(.game_rodata_e8c10) == 0x40,
+ASSERT(SIZEOF(.game_rodata_e8c10) == 0x50,
        "game_E8C10 particle literal extent changed")
-__game_rodata_e8c10_payload_size = 0x3C;
+__game_rodata_e8c10_payload_size = 0x50;
 ASSERT(SIZEOF(.game_rodata_19e040) == 0x40,
        "game_19E040 particle literal extent changed")
 __game_rodata_19e040_payload_size = 0x40;

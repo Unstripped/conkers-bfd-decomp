@@ -41,3 +41,15 @@ holds big-endian `3ECCCCCD 3D4CCCCD 3D23D70A 3CA3D70A 3D23D70A 3CA3D70A
 3E4CCCCD 3FCCCCCD 3F19999A BFCCCCCD` at 0x8009FEBC..0x8009FEE3, immediately
 before the 0x8009FEE4 words above. The mapping now starts at 0x8009FEBC: the
 object `.rodata` is 0x40 bytes, 0x3C of payload and 4 zero alignment bytes.
+
+## func_150BBB5C's literals (mapping moved to `0x8009FEA8`)
+
+`func_150BBB5C` reads `0x8009FEA8..0x8009FEB8` through raw HI16/LO16 pairs; no other reference function or `src/`
+file names them. The ROM holds `3ECCCCCD 3CF5C28F 3E4CCCCD 3F19999A BFCCCCCD` there: `0.4f`, `0.03f`, `0.2f`, `0.6f` and
+`-1.6f`. 0.03f is loaded once before the first loop and kept in a callee-saved FP register across the loop's calls, so
+these are C literals; IDO emits a unit's literals in function order, so they precede the existing pool.
+
+With func_150BBB5C matched, `game_E8C10.o` has 0x50 bytes of `.rodata` (the five new words, then the existing 0x3C
+payload), no alignment bytes and no data relocations; every word equals the ROM at `0x8009FEA8..0x8009FEF7`. The INFO
+mapping now starts at `0x8009FEA8` with a 0x50 extent assertion and a 0x50 payload, and the owner record in
+`config/data/us.json` moves to `0x8009FEA8`.
