@@ -1,4 +1,4 @@
-// func_15190898 (src/game/game_1BDC20.c): stage 3: full=310 text=279 reloc=6 shape=149; D9U first pass. Callee-saved set (s0-s8,f20,f22) matches; frame 0x180 vs 0x188, 436 vs 449 insns. Found: slot loop if/else with free=1 in the outer else (uopt hoists it, leaves the b-to-next), expired arm needs block-scoped st/velocityX/velocityZ (.endb keeps the b delay slot unfilled), timed/duration if/else, owner local for the ownerId test, (f32 *)&type->anchors[i] arg vs anchors[i].matrix (two sll/addu), flip = randomU32() % 1 then (D_800AB404[c] ? 0 : 2) | flip (keeps move v1,zero + or), spreadA/B via delay->spreadA in the loop (target spills delay+4/+0xC at sp+0x74/0x70). Remaining: target hoists constant 12 into s5 (div by s5 with break checks + andi a1,s5,0xff for the u8 callback arg) while mine colours delay+4 instead and emits li at,12 (flip = 0 variant does hoist 12: the extra randomU32 call in the loop tips uopt's savings, cf. Q2122); pad[3]/pad2[2] are frame guesses; as1 lifts of the accum-arm setup (lui D_800A9D40, li 15/17, addiu a0,sp,0xCC) missing.
+// func_15190898 (src/game/game_1BDC20.c): stage 5: full=229 text=221 reloc=6 shape=34; D9AJ: frame 0x188 and 449 insns now match. Lever: flip spelled inline like the matched sibling func_151B0B88 ((randomU32() % 1) ? 1 : 0) | (D_800AB404[c] ? 0 : 2): the ternary's 3 extra uopt blocks put the do-loop at 25 blocks, so bucket(25)=7 for constant 12 (10/7) vs bucket(26)=8 for delay+4 (11/8): 12 now colours s5 (andi a1,s5,0xff follows), delay+4/+0xC spill to 0x74/0x70. count-- after the timer randomU32 (sibling order). Remaining: delay ptr s2 vs s0 across collisionHitFromState, setup-block schedule, owner-id load order, first-loop blez/lw schedule.
 typedef struct D9UPair {
     f32 a;
     f32 b;
@@ -215,6 +215,7 @@ void func_15190898(D9UEmitter *effect) {
                     state.delayIndex = type->delayIndex;
                     collisionHitFromState(state.hit, effect->owner);
                     state.colorIndex = effect->colorIndex;
+                    quad.colorIndex = D_800AB310[effect->colorIndex];
                     quad.unk2 = 0x1001;
                     quad.unk4 = 0x12C;
                     quad.unk8 = 0;
@@ -233,7 +234,6 @@ void func_15190898(D9UEmitter *effect) {
                     quad.scale[2] = 1.0f;
                     state.unk21 = 0;
                     state.unk22 = 0;
-                    quad.colorIndex = D_800AB310[effect->colorIndex];
                     do {
                         skip = randomU32() % count;
                         while (skip--) {
@@ -252,14 +252,13 @@ void func_15190898(D9UEmitter *effect) {
                                               type->anchors[index].matrix * 64 + (s32)effect->owner->matrices);
                         quad.origin = quad.position;
                         if (effect->owner->groundY < quad.position.y - state.spreadA.b - state.spreadB.b) {
-                            flip = randomU32() % 1;
                             prev->particle = effectQuadCreateDefaultColors(
-                                &quad, 12, 0, 0, 0xD, (D_800AB404[effect->colorIndex] ? 0 : 2) | flip, 0x60, 0xFF, 0);
+                                &quad, 12, 0, 0, 0xD, ((randomU32() % 1) ? 1 : 0) | (D_800AB404[effect->colorIndex] ? 0 : 2), 0x60, 0xFF, 0);
                             if (prev->particle != NULL) {
                                 func_10022EC0(&((D9UParticle *)prev->particle)->state, &state, 0x60);
-                                count--;
                                 prev->timer = (randomU32() % (u32)(type->range + 1)) + type->base;
                                 prev = prev->next;
+                                count--;
                                 first->next = prev;
                                 effect->count++;
                             }
