@@ -1,4 +1,4 @@
-// func_1510DA84 (src/game/game_13AE20.c): stage 6: full=8 text=8 reloc=0 shape=8; D9Q: only diff: as1 hoists func_1510E388's 4 arg-setup insns (lw a0/a1, addiu a2/a3) above the 'y < ground' bc1tl into the obj->x/y/z store block; target keeps them after the branch. Regs/frame/everything else identical (v[2][3] array, switch, int-0 compares, dist two-statement)
+// func_1510DA84 (src/game/game_13AE20.c): stage 6: full=0 text=0 reloc=0 shape=0; MATCHED in D9Q copy .scratch/D9Q/game_13AE20.c (fdiff TEXT OK, RELOC-EQUIV): v[2][3] shared IV, switch, case-local scopes (as1 .endb barrier + frame slots), int-0 stores vs 0.0f compares, height local, commutative operand orders
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 func_150A3FC4(f32, f32, s32, void *, f32 *);
@@ -17,17 +17,36 @@ extern f32 D_800A2D3C;
 extern f32 D_800A2D40;
 extern f32 D_800A2D44;
 
+/* Ground-shadow record allocated by func_1510D970 (0x128 bytes, 0x13A with the triangle cache). */
 typedef struct D9QShadow {
     u8 pad0[0x90];
-    s16 vtx[2][4][8]; /* 0x90 */
-    u8 *source;       /* 0x110 */
-    f32 x, y, z;      /* 0x114 */
-    u8 mode;          /* 0x120 */
-    u8 texture;       /* 0x121 */
-    u8 alpha;         /* 0x122 */
-    u8 visible;       /* 0x123 */
-    u8 flags;         /* 0x124 */
+    s16 vtx[2][4][8];   /* 0x90: one 4-vertex quad (Vtx) per draw buffer */
+    u8 *source;         /* 0x110 */
+    f32 x, y, z;        /* 0x114 */
+    u8 mode;            /* 0x120 */
+    u8 texture;         /* 0x121 */
+    u8 alpha;           /* 0x122 */
+    u8 visible;         /* 0x123 */
+    u8 flags;           /* 0x124 */
+    u8 pad125[3];
+    s16 triangle[3][3]; /* 0x128 */
 } D9QShadow;
+
+/* Mode-1 shadow source. */
+typedef struct D9QShadowOwner {
+    u8 pad0[0x10];
+    s16 x, y, z;        /* 0x10 */
+    u8 pad16[0x16];
+    f32 size;           /* 0x2C */
+    u8 pad30[0x1D];
+    u8 field4D;         /* 0x4D */
+    u8 pad4E[0x20];
+    u8 field6E;         /* 0x6E */
+    u8 pad6F[2];
+    u8 field71;         /* 0x71 */
+    u8 pad72[0x22];
+    D9QShadow *shadow;  /* 0x94 */
+} D9QShadowOwner;
 
 void func_1510DA84(D9QShadow *obj) {
     s32 i;
@@ -35,7 +54,8 @@ void func_1510DA84(D9QShadow *obj) {
     f32 lenB;
     f32 dist;
     s32 alpha;
-    s32 pad1[2];
+    f32 height;
+    s32 pad1;
     f32 v[2][3];
     s32 pad2[2];
     f32 k;
@@ -53,43 +73,44 @@ void func_1510DA84(D9QShadow *obj) {
     u8 angle;
     f32 sine;
     f32 cosine;
-    u8 *actor;
-    u8 *src;
 
     obj->visible = 0;
     switch (obj->mode) {
-    case 0:
-        actor = obj->source;
-        x = *(f32 *)(actor + 0x14);
-        y = *(f32 *)(actor + 0x18);
-        z = *(f32 *)(actor + 0x1C);
-        ground = *(f32 *)(actor + 0x180);
-        if (actor[4] == 0x25) {
+    case 0: {
+        struct127 *actor = (struct127 *)obj->source;
+
+        x = actor->x_position;
+        y = actor->y_position;
+        z = actor->z_position;
+        ground = actor->unk180;
+        if (actor->id == 0x25) {
             y = ground;
         }
-        ptrs = *(s16 ***)(actor + 0x188);
-        points = (s16 (*)[3])(actor + 0x18C);
-        scale = *(f32 *)(actor + 0x14C) * (f32)(u32)*(u16 *)(actor + 0x160);
-        angle = (*(u16 *)(actor + 0x7A) >> 8) + 0x20;
+        ptrs = (s16 **)actor->pad188;
+        points = (s16 (*)[3])&actor->unk18C;
+        scale = actor->xz_scale * (f32)(u32)*(u16 *)&actor->pad160;
+        angle = (actor->unk7A >> 8) + 0x20;
         break;
-    case 1:
-        src = obj->source;
-        if (src[0x6E] == 1) {
+    }
+    case 1: {
+        D9QShadowOwner *owner = (D9QShadowOwner *)obj->source;
+
+        if (owner->field6E == 1) {
             return;
         }
-        points = (s16 (*)[3])(*(u8 **)(src + 0x94) + 0x128);
-        if (func_150A3FC4(*(s16 *)(src + 0x10), *(s16 *)(src + 0x14), 0, points, &ground) == 0) {
-            func_1510E7A4(0, (s32)points, (s32)&ground, 0, 0, 0, *(s16 *)(src + 0x10), *(s16 *)(src + 0x12),
-                          *(s16 *)(src + 0x14), *(s16 *)(src + 0x12), src[0x71] + 1, 0, D_800A2D20,
-                          *(s16 *)(src + 0x12));
+        points = owner->shadow->triangle;
+        if (func_150A3FC4(owner->x, owner->z, 0, points, &ground) == 0) {
+            func_1510E7A4(0, (s32)points, (s32)&ground, 0, 0, 0, owner->x, owner->y, owner->z, owner->y,
+                          owner->field71 + 1, 0, D_800A2D20, owner->y);
         }
         ptrs = NULL;
-        x = *(s16 *)(src + 0x10);
-        y = *(s16 *)(src + 0x12);
-        z = *(s16 *)(src + 0x14);
-        scale = *(f32 *)(src + 0x2C) * (f32)(src[0x4D] * 4);
+        x = owner->x;
+        y = owner->y;
+        z = owner->z;
+        scale = (f32)(owner->field4D * 4) * owner->size;
         angle = 0;
         break;
+    }
     }
     obj->x = x;
     obj->y = z;
@@ -103,8 +124,8 @@ void func_1510DA84(D9QShadow *obj) {
     if (scale == 0.0f) {
         scale = 1.0f;
     }
-    dist = y - ground;
-    dist = 200.0f + dist;
+    height = y - ground;
+    dist = 200.0f + height;
     if (dist == 0.0f) {
         dist = D_800A2D24;
     }
