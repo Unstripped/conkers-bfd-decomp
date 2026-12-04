@@ -98,7 +98,7 @@ f32 randomUnitFloat(void);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
 extern Game1D6570Choices D_8008F9A4;
 
-void func_151A91AC(Game1D6570ParticleOwner *arg0, f32 *arg1, s32 arg2, s32 arg3) {
+void func_151A91AC(Game1D6570ParticleOwner *owner, f32 *position, s32 arg2, s32 arg3) {
     void *result;
     Game1D6570Particle particle;
     f32 size;
@@ -129,22 +129,22 @@ void func_151A91AC(Game1D6570ParticleOwner *arg0, f32 *arg1, s32 arg2, s32 arg3)
     random.first = randomU32();
     random.second = randomU32();
     random.third = randomU32();
-    result = func_1513C650((s32)&particle, 1, 0, (s32)&arg0->field58,
-                  arg1[0], arg1[1], arg1[2], size, size,
+    result = func_1513C650((s32)&particle, 1, 0, (s32)&owner->field58,
+                  position[0], position[1], position[2], size, size,
                   random.first & 0xFF, (random.third & 1) + (random.second & 1),
-                  3, 0xFF, 0, arg0->fieldC, arg0->field1);
+                  3, 0xFF, 0, owner->fieldC, owner->field1);
 }
-void func_151A931C(void *arg0, u8 *arg1, u8 arg2) {
-    if (arg2 == 0x17) {
-        u8 *state = (u8 *)arg0 + 0x28;
+void func_151A931C(void *effect, u8 *message, u8 messageType) {
+    if (messageType == 0x17) {
+        u8 *state = (u8 *)effect + 0x28;
 
-        if (*arg1 == *(u8 *)((u8 *)arg0 + 0x80)) {
+        if (*message == *(u8 *)((u8 *)effect + 0x80)) {
             *state |= 1;
         }
-    } else if (arg2 == 0x18) {
-        u8 *state = (u8 *)arg0 + 0x28;
+    } else if (messageType == 0x18) {
+        u8 *state = (u8 *)effect + 0x28;
 
-        if (*arg1 == *(u8 *)((u8 *)arg0 + 0x80)) {
+        if (*message == *(u8 *)((u8 *)effect + 0x80)) {
             *state &= ~1;
         }
     }
@@ -192,8 +192,8 @@ typedef struct Game1D6570LightHeader {
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 extern Game1D6570Preset D_8008F9AC[];
 
-void func_151A9390(u8 arg0, u8 arg1, void *arg2, f32 *arg3,
-                   f32 arg4, f32 arg5, s16 arg6, u8 arg7, s32 arg8) {
+void func_151A9390(u8 flags, u8 presetIndex, void *object, f32 *arg3,
+                   f32 arg4, f32 arg5, s16 lifetime, u8 arg7, s32 arg8) {
     Game1D6570Descriptor descriptor;
     s32 result;
     s32 flag0;
@@ -202,13 +202,13 @@ void func_151A9390(u8 arg0, u8 arg1, void *arg2, f32 *arg3,
     s32 flag1;
     Game1D6570Emitter *emitter;
 
-    if (arg1 < 9) {
-        flag0 = (arg0 & 1) ? 4 : 0;
-        flag1 = arg2 != 0 ? 2 : 0;
-        descriptor.field_0 = ((arg0 & 2) ? 8 : 0) | 1 | flag1 | flag0;
-        descriptor.field_4 = (s32)arg2;
-        descriptor.field_8 = D_8008F9AC[arg1].first;
-        descriptor.field_C = D_8008F9AC[arg1].second;
+    if (presetIndex < 9) {
+        flag0 = (flags & 1) ? 4 : 0;
+        flag1 = object != 0 ? 2 : 0;
+        descriptor.field_0 = ((flags & 2) ? 8 : 0) | 1 | flag1 | flag0;
+        descriptor.field_4 = (s32)object;
+        descriptor.field_8 = D_8008F9AC[presetIndex].first;
+        descriptor.field_C = D_8008F9AC[presetIndex].second;
         if (arg3 != 0) {
             *(Vec3f *)&descriptor.field_10 = *(Vec3f *)arg3;
         } else {
@@ -221,33 +221,33 @@ void func_151A9390(u8 arg0, u8 arg1, void *arg2, f32 *arg3,
         descriptor.field_26 = 1;
         descriptor.field_1C = arg4;
         descriptor.field_20 = arg5;
-        result = func_151A8B20(&descriptor, arg6, 0x2C, arg7, arg8);
+        result = func_151A8B20(&descriptor, lifetime, 0x2C, arg7, arg8);
         if (result != 0) {
             emitter = &((Game1D6570Actor *)result)->emitter;
-            func_10022EC0(emitter, D_8008F9AC[arg1].data, 0x2C);
-            if (arg0 & 8) {
+            func_10022EC0(emitter, D_8008F9AC[presetIndex].data, 0x2C);
+            if (flags & 8) {
                 emitter->flags28 |= 1;
             }
-            if (arg0 & 0x10) {
+            if (flags & 0x10) {
                 emitter->flags28 |= 2;
             }
         }
-        if (arg0 & 4) {
-            light.flags = (arg6 == -1 ? 0 : 1) | 2;
+        if (flags & 4) {
+            light.flags = (lifetime == -1 ? 0 : 1) | 2;
             light.kind = 2;
-            light.duration = arg6 == -1 ? 300 : arg6;
-            light.channel = D_8008F9AC[arg1].fieldB;
+            light.duration = lifetime == -1 ? 300 : lifetime;
+            light.channel = D_8008F9AC[presetIndex].fieldB;
             if (arg3 != 0) {
                 position[0] = arg3[0];
                 position[1] = arg3[1];
                 position[2] = arg3[2];
             } else {
-                position[0] = ((s16 *)arg2)[0];
-                position[1] = ((s16 *)arg2)[1];
-                position[2] = ((s16 *)arg2)[2];
+                position[0] = ((s16 *)object)[0];
+                position[1] = ((s16 *)object)[1];
+                position[2] = ((s16 *)object)[2];
             }
-            func_1516284C(&light.flags, position, D_8008F9AC[arg1].field8, D_8008F9AC[arg1].field9,
-                D_8008F9AC[arg1].fieldA, 255, 0, 0, D_8008F9AC[arg1].fieldC, 255, 1);
+            func_1516284C(&light.flags, position, D_8008F9AC[presetIndex].field8, D_8008F9AC[presetIndex].field9,
+                D_8008F9AC[presetIndex].fieldA, 255, 0, 0, D_8008F9AC[presetIndex].fieldC, 255, 1);
         }
     }
 }
@@ -260,7 +260,7 @@ void *func_10022EC0(void *, const void *, u32);
 s32 func_1514B8E4(s32, f32 *, s16, s32, s32, f32, f32, f32,
     s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_151A9634(Game1D6570Actor *actor, s32 arg1, s32 arg2, s32 arg3) {
     f32 position[2];
     s32 choice;
     Game1D6570Payload payload;
@@ -271,7 +271,7 @@ void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 random2;
     u32 random1;
 
-    emitter = &arg0->emitter;
+    emitter = &actor->emitter;
     position[0] = randomUnitFloat() * emitter->field8 + emitter->field0;
     position[1] = randomUnitFloat() * emitter->fieldC + emitter->field4;
     payload.field0 = randomUnitFloat() * emitter->field24 + emitter->field20;
@@ -293,7 +293,7 @@ void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
         (s16)(random1 % (u32)(emitter->field12 + 1) + emitter->field10),
         (random2 % (u32)(emitter->field1A + 1) + emitter->field18) & 0xFF,
         0, 0.0f, 1.0f, 1.0f, 0x21, 0x23, 2, kind, flags,
-        emitter->field1C, emitter->field1E, 8, arg0->fieldC, arg0->field1);
+        emitter->field1C, emitter->field1E, 8, actor->fieldC, actor->field1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x160, &payload, 8);
     }
@@ -305,8 +305,8 @@ extern Game1D6570ParticleCallback D_8008FA60[];
 extern f32 D_800A8F68;
 extern f32 D_800A8F6C;
 
-void func_151A9834(f32 *arg0, f32 arg1, f32 arg2, f32 *arg3,
-                    s32 arg4, u8 arg5, s32 arg6, u8 arg7, s32 arg8) {
+void func_151A9834(f32 *center, f32 arg1, f32 radius, f32 *arg3,
+                    s32 arg4, u8 callbackIndex, s32 arg6, u8 arg7, s32 arg8) {
     struct { f32 f0; u8 pad4[0x14]; s32 f18; u8 f1C; u8 f1D; u8 pad1E[2]; s32 f20; } fallback;
     f32 position[3];
     f32 callbackPosition[3];
@@ -321,21 +321,21 @@ void func_151A9834(f32 *arg0, f32 arg1, f32 arg2, f32 *arg3,
         fallback.f1D = 0;
         fallback.f20 = 0;
     }
-    position[1] = arg0[1];
+    position[1] = center[1];
     if (arg4 > 0) {
         angleScale = D_800A8F6C;
         do {
             random = randomUnitFloat();
             sinCosScaled((random + random) * angleScale,
-                           randomUnitFloat() * arg2,
+                           randomUnitFloat() * radius,
                            &position[0], &position[2]);
-            position[0] += arg0[0];
-            position[2] += arg0[2];
+            position[0] += center[0];
+            position[2] += center[2];
             if (collisionFindGround(position, 0, arg1, arg3) != 0) {
                 callbackPosition[0] = position[0];
                 callbackPosition[1] = arg3[0];
                 callbackPosition[2] = position[2];
-                D_8008FA60[(u8)arg5](callbackPosition, arg3,
+                D_8008FA60[(u8)callbackIndex](callbackPosition, arg3,
                                        arg6, (u8)arg7, arg8);
             }
             arg4--;
