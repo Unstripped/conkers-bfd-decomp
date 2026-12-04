@@ -8,13 +8,13 @@ struct Game35D6CCommand;
 void func_15034F20(void);
 #endif
 #ifndef PROTO_SKIP_func_15034F30
-void func_15034F30(u8 *, u8 *, s32, f32 (*)[4][4], f32 (*)[4][4], s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+void func_15034F30(struct127 *, u8 *, s32, f32 (*)[4][4], f32 (*)[4][4], s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150356C8
 void *func_150356C8(void);
 #endif
 #ifndef PROTO_SKIP_func_15035714
-s32 func_15035714(s32, u8 *, u8 *, f32);
+s32 func_15035714(s32, struct127 *, u8 *, f32);
 #endif
 #ifndef PROTO_SKIP_func_15035808
 void func_15035808(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
