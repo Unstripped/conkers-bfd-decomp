@@ -3,6 +3,9 @@
 #define PROTO_GAME_EFFECTS_PIPEEXPLODE_H
 #include "types.h"
 struct PipeExplodeActor;
+#ifndef PROTO_SKIP_func_150B2740
+void func_150B2740(u8, u8);
+#endif
 #ifndef PROTO_SKIP_func_150B2EB4
 s32 func_150B2EB4(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, f32, s32, f32, s32, u8);
 #endif

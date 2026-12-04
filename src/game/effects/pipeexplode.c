@@ -23,7 +23,253 @@ typedef struct PipeExplodeActor {
     PipeExplodeState *state;
 } PipeExplodeActor;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/pipeexplode/func_150B2740.s")
+typedef struct D9ZPipeSite {
+    Vec3f position;
+    u8 angle;
+    u8 pad[3];
+} D9ZPipeSite;
+
+typedef struct D9ZEmitter {
+    s16 count;
+    u8 pad2[2];
+    Vec3f position;
+    s16 field10;
+    u8 pad12[2];
+    f32 radius;
+    s16 pitchBase, pitchRange;
+    s16 yawBase, yawRange;
+    f32 speedBase, speedRange;
+    f32 upBase, upRange;
+    Vec3f direction;
+    f32 sizeBase, sizeRange;
+    f32 spinBase, spinRange;
+    f32 rollBase, rollRange;
+    u8 spawn, alternate;
+    s16 first, last;
+} D9ZEmitter;
+
+typedef struct D9ZStreakConfig {
+    s16 countBase, countRange;
+    Vec3f position;
+    s16 yawBase, pitchBase, yawRange, pitchRange;
+    f32 speedBase, speedRange, sizeBase, sizeRange;
+    u8 firstColor[4], secondColor[4];
+    u8 flags;
+    s16 lifeBase, lifeRange;
+    u16 variant;
+    f32 scaleBase, scaleRange;
+    u8 modeBase, modeRange;
+    s16 fadeStart, fadeRate;
+    u8 kind;
+} D9ZStreakConfig;
+
+typedef struct D9ZBurstConfig {
+    Vec3f position;
+    f32 sizeBase, sizeRange, growthBase, growthRange, speedBase, speedRange;
+    s16 countBase, countRange, yawBase, yawRange, pitchBase, pitchRange;
+    s16 fadeBase, fadeRange, lifeBase, lifeRange;
+    u8 green, red, pad3A[2];
+    s32 callbacks[6];
+    u8 blue, alpha;
+} D9ZBurstConfig;
+
+typedef struct D9ZFlameDesc {
+    Vec3f velocity;
+    f32 fieldC;
+    u8 field10;
+    f32 field14, field18;
+    u8 field1C;
+    f32 field20;
+    u8 field24;
+    s16 field26;
+    f32 field28, field2C;
+    u8 field30, field31, field32, field33, field34, field35;
+    s16 field36;
+    u8 field38;
+    f32 field3C;
+} D9ZFlameDesc;
+
+typedef struct { s32 values[3]; } D9ZTriple;
+typedef struct { s8 value; u8 pad[3]; } D9ZMessage;
+
+extern s32 D_800BE9E8;
+extern void *cameras;
+extern D9ZPipeSite D_8009F920[];
+extern D9ZTriple D_8009F950, D_8009F95C;
+extern f32 D_8009FB40, D_8009FB44, D_8009FB48, D_8009FB4C, D_8009FB50, D_8009FB54, D_8009FB58;
+extern f32 D_8009FB60, D_8009FB64, D_8009FB68, D_8009FB6C, D_8009FB70;
+extern f32 D_8009FB74, D_8009FB78, D_8009FB7C, D_8009FB80, D_8009FB84, D_8009FB88;
+void func_1512D748(void *, s32, s32);
+void func_151A6F00(void *, u8, u8, s32);
+void func_1514C858(f32, f32, f32, f32, s16, s16, s16, s16, u8, s32, f32, s32, u8);
+void func_151539B4(void *, u8);
+void func_15152F70(void *, u8);
+void *func_150B3F5C(u8 *, Vec3f *, s16);
+s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
+f32 randomUnitFloat(void);
+
+void func_150B2740(u8 arg0, u8 arg1) {
+    D9ZEmitter emitter;
+    s16 count;
+    f32 size;
+    D9ZStreakConfig streak;
+
+    func_1512D748(D_800BE9E8 * 0x9A0 + (u8 *)cameras, 7, 1);
+    emitter.count = (randomU32() & 1) + 3;
+    emitter.position = D_8009F920[arg0].position;
+    emitter.field10 = 0x12C;
+    emitter.radius = 170.0f;
+    emitter.pitchBase = D_8009F920[arg0].angle - 0x20;
+    emitter.pitchRange = 0x41;
+    emitter.yawBase = -0x28;
+    emitter.yawRange = 0x50;
+    emitter.speedBase = D_8009FB40;
+    emitter.speedRange = D_8009FB44;
+    emitter.upBase = D_8009FB48;
+    emitter.upRange = D_8009FB4C;
+    emitter.direction.x = 0.0f;
+    emitter.direction.y = 0.0f;
+    emitter.direction.z = 0.0f;
+    emitter.sizeBase = D_8009FB50;
+    emitter.sizeRange = D_8009FB54;
+    emitter.spinBase = -1.0f;
+    emitter.spinRange = D_8009FB58;
+    emitter.rollBase = -5.0f;
+    emitter.rollRange = 10.0f;
+    emitter.spawn = 1;
+    emitter.alternate = 0;
+    emitter.first = 0x32;
+    emitter.last = 0x19;
+    func_151A6F00(&emitter, 0, arg1, 1);
+    count = (randomU32() & 1) + 1;
+    while (count--) {
+        size = randomUnitFloat() * 73.0f + 31.0f;
+        func_1514C858(D_8009F920[arg0].position.x, D_8009F920[arg0].position.y,
+                      D_8009F920[arg0].position.z, size, D_8009F920[arg0].angle + 0x40, 0, 0xFF,
+                      randomU32() % 3 + 4, 9, 0, 0.009615385f, 0, arg1);
+    }
+    streak.countBase = 0x1E;
+    streak.countRange = 0xF;
+    streak.position = D_8009F920[arg0].position;
+    streak.yawBase = D_8009F920[arg0].angle - 0x40;
+    streak.yawRange = 0x80;
+    streak.pitchBase = -0x2D;
+    streak.pitchRange = 0x5A;
+    streak.speedBase = 6.0f;
+    streak.speedRange = D_8009FB60;
+    streak.sizeBase = D_8009FB64;
+    streak.sizeRange = D_8009FB68;
+    streak.firstColor[0] = 0xFF;
+    streak.firstColor[1] = 0xFF;
+    streak.firstColor[2] = 0xFF;
+    streak.firstColor[3] = 0xFF;
+    streak.secondColor[0] = 0xFF;
+    streak.secondColor[1] = 0xFF;
+    streak.secondColor[2] = 0xFF;
+    streak.secondColor[3] = 0xFF;
+    streak.flags = 9;
+    streak.lifeBase = 0x10;
+    streak.lifeRange = 0x16;
+    streak.variant = 0x1601;
+    streak.scaleBase = D_8009FB6C;
+    streak.scaleRange = D_8009FB70;
+    streak.modeBase = 0x7F;
+    streak.modeRange = 0x7F;
+    streak.fadeStart = 0xA;
+    streak.fadeRate = 0x19;
+    streak.kind = 0;
+    func_151539B4(&streak, arg1);
+    {
+        D9ZBurstConfig burst;
+
+        burst.position = D_8009F920[arg0].position;
+        burst.speedBase = 20.0f;
+        burst.speedRange = 40.0f;
+        burst.sizeBase = 10.0f;
+        burst.sizeRange = 30.0f;
+        burst.growthBase = 1.5f;
+        burst.countBase = 0xF;
+        burst.countRange = 8;
+        burst.yawBase = D_8009F920[arg0].angle - 0x19;
+        burst.yawRange = 0x32;
+        burst.pitchBase = -0x32;
+        burst.pitchRange = 0x3C;
+        burst.growthRange = 1.0f;
+        burst.fadeBase = 3;
+        burst.fadeRange = 2;
+        burst.lifeBase = 0x3C;
+        burst.lifeRange = 0x14;
+        burst.green = 6;
+        burst.red = 8;
+        burst.callbacks[0] = 1;
+        burst.callbacks[1] = 7;
+        burst.callbacks[2] = 0;
+        burst.callbacks[3] = 0;
+        burst.callbacks[4] = 0;
+        burst.callbacks[5] = 0;
+        burst.blue = 0xFF;
+        burst.alpha = 0xA0;
+        func_15152F70(&burst, arg1);
+        burst.countBase = 0xA;
+        burst.countRange = 6;
+        burst.lifeBase = 0x64;
+        burst.lifeRange = 0;
+        burst.red = 9;
+        burst.callbacks[3] = 5;
+        func_15152F70(&burst, arg1);
+    }
+    {
+        f32 sine;
+        f32 cosine;
+        Vec3f position;
+        D9ZFlameDesc desc;
+
+        sine = byteAngleSin(D_8009F920[arg0].angle);
+        cosine = byteAngleSin(D_8009F920[arg0].angle - 0x40);
+        position.x = D_8009F920[arg0].position.x - 150.0f * cosine;
+        position.y = D_8009F920[arg0].position.y;
+        position.z = D_8009F920[arg0].position.z - 150.0f * sine;
+        desc.velocity.x = 10.0f * cosine;
+        desc.velocity.y = 3.0f;
+        desc.velocity.z = 10.0f * sine;
+        desc.fieldC = D_8009FB74;
+        desc.field24 = 0x80;
+        desc.field26 = 0xFF;
+        desc.field20 = D_8009FB78;
+        desc.field2C = 47.0f;
+        desc.field28 = D_8009FB7C;
+        desc.field14 = D_8009FB80;
+        desc.field18 = D_8009FB84;
+        desc.field30 = 2;
+        desc.field31 = 5;
+        desc.field10 = 4;
+        desc.field38 = 0;
+        desc.field36 = 0x1E;
+        desc.field1C = 6;
+        desc.field32 = 5;
+        desc.field33 = 0x33;
+        desc.field34 = 3;
+        desc.field35 = 0x55;
+        desc.field3C = D_8009FB88;
+        {
+            D9ZMessage message;
+            D9ZTriple first;
+            D9ZTriple second;
+
+            first = D_8009F950;
+            second = D_8009F95C;
+            message.value = first.values[arg0];
+            func_151494E0((void *)(s32)&message.value, 0x17); // FAKE: integer round trip makes &message a cvt candidate with an early bit, coloured s2 ahead of &second (s3); its spill temp is the frame's bottom two words
+            message.value = second.values[arg0];
+            func_151494E0((void *)(s32)&message.value, 0x17); // FAKE: integer round trip makes &message a cvt candidate with an early bit, coloured s2 ahead of &second (s3); its spill temp is the frame's bottom two words
+        }
+        func_150B3F5C((u8 *)&desc, &position, 0x14);
+        func_10010F88(0xE7, 0x7FFF, 0, 2, 0, D_8009F920[arg0].position.x, D_8009F920[arg0].position.y,
+                      D_8009F920[arg0].position.z, 0x3E8, 0xBB8);
+        func_10010F88(0x22, 0x7FFF, 0, 0, 0, D_8009F920[arg0].position.x, D_8009F920[arg0].position.y,
+                      D_8009F920[arg0].position.z, 0x3E8, 0xBB8);
+    }
+}
 typedef struct {
     f32 field0, field4, field8, fieldC;
     f32 angle[3], scale[3], position[3], velocity[3], acceleration[3];
@@ -40,7 +286,6 @@ typedef struct {
 } PipeExplodePacket;
 
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
-f32 randomUnitFloat(void);
 extern f32 D_8009FB8C, D_8009FB90, D_8009FB94, D_8009FB98;
 
 s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,

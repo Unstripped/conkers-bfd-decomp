@@ -1546,6 +1546,16 @@
         }
       },
       {
+        "address": "0x8009FB5C",
+        "section": ".rodata.pipeexplode_0",
+        "owner": {
+          "sources": [
+            "src/game/effects/pipeexplode.c",
+            "src/done/game/effects/pipeexplode.c"
+          ]
+        }
+      },
+      {
         "address": "0x8009FCBC",
         "section": ".rodata",
         "owner": {

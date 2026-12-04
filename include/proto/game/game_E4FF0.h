@@ -3,11 +3,15 @@
 #define PROTO_GAME_GAME_E4FF0_H
 #include "types.h"
 #include "game_vec.h"
+struct D9ZActor;
+#ifndef PROTO_SKIP_func_150B7B40
+void func_150B7B40(struct D9ZActor *, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150B82D0
-void func_150B82D0(f32 *, s32, f32 *, f32 *);
+void func_150B82D0(f32 *, f32 *, f32 *, f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150B85C0
-void func_150B85C0(Vec3f *, f32 *, f32 *, s32, s32);
+void func_150B85C0(Vec3f *, f32 *, f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150B879C
 s32 func_150B879C(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
