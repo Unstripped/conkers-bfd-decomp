@@ -150,7 +150,8 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1F2730 | 0x8 | 0xC | 0x800AAACC | pool (func_151C577C) | `3DCCCCCD 3E25E354 3E45A1CB` (0.1, 0.162, 0.193) |
 | game_1F2730 | 0x14 | 0x14 | 0x800AAADC | pool (func_151C577C) | `3DCCCCCD 3F2E978E BED2F1AB 3F736BE3 3A83126F` (0.1, 0.682, -0.412, 0.950865, 0.001) |
 | game_90840 | 0x0 | 0xB8 | 0x800996D8 | table, sites 0x450 / 0x458 | 46 action targets |
-| game_90840 | 0xB8 | 0x98 | 0x800997E8 | pool (func_15064B94) | 38 words, 0x800997E8..0x8009987F |
+| game_90840 | 0xB8 | 0x30 | 0x800997A0 | table, sites 0xF9C / 0xFA4 | 12 words `15064340` ... `15064668` (func_150642AC; [record](game_90840_jump_table.md); continue unit 2026-12-03) |
+| game_90840 | 0xE8 | 0x98 | 0x800997E8 | pool (func_15064B94) | 38 words, 0x800997E8..0x8009987F (object offset 0xB8 before func_150642AC's table) |
 | game_173D40 | 0x0 | 0x14 | 0x800A56D0 | pool (func_15146970 `const s32 ids[5]`) | `0000401D`..`00004021` ([record](game_173d40_switch_table.md); round-23) |
 | game_173D40 | 0x14 | 0x24 | 0x800A56E4 | table, sites 0xFC / 0x104 | 9 targets (func_15146970; round-23) |
 | game_173D40 | 0x38 | 0x18 | 0x800A5708 | pool (func_15146A98) | `3CCCCCCC 3CA30553 40FF3B65 BECE5605 3E916873 3F741BDA` |
@@ -384,8 +385,11 @@ keep their runtime addresses.
   compared with the checksum-validated ROM by `verify_game_rodata.py`. The
   [action table](game_90840_jump_table.md) keeps 0x800996D8 and object offset
   0; its HI16/LO16 sites are text offsets 0x450/0x458 in `func_150636F0`.
-  The words 0x80099790..0x800997E7 belong to unmatched functions. The object
-  `.rodata` is exactly 0x150 bytes.
+  Matching `func_150642AC` (continue unit 2026-12-03) adds its 0x30-byte
+  switch table at 0x800997A0 as object offset 0xB8, so the pool moves to
+  object offset 0xE8 (`.rodata.90840_e8`) at the same address. The words
+  0x80099790..0x8009979F and 0x800997D0..0x800997E7 stay extern reads. The
+  object `.rodata` is exactly 0x180 bytes.
 
 - **game_131F30:** `func_151058B4` loads 0.0013, 0.0018999999, 7.3999996,
   10.13, 1.4860001 and -3.048 (written `+ -3.048f`) from 0x800A23EC..0x800A2403

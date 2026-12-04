@@ -44,6 +44,9 @@ void func_15063FA0(struct127 *, s32);
 #ifndef PROTO_SKIP_func_150641D8
 u16 func_150641D8(void *, u16, u16, u16);
 #endif
+#ifndef PROTO_SKIP_func_150642AC
+void func_150642AC(struct127 *, s32, f32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_150649A0
 void func_150649A0(u32, u32);
 #endif
