@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game_vec.h"
 
 /*
  * Reviewed source unit: src/main/init_A420.c
@@ -100,15 +101,11 @@ typedef struct SpatialPoint {
 
 extern SpatialPoint **pathPointTables;
 extern u8 *pathPointCounts;
-f32 func_850AD900(f32 *, f32 *);
-f32 func_850AD930(f32 *);
-void func_85049148(f32 *, f32, f32 *);
+f32 func_850AD900(Vec3f *, Vec3f *);
+f32 func_850AD930(Vec3f *);
+void func_85049148(Vec3f *, f32, Vec3f *);
 s32 soundComputePanGain(s32, s32, s32, f32, s32, s32, s32, s32, s32,
                   s32 *, s32 *, s32 *);
-
-/* Point n of path `index`, addressed by byte offset (n * sizeof), so the
-   closest-- / closest++ updates below become direct steps on the offset. */
-#define PATH_POINT(index, n) ((SpatialPoint *)((u8 *)pathPointTables[index] + (n) * sizeof(SpatialPoint)))
 
 s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotation,
                   s32 distanceX, s32 distanceY, s32 distanceZ,
@@ -130,8 +127,8 @@ s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotat
     s16 selectedX;
     s16 selectedY;
     s16 selectedZ;
-    struct { f32 x, y, z; } direction;
-    struct { f32 x, y, z; } relative;
+    Vec3f direction;
+    Vec3f relative;
     f32 lengthSquared;
     f32 dot;
 
@@ -157,53 +154,53 @@ s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotat
         }
         previousDistance = currentDistance;
     }
-    selectedX = PATH_POINT(index, closest)->x;
-    selectedY = PATH_POINT(index, closest)->y;
-    selectedZ = PATH_POINT(index, closest)->z;
+    selectedX = pathPointTables[index][closest].x;
+    selectedY = pathPointTables[index][closest].y;
+    selectedZ = pathPointTables[index][closest].z;
     if (count >= 2 && bestDistance >= 0x6D61) {
         if (closest >= count - 1 || leftDistance < rightDistance) {
             closest--;
         }
-        direction.x = (f32)(PATH_POINT(index, closest + 1)->x - PATH_POINT(index, closest)->x);
-        direction.y = (f32)(PATH_POINT(index, closest + 1)->y - PATH_POINT(index, closest)->y);
-        direction.z = (f32)(PATH_POINT(index, closest + 1)->z - PATH_POINT(index, closest)->z);
-        relative.x = (f32)(distanceX - PATH_POINT(index, closest)->x);
-        relative.y = (f32)(distanceY - PATH_POINT(index, closest)->y);
-        relative.z = (f32)(distanceZ - PATH_POINT(index, closest)->z);
-        dot = func_850AD900((f32 *)&direction, (f32 *)&relative);
+        direction.x = (f32)(pathPointTables[index][closest + 1].x - pathPointTables[index][closest].x);
+        direction.y = (f32)(pathPointTables[index][closest + 1].y - pathPointTables[index][closest].y);
+        direction.z = (f32)(pathPointTables[index][closest + 1].z - pathPointTables[index][closest].z);
+        relative.x = (f32)(distanceX - pathPointTables[index][closest].x);
+        relative.y = (f32)(distanceY - pathPointTables[index][closest].y);
+        relative.z = (f32)(distanceZ - pathPointTables[index][closest].z);
+        dot = func_850AD900(&direction, &relative);
         if (dot < 0.0f) {
             outside = 1;
         } else {
-            lengthSquared = func_850AD930((f32 *)&direction);
+            lengthSquared = func_850AD930(&direction);
             lengthSquared *= lengthSquared;
             if (lengthSquared < dot) {
                 outside = 1;
             }
         }
         if (outside != 0) {
-            func_850AD900((f32 *)&direction, (f32 *)&relative);
+            func_850AD900(&direction, &relative);
             if (leftDistance < rightDistance) {
                 closest++;
             } else {
                 closest--;
             }
-            direction.x = (f32)(PATH_POINT(index, closest + 1)->x - PATH_POINT(index, closest)->x);
-            direction.y = (f32)(PATH_POINT(index, closest + 1)->y - PATH_POINT(index, closest)->y);
-            direction.z = (f32)(PATH_POINT(index, closest + 1)->z - PATH_POINT(index, closest)->z);
-            relative.x = (f32)(distanceX - PATH_POINT(index, closest)->x);
-            relative.y = (f32)(distanceY - PATH_POINT(index, closest)->y);
-            relative.z = (f32)(distanceZ - PATH_POINT(index, closest)->z);
-            dot = func_850AD900((f32 *)&direction, (f32 *)&relative);
-            lengthSquared = func_850AD930((f32 *)&direction);
+            direction.x = (f32)(pathPointTables[index][closest + 1].x - pathPointTables[index][closest].x);
+            direction.y = (f32)(pathPointTables[index][closest + 1].y - pathPointTables[index][closest].y);
+            direction.z = (f32)(pathPointTables[index][closest + 1].z - pathPointTables[index][closest].z);
+            relative.x = (f32)(distanceX - pathPointTables[index][closest].x);
+            relative.y = (f32)(distanceY - pathPointTables[index][closest].y);
+            relative.z = (f32)(distanceZ - pathPointTables[index][closest].z);
+            dot = func_850AD900(&direction, &relative);
+            lengthSquared = func_850AD930(&direction);
             lengthSquared *= lengthSquared;
         }
         if (lengthSquared != 0.0f) {
             if (dot < lengthSquared) {
-                func_85049148((f32 *)&direction, dot / lengthSquared, (f32 *)&direction);
+                func_85049148(&direction, dot / lengthSquared, &direction);
             }
-            selectedX = (s16)(s32)((f32)PATH_POINT(index, closest)->x + direction.x);
-            selectedY = (s16)(s32)((f32)PATH_POINT(index, closest)->y + direction.y);
-            selectedZ = (s16)(s32)((f32)PATH_POINT(index, closest)->z + direction.z);
+            selectedX = pathPointTables[index][closest].x + direction.x;
+            selectedY = pathPointTables[index][closest].y + direction.y;
+            selectedZ = pathPointTables[index][closest].z + direction.z;
         }
     }
     return soundComputePanGain(selectedX - panX, selectedY - panY, selectedZ - panZ,
