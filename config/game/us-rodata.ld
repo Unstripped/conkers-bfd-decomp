@@ -1350,7 +1350,7 @@ ASSERT(SIZEOF(.game_rodata_effects_sight_fc) == 0x4, "effects_sight interpolatio
 ASSERT(SIZEOF(.game_rodata_e7970) == 0x30, "game_E7970 particle literal extent changed")
 __game_rodata_e7970_payload_size = 0x2C;
 ASSERT(SIZEOF(.game_rodata_1cc440) == 0x10, "game_1CC440 constant pool extent changed")
-__game_rodata_1cc440_payload_size = 0x4;
+__game_rodata_1cc440_payload_size = 0x10;
 ASSERT(SIZEOF(.game_rodata_177b50_0) == 0x1C,
        "game_177B50 func_1514AB5C literal extent changed")
 ASSERT(SIZEOF(.game_rodata_177b50_1c) == 0x80,

@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_1CC440_H
 #include "types.h"
 #include "game_vec.h"
+struct D9HTrailEffect;
 struct Game1CC440Config;
 struct Game1CC440Node;
 struct Game1CC440State;
@@ -29,6 +30,9 @@ void func_1519F48C(struct Game1CC440State *);
 #endif
 #ifndef PROTO_SKIP_func_1519F4F0
 s32 func_1519F4F0(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_1519F7F0
+s32 func_1519F7F0(struct D9HTrailEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151A084C
 void func_151A084C(u8 *);
