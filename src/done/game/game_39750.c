@@ -47,7 +47,7 @@ void *effectSpawn(void *, s32, s32, s32, u8, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_1500C2F0(void *arg0, f32 arg1) {
+void func_1500C2F0(void *volume, f32 density) {
     f32 count;
     f32 range;
     Game39750Particle particle;
@@ -55,7 +55,7 @@ void func_1500C2F0(void *arg0, f32 arg1) {
     f32 low;
     f32 y;
 
-    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(volume) * density * 2e-06f;
     if (count > 1.0f) {
         particle.scale[0] = 1.0f;
         particle.scale[1] = 1.0f;
@@ -84,7 +84,7 @@ void func_1500C2F0(void *arg0, f32 arg1) {
             const u16 resources[9] = { 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4E, 0x4F, 0x50, 0x51 };
             u32 ticks;
 
-            func_15008340(arg0, &particle.position.x, &particle.position.z, &high, &low);
+            func_15008340(volume, &particle.position.x, &particle.position.z, &high, &low);
             range = high - low;
             ticks = func_10024770();
             y = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
@@ -201,11 +201,11 @@ typedef struct Game39750SparkExtra {
     f32 unused;
 } Game39750SparkExtra;
 
-void func_1500C8D0(void *arg0, f32 arg1) {
+void func_1500C8D0(void *volume, f32 density) {
     f32 count;
     f32 inv;
 
-    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(volume) * density * 2e-06f;
     if (count > 1.0f) {
         Game39750Spark packet;
         Game39750SparkExtra extra;
@@ -277,7 +277,7 @@ void func_1500C8D0(void *arg0, f32 arg1) {
                     extra.rangeZ = (RANDF() * 0.25f + 0.2f) * extra.size;
                     bit40 = (randomU32() & 1) ? 0x40 : 0;
                     packet.flags = bit40 | ((randomU32() & 1) ? 0x80 : 0) | 0x4000 | 0x8000 | 0x10000 | 0x20000;
-                    func_15008340(arg0, &packet.position.x, &packet.position.z, &top, &bottom);
+                    func_15008340(volume, &packet.position.x, &packet.position.z, &top, &bottom);
                     range = top - bottom;
                     y = RANDF() * (range * 0.5f) + (bottom + range * 0.25f);
                     packet.height = y;
@@ -301,11 +301,11 @@ void func_1500C8D0(void *arg0, f32 arg1) {
     }
 }
 
-void func_1500CE4C(void *arg0, f32 arg1) {
+void func_1500CE4C(void *volume, f32 density) {
     f32 count;
     f32 inv;
 
-    count = scenePointVolumeSize(arg0) * arg1 * 0.0000002f;
+    count = scenePointVolumeSize(volume) * density * 0.0000002f;
     if (count > 1.0f) {
         Game39750Effect effect;
         f32 extra[7];
@@ -335,7 +335,7 @@ void func_1500CE4C(void *arg0, f32 arg1) {
             void *result;
 
             effect.sizeX = effect.sizeY = RANDF() * 12.0f + 10.0f;
-            func_15008340(arg0, &effect.pos[0], &effect.pos[2], &top, &bottom);
+            func_15008340(volume, &effect.pos[0], &effect.pos[2], &top, &bottom);
             {
                 f32 range;
 
@@ -372,7 +372,7 @@ void func_1500CE4C(void *arg0, f32 arg1) {
     }
 }
 
-void func_1500D3AC(void *arg0, f32 arg1) {
+void func_1500D3AC(void *volume, f32 density) {
     f32 count;
     f32 range;
     Game39750Particle particle;
@@ -381,7 +381,7 @@ void func_1500D3AC(void *arg0, f32 arg1) {
     f32 y;
     u32 ticks;
 
-    count = scenePointVolumeSize(arg0) * arg1 * 2e-07f;
+    count = scenePointVolumeSize(volume) * density * 2e-07f;
     if (count > 1.0f) {
         particle.scale[0] = 1.0f;
         particle.scale[1] = 1.0f;
@@ -408,7 +408,7 @@ void func_1500D3AC(void *arg0, f32 arg1) {
         particle.resource = 0x53;
         particle.motion[4] = 0.0f;
         do {
-            func_15008340(arg0, &particle.position.x, &particle.position.z, &high, &low);
+            func_15008340(volume, &particle.position.x, &particle.position.z, &high, &low);
             range = high - low;
             ticks = func_10024770();
             y = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
@@ -447,7 +447,7 @@ void func_1500D3AC(void *arg0, f32 arg1) {
         } while (count > 1.0f);
     }
 }
-void func_1500D8C8(void *arg0, f32 arg1) {
+void func_1500D8C8(void *volume, f32 density) {
     f32 count;
     f32 range;
     Game39750Particle particle;
@@ -455,7 +455,7 @@ void func_1500D8C8(void *arg0, f32 arg1) {
     f32 low;
     f32 y;
 
-    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(volume) * density * 2e-06f;
     if (count > 1.0f) {
         particle.scale[0] = 1.0f;
         particle.scale[1] = 1.0f;
@@ -484,7 +484,7 @@ void func_1500D8C8(void *arg0, f32 arg1) {
             const u16 resources[14] = { 0x76, 0x77, 0x78, 0x79, 0x53, 0x3E, 0x3D, 0x39, 0x02, 0x03, 0x4E, 0x4F, 0x50, 0x51 };
             u32 ticks;
 
-            func_15008340(arg0, &particle.position.x, &particle.position.z, &high, &low);
+            func_15008340(volume, &particle.position.x, &particle.position.z, &high, &low);
             range = high - low;
             ticks = func_10024770();
             y = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
@@ -532,11 +532,11 @@ void func_1500D8C8(void *arg0, f32 arg1) {
 }
 #define RANDF_LIT() ((f32)((func_10024770() * randomU32()) & 0xFFFF) * 1.5259022e-05f)
 
-void func_1500DE88(void *arg0, f32 arg1) {
+void func_1500DE88(void *volume, f32 density) {
     f32 count;
     f32 y;
 
-    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(volume) * density * 2e-06f;
     if (count > 1.0f) {
         Game39750Spark packet;
         Game39750SparkExtra extra;
@@ -599,7 +599,7 @@ void func_1500DE88(void *arg0, f32 arg1) {
                     packet.flags = bit40 | ((randomU32() & 1) ? 0x80 : 0) | 0x4000 | 0x8000 | 0x20000 | 0x800000;
                     packet.bytes18[0] = (func_10024770() * randomU32()) % 56 + 80;
                     packet.bytes14[0] = (func_10024770() * randomU32()) % 46 + 180;
-                    func_15008340(arg0, &packet.position.x, &packet.position.z, &top, &bottom);
+                    func_15008340(volume, &packet.position.x, &packet.position.z, &top, &bottom);
                     range = top - bottom;
                     y = RANDF_LIT() * (range * 0.5f) + (bottom + range * 0.25f);
                     packet.height = y;
