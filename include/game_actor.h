@@ -41,4 +41,49 @@ typedef struct Game1E2180Actor {
     u8 field3B;
 } Game1E2180Actor;
 
+/* GameCoreNode: the per-actor model node list kept by game_5D2C0.c (coreNodeHead, linked by next/previous).
+ * visible is the node alpha: func_15030AF4 sets 0xFF, func_150311C4 and func_15035808 scale by it.
+ * field_4C holds one matrix buffer per drawBufferIndex (func_15035808 allocates count * 64 bytes).
+ */
+typedef struct GameCoreNode {
+    u8 owner;
+    u8 type;
+    u8 index;
+    u8 visible;
+    u8 flags;
+    u8 field_5;
+    u8 tag;
+    u8 callback;
+    u8 allocated;
+    u8 loaded;
+    u16 x;
+    u16 y;
+    u16 z;
+    u8 pad_10[3];
+    u8 field_13;
+    u8 field_14;
+    u8 field_15;
+    u8 field_16;
+    s8 mode;
+    u16 field_18;
+    u16 field_1A;
+    u16 field_1C;
+    u16 child;
+    u16 childOffset;
+    s16 field_22;
+    struct Game5D2C0Command **field_24;
+    void *field_28;
+    void *field_2C;
+    void *field_30;
+    void *field_34;
+    s32 field_38;
+    s32 field_3C;
+    f32 scale;
+    f32 *field_44;
+    Game6C960Actor *field_48;
+    void *field_4C[2]; /* indexed by drawBufferIndex (func_15035808) */
+    struct GameCoreNode *next;
+    struct GameCoreNode *previous;
+} GameCoreNode;
+
 #endif

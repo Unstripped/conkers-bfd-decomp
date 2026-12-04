@@ -3,6 +3,7 @@
 #define F3DEX_GBI_2
 #endif
 #include <PR/mbi.h>
+#include "game_actor.h"
 
 /*
  * Reviewed source unit: src/game/game_623D0.c
@@ -188,7 +189,7 @@ extern u16 actorMatrixCount;
 extern u16 actorMatrixCapacity;
 extern s32 actorMatrixCursor;
 extern s32 D_800C3E8C;
-extern struct GameCoreNode *coreNodeHead;
+extern GameCoreNode *coreNodeHead;
 s32 func_1502DB20(s32);
 s32 func_150AD9A0(s32, s32, s32);
 void func_1502D54C(s32, void *);
@@ -202,8 +203,8 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     s32 matrix;
     s32 pad[3];
     s32 parentMatrix;
-    u8 *node;
-    u8 *next;
+    GameCoreNode *node;
+    GameCoreNode *next;
     s32 size;
     s32 limit;
     f32 dist;
@@ -277,10 +278,10 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     }
     actorMatrixCursor = (s32)((f32 *)actorMatrixCursor + size * 16);
     actorMatrixCount += size;
-    node = (u8 *)coreNodeHead;
+    node = coreNodeHead;
     while (node != NULL) {
-        next = *(u8 **)(node + 0x54);
-        if (node[0] != actors[arg1].unique_id || node[3] == 0) {
+        next = node->next;
+        if (node->owner != actors[arg1].unique_id || node->visible == 0) {
             node = next;
             continue;
         }
@@ -294,22 +295,22 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         entry[8] = arg1;
         entry[11] = 1;
         entry[9] = actors[arg1].unique_id;
-        entry[10] = node[6];
+        entry[10] = node->tag;
         if (func_15031070(node, &actors[arg1], &matrix, &parentMatrix) == 0) {
             node = next;
             continue;
         }
         count = 1;
-        if (*(u8 **)(node + 0x48) != NULL) {
-            count = (*(u8 **)(node + 0x48))[0x3F4];
+        if (node->field_48 != NULL) {
+            count = node->field_48->field_3F4;
         }
-        if (*(void **)(node + 0x4C + drawBufferIndex * 4) == NULL) {
-            *(void **)(node + 0x4C + drawBufferIndex * 4) = func_10003C40(count * 64, 1, 2, 0);
+        if (node->field_4C[drawBufferIndex] == NULL) {
+            node->field_4C[drawBufferIndex] = func_10003C40(count * 64, 1, 2, 0);
         }
-        *(void **)entry = *(void **)(node + 0x4C + drawBufferIndex * 4);
+        *(void **)entry = node->field_4C[drawBufferIndex];
         buf = *(void **)entry;
-        scaled = node[3] * (alpha = arg9) >> 8; // FAKE: the embedded assignment puts the (s32)arg9 operand left (multu t2,t5); alpha is dead here
-        if (*(s32 *)(node + 0x34) == 0 && *(s32 *)(node + 0x48) == 0) {
+        scaled = (s32)arg9 * node->visible >> 8;
+        if (node->field_34 == NULL && node->field_48 == NULL) {
             flag = 0;
         } else {
             flag = 1;

@@ -6,47 +6,6 @@ typedef struct Game5D2C0Command {
     u32 w1;
 } Game5D2C0Command;
 
-typedef struct GameCoreNode {
-    u8 owner;
-    u8 type;
-    u8 index;
-    u8 visible;
-    u8 flags;
-    u8 field_5;
-    u8 tag;
-    u8 callback;
-    u8 allocated;
-    u8 loaded;
-    u16 x;
-    u16 y;
-    u16 z;
-    u8 pad_10[3];
-    u8 field_13;
-    u8 field_14;
-    u8 field_15;
-    u8 field_16;
-    s8 mode;
-    u16 field_18;
-    u16 field_1A;
-    u16 field_1C;
-    u16 child;
-    u16 childOffset;
-    s16 field_22;
-    Game5D2C0Command **field_24;
-    void *field_28;
-    void *field_2C;
-    void *field_30;
-    void *field_34;
-    s32 field_38;
-    s32 field_3C;
-    f32 scale;
-    f32 *field_44;
-    Game6C960Actor *field_48;
-    void *field_4C;
-    void *field_50;
-    struct GameCoreNode *next;
-    struct GameCoreNode *previous;
-} GameCoreNode;
 extern GameCoreNode *coreNodeHead;
 
 GameCoreNode *coreNodeFind(struct127 *actor, s32 type, s32 occurrence);
@@ -537,8 +496,8 @@ GameCoreNode *func_15030AF4(struct127 *actor, s32 type, s32 index, s32 flags,
     node->child = child;
     node->childOffset = childOffset;
     node->field_13 = 0;
-    node->field_4C = 0;
-    node->field_50 = 0;
+    node->field_4C[0] = 0;
+    node->field_4C[1] = 0;
     node->field_5 = 0;
     node->field_22 = 0;
     if ((arg5 == 4) || (flags & 4)) {
