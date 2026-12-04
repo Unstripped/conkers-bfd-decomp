@@ -918,10 +918,11 @@ def cmd_setup(args: argparse.Namespace) -> None:
         if re.search(pat_nm, from_text) or re.search(pat_nm, src_text):
             use_non_matching = True
 
-    # Check whether from_path is a whole file (e.g. private copy of src/ with GLOBAL_ASM / other functions)
+    # Check whether from_path is a whole file (e.g. private copy of src/ with GLOBAL_ASM / other functions).
+    # A private copy keeps its src file's name, so a copy of a fully matched single-function file is whole too.
     is_whole_file = False
     if from_path == src_path or args.from_file:
-        if re.search(r"#pragma\s+GLOBAL_ASM", from_text):
+        if from_path.name == src_path.name or re.search(r"#pragma\s+GLOBAL_ASM", from_text):
             is_whole_file = True
         else:
             top_fns = re.findall(r"^(?:[a-zA-Z0-9_*]+\s+)+(\w+)\s*\([^{}]*?\)\s*[^{}]*?\{", from_text, re.MULTILINE)
