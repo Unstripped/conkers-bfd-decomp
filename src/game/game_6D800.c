@@ -51,6 +51,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
     u32 *cmd;
     u32 addr;
     s32 error;
+    u32 seg;
 
     error = 0;
     cmd = displayList;
@@ -58,20 +59,16 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
         needsPipeSync = 0;
         switch (*(s8 *)cmd) {
         case (s8)G_DL:
-            { // FAKE: scope closes mid-case: an .endb after the case's final `b` is an as1 fall-through predecessor of the next case label and flips the loop-bottom bnezl; scoping `seg` keeps it out of the frame
-                u32 seg;
-
-                addr = cmd[1];
-                error = gfxCheckDisplayListCall((s32 *)cmd);
-                seg = (addr >> 24) & 0xF;
-                addr &= 0xFFFFFF;
-                addr += displayListSegmentBases[seg];
-                addr |= K0BASE;
-                if (++displayListCallDepth == 20) {
-                    gfxDumpDisplayListContext((s32)cmd);
-                    activityCode = 0xC00005B;
-                    func_150AD770();
-                }
+            addr = cmd[1];
+            error = gfxCheckDisplayListCall((s32 *)cmd);
+            seg = (addr >> 24) & 0xF;
+            addr &= 0xFFFFFF;
+            addr += displayListSegmentBases[seg];
+            addr |= K0BASE;
+            if (++displayListCallDepth == 20) {
+                gfxDumpDisplayListContext((s32)cmd);
+                activityCode = 0xC00005B;
+                func_150AD770();
             }
             if (addr > K0BASE && addr < K1BASE && !(addr & 7)) {
                 gfxValidateDisplayList((u32 *)addr, 0, cmd);
@@ -405,7 +402,7 @@ void func_15040A78(u32 start, u32 from, u32 to) {
     s32 depth;
 
     depth = 0;
-    for (i = 0; i < 16; i++) displayListSegmentBases[i] = -1;
+    for (i = 0; i < 16; i++) displayListSegmentBases[i] = -1; // LAYOUT: one-line for keeps the unrolled stores in order -16,-12,-8,-4; the body on its own line gives -12,-8,-4,-16 (Q1842)
     displayListSegmentBases[0] = 0;
     active = 0;
     current = start;
@@ -427,7 +424,7 @@ void func_15040A78(u32 start, u32 from, u32 to) {
             break;
         case G_DL:
             stack[depth] = current + 8;
-            addr = ((u32 *)current)[1];
+            addr = ((Game6D800Command *)current)->word1;
             if (active) {} // FAKE: splits the push block: current+8 drops to 15 (a0) and active gains the in-loop reference that beats the -1 web for a2
             depth++;
             current += 8;
@@ -447,9 +444,9 @@ void func_15040A78(u32 start, u32 from, u32 to) {
             break;
         case G_MOVEWORD:
             {
-                u8 index = ((u32 *)current)[0] >> 16;
-                s32 offset = ((u32 *)current)[0] & 0xFFFF;
-                u32 data = ((u32 *)current)[1];
+                u8 index = ((Game6D800Command *)current)->word0 >> 16;
+                s32 offset = ((Game6D800Command *)current)->word0 & 0xFFFF;
+                u32 data = ((Game6D800Command *)current)->word1;
 
                 if (index == G_MW_SEGMENT) {
                     displayListSegmentBases[offset >> 2] = data;
