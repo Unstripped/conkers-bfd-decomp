@@ -58,9 +58,9 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 f32 func_150484A0(f32, f32);
 
-void func_150E1AB0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
-                   f32 arg8, f32 arg9, f32 arg10, s16 arg11, u16 arg12, s8 arg13, s16 arg14,
-                   s16 arg15, s32 arg16, u8 arg17, u8 arg18, s32 arg19, u8 arg20, u8 arg21,
+void func_150E1AB0(s32 arg0, f32 startX, f32 startY, f32 startZ, f32 targetX, f32 targetY, f32 targetZ, f32 scale,
+                   f32 speed, f32 range, f32 rate, s16 lifetime, u16 material, s8 mode, s16 arg14,
+                   s16 arg15, s32 owner, u8 arg17, u8 arg18, s32 arg19, u8 arg20, u8 arg21,
                    f32 arg22, f32 arg23, f32 arg24, f32 arg25, f32 arg26, f32 arg27) {
     Game10EF60Effect *effect;
     s32 i;
@@ -69,31 +69,31 @@ void func_150E1AB0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 
     effect = func_15167A68(0xB, 0, 0x100, 1, 0xFF, 1);
     if (effect != NULL) {
-        effect->lifetime = arg11;
-        effect->x = arg1;
-        effect->y = arg2;
-        effect->z = arg3;
-        effect->yaw = func_150484A0(-(arg4 - arg1), -(arg6 - arg3));
-        effect->pitch = func_150484A0(arg5 - arg2, sqrtf((arg4 - arg1) * (arg4 - arg1) + (arg6 - arg3) * (arg6 - arg3)));
+        effect->lifetime = lifetime;
+        effect->x = startX;
+        effect->y = startY;
+        effect->z = startZ;
+        effect->yaw = func_150484A0(-(targetX - startX), -(targetZ - startZ));
+        effect->pitch = func_150484A0(targetY - startY, sqrtf((targetX - startX) * (targetX - startX) + (targetZ - startZ) * (targetZ - startZ)));
         effect->dx = 0.0f;
         effect->dy = 0.0f;
         effect->dz = 0.0f;
-        effect->target_x = arg4;
-        effect->target_y = arg5;
-        effect->target_z = arg6;
-        effect->speed = arg8;
-        effect->scale = arg7;
-        effect->range = arg9;
-        effect->rate = arg10;
+        effect->target_x = targetX;
+        effect->target_y = targetY;
+        effect->target_z = targetZ;
+        effect->speed = speed;
+        effect->scale = scale;
+        effect->range = range;
+        effect->rate = rate;
         effect->fieldE3 = 0;
         effect->fieldFC = arg20;
         effect->fieldFD = 0;
         effect->fieldFE = arg21;
-        effect->owner = arg16;
-        effect->material = arg12;
-        effect->mode = arg13;
+        effect->owner = owner;
+        effect->material = material;
+        effect->mode = mode;
         if (effect->mode != 0) {
-            if (arg16 == 0) {
+            if (owner == 0) {
                 effectNodeDestroyFree(effect);
                 return;
             }
@@ -144,7 +144,7 @@ Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 drawBufferIndex;
 extern s32 textureLutMode;
 
-Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 arg2) {
+Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 cameraIndex) {
     Vec3f points[2];
     f32 camera[3];
     f32 normal[3];
@@ -167,9 +167,9 @@ Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 arg2) {
         points[1].x = arg1->x + arg1->rate * arg1->dx;
         points[1].y = arg1->y + arg1->rate * arg1->dy;
         points[1].z = arg1->z + arg1->rate * arg1->dz;
-        camera[0] = cameras[arg2].x_position;
-        camera[1] = cameras[arg2].y_position;
-        camera[2] = cameras[arg2].z_position;
+        camera[0] = cameras[cameraIndex].x_position;
+        camera[1] = cameras[cameraIndex].y_position;
+        camera[2] = cameras[cameraIndex].z_position;
         range = arg1->range;
         for (i = 0; i < 2; i++) {
             distances[i] = (points[i].x - camera[0]) * (points[i].x - camera[0]) + (points[i].y - camera[1]) * (points[i].y - camera[1]) + (points[i].z - camera[2]) * (points[i].z - camera[2]);
@@ -233,40 +233,40 @@ void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32,
                    f32, s16, u16, s8, s16, s16, s32, u8, u8, s32,
                    u8, u8, f32, f32, f32, f32, f32, f32);
 
-void func_150E2DB4(s32 arg0, u8 arg1, s16 arg2, s32 arg3,
+void func_150E2DB4(s32 owner, u8 arg1, s16 arg2, s32 arg3,
                    f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8,
-                   f32 arg9, s16 arg10, s16 arg11, u16 arg12, u8 arg13) {
+                   f32 arg9, s16 arg10, s16 arg11, u16 lifetime, u8 arg13) {
     func_150E1AB0(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-                  40.0f, 400.0f, (s32)arg12, 0x27, 1, (s32)arg10,
-                  (s32)arg11, arg0, (s32)arg1, (s32)arg2, arg3, 0,
+                  40.0f, 400.0f, (s32)lifetime, 0x27, 1, (s32)arg10,
+                  (s32)arg11, owner, (s32)arg1, (s32)arg2, arg3, 0,
                   (s32)arg13, arg4, arg5, arg6, arg7, arg8, arg9);
 }
 
-void func_150E2EA4(s32 arg0, u8 arg1, s16 arg2, s32 arg3,
+void func_150E2EA4(s32 owner, u8 arg1, s16 arg2, s32 arg3,
                    f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8,
-                   f32 arg9, s16 arg10, s16 arg11, u16 arg12,
-                   f32 arg13, f32 arg14, u8 arg15, f32 arg16) {
-    func_150E1AB0(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, arg16, 0.0f,
-                  arg13, arg14, (s32)arg12, 0x27, 1, (s32)arg10,
-                  (s32)arg11, arg0, (s32)arg1, (s32)arg2, arg3, 0,
+                   f32 arg9, s16 arg10, s16 arg11, u16 lifetime,
+                   f32 range, f32 rate, u8 arg15, f32 scale) {
+    func_150E1AB0(0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, scale, 0.0f,
+                  range, rate, (s32)lifetime, 0x27, 1, (s32)arg10,
+                  (s32)arg11, owner, (s32)arg1, (s32)arg2, arg3, 0,
                   (s32)arg15, arg4, arg5, arg6, arg7, arg8, arg9);
 }
 void func_150E2F90(s32 arg0, s32 arg1, s16 arg2) {
     func_150E2DA4(arg0, (s32) arg2);
 }
-void func_150E2FC0(void *arg0, void *arg1, u8 arg2) {
+void func_150E2FC0(void *effect, void *message, u8 messageType) {
     s32 temp_v0;
 
-    if (arg2 == 0x2D) {
-        temp_v0 = *(s32 *)((u8 *)arg1 + 0);
-        if (temp_v0 == *(s32 *)((u8 *)arg0 + 0xDC)) {
-            *(s32 *)((u8 *)arg0 + 0xDC) = (s32) *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)arg0 + 0xDA) = (u8) *(u8 *)((u8 *)arg1 + 9);
+    if (messageType == 0x2D) {
+        temp_v0 = *(s32 *)message;
+        if (temp_v0 == *(s32 *)((u8 *)effect + 0xDC)) {
+            *(s32 *)((u8 *)effect + 0xDC) = (s32) *(s32 *)((u8 *)message + 4);
+            *(u8 *)((u8 *)effect + 0xDA) = (u8) *(u8 *)((u8 *)message + 9);
             return;
         }
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)arg0 + 0xDC)) {
-            *(s32 *)((u8 *)arg0 + 0xDC) = temp_v0;
-            *(u8 *)((u8 *)arg0 + 0xDA) = (u8) *(u8 *)((u8 *)arg1 + 8);
+        if (*(s32 *)((u8 *)message + 4) == *(s32 *)((u8 *)effect + 0xDC)) {
+            *(s32 *)((u8 *)effect + 0xDC) = temp_v0;
+            *(u8 *)((u8 *)effect + 0xDA) = (u8) *(u8 *)((u8 *)message + 8);
         }
     }
 }
