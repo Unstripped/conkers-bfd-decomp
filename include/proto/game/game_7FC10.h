@@ -5,4 +5,7 @@
 #ifndef PROTO_SKIP_func_15052760
 void func_15052760(void *, s16);
 #endif
+#ifndef PROTO_SKIP_func_150528C8
+void func_150528C8(u8 *);
+#endif
 #endif

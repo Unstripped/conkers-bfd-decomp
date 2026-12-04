@@ -12,14 +12,107 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1C1150/func_15193CA0.s")
-void func_15193CA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern f32 D_800CC2C0;
+extern f32 D_800CC2C4;
+extern f32 D_800CC2C8;
+extern u32 D_80043B40[];
+void func_150A11C4(void *);
+s32 func_150A1DA0();
+u32 func_10024770(void);
+void collisionHitFromState(void *, void *);
+void func_151C329C(Vec3f *, u8, s32);
+void func_151DC260(Vec3f *, s32, u8, u8, s32);
+void func_151DC484(Vec3f *, s32, u8, u8, s32);
+
+void func_15193CA0(struct127 *actor, u8 arg1, u8 arg2, s32 arg3) {
+    Vec3f position;
+    u8 scratch[0x24];
+    u8 variant;
+
+    collisionHitFromState(scratch, actor);
+    position.x = D_800CC2C0;
+    position.y = D_800CC2C4;
+    position.z = D_800CC2C8;
+    {
+        u32 *cursor;
+        u32 *end;
+        u32 checksum;
+
+        cursor = (u32 *)func_150A11C4;
+        end = (u32 *)func_150A1DA0;
+        checksum = 0;
+        for (; cursor < end; cursor++) {
+            checksum ^= *cursor;
+        }
+        if (checksum != 0xA3C35D52) {
+            cursor = &D_80043B40[(func_10024770() & 0xFF) * 8];
+            *cursor = func_10024770() & 0x3FFFF7;
+        }
+    }
+    if (actor->id == 6 || actor->id == 6 || actor->id == 9 || actor->id == 0xC ||
+        actor->id == 0xF || actor->id == 0x10 || actor->id == 0x12 || actor->id == 0x17 ||
+        actor->id == 0x1B || actor->id == 0x1E || actor->id == 0x28 || actor->id == 0x29 ||
+        actor->id == 0x2A || actor->id == 0x2B || actor->id == 0x2C || actor->id == 0x2D ||
+        actor->id == 0x2E || actor->id == 0x30 || actor->id == 0x34 || actor->id == 0x38 ||
+        actor->id == 0x3A || actor->id == 0x41 || actor->id == 0x42 || actor->id == 0x4B ||
+        actor->id == 0x46 || actor->id == 0x47 || actor->id == 0x49 || actor->id == 0x4A ||
+        actor->id == 0x4C || actor->id == 0x4D || actor->id == 0x4E || actor->id == 0x4F ||
+        actor->id == 0x51 || actor->id == 0x52 || actor->id == 0x55 || actor->id == 0x56 ||
+        actor->id == 0x5D || actor->id == 0x60 || actor->id == 0x61 || actor->id == 0x62 ||
+        actor->id == 0x63 || actor->id == 0x66 || actor->id == 0x67 || actor->id == 0x6F ||
+        actor->id == 0x70 || actor->id == 0x73 || actor->id == 0x77 || actor->id == 0x7B ||
+        actor->id == 0x7D || actor->id == 0x7E || actor->id == 0x7F || actor->id == 0x82 ||
+        actor->id == 0x83 || actor->id == 0x84 || actor->id == 0x89 || actor->id == 0x8C ||
+        actor->id == 0x8E || actor->id == 0x8F || actor->id == 0x91 || actor->id == 0x94 ||
+        actor->id == 0x9E || actor->id == 0xA1 || actor->id == 0xA6 || actor->id == 0xAB ||
+        actor->id == 0xAC || actor->id == 0xB2 || actor->id == 0xB4 || actor->id == 0xB7 ||
+        actor->id == 0xB8 || actor->id == 0xB9) {
+        func_151C329C(&position, arg2, arg3);
+        return;
+    }
+    if (actor->id == 5 || actor->id == 5 || actor->id == 7 || actor->id == 0x13 ||
+        actor->id == 0x20 || actor->id == 0x23 || actor->id == 0x44 || actor->id == 0x5A ||
+        actor->id == 0x5C || actor->id == 0x5E || actor->id == 0x5F || actor->id == 0x6D ||
+        actor->id == 0x74 || actor->id == 0x75 || actor->id == 0x78 || actor->id == 0x7A ||
+        actor->id == 0x8A || actor->id == 0x8D || actor->id == 0xAD || actor->id == 0xAE ||
+        actor->id == 0xAF || actor->id == 0xB1) {
+        variant = 1;
+    } else if (actor->id == 0 || actor->id == 1 || actor->id == 2 || actor->id == 3 ||
+               actor->id == 4 || actor->id == 0x96 || actor->id == 8 || actor->id == 0xA ||
+               actor->id == 0x11 || actor->id == 0x14 || actor->id == 0x16 || actor->id == 0x1A ||
+               actor->id == 0x21 || actor->id == 0x22 || actor->id == 0x26 || actor->id == 0x27 ||
+               actor->id == 0x31 || actor->id == 0x36 || actor->id == 0x3B || actor->id == 0x3E ||
+               actor->id == 0x50 || actor->id == 0x53 || actor->id == 0x54 || actor->id == 0x58 ||
+               actor->id == 0x5B || actor->id == 0x64 || actor->id == 0x69 || actor->id == 0x71 ||
+               actor->id == 0x6B || actor->id == 0x72 || actor->id == 0x76 || actor->id == 0x79 ||
+               actor->id == 0x80 || actor->id == 0x86 || actor->id == 0x87 || actor->id == 0x88 ||
+               actor->id == 0x90 || actor->id == 0x97 || actor->id == 0x98 || actor->id == 0x9A ||
+               actor->id == 0x9B || actor->id == 0x9C || actor->id == 0x9D || actor->id == 0x9F ||
+               actor->id == 0xA0 || actor->id == 0xA2 || actor->id == 0xA4 || actor->id == 0xA5 ||
+               actor->id == 0xA7 || actor->id == 0xB0 || actor->id == 0xB3 || actor->id == 0xB5 ||
+               actor->id == 0xB6) {
+        variant = 0;
+    } else if (actor->id == 0x25 || actor->id == 0x25 || actor->id == 0x92 || actor->id == 0x95) {
+        variant = 2;
+    } else if (actor->id == 0x3F) {
+        variant = 6;
+    } else if (actor->id == 0x93) {
+        variant = 5;
+    } else {
+        return;
+    }
+    if (arg1) {
+        func_151DC484(&position, (s32)scratch, variant, arg2, arg3);
+    } else {
+        func_151DC260(&position, (s32)scratch, variant, arg2, arg3);
+    }
+}
 
 void func_151942B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_15193CA0(arg1, 0, 0xFF, 1);
+    func_15193CA0((struct127 *)arg1, 0, 0xFF, 1);
 }
 void func_151942E8(s32 arg0, s32 arg1, s32 arg2) {
-    func_15193CA0(arg1, 1, 0xFF, 1);
+    func_15193CA0((struct127 *)arg1, 1, 0xFF, 1);
 }
 typedef struct Game1C1150Event {
     u8 pad0[4];
@@ -85,7 +178,6 @@ typedef struct Game194408Packet {
     s32 field48;
 } Game194408Packet;
 
-void collisionHitFromState(void *, void *);
 void particleBurstEmit(s16 *, void *, s32, s32, s32);
 void *func_151AE7B0(void *, f32, s16, u8, s32);
 
