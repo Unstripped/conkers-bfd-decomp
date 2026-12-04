@@ -1,5 +1,5 @@
-// func_151019C4 (src/game/game_12E540.c): stage 3 (D8AY): full=65 text=65 reloc=0 shape=17 (360 vs 363 insns, frame 0xD0/s0 equal). D8AY fixed the return-NULL delay slot: target's final return-NULL label had 2 predecessors at as1 (as1probe noop-before-label probe 68->65); a scope ending right after 'return result;' supplies it: 'u8 *slot;' declared at the top of the 'if (state->flags & 1) {' block (its .endb after the b $ret is a fall-through predecessor), so as1 no longer hoists 'move v0,zero' into the beqz delay. Rejected: goto end (uopt threads the jump-only else block away), restructured single if/|| (as1 turns early exits into branch-likely), else{return NULL} tail. Remaining (all uopt colouring): target colours sideX f14 in BOTH arms (zero arm 'mtc1 zero,f14', separate mtc1 zero for sideY/sideZ stored per arm) with priority above the nz cross item, so nz (adj 2.0 here, f18) spills to temp 60(sp) and nx/ny take f16/f18; here nz/ny/nx take f18/f16/f14, the sides are uncoloured in the arms (one 0.0 candidate in f0) and lengthSq/sides lose; reach: target splits reach's range so the else arm 'reach = state->length' goes straight to its home (lwc1 f8; swc1 f8,104) and the then-arm stores f12 at its end, here reach stays f12 through the join (store in the call delay slot); u0/u1 v1/a0 swap. Next: get sideX's range coloured before nz (uopt_trace -l 5: sides are split 152->311.. with adj 0.6; nz 146 adj 2.0).
-typedef struct D8AYBeamState {
+// func_151019C4 (src/game/game_12E540.c): stage 3 (D9G re-score on base 5d7c2fdf, unchanged from D8AY): full=65 text=65 reloc=0 shape=17 (352 vs 355 objdump insns, frame 0xD0/s0 equal). The 3 missing insns are all colouring: (a) nz spill (sw/lw 60(sp), +2): target colours the lengthSq sum f14 BEFORE the cross products, so nx/ny take f16/f18 and nz finds no FP register and spills to a temp; uopt compute_save gives lengthSq units {def store, compare load (own block: varreflimit split), sqrt load} = 3/2 = 1.5 vs nx/ny/nz {2 loads+1 store, 1 load} = 4/2 = 2.0, so ours colours nx/ny/nz f14/f16/f18 and leaves lengthSq uncoloured; lengthSq needs adjsave >= 2.0 (bit 133 < 137 wins the tie). 'lengthSq +=' accumulation colours it for the whole range (f12, no 140 store/reload: worse). sideX's pre-call piece (arms+join) must also beat nz: its units give <=0 here. (b) reach split (+1): target colours reach f12 only in its def/then blocks (stored at the then-arm end, else-arm stores state->length straight to 104); ours colours the whole range through the join. Tried without effect: Vec3f side struct, zero-arm constant spellings (27 combos of 0.0f/0/0.0, chained assignments), 'if (D_800A2288 < state->length)' with reach assigned per arm (worse), deadsweep 1 round (no improving statement).
+typedef struct D9GBeamState {
     u8 *owner;
     u8 pad4[0x1E];
     u8 slot;
@@ -13,20 +13,20 @@ typedef struct D8AYBeamState {
     f32 phase;
     u8 pad54[4];
     f32 u;
-} D8AYBeamState;
-typedef struct D8AYBeam {
+} D9GBeamState;
+typedef struct D9GBeam {
     u8 pad0[0x34];
     Vec3f start;
     Vec3f end;
     u8 pad4C[0x74];
     u8 matrix[0x40];
     u8 *buffers[4];
-    D8AYBeamState state;
-} D8AYBeam;
-typedef struct D8AYVertex {
+    D9GBeamState state;
+} D9GBeam;
+typedef struct D9GVertex {
     s16 x, y, z, flag, u, v;
     u8 attributes[4];
-} D8AYVertex;
+} D9GVertex;
 
 void *func_10022EC0(void *, const void *, u32);
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
@@ -37,7 +37,7 @@ extern f32 D_800A2288;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void *func_151019C4(D8AYBeam *arg0, s16 arg1) {
+void *func_151019C4(D9GBeam *arg0, s16 arg1) {
     f32 wave;
     void *vertices;
     void *result;
@@ -54,7 +54,7 @@ void *func_151019C4(D8AYBeam *arg0, s16 arg1) {
     Vec3f end;
     f32 reach;
     u8 fresh;
-    D8AYBeamState *state;
+    D9GBeamState *state;
 
     state = &arg0->state;
     if (arg1 == arg0->state.slot) {
@@ -132,33 +132,33 @@ void *func_151019C4(D8AYBeam *arg0, s16 arg1) {
             u0 = t - 0x8000;
             u1 += u0;
         }
-        ((D8AYVertex *)vertices)->x = (s32)(end.x + sideX);
-        ((D8AYVertex *)vertices)->y = (s32)(end.y + sideY);
-        ((D8AYVertex *)vertices)->z = (s32)(end.z + sideZ);
-        ((D8AYVertex *)vertices)->v = 0;
-        ((D8AYVertex *)vertices)->u = u1;
-        ((D8AYVertex *)vertices)->flag = 0;
-        vertices = (D8AYVertex *)vertices + 1;
-        ((D8AYVertex *)vertices)->x = (s32)(end.x - sideX);
-        ((D8AYVertex *)vertices)->y = (s32)(end.y - sideY);
-        ((D8AYVertex *)vertices)->z = (s32)(end.z - sideZ);
-        ((D8AYVertex *)vertices)->v = 0x7C0;
-        ((D8AYVertex *)vertices)->u = u1;
-        ((D8AYVertex *)vertices)->flag = 0;
-        vertices = (D8AYVertex *)vertices + 1;
-        ((D8AYVertex *)vertices)->x = (s32)(start.x - sideX);
-        ((D8AYVertex *)vertices)->y = (s32)(start.y - sideY);
-        ((D8AYVertex *)vertices)->z = (s32)(start.z - sideZ);
-        ((D8AYVertex *)vertices)->v = 0x7C0;
-        ((D8AYVertex *)vertices)->u = u0;
-        ((D8AYVertex *)vertices)->flag = 0;
-        vertices = (D8AYVertex *)vertices + 1;
-        ((D8AYVertex *)vertices)->x = (s32)(start.x + sideX);
-        ((D8AYVertex *)vertices)->y = (s32)(start.y + sideY);
-        ((D8AYVertex *)vertices)->z = (s32)(start.z + sideZ);
-        ((D8AYVertex *)vertices)->v = 0;
-        ((D8AYVertex *)vertices)->u = u0;
-        ((D8AYVertex *)vertices)->flag = 0;
+        ((D9GVertex *)vertices)->x = (s32)(end.x + sideX);
+        ((D9GVertex *)vertices)->y = (s32)(end.y + sideY);
+        ((D9GVertex *)vertices)->z = (s32)(end.z + sideZ);
+        ((D9GVertex *)vertices)->v = 0;
+        ((D9GVertex *)vertices)->u = u1;
+        ((D9GVertex *)vertices)->flag = 0;
+        vertices = (D9GVertex *)vertices + 1;
+        ((D9GVertex *)vertices)->x = (s32)(end.x - sideX);
+        ((D9GVertex *)vertices)->y = (s32)(end.y - sideY);
+        ((D9GVertex *)vertices)->z = (s32)(end.z - sideZ);
+        ((D9GVertex *)vertices)->v = 0x7C0;
+        ((D9GVertex *)vertices)->u = u1;
+        ((D9GVertex *)vertices)->flag = 0;
+        vertices = (D9GVertex *)vertices + 1;
+        ((D9GVertex *)vertices)->x = (s32)(start.x - sideX);
+        ((D9GVertex *)vertices)->y = (s32)(start.y - sideY);
+        ((D9GVertex *)vertices)->z = (s32)(start.z - sideZ);
+        ((D9GVertex *)vertices)->v = 0x7C0;
+        ((D9GVertex *)vertices)->u = u0;
+        ((D9GVertex *)vertices)->flag = 0;
+        vertices = (D9GVertex *)vertices + 1;
+        ((D9GVertex *)vertices)->x = (s32)(start.x + sideX);
+        ((D9GVertex *)vertices)->y = (s32)(start.y + sideY);
+        ((D9GVertex *)vertices)->z = (s32)(start.z + sideZ);
+        ((D9GVertex *)vertices)->v = 0;
+        ((D9GVertex *)vertices)->u = u0;
+        ((D9GVertex *)vertices)->flag = 0;
         return result;
     }
     return NULL;

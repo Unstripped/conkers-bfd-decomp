@@ -1,4 +1,4 @@
-// func_15034860 (src/game/game_61D10.c): stage 6: full=116 text=116 reloc=0 shape=2; D9E first pass (base 2839ff87). Size/frame/CFG match. Key forms: switch(id){default:10; case 0x69/0x7C/0x87:0} gives the move v1,v0 switch copy; min/max and sign are if/else (as1 hoists the else li's: b-to-next); part-2 command value computed BEFORE the opcode statement (ring proves ugen order value->arg3*6+op1->lw cmd; opcode-first lets as1 hoist arg3/cmd loads out of the join); pos=actor->swing before if(sign>0). Remaining regalloc: (1) op1 t1 vs const 0xFF t2 swapped (uopt adjsave 0xFF 0.2727 > op1 0.2667; if/else min/max flipped it); (2) ring one step behind from L15034B84 (target lb t5,0x203; one hidden ring alloc before that block, not found: casts on levelJitter tried); (3) part-2 value: target negu into ring t5 after mfc1 t7 (no uopt var), mine a colored var (v0/pos); (4) part-2 v0/v1 swaps (mode/speed/pos).
+// func_15034860 (src/game/game_61D10.c): stage 6: full=4 text=4 reloc=0 shape=0; D9E first pass (base 2839ff87). Only 4 lines differ: part-2 swingMode CSE load lbu v1 (target v0) at 0x34CB4/0x34CB8/0x34CDC, and 'bne v0,t2' vs target 'bne t2,v0' for pos == 0xFF at 0x34D4C (0xFF == pos does not change it). Forms that got here: switch(id){default:10; case 0x69/0x7C/0x87:0}; min/max and sign if/else; value=actor->level; value+=actor->levelSpeed (one hidden ring burn); part-2 value=actor->swing*magnitude*D_80097D5C; pos=-value; opcode after; magnitude=fabsf(scale); speed local assigned in the test '(speed = actor->swingSpeed) == 0' (fixed speed v1 / pos v0); negate arm 'op1 = actor->swingSpeed; actor->swingSpeed = -op1;' (permuter hint, steers op1 above const 0xFF: FAKE). Next: get swingMode expression to v0 (try a mode local / swap if-arm order / declaration order), pos compare order (maybe test actor->swing directly in the 0xFF arm).
 #include "types.h"
 #include "game_command.h"
 
@@ -46,10 +46,12 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
     s32 sign;
     s32 randomize;
     s32 negate;
+    f32 magnitude;
     s32 hidden;
     f32 scale;
     s16 value;
     s16 pos;
+    s8 speed;
     D9EActorView *actor = (D9EActorView *)arg1;
 
     if (actor->id == 0x70) {
@@ -113,7 +115,8 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
                 actor->levelJitter = randomU32() % (spread * 2) - spread;
             }
         }
-        value = actor->level + actor->levelSpeed;
+        value = actor->level;
+        value += actor->levelSpeed;
         value = (value < 0) ? 0 : ((value > 0xFF) ? 0xFF : value);
         actor->level = value;
         if (actor->levelMode == 3) {
@@ -136,7 +139,9 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
         } else {
             sign = 1;
         }
-        pos = -(s32)(actor->swing * fabsf(scale) * D_80097D5C);
+        magnitude = fabsf(scale);
+        value = actor->swing * magnitude * D_80097D5C;
+        pos = -value;
         cmd->opcode = arg3 * 6 + op1;
         cmd->value = pos;
         cmd++;
@@ -154,23 +159,23 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
             } else {
                 actor->swingSpeed = -0x3C;
             }
-        } else if (actor->swingSpeed == 0) {
+        } else if ((speed = actor->swingSpeed) == 0) {
             randomize = 1;
         } else {
             pos = actor->swing;
             if (sign > 0) {
-                if (pos < 0 && actor->swingSpeed < 0) {
+                if (pos < 0 && speed < 0) {
                     negate = 1;
-                } else if (pos == 0 && actor->swingSpeed < 0) {
+                } else if (pos == 0 && speed < 0) {
                     randomize = 1;
                 } else if (pos == 0xFF) {
                     negate = 1;
                     randomize = 1;
                 }
             } else {
-                if (pos > 0 && actor->swingSpeed > 0) {
+                if (pos > 0 && speed > 0) {
                     negate = 1;
-                } else if (pos == 0 && actor->swingSpeed > 0) {
+                } else if (pos == 0 && speed > 0) {
                     randomize = 1;
                 } else if (pos == -0xFF) {
                     negate = 1;
@@ -183,7 +188,8 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
             actor->swingSpeed *= sign;
         }
         if (negate) {
-            actor->swingSpeed = -actor->swingSpeed;
+            op1 = actor->swingSpeed;
+            actor->swingSpeed = -op1;
         }
         actor->swing += actor->swingSpeed;
         if (sign > 0) {

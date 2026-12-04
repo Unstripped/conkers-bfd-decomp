@@ -1,4 +1,4 @@
-// func_1519F7F0 (src/game/game_1CC440.c): from .scratch/D9H/func_1519F7F0_best.c
+// func_1519F7F0 (src/game/game_1CC440.c): stage 6: full=6 text=0 reloc=6 shape=6; text-identical in D9H copy; only diff = the 3 owned literals 0.0001f/20000.0f/-9500.0f at D_800A8CF4/CF8/CFC (TU .rodata+4/+8/+0xC) -> needs __game_rodata_1cc440_payload_size 0x4 -> 0x10
 typedef struct D9HTrailVelocity {
     f32 x;
     f32 z;
