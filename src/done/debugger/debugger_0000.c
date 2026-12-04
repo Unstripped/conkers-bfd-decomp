@@ -579,7 +579,10 @@ void debuggerDrawNumber(s32 position, s32 mode, u32 value) {
     DebuggerDecimalPowers powers;
     s32 power;
     u32 mantissa;
-    f32 copy;
+    union {
+        u32 bits;
+        f32 value;
+    } copy;
     u8 buffer[36];
     u8 *destination;
 
@@ -626,9 +629,9 @@ void debuggerDrawNumber(s32 position, s32 mode, u32 value) {
                 debuggerDrawText(position, debuggerBitsNanText);
                 return;
             }
-            *(s32 *)&copy = value;
+            copy.bits = value;
             func_16001B34(buffer, debuggerBitsFloatFormat, D_160047F0, D_160047F4,
-                          (f64)copy);
+                          (f64)copy.value);
             debuggerDrawText(position, buffer);
             break;
         }
@@ -747,7 +750,7 @@ void debuggerClearFramebuffer(void) {
 s32 func_160016F4(s32 arg0) {
     return arg0;
 }
-extern u8 D_80042A10[];
+extern u32 D_80042A10[16];
 extern u8 D_80042A50;
 extern s32 D_80042A4C;
 void debuggerPackReadRequest(void);
@@ -768,12 +771,12 @@ s32 debuggerPollControllers(void) {
         debuggerSiStartDma(1, D_80042A10);
         dummy = 0;
         deadline = func_10024770() + 0x30D40;
-        while ((u32)func_10024770() < deadline) {
+        while (func_10024770() < deadline) {
             dummy = func_160016F4(dummy);
         }
         func_160016F4(dummy);
     }
-    cursor = (u32 *)D_80042A10; end = (u32 *)&D_80042A50; // LAYOUT: both assignments share a line; as1 schedules by line
+    cursor = D_80042A10; end = &D_80042A10[16]; // LAYOUT: both assignments share a line; as1 schedules by line
     do {
         *cursor++ = 0xFF;
     } while (cursor < end);
@@ -782,7 +785,7 @@ s32 debuggerPollControllers(void) {
     D_80042A50 = 1;
     read_dummy = 0;
     read_deadline = func_10024770() + 0xC3500;
-    while ((u32)func_10024770() < read_deadline) {
+    while (func_10024770() < read_deadline) {
         read_dummy = func_160016F4(read_dummy);
     }
     func_160016F4(read_dummy);
@@ -801,11 +804,10 @@ typedef struct {
     s8 stick_y;
 } DebuggerControllerRead;
 
-extern u8 D_80042A10[];
 extern u8 D_80042A51;
 
 void debuggerReadControllers(DebuggerControllerPad *data) {
-    u8 *ptr = D_80042A10;
+    u8 *ptr = (u8 *)D_80042A10;
     DebuggerControllerRead packet;
     s32 i;
 
@@ -823,14 +825,14 @@ void debuggerReadControllers(DebuggerControllerPad *data) {
 extern u8 D_80042A50;
 
 void debuggerPackReadRequest(void) {
-    u8 *ptr = D_80042A10;
+    u8 *ptr = (u8 *)D_80042A10;
     DebuggerControllerRead packet;
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        ((u32 *)D_80042A10)[i] = 0;
+        D_80042A10[i] = 0;
     }
-    ((u32 *)D_80042A10)[15] = 1;
+    D_80042A10[15] = 1;
     packet.dummy = 0xFF;
     packet.txsize = 1;
     packet.rxsize = 4;
@@ -886,7 +888,7 @@ void func_16001A64(void) {
 }
 
 s32 debuggerFloatUnprintable(f32 value) {
-    s32 bits = *(s32 *)&value;
+    s32 bits = *(s32 *)&value; // ORIG: the target stores value to its home slot (swc1 $f12,0(sp) at 0x16001A6C) and reloads the raw bits as an integer (lw a0,0(sp) at 0x16001A70)
     s32 exponent;
 
     if (((u32)bits << 1) == 0) {
