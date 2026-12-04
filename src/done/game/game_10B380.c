@@ -35,8 +35,8 @@ void func_150DDED0(void *arg0) {
 }
 extern void func_150DBD70(u8, void *);
 
-void func_150DDF88(void *arg0) {
-    func_150DBD70(*(u8 *)((u8 *)arg0 + 0x28), arg0);
+void func_150DDF88(void *effect) {
+    func_150DBD70(*(u8 *)((u8 *)effect + 0x28), effect);
 }
 f32 randomUnitFloat();
 
@@ -67,16 +67,16 @@ typedef struct Game10B380Entry {
     u8 padC[8];
 } Game10B380Entry;
 
-s32 func_150DDFAC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, void *arg5) {
-    void *sp8C;
-    Game10B380Entry *sp88;
+s32 func_150DDFAC(u8 *emitter, s32 arg1, s32 arg2, s32 arg3, f32 y, void *arg5) {
+    void *state;
+    Game10B380Entry *points;
     Game10B380Packet packet;
-    f32 sp5C;
+    f32 scale;
 
-    sp8C = *(void **)(arg0 + 0x98);
-    sp88 = *(Game10B380Entry **)(arg0 + 0x94);
-    sp5C = (randomUnitFloat() * 70.0f) + 10.0f;
-    *(s8 *)((u8 *)sp8C + 0x20) = 4;
+    state = *(void **)(emitter + 0x98);
+    points = *(Game10B380Entry **)(emitter + 0x94);
+    scale = (randomUnitFloat() * 70.0f) + 10.0f;
+    *(s8 *)((u8 *)state + 0x20) = 4;
     switch (randomU32() & 1) {
     case 0:
         packet.field_06 = 0x1D;
@@ -96,20 +96,20 @@ s32 func_150DDFAC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, void *arg5) 
     packet.field_14 = 0;
     packet.field_15 = 0xFF;
     packet.field_18 = 0x30002;
-    func_1513C73C((s32)&packet, 5, 0, (s32)arg5, sp88[(s8)arg0[0x2D]].x, arg4, sp88[(s8)arg0[0x2D]].z, sp5C, sp5C, randomU32() & 0xFF, (randomU32() & 1) + (randomU32() & 1), 0, arg0[0xC], arg0[1]);
+    func_1513C73C((s32)&packet, 5, 0, (s32)arg5, points[(s8)emitter[0x2D]].x, y, points[(s8)emitter[0x2D]].z, scale, scale, randomU32() & 0xFF, (randomU32() & 1) + (randomU32() & 1), 0, emitter[0xC], emitter[1]);
     return 1;
 }
 
-s32 func_150DE12C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, void *arg5) {
-    void *sp8C;
-    Game10B380Entry *sp88;
+s32 func_150DE12C(u8 *emitter, s32 arg1, s32 arg2, s32 arg3, f32 y, void *arg5) {
+    void *state;
+    Game10B380Entry *points;
     Game10B380Packet packet;
-    f32 sp5C;
+    f32 scale;
 
-    sp8C = *(void **)(arg0 + 0x98);
-    sp88 = *(Game10B380Entry **)(arg0 + 0x94);
-    sp5C = (randomUnitFloat() * 10.0f) + 10.0f;
-    *(s8 *)((u8 *)sp8C + 0x20) = 4;
+    state = *(void **)(emitter + 0x98);
+    points = *(Game10B380Entry **)(emitter + 0x94);
+    scale = (randomUnitFloat() * 10.0f) + 10.0f;
+    *(s8 *)((u8 *)state + 0x20) = 4;
     switch (randomU32() & 1) {
     case 0:
         packet.field_06 = 0x1B;
@@ -129,7 +129,7 @@ s32 func_150DE12C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, void *arg5) 
     packet.field_14 = 0;
     packet.field_15 = 0xAA;
     packet.field_18 = 0x30002;
-    func_1513C73C((s32)&packet, 5, 0, (s32)arg5, sp88[(s8)arg0[0x2D]].x, arg4, sp88[(s8)arg0[0x2D]].z, sp5C, sp5C, randomU32() & 0xFF, (randomU32() & 1) + (randomU32() & 1), 0, arg0[0xC], arg0[1]);
+    func_1513C73C((s32)&packet, 5, 0, (s32)arg5, points[(s8)emitter[0x2D]].x, y, points[(s8)emitter[0x2D]].z, scale, scale, randomU32() & 0xFF, (randomU32() & 1) + (randomU32() & 1), 0, emitter[0xC], emitter[1]);
     return 1;
 }
 typedef struct Game10B380Object {
@@ -139,19 +139,19 @@ typedef struct Game10B380Object {
     s8 field_28;
 } Game10B380Object;
 
-s32 func_150DE2A4(Game10B380Object *arg0) {
-    s16 value = arg0->field_1C;
+s32 func_150DE2A4(Game10B380Object *effect) {
+    s16 value = effect->field_1C;
 
     if (value < 0x20) {
-        arg0->field_28 = value * 8;
+        effect->field_28 = value * 8;
     }
 
     return 1;
 }
-void func_150DE2C4(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) - 0x1A);
-    *(s16 *)((u8 *)arg0 + 0x36) = (s16) (*(s16 *)((u8 *)arg0 + 0x36) - 0x1A);
-    if ((*(s16 *)((u8 *)arg0 + 0x34) < 0xA) || (*(s16 *)((u8 *)arg0 + 0x36) < 0xA)) {
-        *(s16 *)((u8 *)arg0 + 0x38) = 0;
+void func_150DE2C4(void *effect) {
+    *(s16 *)((u8 *)effect + 0x34) = (s16) (*(s16 *)((u8 *)effect + 0x34) - 0x1A);
+    *(s16 *)((u8 *)effect + 0x36) = (s16) (*(s16 *)((u8 *)effect + 0x36) - 0x1A);
+    if ((*(s16 *)((u8 *)effect + 0x34) < 0xA) || (*(s16 *)((u8 *)effect + 0x36) < 0xA)) {
+        *(s16 *)((u8 *)effect + 0x38) = 0;
     }
 }
