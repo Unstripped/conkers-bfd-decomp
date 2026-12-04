@@ -382,3 +382,16 @@
 {"ts":"2026-12-03T15:37:53Z","spawn_key":"decomp-lead-3.ReReviewC3","agent":"ReReviewC3","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-03T15:37:54Z","spawn_key":"decomp-lead-3.ReReviewC4","agent":"ReReviewC4","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-03T15:37:54Z","spawn_key":"decomp-lead-3.ReReviewC5","agent":"ReReviewC5","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-03T23:57:54Z","spawn_key":"decomp-lead-4.D9A","agent":"D9A","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-03T23:57:55Z","spawn_key":"decomp-lead-4.D9B","agent":"D9B","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-03T23:57:56Z","spawn_key":"decomp-lead-4.D9C","agent":"D9C","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-03T23:57:58Z","spawn_key":"decomp-lead-4.D9D","agent":"D9D","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-03T23:58:45Z","spawn_key":"decomp-lead-4.Cleanfunc_151EB06C","agent":"Cleanfunc_151EB06C","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T00:15:20Z","spawn_key":"decomp-lead-4.CleanscriptEvalActorCondition","agent":"CleanscriptEvalActorCondition","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T00:40:09Z","spawn_key":"decomp-lead-4.CleansoundComputePanGainOnPath","agent":"CleansoundComputePanGainOnPath","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T00:56:55Z","spawn_key":"decomp-lead-4.D9E","agent":"D9E","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T00:59:08Z","spawn_key":"decomp-lead-4.Cleanfunc_1510CE60","agent":"Cleanfunc_1510CE60","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T01:00:18Z","spawn_key":"decomp-lead-4.D9F","agent":"D9F","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T01:03:48Z","spawn_key":"decomp-lead-4.W9B","agent":"W9B","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T01:04:12Z","spawn_key":"decomp-lead-4.D9G","agent":"D9G","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T01:10:32Z","spawn_key":"decomp-lead-4.D9H","agent":"D9H","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}

@@ -1,4 +1,4 @@
-// func_1509093C (src/game/game_BC510.c): stage 3: full=232 text=209 reloc=12 shape=128 (D8BM re-measured, 626 vs 625; draft C unchanged). Lever: needs 'void func_1509093C(void);' above hudUpdate (added in .scratch/D8BM/game_BC510.c, whole-file fdiff OK). Literal check: the six constants as extern f32 D_8009DD28..DD3C give full=299, as C literals 0.02f/3.2f/0.2f/0.2f/0.6f/0.2f full=232, so the text wants literals (own .rodata = D_8009DD28..DD3C, 6 words). Remaining diffs unchanged from D5F2's list (copy-propagated colour factors, copy-loop IV a0 vs v0, 0.0f rldc placement, ticks*AC operand order); no new route tried (budget).
+// func_1509093C (src/game/game_BC510.c): stage 3: full=192 text=169 reloc=12 shape=94 (D9D, base 4f79cba1; was 232; 626 vs 625 insns, frame 152 vs 160). LEVERS (unchanged, apply first): 'void func_1509093C(void);' above hudUpdate; literals 0.02f/3.2f/0.2f/0.2f/0.6f/0.2f = own .rodata D_8009DD28..DD3C. Rule derived: the target computes all six colour factors before the loop (negu at + shift chains, kept in v0/a1/a2/a3/t2/t3); our draft's redB/greenB/blueB are copy-propagated into the loop's else-arm (uopt find_replacements) and recomputed there with -97/-94/-91 coloured as constants (multu). A kill of the leaf between the definitions and the loop stops it: fade folded into i (this draft: the for-init i = 0 kills it) or a dead 'fade = 0;' before the loop (195) both give the target's pre-loop block. BUT the target's colour-loop i = 0 is PRE-placed on the blend-loop exit (0x1d5c), so in the original fade != i and the real blocker is still unknown; it also keeps blueA = 255 a separate non-propagated variable (li a2,255 at 0x1d74) while value*255 (sll/subu) and fade = 255 (li v1) use their own constants (ours shares one coloured 255: multu/move). The base draft's frame 160 came from the propagated expressions' temploc words; without them the frame is 152, so the target's 2 bottom temp words have another source. Tried without effect: colour vars u8 (263)/s16 (268)/all u8 (312), block-scoped colour vars (232), defs moved into the loop top (232), blueA assigned before the resource chain (192), ticks*fieldAC operand swap (192, cfe puts the field load left). Remaining D5F2 items untouched: resource-chain loads in v0 (a cross-block variable in the target), copy-loop IV a0 vs v0 (Q1996), level in ra, 0.0f placement, FPR temps.
 typedef struct D5F2Vtx {
     s16 x, y, z;
     u16 flag;
@@ -49,7 +49,6 @@ void func_1509093C(void) {
     f32 blend;
     s32 value;
     s32 level;
-    s32 fade;
     f32 ticks;
     s32 *lists;
     u8 count;
@@ -158,18 +157,18 @@ void func_1509093C(void) {
         D5F2_STATE->resources[0] = D5F2_STATE->resources[1] = D_80090262;
     }
     level = value * 255 - 0x2CD30;
-    fade = level / 480;
-    if (fade < 0) {
-        fade = 0;
-    } else if (fade > 255) {
-        fade = 255;
+    i = level / 480;
+    if (i < 0) {
+        i = 0;
+    } else if (i > 255) {
+        i = 255;
     }
-    redA = ((fade * -151) >> 8) + 255;
-    greenA = ((fade * -164) >> 8) + 255;
+    redA = ((i * -151) >> 8) + 255;
+    greenA = ((i * -164) >> 8) + 255;
     blueA = 255;
-    redB = ((fade * -97) >> 8) + 255;
-    greenB = ((fade * -94) >> 8) + 255;
-    blueB = ((fade * -91) >> 8) + 255;
+    redB = ((i * -97) >> 8) + 255;
+    greenB = ((i * -94) >> 8) + 255;
+    blueB = ((i * -91) >> 8) + 255;
     for (i = 0; i < D5F2_STATE->count; i++) {
         if (i < 208) {
             buffer[i].r = (base[i].r * redA) >> 8;
