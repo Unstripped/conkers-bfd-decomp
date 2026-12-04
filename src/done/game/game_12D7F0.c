@@ -9,7 +9,7 @@
 typedef struct { u8 bytes[5]; } Game12D7F0Copy5;
 extern Game12D7F0Copy5 D_80088BC0;
 extern u8 D_800BE500[];
-extern u8 D_800DD405;
+extern u8 levelTextureFrame;
 
 
 void func_15100340(s32 arg0) {
@@ -22,7 +22,7 @@ void func_15100340(s32 arg0) {
     sp44 = D_80088BC0;
     if (arg0 == 0) {
         var_s1 = D_800BE500;
-        D_800DD405 += 1;
+        levelTextureFrame += 1;
         var_s2 = 0;
         do {
             var_s0 = *var_s1 != 0 ? 0x46 : 0x23;
@@ -56,7 +56,7 @@ Game12D7F0Command *func_15100464(Game12D7F0Command *arg0) {
     u8 *selector;
     s32 command;
 
-    phase = D_800DD405 >> 2;
+    phase = levelTextureFrame >> 2;
     value = textureResourceLoad(D_80090324[phase % 3], workspace, 3, 0);
     { Game12D7F0Command *slot = arg0++; slot->w0 = 0xDB060008; slot->w1 = value; }
     value = textureResourceLoad(D_80090324[(phase + 1) % 3], workspace, 3, 0);

@@ -26,7 +26,7 @@ typedef struct {
 } Game179DB0Entry;
 
 extern Game179DB0State D_8008D0B0[];
-extern Game179DB0Entry D_800DDE80[];
+extern Game179DB0Entry effectResourceSlots[];
 f32 func_15047D60(f32);
 
 void func_15179DB0(u8 arg0) {
@@ -38,8 +38,8 @@ void func_15179DB0(u8 arg0) {
     f32 *phases[2];
     f32 *velocities[2];
 
-    buffers[1] = D_800DDE80[arg0].first;
-    buffers[0] = D_800DDE80[arg0].second;
+    buffers[1] = effectResourceSlots[arg0].first;
+    buffers[0] = effectResourceSlots[arg0].second;
     phases[0] = &D_8008D0B0[arg0].phase[0];
     phases[1] = &D_8008D0B0[arg0].phase[1];
     velocities[0] = &D_8008D0B0[arg0].velocity[0];

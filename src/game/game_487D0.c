@@ -17,8 +17,8 @@ extern f32 D_80096910;
 extern f32 D_80096914;
 extern f32 D_80096918;
 extern f32 D_8009691C;
-extern f32 D_800BE6C0[];
-extern f32 D_800BE6D0[];
+extern f32 viewTintLightPitch[];
+extern f32 viewTintLightYaw[];
 extern u8 viewTintLightDirection[4][3];
 f32 angleDeltaDegrees(f32, f32);
 f32 func_15047D60(f32);
@@ -56,29 +56,29 @@ void func_1501B320(s32 arg0) {
         if (angle > 180.0f) {
             angle -= 360.0f;
         }
-        diff = angle - D_800BE6C0[arg0];
-        D_800BE6C0[arg0] += diff * rate;
-        diff = angleDeltaDegrees(D_800BE6D0[arg0], target);
-        D_800BE6D0[arg0] += rate * diff;
-        if (D_800BE6D0[arg0] < 0.0f) {
-            D_800BE6D0[arg0] += 360.0f;
-        } else if (D_800BE6D0[arg0] >= 360.0f) {
-            D_800BE6D0[arg0] -= 360.0f;
+        diff = angle - viewTintLightPitch[arg0];
+        viewTintLightPitch[arg0] += diff * rate;
+        diff = angleDeltaDegrees(viewTintLightYaw[arg0], target);
+        viewTintLightYaw[arg0] += rate * diff;
+        if (viewTintLightYaw[arg0] < 0.0f) {
+            viewTintLightYaw[arg0] += 360.0f;
+        } else if (viewTintLightYaw[arg0] >= 360.0f) {
+            viewTintLightYaw[arg0] -= 360.0f;
         }
-        diff = angleDeltaDegrees(D_800BE6D0[arg0], target);
+        diff = angleDeltaDegrees(viewTintLightYaw[arg0], target);
         if (fabsf(diff) > 90.0f) {
             sign = (diff < 0) ? -1 : 1;
-            D_800BE6D0[arg0] = target - sign * 90.0f;
+            viewTintLightYaw[arg0] = target - sign * 90.0f;
         }
-        if (D_800BE6D0[arg0] < 0.0f) {
-            D_800BE6D0[arg0] += 360.0f;
-        } else if (D_800BE6D0[arg0] >= 360.0f) {
-            D_800BE6D0[arg0] -= 360.0f;
+        if (viewTintLightYaw[arg0] < 0.0f) {
+            viewTintLightYaw[arg0] += 360.0f;
+        } else if (viewTintLightYaw[arg0] >= 360.0f) {
+            viewTintLightYaw[arg0] -= 360.0f;
         }
-        rad = D_800BE6C0[arg0] * D_80096918;
+        rad = viewTintLightPitch[arg0] * D_80096918;
         negSinYaw = -func_15047D60(rad);
         cosYaw = func_15047C00(rad);
-        rad = D_800BE6D0[arg0] * D_8009691C;
+        rad = viewTintLightYaw[arg0] * D_8009691C;
         sinPitch = func_15047D60(rad) * cosYaw;
         cosYaw = func_15047C00(rad) * cosYaw;
         viewTintLightDirection[arg0][0] = (s8)(sinPitch * 127.0f);

@@ -6,17 +6,17 @@
  */
 
 extern s32 frameTicks;
-extern u8 D_800DD405;
-extern u8 D_800DD406;
+extern u8 levelTextureFrame;
+extern u8 levelTextureFrameTimer;
 
 void func_151749A0(s32 arg0, s32 arg1) {
-    D_800DD406 += frameTicks;
-    if (D_800DD406 > arg0) {
-        D_800DD405++;
-        if (D_800DD405 >= arg1) {
-            D_800DD405 = 0;
+    levelTextureFrameTimer += frameTicks;
+    if (levelTextureFrameTimer > arg0) {
+        levelTextureFrame++;
+        if (levelTextureFrame >= arg1) {
+            levelTextureFrame = 0;
         }
-        D_800DD406 = 0;
+        levelTextureFrameTimer = 0;
     }
 }
 typedef struct {

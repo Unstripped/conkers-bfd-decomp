@@ -8,7 +8,7 @@
 s32 func_150DF8C0(s32);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern u8 D_80090324;
-extern u8 D_800DD405;
+extern u8 levelTextureFrame;
 
 typedef struct { u32 w0; u32 w1; } Game10D080Command;
 void *func_150DFBD0(Game10D080Command *arg0) {
@@ -20,7 +20,7 @@ void *func_150DFBD0(Game10D080Command *arg0) {
 
     for (i = 0, segment = 2; i != 3; i++, segment++) {
         if (func_150DF8C0(i) != 0) {
-            result = D_800DD405;
+            result = levelTextureFrame;
             source = *(s32 *)((u8 *)&D_80090324 + (result * 4) + 0x24);
         } else {
             source = *(s32 *)((u8 *)&D_80090324 + 0x20);

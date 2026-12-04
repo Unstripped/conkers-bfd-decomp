@@ -1692,7 +1692,7 @@ extern CharacterFlamethrowerGroups jetTouchedEffectKinds;
 extern u8 effectListHeads[];
 extern s8 effectTraversalDepth;
 extern void *effectTraversalNext[];
-extern u8 D_800DDE80[];
+extern u8 effectResourceSlots[];
 void func_15183ACC(u8); // FAKE: callee prototype steer (definition takes s32): li a0,5 instead of reusing the hoisted 5 (Q1674)
 s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 
@@ -1758,7 +1758,7 @@ s32 jetKeepAliveMoveTouchedEffects(CharacterFlamethrowerActor *arg0) {
                         func_15183ACC(5);
                         effectListMove(node, 0x18);
                         *(s8 *)((u8 *)node + 0xED) = 5;
-                        *(s32 *)((u8 *)node + 0x94) = *(s32 *)(D_800DDE80 + 0x6C);
+                        *(s32 *)((u8 *)node + 0x94) = *(s32 *)(effectResourceSlots + 0x6C);
                         *(s16 *)((u8 *)node + 0x92) = 9;
                         *(f32 *)((u8 *)node + 0xB8) = 40.0f;
                         *(f32 *)((u8 *)node + 0xA8) = 40.0f;

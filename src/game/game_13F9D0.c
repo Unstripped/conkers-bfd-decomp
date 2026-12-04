@@ -213,7 +213,7 @@ s32 cutsceneObjectHasTrack(s32, s32);
 s32 func_150859AC(s16, s16);
 s32 func_1503F800(void *, s16, s16, s32, s32);
 extern PlacedObjectDrawEntry **viewDrawLists[];
-extern u16 D_800DBEE8[];
+extern u16 viewDrawListCounts[];
 extern Matrix4 viewFloatMatrices[];
 extern u8 D_800C35EA;
 extern u8 cutsceneUntrackedObjectsActive;
@@ -243,7 +243,7 @@ void func_15112A80(s32 arg0) {
         if (func_150859AC(view, 0) == 0) {
             continue;
         }
-        D_800DBEE8[view] = 0;
+        viewDrawListCounts[view] = 0;
         clear = ~(1 << view);
         for (i = 0; i < placedObjectCount;) {
             groupInfo = placedObjects[i].stateFlags;
@@ -335,9 +335,9 @@ void func_15112A80(s32 arg0) {
                 for (i = start; i <= end; i++) {
                     slot = i - start;
                     placedObjects[i].updateFlags |= 1 << view;
-                    (*viewDrawLists[view])[D_800DBEE8[view]].objectIndex = i;
-                    (*viewDrawLists[view])[D_800DBEE8[view]].value = depths[slot];
-                    D_800DBEE8[view]++;
+                    (*viewDrawLists[view])[viewDrawListCounts[view]].objectIndex = i;
+                    (*viewDrawLists[view])[viewDrawListCounts[view]].value = depths[slot];
+                    viewDrawListCounts[view]++;
                 }
             }
         }
@@ -391,7 +391,7 @@ void placedObjectsBuildMatrices(void) {
         if (func_150859AC(view, 0) == 0) {
             continue;
         }
-        for (index = 0; index < D_800DBEE8[view]; index++) {
+        for (index = 0; index < viewDrawListCounts[view]; index++) {
             object = &placedObjects[(*viewDrawLists[view])[index].objectIndex];
             if ((object->stateFlags & 1) == 1) {
                 func_150A7B80(*placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
@@ -450,7 +450,7 @@ Gfx *placedObjectsDrawView(Gfx *gdl, s32 pass, s16 view) {
     { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
     gdl = func_1515E544(gdl, D_800D9E10[view], D_800D9E20, D_800D9E21,
                         D_800D9BD0 + view * 0x10 + drawBufferIndex * 8);
-    for (index = 0; index < D_800DBEE8[view]; index++) {
+    for (index = 0; index < viewDrawListCounts[view]; index++) {
         gdl = placedObjectDraw(
             gdl,
             &placedObjects[(*viewDrawLists[view])[index].objectIndex],

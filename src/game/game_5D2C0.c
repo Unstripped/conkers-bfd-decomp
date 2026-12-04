@@ -474,7 +474,7 @@ GameCoreNode *func_15030AF4(struct127 *actor, s32 type, s32 index, s32 flags,
     node->field_28 = 0;
     node->field_2C = 0;
     node->field_30 = 0;
-    node->visible = 0xFF;
+    node->alpha = 0xFF;
     node->field_44 = 0;
     node->flags = flags;
     node->tag = tag;
@@ -770,7 +770,7 @@ void func_1503192C(struct127 *actor, s32 type, s32 visible, s32 index) {
 
     node = coreNodeFind(actor, type, index);
     if (node != 0) {
-        node->visible = (u8) visible;
+        node->alpha = (u8) visible;
     }
 }
 
@@ -1104,9 +1104,9 @@ s32 func_150333A8(GameCoreNode *node, struct127 *actor) {
         return 1;
     }
     if ((D_80097B68 != actor->groundY) && (actor->y_position < (actor->groundY + 300.0f))) {
-        node->visible = 0;
+        node->alpha = 0;
     } else {
-        node->visible = 0xFF;
+        node->alpha = 0xFF;
     }
     return 0;
 }

@@ -434,13 +434,13 @@ typedef struct Game176B84Actor {
     u8 fading;
 } Game176B84Actor;
 
-extern u8 D_800DDE80[], D_800DDE84[];
+extern u8 effectResourceSlots[], D_800DDE84[];
 extern s32 frameTicks, effectDisplayLists[];
 
 void func_15176B84(Game176B84Actor *effect) {
     s32 alpha;
 
-    if (*(s32 *)(D_800DDE80 + effect->slot * 0x14) == 0 || effectDisplayLists[effect->slot] == 0) {
+    if (*(s32 *)(effectResourceSlots + effect->slot * 0x14) == 0 || effectDisplayLists[effect->slot] == 0) {
         effectNodeDestroy(effect);
         return;
     }
@@ -493,7 +493,7 @@ void func_150A7790(void *, s32);
 void func_150A8050(void *, f32, f32, f32);
 void func_150A7A48(void *, void *, void *);
 void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
-extern u8 drawBufferIndex, D_800DDE80[], D_800A7170[];
+extern u8 drawBufferIndex, effectResourceSlots[], D_800A7170[];
 extern u32 D_800DDE8C[];
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1A20A0/func_15176DF0.s")
@@ -509,7 +509,7 @@ extern u8 drawBufferIndex;
 extern f32 viewFrustumScale, D_800D35E4;
 extern f32 nearClipDistance;
 extern u8 viewFloatMatrices[];
-extern u8 D_800DDE80[];
+extern u8 effectResourceSlots[];
 
 void *func_151770C8(u32 *gdl, u8 *effect, s16 viewIndex) {
     Game1770C8Packet packet;
@@ -527,8 +527,8 @@ void *func_151770C8(u32 *gdl, u8 *effect, s16 viewIndex) {
             packet.m[3][2] = *(f32 *)(effect + 0xA0);
             func_150A7790(&packet, (s32)((effect + 0x10) + (drawBufferIndex << 6)));
             { u32 *g = gdl; gdl += 2; g[0] = 0xDA380003; g[1] = (u32)((effect + 0x10) + (drawBufferIndex << 6)); }
-            { u32 *g = gdl; gdl += 2; g[0] = 0xDB060004; g[1] = *(u32 *)(D_800DDE80 + 0xCC); }
-            { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = *(u32 *)(D_800DDE80 + 0xD4); }
+            { u32 *g = gdl; gdl += 2; g[0] = 0xDB060004; g[1] = *(u32 *)(effectResourceSlots + 0xCC); }
+            { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = *(u32 *)(effectResourceSlots + 0xD4); }
             break;
         case 1:
         case 2:

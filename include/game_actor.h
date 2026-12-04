@@ -49,7 +49,7 @@ typedef struct GameCoreNode {
     u8 owner;
     u8 type;
     u8 index;
-    u8 visible;
+    u8 alpha;
     u8 flags;
     u8 field_5;
     u8 tag;

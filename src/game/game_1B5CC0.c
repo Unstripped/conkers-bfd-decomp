@@ -296,7 +296,7 @@ void func_15188E48(u8 *node) {
 }
 extern u8 **viewDrawLists;
 extern u8 **placedObjectMatrixBuffers[];
-extern u16 D_800DBEE8[];
+extern u16 viewDrawListCounts[];
 extern s32 placedObjects;
 
 typedef struct D5B2FrameCopy {
@@ -325,12 +325,12 @@ void func_15188F84(u8 *node) {
     count = copy->count;
     cur = drawBufferIndex * count;
     other = (drawBufferIndex ^ 1) * count;
-    for (i = 0; i < D_800DBEE8[view]; i++) {
+    for (i = 0; i < viewDrawListCounts[view]; i++) {
         if (copy->owner == *(u16 *)(*(&viewDrawLists)[view] + i * 4) * 0xA0 + placedObjects) {
             break;
         }
     }
-    if (i == D_800DBEE8[view]) {
+    if (i == viewDrawListCounts[view]) {
         copy->progress = 0;
         return;
     }

@@ -281,7 +281,7 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     node = coreNodeHead;
     while (node != NULL) {
         next = node->next;
-        if (node->owner != actors[arg1].unique_id || node->visible == 0) {
+        if (node->owner != actors[arg1].unique_id || node->alpha == 0) {
             node = next;
             continue;
         }
@@ -309,7 +309,7 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         }
         *(void **)entry = node->field_4C[drawBufferIndex];
         buf = *(void **)entry;
-        scaled = (s32)arg9 * node->visible >> 8;
+        scaled = (s32)arg9 * node->alpha >> 8;
         if (node->field_34 == NULL && node->field_48 == NULL) {
             flag = 0;
         } else {
