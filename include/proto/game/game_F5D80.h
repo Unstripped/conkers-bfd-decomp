@@ -21,6 +21,9 @@ void func_150C9DC4(struct GameF5D80Emitter *, struct GameF5D80Vector *, u8, s32)
 #ifndef PROTO_SKIP_func_150CA07C
 s32 func_150CA07C(void *);
 #endif
+#ifndef PROTO_SKIP_func_150CA150
+void func_150CA150(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_150CA930
 void func_150CA930(f32 *);
 #endif

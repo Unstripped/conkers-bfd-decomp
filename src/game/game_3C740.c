@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void *func_1513C5B0(s32, s32, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
+void *func_1513C5B0(void *, void *, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
 s32 func_151EF610(void);
 
 typedef struct {
@@ -42,7 +42,7 @@ s32 func_1500F290(f32 arg0, f32 arg1, f32 arg2) {
     packet.blue = 0;
     packet.flag15 = 0xFF;
     packet.field18 = 0x30001;
-    return (s32)func_1513C5B0((s32)&packet, 0, 0, 0, arg0, arg1, arg2, 110.0f, 110.0f, 0, 0, 0, 0xFF, 0);
+    return (s32)func_1513C5B0(&packet, 0, 0, 0, arg0, arg1, arg2, 110.0f, 110.0f, 0, 0, 0, 0xFF, 0);
 }
 typedef struct {
     u8 pad0[0x28];

@@ -1492,7 +1492,7 @@ typedef struct Game1DBCBCPacket {
     s16 field22, field24;
 } Game1DBCBCPacket;
 
-void *func_1513C5B0(s32, s32, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
+void *func_1513C5B0(void *, void *, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
 
 void func_151DBCBC(u8 kind, f32 size, s16 selector, s32 geometry, f32 *position, u8 arg5, s32 arg6) {
     Game1DBCBCPacket packet;
@@ -1523,7 +1523,7 @@ void func_151DBCBC(u8 kind, f32 size, s16 selector, s32 geometry, f32 *position,
                        0, arg5, arg6);
         return;
     }
-    func_1513C5B0((s32)&packet, 0, 0, 0, position[0], position[1], position[2],
+    func_1513C5B0(&packet, 0, 0, 0, position[0], position[1], position[2],
                    size, size, 0, 0, 0, arg5, arg6);
 }
 

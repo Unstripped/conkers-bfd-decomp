@@ -172,12 +172,12 @@ void *func_1513C4EC(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     return effect;
 }
 
-void *func_1513C5B0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback, f32 posX,
+void *func_1513C5B0(void *descriptor, void *vertexColors, u8 updateCallback, u8 expireCallback, f32 posX,
     f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags,
     s32 payloadSize, u8 arg12, s32 arg13) {
     void *effect;
 
-    effect = func_1513C350(descriptor, vertexColors, updateCallback, expireCallback, (s32)flipFlags,
+    effect = func_1513C350((s32)descriptor, (s32)vertexColors, updateCallback, expireCallback, (s32)flipFlags,
                             0, 0, 0, payloadSize, (s32)arg12, arg13);
     if (effect == 0) {
         return 0;

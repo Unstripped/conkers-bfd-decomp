@@ -1746,6 +1746,16 @@
         }
       },
       {
+        "address": "0x800A05A0",
+        "section": ".rodata.f5d80_0",
+        "owner": {
+          "sources": [
+            "src/game/game_F5D80.c",
+            "src/done/game/game_F5D80.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A06C4",
         "section": ".rodata.f9430_0",
         "owner": {
