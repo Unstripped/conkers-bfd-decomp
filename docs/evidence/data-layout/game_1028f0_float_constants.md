@@ -28,3 +28,16 @@ The generated `game_1028F0.o` has 0x30 bytes of `.rodata`: the ten constants and
 data relocations; no other member of the unit emits rodata. `config/game/us-rodata.ld` maps it as an INFO section at
 `0x800A0A3C` with a 0x30 extent assertion and a 0x28 payload; `config/data/us.json` records the owner. No reference
 assembly, compiler flag or verifier change is involved.
+
+## func_150D5A6C's template and literals (mapping moved to `0x800A0A30`)
+
+`func_150D5A6C` copies a block-local `const s32 kinds[3] = {0x6C, 0x6D, 0x6E}` whose template IDO emits at the head of
+the object's `.rodata` (Q1823/Q0834), ahead of func_150D54C8's literals: ROM `0000006C 0000006D 0000006E` at
+`0x800A0A30`. Its own 19-word literal pool follows func_150D54C8's ten words, in first-use order, at
+`0x800A0A64..0x800A0AAC`: `43C68000 3C5844D0 3CF41F21 443DC000 4219C6A8 C199C6A8 4219C6A8 C199C6A8 3F25E354 BFB2D0E6
+3CA3D70A 3BAA64C3 4434C000 4221CCCD C1A1CCCD 4221CCCD C1A1CCCD 3F20418A BF8B645B` (repeated values are separate pool
+words, written as distinct spellings of the same value). As `extern f32` the loop's hoisted address register goes to an
+extern instead of `&cosv`, so these are literals (continue unit 2026-12-03, D9AS). With func_150D5A6C matched
+`game_1028F0.o` has exactly 0x80 bytes of `.rodata`, equal to the ROM at `0x800A0A30..0x800A0AAF` with no alignment
+tail; the INFO mapping starts at `0x800A0A30` with a 0x80 extent assertion and payload, and the owner record in
+`config/data/us.json` moves to `0x800A0A30`.
