@@ -94,7 +94,7 @@ void *func_151B8400(void *arg0) {
 }
 extern f32 frameDelta;
 
-s32 func_151B85AC(void *arg0) {
+s32 func_151B85AC(void *effect) {
     typedef struct {
         s32 x;
         s32 y;
@@ -102,14 +102,14 @@ s32 func_151B85AC(void *arg0) {
     } Vec3;
     void *temp_v0;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x110);
+    temp_v0 = *(void **)((u8 *)effect + 0x110);
     if (temp_v0 != 0) {
-        *(Vec3 *)((u8 *)arg0 + 0x34) = *(Vec3 *)((u8 *)temp_v0 + 0x38);
-        *(f32 *)((u8 *)arg0 + 0x40) += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
-        *(f32 *)((u8 *)arg0 + 0x44) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
-        *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x54) * frameDelta;
+        *(Vec3 *)((u8 *)effect + 0x34) = *(Vec3 *)((u8 *)temp_v0 + 0x38);
+        *(f32 *)((u8 *)effect + 0x40) += *(f32 *)((u8 *)effect + 0x4C) * frameDelta;
+        *(f32 *)((u8 *)effect + 0x44) += *(f32 *)((u8 *)effect + 0x50) * frameDelta;
+        *(f32 *)((u8 *)effect + 0x48) += *(f32 *)((u8 *)effect + 0x54) * frameDelta;
     } else {
-        *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 1);
+        *(s32 *)((u8 *)effect + 0x58) = (s32) (*(s32 *)((u8 *)effect + 0x58) | 1);
     }
     return 1;
 }
@@ -120,7 +120,7 @@ void func_151B863C(void *arg0, s16 arg1) {
 extern f32 D_800AA4C8;
 extern f32 effectDensityScale;
 
-void func_151B8668(s32 arg0, u8 arg1, s32 arg2) {
+void func_151B8668(s32 actor, u8 arg1, s32 arg2) {
     struct {
         s32 x;
         s32 y;
@@ -135,9 +135,9 @@ void func_151B8668(s32 arg0, u8 arg1, s32 arg2) {
     } packet;
 
     packet.size = 10.0f;
-    packet.x = arg0 + 0x38;
-    packet.y = arg0 + 0x3C;
-    packet.z = arg0 + 0x40;
+    packet.x = actor + 0x38;
+    packet.y = actor + 0x3C;
+    packet.z = actor + 0x40;
     packet.scale = D_800AA4C8 * effectDensityScale;
     packet.lifetime = 0x12C;
     packet.flag = 0;
@@ -151,8 +151,8 @@ void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
 f32 randomUnitFloat(void);
 extern f32 frameDeltaInverse;
 
-void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                   f32 arg5, void *arg6) {
+void func_151B86F4(f32 x, f32 y, f32 z, f32 directionX, f32 directionY,
+                   f32 directionZ, void *owner) {
     f32 position[3];
     f32 velocity[3];
     f32 zero[3];
@@ -162,9 +162,9 @@ void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     u32 random0;
     f32 randomScale0;
 
-    position[0] = arg0;
-    position[1] = arg1;
-    position[2] = arg2;
+    position[0] = x;
+    position[1] = y;
+    position[2] = z;
     random0 = randomU32();
     random1 = randomU32();
     randomScale0 = randomUnitFloat();
@@ -174,9 +174,9 @@ void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
-    velocity[0] += -arg3 * frameDeltaInverse * velocityScale;
-    velocity[1] += -arg4 * frameDeltaInverse * velocityScale;
-    velocity[2] += -arg5 * frameDeltaInverse * velocityScale;
+    velocity[0] += -directionX * frameDeltaInverse * velocityScale;
+    velocity[1] += -directionY * frameDeltaInverse * velocityScale;
+    velocity[2] += -directionZ * frameDeltaInverse * velocityScale;
     randomScale0 = randomUnitFloat();
     randomScale1 = randomUnitFloat();
     random0 = randomU32();
@@ -186,7 +186,7 @@ void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
                    (randomScale1 * 55.0f) + 75.0f,
                    (random0 % 26U) + 0x19, (random1 % 101U) + 0x64,
                    0xA, 0x19, 0, -1, 0, 0, 0,
-                   *(u8 *)((u8 *)arg6 + 0xC), *(u8 *)((u8 *)arg6 + 1));
+                   *(u8 *)((u8 *)owner + 0xC), *(u8 *)((u8 *)owner + 1));
 }
 typedef struct Game1E58B0ActorDescriptor {
     s32 field00;
@@ -222,7 +222,7 @@ struct Game15D730CopyBlock;
 extern Game1E58B0ChoiceTable D_800AA4B8;
 extern Vec3i D_800A5480;
 
-void *func_151B8908(void *arg0) {
+void *func_151B8908(void *actor) {
     s32 flags;
     Game1E58B0ActorDescriptor descriptor;
     Game1E58B0ChoiceTable choices;
@@ -245,7 +245,7 @@ void *func_151B8908(void *arg0) {
     descriptor.fields14[7] = 0xFF;
     descriptor.fields14[8] = 0xFF;
     descriptor.field28 = descriptor.field2C = (randomUnitFloat() * 500.0f) + 900.0f;
-    descriptor.field30 = *(Vec3i *)((u8 *)arg0 + 0x38);
+    descriptor.field30 = *(Vec3i *)((u8 *)actor + 0x38);
     descriptor.field3C = D_800A5480;
     descriptor.field48 = D_800A5480;
     descriptor.field1E = 1;
@@ -264,5 +264,5 @@ void *func_151B8908(void *arg0) {
     descriptor.field5C = 0;
     descriptor.field66 = 0xFF;
     return func_15130280(&descriptor, 1, 0, 0,
-                          *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+                          *(u8 *)((u8 *)actor + 0xC), *(u8 *)((u8 *)actor + 1));
 }
