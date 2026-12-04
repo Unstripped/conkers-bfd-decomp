@@ -1174,64 +1174,57 @@ void func_15078A08(void) {
 }
 extern u8 D_800BE9EC;
 extern f32 D_800CC2F8;
-extern f32 D_800CC314;
-extern u8 D_800CC359;
-extern u8 D_800CC3D2;
 extern u8 D_800CC3D4[];
-extern u8 D_800CC40C;
-extern u8 D_800CC49A;
-extern u8 D_800CC502;
 extern s32 D_800CC5B4;
 extern s32 D_800CC5B8;
 extern s32 D_800CC5BC;
 extern void *D_800CC5EC;
-
-extern f32 D_800CC2E8;
-extern u8 D_800CC2D4[];
-s32 scriptEvalActorCondition(s32 arg0) {
+s32 scriptEvalActorCondition(s32 actorIndex) {
     s32 value;
-    s32 difference;
+    u8 difference;
     GameA28B0State *other;
     u8 heading;
+    u8 angle;
 
     switch (scriptOperand2) {
     case 0:
-        value = (s32)*(f32 *)((u8 *)&D_800CC30C + arg0 * 0x32C);
+        value = (s32)*(f32 *)((u8 *)&D_800CC30C + actorIndex * 0x32C);
         break;
     case 1:
-        value = *(s32 *)((u8 *)&D_800CC5B4 + arg0 * 0x32C);
+        value = *(s32 *)((u8 *)&D_800CC5B4 + actorIndex * 0x32C);
         break;
     case 2:
-        value = *(s32 *)((u8 *)&D_800CC5B8 + arg0 * 0x32C);
+        value = *(s32 *)((u8 *)&D_800CC5B8 + actorIndex * 0x32C);
         break;
     case 3:
-        value = *(s32 *)((u8 *)&D_800CC5BC + arg0 * 0x32C);
+        value = *(s32 *)((u8 *)&D_800CC5BC + actorIndex * 0x32C);
         break;
     case 4:
-        value = (s32)*(f32 *)((u8 *)&D_800CC2E8 + arg0 * 0x32C);
+        value = actors[actorIndex].position_y;
         break;
     case 5:
-        value = (s32)*(f32 *)((u8 *)&D_800CC314 + arg0 * 0x32C);
+        value = actors[actorIndex].field_44;
         break;
     case 6:
-        other = (GameA28B0State *)((u8 *)&actors + arg0 * 0x32C);
+        other = &actors[actorIndex];
         heading = other->field_7A >> 8;
         heading -= 0x40;
-        difference = ((u32)(func_150484A0(other->position_x - currentActor->position_x,
-            other->position_z - currentActor->position_z) * 40.743664f) - (heading & 0xFF)) & 0xFF; // FAKE: no-op byte mask on the u8 burns the ring temp of the target's post-call heading reload
+        angle = func_150484A0(other->position_x - currentActor->position_x,
+            other->position_z - currentActor->position_z) * 40.743664f;
+        difference = angle - heading;
         value = difference;
         if (difference > 128) {
             value = 256 - difference;
         }
         break;
     case 7:
-        value = *((u8 *)&D_800CC40C + arg0 * 0x32C);
+        value = actors[actorIndex].pad10F[0x2D];
         break;
     case 8:
-        value = D_800CC3D4[arg0 * 0x32C];
+        value = actors[actorIndex].padB1[0x53];
         break;
     case 9: {
-        u8 *nested = *(u8 **)((u8 *)&D_800CC5EC + arg0 * 0x32C);
+        u8 *nested = *(u8 **)((u8 *)&D_800CC5EC + actorIndex * 0x32C);
 
         value = 0;
         if (*(s16 *)(nested + 8) != 0 && nested[0x16] != 0) {
@@ -1240,7 +1233,7 @@ s32 scriptEvalActorCondition(s32 arg0) {
         break;
     }
     case 10:
-        value = (s32)*(f32 *)((u8 *)&D_800CC2F8 + arg0 * 0x32C);
+        value = (s32)*(f32 *)((u8 *)&D_800CC2F8 + actorIndex * 0x32C);
         break;
     case 11:
         value = *((u8 *)D_800CC5EC + 0x78);
@@ -1249,29 +1242,29 @@ s32 scriptEvalActorCondition(s32 arg0) {
         value = *((u8 *)D_800CC5EC + 0x7D);
         break;
     case 13:
-        value = D_800CC3D2;
+        value = actors[0].padB1[0x51];
         break;
     case 14:
         value = D_800BE9EC;
         break;
     case 15:
-        value = D_800CC2D4[currentActor->targetSlot * 0x32C];
+        value = actors[currentActor->targetSlot].modelIndex;
         break;
     case 16:
-        value = *((u8 *)&D_800CC49A + arg0 * 0x32C);
+        value = actors[actorIndex].pad10F[0xBB];
         break;
     case 17:
-        value = *((u8 *)&D_800CC502 + currentActor->targetSlot * 0x32C);
+        value = actors[currentActor->targetSlot].field_232;
         break;
     case 18:
-        value = *((u8 *)&D_800CC359 + arg0 * 0x32C);
+        value = actors[actorIndex].field_89;
         break;
     }
     if (((scriptOperand1 == 0) && (value == scriptOperand3)) ||
         ((scriptOperand1 == 1) && (value != scriptOperand3)) ||
         ((scriptOperand1 == 2) && (value < scriptOperand3)) ||
-        ((scriptOperand1 == 3) && (scriptOperand3 < value)) ||
-        ((scriptOperand1 == 4) && (scriptOperand3 >= value)) ||
+        ((scriptOperand1 == 3) && (value > scriptOperand3)) ||
+        ((scriptOperand1 == 4) && (value <= scriptOperand3)) ||
         ((scriptOperand1 == 5) && (value >= scriptOperand3))) {
         return 1;
     }
