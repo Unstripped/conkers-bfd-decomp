@@ -38,38 +38,38 @@ void func_1505A770(Game7F710MotionObject *);
 extern f32 D_8009933C;
 extern f32 D_80099340;
 
-void func_15052260(Game7F710MotionObject *arg0) {
+void func_15052260(Game7F710MotionObject *actor) {
     Game7F710MotionController *controller;
     f32 factor;
 
-    controller = arg0->controller;
+    controller = actor->controller;
     if (controller->mode == 1 || controller->mode == 3) {
         factor = D_8009933C;
     } else {
         factor = 1.0f;
     }
-    arg0->cachedY = arg0->y;
+    actor->cachedY = actor->y;
     if (controller->mode < 4) {
-        arg0->x = arg0->x + ((f32)controller->targetX - arg0->x) * factor;
-        arg0->y = arg0->y + ((f32)(controller->targetY - 0x50) - arg0->y) * factor;
-        arg0->z = arg0->z + ((f32)controller->targetZ - arg0->z) * factor;
-        actorStartAnimation(arg0, 0x14, 1.0f, 6.0f, 0.0f, 0.0f, 0);
-        arg0->speed = -10.0f;
+        actor->x = actor->x + ((f32)controller->targetX - actor->x) * factor;
+        actor->y = actor->y + ((f32)(controller->targetY - 0x50) - actor->y) * factor;
+        actor->z = actor->z + ((f32)controller->targetZ - actor->z) * factor;
+        actorStartAnimation(actor, 0x14, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+        actor->speed = -10.0f;
     } else {
-        if ((s32)arg0->timer == 0) {
+        if ((s32)actor->timer == 0) {
             controller->mode = 0;
         } else {
-            actorStartAnimation(arg0, 0x38, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+            actorStartAnimation(actor, 0x38, 1.0f, 6.0f, 0.0f, 0.0f, 0);
         }
-        func_1505A770(arg0);
+        func_1505A770(actor);
     }
-    arg0->field24 = D_80099340;
-    if (arg0->y < arg0->threshold) {
-        arg0->field24 = 0.0f;
-        arg0->speed = 0.0f;
-        arg0->controller->mode = 0;
-        arg0->field83 = 0;
-        arg0->fieldAD = 1;
+    actor->field24 = D_80099340;
+    if (actor->y < actor->threshold) {
+        actor->field24 = 0.0f;
+        actor->speed = 0.0f;
+        actor->controller->mode = 0;
+        actor->field83 = 0;
+        actor->fieldAD = 1;
     }
 }
 typedef struct {
@@ -100,59 +100,59 @@ typedef struct {
     Game7F710Nested *field_31C;
 } Game7F710State;
 
-void func_15052408(Game7F710State *arg0) {
-    arg0->field_B2 = 0;
-    arg0->field_31C->field_95 = 0;
-    if (arg0->field_1CA != 0) {
-        arg0->field_81 = 0;
-        arg0->field_83 = 0;
-        arg0->field_89 = 6;
+void func_15052408(Game7F710State *actor) {
+    actor->field_B2 = 0;
+    actor->field_31C->field_95 = 0;
+    if (actor->field_1CA != 0) {
+        actor->field_81 = 0;
+        actor->field_83 = 0;
+        actor->field_89 = 6;
     }
-    arg0->field_AD = 0;
-    arg0->field_24 = 4.0f;
-    arg0->field_B8 = 0.0f;
-    arg0->field_3C = 15.0f;
+    actor->field_AD = 0;
+    actor->field_24 = 4.0f;
+    actor->field_B8 = 0.0f;
+    actor->field_3C = 15.0f;
 }
-void func_15052458(s32 arg0) {
+void func_15052458(s32 unused) {
 
 }
 void actorDestroy(u8 *arg0, s32 arg1);
 
-void func_15052464(u8 *arg0) {
-    if (arg0[0x1CA] == 0) {
-        actorDestroy(arg0, 1);
+void func_15052464(u8 *actor) {
+    if (actor[0x1CA] == 0) {
+        actorDestroy(actor, 1);
     }
 }
 extern f32 actorFrameDelta;
 
-void func_15052490(void *arg0, u16 arg1, f32 arg2, f32 arg3) {
+void func_15052490(void *actor, u16 targetYaw, f32 rate, f32 arg3) {
     u16 temp_v0;
 
-    temp_v0 = *(u16 *)((u8 *)arg0 + 0x7A);
+    temp_v0 = *(u16 *)((u8 *)actor + 0x7A);
     arg3 *= actorFrameDelta;
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (temp_v0 + 0x4000) * 0.005493164f);
-    if (((arg1 - temp_v0) + 0x4000) & 0x8000) {
-        *(f32 *)((u8 *)arg0 + 0xB8) = (f32) (*(f32 *)((u8 *)arg0 + 0xB8) - (arg2 * arg3));
+    *(f32 *)((u8 *)actor + 0x40) = (f32) ((f32) (temp_v0 + 0x4000) * 0.005493164f);
+    if (((targetYaw - temp_v0) + 0x4000) & 0x8000) {
+        *(f32 *)((u8 *)actor + 0xB8) = (f32) (*(f32 *)((u8 *)actor + 0xB8) - (rate * arg3));
         return;
     }
-    *(f32 *)((u8 *)arg0 + 0xB8) = (f32) (*(f32 *)((u8 *)arg0 + 0xB8) + (arg2 * arg3));
+    *(f32 *)((u8 *)actor + 0xB8) = (f32) (*(f32 *)((u8 *)actor + 0xB8) + (rate * arg3));
 }
-void func_1505250C(void *arg0, s32 arg1) {
+void func_1505250C(void *actor, s32 unused) {
     s16 temp_v0;
     s16 temp_v1;
 
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0xCE);
-    temp_v1 = *(s16 *)((u8 *)arg0 + 0xCC);
+    temp_v0 = *(s16 *)((u8 *)actor + 0xCE);
+    temp_v1 = *(s16 *)((u8 *)actor + 0xCC);
     if (temp_v0 != temp_v1) {
         if (temp_v1 < temp_v0) {
-            *(s16 *)((u8 *)arg0 + 0xCC) = (s16) (temp_v1 + ((s32) (temp_v0 - temp_v1) / 12) + 1);
-            if (temp_v0 < *(s16 *)((u8 *)arg0 + 0xCC)) {
-                *(s16 *)((u8 *)arg0 + 0xCC) = temp_v0;
+            *(s16 *)((u8 *)actor + 0xCC) = (s16) (temp_v1 + ((s32) (temp_v0 - temp_v1) / 12) + 1);
+            if (temp_v0 < *(s16 *)((u8 *)actor + 0xCC)) {
+                *(s16 *)((u8 *)actor + 0xCC) = temp_v0;
             }
         } else {
-            *(s16 *)((u8 *)arg0 + 0xCC) = (s16) ((temp_v1 + ((s32) (temp_v0 - temp_v1) / 12)) - 1);
-            if (*(s16 *)((u8 *)arg0 + 0xCC) < temp_v0) {
-                *(s16 *)((u8 *)arg0 + 0xCC) = temp_v0;
+            *(s16 *)((u8 *)actor + 0xCC) = (s16) ((temp_v1 + ((s32) (temp_v0 - temp_v1) / 12)) - 1);
+            if (*(s16 *)((u8 *)actor + 0xCC) < temp_v0) {
+                *(s16 *)((u8 *)actor + 0xCC) = temp_v0;
             }
         }
     }
