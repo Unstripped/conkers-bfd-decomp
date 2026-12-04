@@ -13,14 +13,14 @@
 
 void func_150F739C(u8 *arg0);
 
-void func_150F6DB0(void *arg0) {
+void func_150F6DB0(void *actor) {
     struct {
         void *sp18;
         u8 sp1C;
     } sp;
 
-    sp.sp18 = arg0;
-    sp.sp1C = *(u8 *)((u8 *)arg0 + 0x3B);
+    sp.sp18 = actor;
+    sp.sp1C = *(u8 *)((u8 *)actor + 0x3B);
     func_151494E0(&sp, 0x3E);
 }
 typedef struct Game124260Copy3 {
@@ -76,14 +76,14 @@ typedef struct Game124260Descriptor {
 void *func_10022EC0(void *, const void *, u32);
 extern Game124260Copy3 D_800A5480;
 
-void *func_150F6DE4(void *arg0) {
+void *func_150F6DE4(void *actor) {
     Game124260Spawn spawn;
     u8 i;
     u8 *result;
     Game124260Spawn *target;
 
-    spawn.owner = arg0;
-    spawn.channel = *((u8 *)arg0 + 0x3B);
+    spawn.owner = actor;
+    spawn.channel = *((u8 *)actor + 0x3B);
     for (i = 0; i < 2; i++) {
         spawn.children[i] = NULL;
     }
@@ -171,7 +171,7 @@ extern f32 D_800D9A50[3];
 extern f32 D_800A1BB4, D_800A1BB8;
 extern u8 D_800C35EA;
 
-void func_150F706C(Game124260Root *arg0) {
+void func_150F706C(Game124260Root *effect) {
     Game124260Spawn *state;
     Game124260Owner *owner;
     struct {
@@ -179,10 +179,10 @@ void func_150F706C(Game124260Root *arg0) {
         Vec3f position;
     } work;
 
-    owner = arg0->state.owner;
-    state = &arg0->state;
+    owner = effect->state.owner;
+    state = &effect->state;
     if (owner->live == 0 || owner->channel != state->channel) {
-        arg0->status = -1;
+        effect->status = -1;
         return;
     }
     if (D_800C35EA == 1) {
@@ -230,30 +230,30 @@ void func_150F706C(Game124260Root *arg0) {
 }
 void func_15149514(s32, u8, s32, s32, s32);
 
-void func_150F7310(void *arg0, void *arg1, u8 arg2) {
+void func_150F7310(void *effect, void *message, u8 messageType) {
     u8 *temp_a2;
 
-    temp_a2 = (u8 *)arg0 + 0x28;
-    if (arg2 == 0x3E) {
-        if (*(s32 *)temp_a2 == *(s32 *)arg1) {
+    temp_a2 = (u8 *)effect + 0x28;
+    if (messageType == 0x3E) {
+        if (*(s32 *)temp_a2 == *(s32 *)message) {
             goto hit;
         }
-        if (temp_a2[4] == ((u8 *)arg1)[4]) {
+        if (temp_a2[4] == ((u8 *)message)[4]) {
         hit:
-            effectNodeDestroy(arg0);
+            effectNodeDestroy(effect);
         }
     } else {
-        func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
+        func_15149514((s32) message, messageType, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) effect);
     }
 }
 /* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
-void func_150F739C(u8 *arg0) {
+void func_150F739C(u8 *effect) {
     s32 var_s0;
     void *temp_a0;
     u8 *state;
 
-    state = (u8 *)arg0;
+    state = (u8 *)effect;
     state += 0x28;
     var_s0 = 0;
     do {
@@ -264,13 +264,13 @@ void func_150F739C(u8 *arg0) {
         var_s0++;
         var_s0 &= 0xFF;
     } while (var_s0 < 2);
-    actorRemoveEffectsByObject(arg0, *(void **)state);
+    actorRemoveEffectsByObject(effect, *(void **)state);
 }
-void func_150F740C(void *arg0) {
-    func_150F739C(arg0);
-    effectNodeDestroyWithViewBuffers(arg0);
+void func_150F740C(void *effect) {
+    func_150F739C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
-void func_150F7438(void *arg0) {
-    func_150F739C(arg0);
-    effectNodeFreeWithViewBuffers(arg0);
+void func_150F7438(void *effect) {
+    func_150F739C(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }
