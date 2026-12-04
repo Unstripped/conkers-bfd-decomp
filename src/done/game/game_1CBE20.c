@@ -187,20 +187,18 @@ void func_1519EB8C(f32 *arg0, u16 arg1, s16 arg2, u8 arg3, s32 arg4) {
     }
 }
 
-s32 func_1519ED24(void *arg0) {
-    f32 scale;
-    void *temp_v1;
+s32 func_1519ED24(void *effect) {
+    f32 *owner;
 
-    scale = 0.1f;
-    temp_v1 = *(void **)((u8 *)arg0 + 0x170);
-    *(f32 *)((u8 *)arg0 + 0x18) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x18) * scale);
-    *(f32 *)((u8 *)arg0 + 0x1C) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x1C) * scale);
-    *(f32 *)((u8 *)arg0 + 0x20) = (f32) *(f32 *)((u8 *)temp_v1 + 0xC);
-    *(f32 *)((u8 *)arg0 + 0x24) = (f32) *(f32 *)((u8 *)temp_v1 + 0x10);
-    *(f32 *)((u8 *)arg0 + 0x28) = (f32) *(f32 *)((u8 *)temp_v1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x38) = (f32) *(f32 *)((u8 *)temp_v1 + 0);
-    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) *(f32 *)((u8 *)temp_v1 + 4);
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) *(f32 *)((u8 *)temp_v1 + 8);
+    owner = *(f32 **)((u8 *)effect + 0x170);
+    *(f32 *)((u8 *)effect + 0x18) = owner[6] * 0.1f;
+    *(f32 *)((u8 *)effect + 0x1C) = owner[7] * 0.1f;
+    *(f32 *)((u8 *)effect + 0x20) = owner[3];
+    *(f32 *)((u8 *)effect + 0x24) = owner[4];
+    *(f32 *)((u8 *)effect + 0x28) = owner[5];
+    *(f32 *)((u8 *)effect + 0x38) = owner[0];
+    *(f32 *)((u8 *)effect + 0x3C) = owner[1];
+    *(f32 *)((u8 *)effect + 0x40) = owner[2];
     return 1;
 }
 typedef struct Game1CBE20SpawnPacket {
@@ -273,17 +271,17 @@ void func_1519ED84(f32 *arg0, s32 arg1, s16 arg2, u8 arg3, s32 arg4) {
         func_10022EC0((u8 *)result + 0x110, &owner, 4);
     }
 }
-s32 func_1519EF04(void *arg0) {
-    void *temp_v1;
+s32 func_1519EF04(void *effect) {
+    f32 *owner;
 
-    temp_v1 = *(void **)((u8 *)arg0 + 0x110);
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x18) * 10.0f);
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x1C) * 10.0f);
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) *(f32 *)((u8 *)temp_v1 + 0xC);
-    *(f32 *)((u8 *)arg0 + 0x44) = (f32) *(f32 *)((u8 *)temp_v1 + 0x10);
-    *(f32 *)((u8 *)arg0 + 0x48) = (f32) *(f32 *)((u8 *)temp_v1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x34) = (f32) *(f32 *)((u8 *)temp_v1 + 0);
-    *(f32 *)((u8 *)arg0 + 0x38) = (f32) *(f32 *)((u8 *)temp_v1 + 4);
-    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) *(f32 *)((u8 *)temp_v1 + 8);
+    owner = *(f32 **)((u8 *)effect + 0x110);
+    *(f32 *)((u8 *)effect + 0x2C) = owner[6] * 10.0f;
+    *(f32 *)((u8 *)effect + 0x30) = owner[7] * 10.0f;
+    *(f32 *)((u8 *)effect + 0x40) = owner[3];
+    *(f32 *)((u8 *)effect + 0x44) = owner[4];
+    *(f32 *)((u8 *)effect + 0x48) = owner[5];
+    *(f32 *)((u8 *)effect + 0x34) = owner[0];
+    *(f32 *)((u8 *)effect + 0x38) = owner[1];
+    *(f32 *)((u8 *)effect + 0x3C) = owner[2];
     return 1;
 }

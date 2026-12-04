@@ -122,11 +122,11 @@ extern f32 D_800A0D50;
 extern f32 D_800A0D54;
 extern s32 frameTicks;
 
-void func_150DE6D8(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x12) = (s16) (s32) ((func_15048A40((s32) *(s32 *)((u8 *)arg0 + 0x7C) >> 3) * D_800A0D48) + D_800A0D4C);
-    *(f32 *)((u8 *)arg0 + 0) = (f32) (func_15048A40((s32) *(s32 *)((u8 *)arg0 + 0x80) >> 3) * D_800A0D50);
-    *(f32 *)((u8 *)arg0 + 8) = (f32) (func_15048A40((s32) *(s32 *)((u8 *)arg0 + 0x84) >> 3) * D_800A0D54);
-    *(s32 *)((u8 *)arg0 + 0x7C) = (s32) (*(s32 *)((u8 *)arg0 + 0x7C) + (frameTicks * 0xC));
-    *(s32 *)((u8 *)arg0 + 0x80) = (s32) (*(s32 *)((u8 *)arg0 + 0x80) + (frameTicks * 0x10));
-    *(s32 *)((u8 *)arg0 + 0x84) = (s32) (*(s32 *)((u8 *)arg0 + 0x84) + (frameTicks * 0x18));
+void func_150DE6D8(void *object) {
+    *(s16 *)((u8 *)object + 0x12) = func_15048A40(*(s32 *)((u8 *)object + 0x7C) >> 3) * D_800A0D48 + D_800A0D4C;
+    *(f32 *)object = func_15048A40(*(s32 *)((u8 *)object + 0x80) >> 3) * D_800A0D50;
+    *(f32 *)((u8 *)object + 8) = func_15048A40(*(s32 *)((u8 *)object + 0x84) >> 3) * D_800A0D54;
+    *(s32 *)((u8 *)object + 0x7C) += frameTicks * 0xC;
+    *(s32 *)((u8 *)object + 0x80) += frameTicks * 0x10;
+    *(s32 *)((u8 *)object + 0x84) += frameTicks * 0x18;
 }

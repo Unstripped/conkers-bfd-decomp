@@ -55,17 +55,17 @@ void *func_15130374(void *, u8, s32, u8, s32);
 f32 randomUnitFloat(void);
 extern f32 frameDelta;
 
-void func_151929A4(void *arg0) {
+void func_151929A4(void *effect) {
     void *result;
     u8 side;
-    f32 scale;
-    f32 speed;
+    f32 size;
+    f32 radius;
     Game1BFDD0Emitter emitter;
     Game1BFDD0Packet *packet;
     f32 extra;
     u8 *velocity;
 
-    packet = (Game1BFDD0Packet *)((u8 *)arg0 + 0x28);
+    packet = (Game1BFDD0Packet *)((u8 *)effect + 0x28);
     packet->value += (312.0f + randomUnitFloat() * 599.0f) * 0.001f * frameDelta;
     if ((packet->value > 1.0f) && (func_1515C0F8(packet->owner, &velocity) != 0)) {
         emitter.kind = 0x29;
@@ -93,20 +93,19 @@ void func_151929A4(void *arg0) {
         emitter.field54 = 0.0f;
         emitter.field24 = 1.04f;
         extra = 0.95000005f;
-        scale = -1.516f;
         do {
             side = randomU32() & 1;
             emitter.lifetime = randomU32() % 31U + 0x14;
             emitter.field1B = randomU32() % 156U + 0x64;
-            speed = randomUnitFloat() * 150.0f + 100.0f;
-            emitter.field28 = speed;
-            emitter.field2C = speed;
+            size = randomUnitFloat() * 150.0f + 100.0f;
+            emitter.field28 = size;
+            emitter.field2C = size;
             if (side != 0) {
-                speed = 20.0f;
+                radius = 20.0f;
             } else {
-                speed = -20.0f;
+                radius = -20.0f;
             }
-            yawRadiusToXZOffset((s16)(*(u16 *)((u8 *)packet->owner + 0x7A) >> 8), speed, &emitter.x, &emitter.z);
+            yawRadiusToXZOffset((s16)(*(u16 *)((u8 *)packet->owner + 0x7A) >> 8), radius, &emitter.x, &emitter.z);
             emitter.x += *(f32 *)((u8 *)packet->owner + 0x14);
             emitter.z += *(f32 *)((u8 *)packet->owner + 0x1C);
             emitter.y = *(f32 *)((u8 *)packet->owner + 0x180) + 20.0f;
@@ -117,10 +116,10 @@ void func_151929A4(void *arg0) {
             if (randomU32() & 1) {
                 emitter.soundFlags |= 0x80;
             }
-            emitter.velocityX = *(f32 *)(velocity + 0) * scale;
-            emitter.velocityY = *(f32 *)(velocity + 4) * scale;
-            emitter.velocityZ = *(f32 *)(velocity + 8) * scale;
-            result = func_15130374(&emitter, 1, 4, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1]);
+            emitter.velocityX = *(f32 *)velocity * -1.516f;
+            emitter.velocityY = *(f32 *)(velocity + 4) * -1.516f;
+            emitter.velocityZ = *(f32 *)(velocity + 8) * -1.516f;
+            result = func_15130374(&emitter, 1, 4, ((u8 *)effect)[0xC], ((u8 *)effect)[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extra, 4);
             }

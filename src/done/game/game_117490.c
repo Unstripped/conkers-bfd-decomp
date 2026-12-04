@@ -38,14 +38,14 @@ typedef struct {
     s8 end;
 } Game117490Descriptor;
 
-s32 func_150E9FE0(void *arg0, s16 arg1, s32 arg2, s32 arg3) {
+s32 func_150E9FE0(void *owner, s16 arg1, s32 arg2, s32 arg3) {
     Game117490Descriptor descriptor;
     s32 result;
     u8 copy[0x10];
 
-    descriptor.type = *((u8 *) arg0 + 0x3B);
+    descriptor.type = *((u8 *) owner + 0x3B);
     descriptor.value0C = -9.0f;
-    descriptor.object = arg0;
+    descriptor.object = owner;
     descriptor.count = 8;
     descriptor.value10 = -14.0f;
     descriptor.value1C = -14.0f;
@@ -58,7 +58,7 @@ s32 func_150E9FE0(void *arg0, s16 arg1, s32 arg2, s32 arg3) {
     descriptor.flag2 = 2;
     descriptor.kind = 3;
     descriptor.end = -1;
-    *(s32 *) (copy + 0x0) = 0;
+    *(s32 *)copy = 0;
     *(s32 *) (copy + 0x4) = 0x11111;
     descriptor.value14 = 27.0f;
     descriptor.value18 = -21.0f;
