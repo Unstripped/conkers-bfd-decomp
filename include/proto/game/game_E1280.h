@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_E1280_H
 #define PROTO_GAME_GAME_E1280_H
 #include "types.h"
+#include "PR/gbi.h"
 #include "game_vec.h"
 struct GameE1280State;
 struct GameE1280TimedObject;
@@ -23,6 +24,9 @@ s32 func_150B40E8(struct GameE1280TimedObject *);
 #endif
 #ifndef PROTO_SKIP_func_150B4294
 s32 func_150B4294(struct T1CEmitter *);
+#endif
+#ifndef PROTO_SKIP_func_150B4710
+Gfx *func_150B4710(struct T1CEmitter *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_150B5060
 void func_150B5060(void *);

@@ -191,7 +191,7 @@ typedef struct T1CEmitEntry {
     f32 velocity10;
     f32 velocity14;
     f32 velocity18;
-    s16 state1C;
+    u16 state1C;
     s16 life1E;
     u8 channel20;
     u8 pad21[3];
@@ -204,13 +204,20 @@ typedef struct T1CEmitState {
     u8 pad11[3];
     f32 offset14;
     f32 amplitude18;
-    u8 pad1C[4];
+    u8 flags1C;
+    u8 pad1D[3];
     f32 rate;
-    u8 pad24[8];
+    u8 color24;
+    u8 pad25;
+    s16 alpha26;
+    u8 pad28[4];
     f32 value2C;
     u8 base30;
     u8 range31;
-    u8 pad32[4];
+    u8 fadeInCount;
+    u8 fadeInStep;
+    u8 fadeOutCount;
+    u8 fadeOutStep;
     s16 life36;
     u8 pad38[4];
     f32 step;
@@ -227,13 +234,16 @@ typedef struct T1CEmitState {
 typedef struct T1CEmitter {
     u8 pad0[0x10];
     Vec3f position;
-    u8 pad1C[9];
+    u8 pad1C[2];
+    u16 flags1E;
+    u8 pad20[5];
     u8 capacity;
     u8 pad26[6];
     s8 count;
     s8 tail;
     s8 head;
-    u8 pad2F[0x65];
+    u8 pad2F[0x55];
+    void *slots84[4];
     T1CEmitEntry *entries;
     T1CEmitState *state;
 } T1CEmitter;
@@ -306,7 +316,226 @@ s32 func_150B4294(T1CEmitter *arg0) {
     }
     return 1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_E1280/func_150B4710.s")
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+#include "game_view.h"
+
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+extern u8 D_80091238[];
+extern s32 textureLutMode;
+
+Gfx *func_150B4710(T1CEmitter *object, Gfx *commands, s16 viewIndex) {
+    Vtx_t *vtx;
+    T1CEmitEntry *entries;
+    Vec3f next;
+    Vec3f cur;
+    s32 index;
+    s32 previous;
+    T1CEmitState *state;
+    Vec3f *camera;
+    Vec3f toCamera;
+    Vec3f delta;
+    Vec3f normal;
+    f32 lengthSquared;
+    u8 nextTexture;
+    u8 curTexture;
+    s16 nextAlpha;
+    s16 curAlpha;
+    u8 flag;
+
+    if (object->count >= 2) {
+        doubleBufferAcquire(object->slots84, viewIndex, (object->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+        if (vtx != NULL) {
+            camera = (Vec3f *)&cameras[viewIndex].x_position;
+            state = object->state;
+            entries = object->entries;
+            flag = 1;
+            {
+                s32 cursor;
+
+                if (state->flags1C & 2) {
+                    s16 remaining;
+                    u8 value;
+
+                    value = 0;
+                    remaining = state->fadeInCount;
+                    cursor = object->tail;
+                    do {
+                        entries[cursor].state1C = value;
+                        value += state->fadeInStep;
+                        if (++cursor == object->capacity) { cursor = 0; } remaining--; // LAYOUT: counter decrement shares the wrap line so as1 puts its s16 sll before the cursor addiu
+                    } while (remaining != 0 && cursor != object->head);
+                }
+                if (state->flags1C & 4) {
+                    s16 remaining;
+                    u8 value;
+
+                    value = 0;
+                    remaining = state->fadeOutCount;
+                    cursor = object->head - 1;
+                    if (cursor < 0) {
+                        cursor = object->capacity - 1;
+                    }
+                    do {
+                        entries[cursor].state1C = value;
+                        value += state->fadeOutStep;
+                        remaining--;
+                        cursor--;
+                        if (cursor < 0) {
+                            cursor = object->capacity - 1;
+                        }
+                    } while (remaining != 0 && cursor != object->head);
+                }
+            }
+            commands = (Gfx *)effectGfxSetTexture((s32)commands, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
+            commands = effectGfxSetGeometryMode(commands, 1, 0x160600);
+            commands = effectGfxSetCombine(commands, 0x4D, &flag);
+            commands = effectGfxSetEnvColor(commands, state->color24, state->color24, state->color24, 0xFF, &flag);
+            commands = effectGfxSetOtherMode(commands, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            if (object->flags1E & 2) {
+                index = object->head - 1;
+                if (index < 0) {
+                    index = object->capacity - 1;
+                }
+                cur = object->position;
+                curTexture = entries[index].channel20;
+                curAlpha = (entries[index].state1C * state->alpha26) >> 8;
+            } else {
+                previous = object->head - 1;
+                if (previous < 0) {
+                    previous = object->capacity - 1;
+                }
+                index = previous - 1;
+                if (index < 0) {
+                    index = object->capacity - 1;
+                }
+                cur = entries[previous].position;
+                curTexture = entries[previous].channel20;
+                curAlpha = (entries[previous].state1C * state->alpha26) >> 8;
+            }
+            next = entries[index].position;
+            nextTexture = entries[index].channel20;
+            nextAlpha = (entries[index].state1C * state->alpha26) >> 8;
+            delta.x = cur.x - next.x;
+            delta.y = cur.y - next.y;
+            delta.z = cur.z - next.z;
+            toCamera.x = cur.x - camera->x;
+            toCamera.y = cur.y - camera->y;
+            toCamera.z = cur.z - camera->z;
+            normal.x = delta.y * toCamera.z - toCamera.y * delta.z;
+            normal.y = delta.z * toCamera.x - toCamera.z * delta.x;
+            normal.z = delta.x * toCamera.y - toCamera.x * delta.y;
+            lengthSquared = normal.x * normal.x + normal.y * normal.y + normal.z * normal.z;
+            if (lengthSquared == 0.0f) {
+                normal.x = 0.0f;
+                normal.y = 0.0f;
+                normal.z = 0.0f;
+            } else {
+                f32 scale = entries[index].velocity18 / sqrtf(lengthSquared);
+                normal.x *= scale;
+                normal.y *= scale;
+                normal.z *= scale;
+            }
+            vtx->ob[0] = cur.x + normal.x;
+            vtx->ob[1] = cur.y + normal.y;
+            vtx->ob[2] = cur.z + normal.z;
+            vtx->tc[0] = entries[index].channel20 << 6;
+            vtx->tc[1] = 0x43C0;
+            vtx->cn[0] = 0xFF;
+            vtx->cn[1] = 0xFF;
+            vtx->cn[2] = 0xFF;
+            vtx->cn[3] = curAlpha;
+            vtx->flag = 0;
+            vtx++;
+            vtx->ob[0] = cur.x - normal.x;
+            vtx->ob[1] = cur.y - normal.y;
+            vtx->ob[2] = cur.z - normal.z;
+            vtx->tc[0] = entries[index].channel20 << 6;
+            vtx->tc[1] = 0x4000;
+            vtx->cn[0] = 0xFF;
+            vtx->cn[1] = 0xFF;
+            vtx->cn[2] = 0xFF;
+            vtx->cn[3] = curAlpha;
+            vtx->flag = 0;
+            vtx++;
+            do {
+                delta.x = cur.x - next.x;
+                delta.y = cur.y - next.y;
+                delta.z = cur.z - next.z;
+                toCamera.x = next.x - camera->x;
+                toCamera.y = next.y - camera->y;
+                toCamera.z = next.z - camera->z;
+                normal.x = delta.y * toCamera.z - toCamera.y * delta.z;
+                normal.y = delta.z * toCamera.x - toCamera.z * delta.x;
+                normal.z = delta.x * toCamera.y - toCamera.x * delta.y;
+                lengthSquared = normal.x * normal.x + normal.y * normal.y + normal.z * normal.z;
+                if (lengthSquared == 0.0f) {
+                    normal.x = 0.0f;
+                    normal.y = 0.0f;
+                    normal.z = 0.0f;
+                } else {
+                    f32 scale = entries[index].velocity18 / sqrtf(lengthSquared);
+                    normal.x *= scale;
+                    normal.y *= scale;
+                    normal.z *= scale;
+                }
+                vtx->ob[0] = next.x + normal.x;
+                vtx->ob[1] = next.y + normal.y;
+                vtx->ob[2] = next.z + normal.z;
+                vtx->tc[0] = entries[index].channel20 << 6;
+                vtx->tc[1] = 0x43C0;
+                vtx->cn[0] = 0xFF;
+                vtx->cn[1] = 0xFF;
+                vtx->cn[2] = 0xFF;
+                vtx->cn[3] = nextAlpha;
+                vtx->flag = 0;
+                vtx++;
+                vtx->ob[0] = next.x - normal.x;
+                vtx->ob[1] = next.y - normal.y;
+                vtx->ob[2] = next.z - normal.z;
+                vtx->tc[0] = entries[index].channel20 << 6;
+                vtx->tc[1] = 0x4000;
+                vtx->cn[0] = 0xFF;
+                vtx->cn[1] = 0xFF;
+                vtx->cn[2] = 0xFF;
+                vtx->cn[3] = nextAlpha;
+                vtx->flag = 0;
+                vtx++;
+                gSPVertex(commands++, vtx - 4, 4, 0);
+                gSP1Triangle(commands++, 0, 1, 2, 0);
+                gSP1Triangle(commands++, 1, 3, 2, 0);
+                if (curTexture < nextTexture) {
+                    func_10022EC0(vtx, vtx - 2, 0x20);
+                    vtx[-2].tc[0] -= 0x4000;
+                    vtx++;
+                    vtx[-2].tc[0] -= 0x4000;
+                    vtx++;
+                }
+                previous = index;
+                index--;
+                if (index < 0) {
+                    index = object->capacity - 1;
+                }
+                curTexture = nextTexture;
+                cur = entries[previous].position;
+                next = entries[index].position;
+                nextAlpha = (entries[index].state1C * state->alpha26) >> 8;
+                nextTexture = entries[index].channel20;
+            } while (previous != object->tail);
+        }
+    }
+    return commands;
+}
+
 void func_150B5060(void *effect) {
     void *state;
 
