@@ -9,38 +9,38 @@
 extern s8 warpDestinationLevels[];
 extern u8 warpDestinationEntries[];
 
-void warpsReset(s32 arg0) {
+void warpsReset(s32 entry) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
         warpDestinationLevels[i] = -1;
         warpDestinationEntries[i] = 0;
     }
-    warpDestinationEntries[0] = arg0;
+    warpDestinationEntries[0] = entry;
 }
 
-void warpComplete(s32 arg0) {
-    s8 *temp_v0;
+void warpComplete(s32 slot) {
+    s8 *destination;
 
-    temp_v0 = &warpDestinationLevels[arg0];
-    if (*temp_v0 != -1) {
-        *temp_v0 = -1;
-        screenFadeStart(0, 0, 0, 0, 1, arg0);
-        screenFadeStart(0, 0, 0, 0x32, 0, arg0);
+    destination = &warpDestinationLevels[slot];
+    if (*destination != -1) {
+        *destination = -1;
+        screenFadeStart(0, 0, 0, 0, 1, slot);
+        screenFadeStart(0, 0, 0, 0x32, 0, slot);
     }
 }
 void actorPlaceAtEntry(void *, s32, s32);
 extern u8 levelJustLoaded;
 
-void warpArriveActor(void *arg0, s32 arg1) {
-    void *temp_v0;
+void warpArriveActor(void *actor, s32 entry) {
+    void *playerData;
 
-    actorPlaceAtEntry(arg0, arg1, 1);
-    *(u16 *)((u8 *)arg0 + 0x2F8) &= 0xFFEF;
+    actorPlaceAtEntry(actor, entry, 1);
+    *(u16 *)((u8 *)actor + 0x2F8) &= 0xFFEF;
     if (levelJustLoaded == 0) {
-        temp_v0 = *(void **)((u8 *)arg0 + 0x31C);
-        if (temp_v0 != 0) {
-            *(s8 *)((u8 *)temp_v0 + 0x56) = 3;
+        playerData = *(void **)((u8 *)actor + 0x31C);
+        if (playerData != 0) {
+            *(s8 *)((u8 *)playerData + 0x56) = 3;
         }
     }
 }
@@ -60,44 +60,44 @@ typedef struct Game1A0100Actor {
     u8 pad1CB[0x12D];
     u16 flags;
     u8 pad2FA[0x1E];
-    void *field318;
+    void *camera;
     Game1A0100Attachment *attachment;
     u8 pad320[0xC];
 } Game1A0100Actor;
 
 extern Game1A0100Actor actors[];
 
-void warpUpdate(s32 arg0) {
-    if (warpDestinationLevels[arg0] != -1) {
-        if (actors[arg0].active == 0) {
-            warpDestinationLevels[arg0] = -1;
-            screenFadeStart(0, 0, 0, 0x32, 0, arg0);
+void warpUpdate(s32 slot) {
+    if (warpDestinationLevels[slot] != -1) {
+        if (actors[slot].active == 0) {
+            warpDestinationLevels[slot] = -1;
+            screenFadeStart(0, 0, 0, 0x32, 0, slot);
         }
-        if (screenFadeIsDone(arg0) != 0) {
-            if (currentLevel != warpDestinationLevels[arg0]) {
-                func_1501C730(1, warpDestinationLevels[arg0], 0, 0, 0);
+        if (screenFadeIsDone(slot) != 0) {
+            if (currentLevel != warpDestinationLevels[slot]) {
+                func_1501C730(1, warpDestinationLevels[slot], 0, 0, 0);
                 return;
             }
-            warpComplete(arg0);
-            warpArriveActor(&actors[arg0], warpDestinationEntries[arg0]);
+            warpComplete(slot);
+            warpArriveActor(&actors[slot], warpDestinationEntries[slot]);
         }
     }
 }
-void warpStart(Game1A0100Actor *arg0, s32 arg1, s32 arg2) {
+void warpStart(Game1A0100Actor *actor, s32 level, s32 entry) {
     s32 slot;
 
-    slot = arg0->slot;
-    if (arg0->active != 0 &&
-        (arg0->attachment == 0 || arg0->attachment->state <= 0)) {
-        if (arg0->field318 != 0) {
+    slot = actor->slot;
+    if (actor->active != 0 &&
+        (actor->attachment == 0 || actor->attachment->state <= 0)) {
+        if (actor->camera != 0) {
             if (warpDestinationLevels[slot] == -1) {
                 screenFadeStart(0, 0, 0, 0xA, 1, slot);
-                arg0->flags |= 0x10;
-                warpDestinationLevels[slot] = arg1;
-                warpDestinationEntries[slot] = arg2;
+                actor->flags |= 0x10;
+                warpDestinationLevels[slot] = level;
+                warpDestinationEntries[slot] = entry;
             }
-        } else if (arg1 == currentLevel) {
-            warpArriveActor(arg0, arg2);
+        } else if (level == currentLevel) {
+            warpArriveActor(actor, entry);
         }
     }
 }
