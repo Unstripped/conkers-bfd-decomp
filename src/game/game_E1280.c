@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_effect_desc.h"
 
 /*
  * Reviewed source unit: src/game/game_E1280.c
@@ -58,7 +59,7 @@ void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 extern u8 D_1000EF40[];
 
 typedef struct {
-    u8 copied[0x40];
+    GameE1280Spawn copied;
     f32 combined_copy;
     f32 zero_a;
     u8 flag_a;
@@ -73,7 +74,7 @@ typedef struct {
     u8 color;
 } GameE1280Packet;
 
-void *func_150B3F5C(u8 *arg0, Vec3f *arg1, s16 color) {
+void *func_150B3F5C(GameE1280Spawn *arg0, Vec3f *arg1, s16 color) {
     Vec3f *position = arg1;
     GameE1280Packet packet;
     void *result;
@@ -84,7 +85,7 @@ void *func_150B3F5C(u8 *arg0, Vec3f *arg1, s16 color) {
     packet.color = color;
     packet.subtype = 2;
     packet.mode = 0x1F4;
-    packet.combined = *(f32 *)(arg0 + 0x18) + *(f32 *)(arg0 + 0x14);
+    packet.combined = arg0->field14 + arg0->field18;
     packet.zero_b = 0.0f;
     packet.flag_b = 0;
     packet.combined_copy = packet.combined;

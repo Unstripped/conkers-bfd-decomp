@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_effect_desc.h"
 
 /*
  * Reviewed source unit: src/game/game_E3900.c
@@ -12,35 +13,9 @@ void func_150B6450(s32 arg0, s32 arg1, u8 arg2) {
     }
 }
 
-typedef struct {
-    Vec3f position;
-    f32 fieldC;
-    u8 field10;
-    u8 pad11[3];
-    f32 field14;
-    f32 field18;
-    u8 field1C;
-    u8 pad1D[3];
-    f32 field20;
-    u8 field24;
-    u8 pad25;
-    s16 field26;
-    f32 field28;
-    f32 field2C;
-    u8 field30;
-    u8 field31;
-    u8 field32;
-    u8 field33;
-    u8 field34;
-    u8 field35;
-    s16 field36;
-    u8 field38;
-    u8 pad39[3];
-    f32 field3C;
-} GameE3900Spawn;
 
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-void *func_150B3F5C(GameE3900Spawn *, Vec3f *, s16);
+void *func_150B3F5C(GameE1280Spawn *, Vec3f *, s16);
 extern Vec3f D_8009FC3C[];
 extern f32 D_8009FC60[], D_8009FC6C[], D_8009FC78[];
 extern s16 D_8009FC84[];
@@ -49,20 +24,20 @@ extern f32 D_8009FCCC, D_8009FCD0, D_8009FCD4;
 extern f32 D_8009FCD8, D_8009FCDC, D_8009FCE0, D_8009FCE4;
 
 void func_150B648C(u8 arg0) {
-    GameE3900Spawn spawn;
+    GameE1280Spawn spawn;
     Vec3f position;
     if (arg0 == 0) {
-        spawn.position.x = byteAngleSin(0xAA) * 10.0f;
-        spawn.position.y = 3.0f;
-        spawn.position.z = byteAngleSin(0xEA) * 10.0f;
+        spawn.velocity.x = byteAngleSin(0xAA) * 10.0f;
+        spawn.velocity.y = 3.0f;
+        spawn.velocity.z = byteAngleSin(0xEA) * 10.0f;
         position.x = D_8009FCCC - byteAngleSin(0xAA) * 150.0f;
         position.y = D_8009FCD0;
         position.z = D_8009FCD4 - byteAngleSin(0xEA) * 150.0f;
     } else if (arg0 == 1) {
-        yawPitchRadiusToVector(-0x45, 0x1C, 9.349999f, &spawn.position);
+        yawPitchRadiusToVector(-0x45, 0x1C, 9.349999f, &spawn.velocity);
         position = D_8009FC3C[arg0];
     } else {
-        yawPitchRadiusToVector(0x18, 0xF, 9.349999f, &spawn.position);
+        yawPitchRadiusToVector(0x18, 0xF, 9.349999f, &spawn.velocity);
         position = D_8009FC3C[arg0];
     }
     spawn.field10 = 4;

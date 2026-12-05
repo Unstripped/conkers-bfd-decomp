@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_E1280_H
 #include "types.h"
 #include "PR/gbi.h"
+#include "game_effect_desc.h"
 #include "game_vec.h"
 struct GameE1280State;
 struct GameE1280TimedObject;
@@ -17,7 +18,7 @@ void func_150B3E74(struct GameE1280State *);
 void func_150B3EE8(struct GameE1280State *);
 #endif
 #ifndef PROTO_SKIP_func_150B3F5C
-void *func_150B3F5C(u8 *, Vec3f *, s16);
+void *func_150B3F5C(GameE1280Spawn *, Vec3f *, s16);
 #endif
 #ifndef PROTO_SKIP_func_150B40E8
 s32 func_150B40E8(struct GameE1280TimedObject *);

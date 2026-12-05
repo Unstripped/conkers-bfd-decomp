@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_effect_desc.h"
 
 /*
  * Reviewed source unit: src/game/effects/pipeexplode.c
@@ -73,22 +74,6 @@ typedef struct D9ZBurstConfig {
     u8 blue, alpha;
 } D9ZBurstConfig;
 
-typedef struct D9ZFlameDesc {
-    Vec3f velocity;
-    f32 fieldC;
-    u8 field10;
-    f32 field14, field18;
-    u8 field1C;
-    f32 field20;
-    u8 field24;
-    s16 field26;
-    f32 field28, field2C;
-    u8 field30, field31, field32, field33, field34, field35;
-    s16 field36;
-    u8 field38;
-    f32 field3C;
-} D9ZFlameDesc;
-
 typedef struct { s32 values[3]; } D9ZTriple;
 typedef struct { s8 value; u8 pad[3]; } D9ZMessage;
 
@@ -104,7 +89,7 @@ void func_151A6F00(void *, u8, u8, s32);
 void func_1514C858(f32, f32, f32, f32, s16, s16, s16, s16, u8, s32, f32, s32, u8);
 void func_151539B4(void *, u8);
 void func_15152F70(void *, u8);
-void *func_150B3F5C(u8 *, Vec3f *, s16);
+void *func_150B3F5C(GameE1280Spawn *, Vec3f *, s16);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 randomUnitFloat(void);
 
@@ -222,7 +207,7 @@ void func_150B2740(u8 arg0, u8 arg1) {
         f32 sine;
         f32 cosine;
         Vec3f position;
-        D9ZFlameDesc desc;
+        GameE1280Spawn desc;
 
         sine = byteAngleSin(D_8009F920[arg0].angle);
         cosine = byteAngleSin(D_8009F920[arg0].angle - 0x40);
@@ -263,7 +248,7 @@ void func_150B2740(u8 arg0, u8 arg1) {
             message.value = second.values[arg0];
             func_151494E0((void *)(s32)&message.value, 0x17); // FAKE: integer round trip makes &message a cvt candidate with an early bit, coloured s2 ahead of &second (s3); its spill temp is the frame's bottom two words
         }
-        func_150B3F5C((u8 *)&desc, &position, 0x14);
+        func_150B3F5C(&desc, &position, 0x14);
         func_10010F88(0xE7, 0x7FFF, 0, 2, 0, D_8009F920[arg0].position.x, D_8009F920[arg0].position.y,
                       D_8009F920[arg0].position.z, 0x3E8, 0xBB8);
         func_10010F88(0x22, 0x7FFF, 0, 0, 0, D_8009F920[arg0].position.x, D_8009F920[arg0].position.y,
