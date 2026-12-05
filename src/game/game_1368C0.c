@@ -18,38 +18,38 @@ typedef struct Game1368C0Spawn9410 {
     void *source;
     u8 type;
     u8 pad5[3];
-    f32 zero;
-    f32 value;
-    s8 field_10;
-    s8 field_11;
+    f32 emitProgress;
+    f32 rate;
+    s8 updateCallbackIndex;
+    s8 spawnCallbackIndex;
     u8 pad12[2];
 } Game1368C0Spawn9410;
 
-void *func_15109410(void *arg0, s16 arg1, s8 arg2, s8 arg3,
-                   f32 arg4, s32 arg5, u8 arg6, s32 arg7) {
+void *func_15109410(void *source, s16 lifetime, s8 updateCallbackIndex, s8 spawnCallbackIndex,
+                   f32 rate, s32 extraSize, u8 arg6, s32 arg7) {
     u8 *result;
     Game1368C0Spawn9410 spawn;
     s16 type;
     s32 enabled;
 
-    if (arg0 == 0) {
+    if (source == 0) {
         return 0;
     }
     enabled = 0;
-    if (arg1 < 0) {
+    if (lifetime < 0) {
         type = 0x12C;
     } else {
         enabled = 1;
-        type = arg1;
+        type = lifetime;
     }
-    spawn.zero = 0.0f;
-    spawn.value = arg4;
-    spawn.field_10 = arg2;
-    spawn.field_11 = arg3;
-    spawn.source = arg0;
-    spawn.type = *(u8 *)((u8 *)arg0 + 0x3B);
+    spawn.emitProgress = 0.0f;
+    spawn.rate = rate;
+    spawn.updateCallbackIndex = updateCallbackIndex;
+    spawn.spawnCallbackIndex = spawnCallbackIndex;
+    spawn.source = source;
+    spawn.type = *(u8 *)((u8 *)source + 0x3B);
     result = effectTimedCreate(type, -1, 0x1A, -1, enabled, 0x1A,
-                          arg5 + 0x14, arg6, arg7);
+                          extraSize + 0x14, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &spawn, 0x14U);
     }
@@ -215,8 +215,8 @@ extern f32 D_800A2644;
 extern f32 D_800A2648;
 extern f32 D_800A264C;
 
-void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
-                   s32 arg2, s32 arg3, s32 arg4, Vec3f *arg5) {
+void func_15109848(Game1368C0EmitterOwner *effect, Vec3f *position,
+                   s32 unused0, s32 unused1, s32 unused2, Vec3f *direction) {
     Game1368C0EmitterSpawn spawn;
     f32 speed;
     Game1368C0EmitterParticle descriptor;
@@ -241,13 +241,13 @@ void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
     spawn.colors14[7] = 0xFF;
     spawn.colors14[8] = 0xFF;
     spawn.field28 = spawn.field2C = randomUnitFloat() * 25.0f + 35.0f;
-    spawn.position30 = *arg1;
+    spawn.position30 = *position;
     spawn.field3C = 0.0f;
     spawn.field40 = 0.0f;
     spawn.field44 = 0.0f;
-    spawn.field48 = arg5->x * speed;
-    spawn.field4C = arg5->y * speed;
-    spawn.field50 = arg5->z * speed;
+    spawn.field48 = direction->x * speed;
+    spawn.field4C = direction->y * speed;
+    spawn.field50 = direction->z * speed;
     spawn.field1E = 5;
     spawn.field20 = 0x33;
     spawn.field22 = 1;
@@ -270,10 +270,10 @@ void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
     spawn.fields60[3] = -1;
     spawn.fields60[4] = -1;
     spawn.fields60[5] = 4;
-    func_15130374((s32)&spawn, 1, 0, arg0->fieldC, arg0->field1);
+    func_15130374((s32)&spawn, 1, 0, effect->fieldC, effect->field1);
     descriptor.field0 = 1;
     descriptor.field4 = 4;
-    descriptor.position8 = *arg1;
+    descriptor.position8 = *position;
     descriptor.field14 = D_800A2640;
     descriptor.field18 = D_800A2644;
     descriptor.field1C = D_800A2648;
@@ -323,7 +323,7 @@ void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
     descriptor.fields70[1] = 0;
     descriptor.fields70[2] = -1;
     descriptor.fields70[3] = -1;
-    func_15152B38(&descriptor, arg0->fieldC, arg0->field1);
+    func_15152B38(&descriptor, effect->fieldC, effect->field1);
 }
 typedef struct { u8 pad0[0x3B]; u8 kind; } Game1368C0BurstParent;
 typedef struct {
@@ -349,14 +349,14 @@ void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A2650, D_800A2654, D_800A2658, D_800A265C, D_800A2660, D_800A2664;
 extern f32 D_800A2668, D_800A266C, D_800A2670, D_800A2674, D_800A2678, D_800A267C, D_800A2680;
 
-void func_15109C20(Game1368C0BurstOwner *arg0, Vec3f *arg1,
-                   s32 arg2, s32 arg3, s32 arg4, Vec3f *arg5) {
+void func_15109C20(Game1368C0BurstOwner *effect, Vec3f *position,
+                   s32 unused0, s32 unused1, s32 unused2, Vec3f *direction) {
     f32 size;
     Game1368C0BurstParent *parent;
     f32 speed;
     Game1368C0Burst burst;
 
-    parent = arg0->parent;
+    parent = effect->parent;
     speed = (randomUnitFloat() * D_800A2650 + D_800A2654) * D_800A2658;
     burst.first = 1.0f;
     burst.second = 1.0f;
@@ -369,10 +369,10 @@ void func_15109C20(Game1368C0BurstOwner *arg0, Vec3f *arg1,
     burst.scale.x = 1.0f;
     burst.scale.y = 1.0f;
     burst.scale.z = 1.0f;
-    burst.position = *arg1;
-    burst.velocity.x = arg5->x * speed;
-    burst.velocity.y = arg5->y * speed;
-    burst.velocity.z = arg5->z * speed;
+    burst.position = *position;
+    burst.velocity.x = direction->x * speed;
+    burst.velocity.y = direction->y * speed;
+    burst.velocity.z = direction->z * speed;
     burst.acceleration.x = (randomUnitFloat() * D_800A2668 + D_800A266C) * D_800A2670;
     burst.acceleration.y = 0.0f;
     burst.acceleration.z = (randomUnitFloat() * D_800A2674 + D_800A2678) * D_800A267C;
@@ -392,50 +392,50 @@ void func_15109C20(Game1368C0BurstOwner *arg0, Vec3f *arg1,
     burst.colors[6] = 0;
     burst.colors[7] = 0;
     burst.colors[8] = 2;
-    if (arg0->kind == 0x1A) burst.variant = 1;
+    if (effect->kind == 0x1A) burst.variant = 1;
     else burst.variant = 2;
     burst.parent = parent;
     burst.parentKind = parent->kind;
     burst.value72 = 10;
     burst.value74 = 25;
-    effectSpawn(&burst, 3, 0xFF, 0, arg0->flags, arg0->color);
+    effectSpawn(&burst, 3, 0xFF, 0, effect->flags, effect->color);
 }
 void *func_10022EC0(void *, const void *, u32);
 
 typedef struct Game1368C0Spawn {
     void *source;
-    f32 zero;
-    f32 value;
-    s8 field_C;
-    s8 field_D;
+    f32 emitProgress;
+    f32 rate;
+    s8 updateCallbackIndex;
+    s8 spawnCallbackIndex;
     u8 padE[2];
 } Game1368C0Spawn;
 
-s32 func_15109ED4(s32 arg0, s16 arg1, s8 arg2, s8 arg3,
-                   f32 arg4, s32 arg5, u8 arg6, s32 arg7) {
+s32 func_15109ED4(s32 source, s16 lifetime, s8 updateCallbackIndex, s8 spawnCallbackIndex,
+                   f32 rate, s32 extraSize, u8 arg6, s32 arg7) {
     void *value;
     Game1368C0Spawn spawn;
     s16 var_a0;
     u8 enabled;
 
-    if (arg0 == 0) {
+    if (source == 0) {
         return 0;
     }
     enabled = 0;
-    if (arg1 < 0) {
+    if (lifetime < 0) {
         var_a0 = 0x12C;
     } else {
         enabled = 1;
-        var_a0 = arg1;
+        var_a0 = lifetime;
     }
-    spawn.zero = 0.0f;
-    spawn.value = arg4;
-    spawn.field_C = arg2;
-    spawn.field_D = arg3;
-    spawn.source = (void *)arg0;
+    spawn.emitProgress = 0.0f;
+    spawn.rate = rate;
+    spawn.updateCallbackIndex = updateCallbackIndex;
+    spawn.spawnCallbackIndex = spawnCallbackIndex;
+    spawn.source = (void *)source;
     /* The size addition wraps in the 32-bit target; signed overflow is not valid C. */
     value = effectTimedCreate(var_a0, -1, 0x1B, -1, enabled,
-                             0x1B, (s32)((u32)arg5 + 0x10U), arg6, arg7);
+                             0x1B, (s32)((u32)extraSize + 0x10U), arg6, arg7);
     if (value != 0) {
         func_10022EC0((u8 *)value + 0x28, &spawn, 0x10);
     }
@@ -528,13 +528,13 @@ typedef struct Game1368C0Locals {
     void *source;
     u8 type;
     u8 pad5[3];
-    f32 zero;
-    f32 value_1;
-    f32 value_2;
+    f32 emitProgress;
+    f32 rateBase;
+    f32 rateRange;
     s32 saved;
 } Game1368C0Locals;
 
-void *func_1510A344(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
+void *func_1510A344(void *source, s16 lifetime, u8 arg2, s32 arg3) {
     u8 *value;
     struct {
         void *source;
@@ -545,15 +545,15 @@ void *func_1510A344(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
         f32 value_2;
     } locals;
 
-    if (arg0 == 0) {
+    if (source == 0) {
         return 0;
     }
-    locals.source = arg0;
-    locals.type = *(u8 *) ((u8 *) arg0 + 0x3B);
+    locals.source = source;
+    locals.type = *(u8 *) ((u8 *) source + 0x3B);
     locals.zero = 0.0f;
     locals.value_1 = D_800A2684;
     locals.value_2 = D_800A2688;
-    value = effectTimedCreate(arg1, -1, 0x1C, -1, 1, 0x1C, 0x14, arg2, arg3);
+    value = effectTimedCreate(lifetime, -1, 0x1C, -1, 1, 0x1C, 0x14, arg2, arg3);
     if (value != 0) {
         func_10022EC0((u8 *) value + 0x28, &locals.source, 0x14);
     }
@@ -561,7 +561,7 @@ void *func_1510A344(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
 }
 extern Vec3f D_800A2604, D_800A2610, D_800A261C, D_800A2628;
 
-void func_1510A40C(u8 *arg0) {
+void func_1510A40C(u8 *effect) {
     Game1368C0Locals *state;
     u8 *source;
     Vec3f origins[2];
@@ -574,14 +574,14 @@ void func_1510A40C(u8 *arg0) {
     void *created;
     Game1368C0EmitterSpawn *packet;
 
-    state = (Game1368C0Locals *)(arg0 + 0x28);
+    state = (Game1368C0Locals *)(effect + 0x28);
     source = state->source;
     if (*(s32 *)source == 0 || state->type != source[0x3B]) {
-        *(s16 *)(arg0 + 0xE) = -1;
+        *(s16 *)(effect + 0xE) = -1;
         return;
     }
-    state->zero += (state->value_1 + randomUnitFloat() * state->value_2) * frameDelta;
-    if (state->zero > 1.0f && *(s32 *)(source + 0x1D4) != 0) {
+    state->emitProgress += (state->rateBase + randomUnitFloat() * state->rateRange) * frameDelta;
+    if (state->emitProgress > 1.0f && *(s32 *)(source + 0x1D4) != 0) {
         transform = *(s32 *)(source + 0x1D4) + 0x240;
         matrixTransformOffset(&D_800A2604.x, &origins[0].x, transform);
         matrixTransformOffset(&D_800A2610.x, &origins[1].x, transform);
@@ -644,15 +644,15 @@ void func_1510A40C(u8 *arg0) {
             spawn.field48 = directions[index].x * speed;
             spawn.field4C = directions[index].y * speed;
             spawn.field50 = directions[index].z * speed;
-            created = func_15130374((s32)packet, 1, 4, arg0[0xC], arg0[1]);
+            created = func_15130374((s32)packet, 1, 4, effect[0xC], effect[1]);
             if (created != NULL) {
                 func_10022EC0((u8 *)created + 0xA8, &extra, 4);
             }
-            state->zero -= 1.0f;
-        } while (state->zero > 1.0f);
+            state->emitProgress -= 1.0f;
+        } while (state->emitProgress > 1.0f);
     } else {
-        while (state->zero > 1.0f) {
-            state->zero -= 1.0f;
+        while (state->emitProgress > 1.0f) {
+            state->emitProgress -= 1.0f;
         }
     }
 }
