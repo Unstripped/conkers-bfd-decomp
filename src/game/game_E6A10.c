@@ -16,20 +16,20 @@ extern f32 D_8009FDD8;
 extern f32 D_8009FDDC;
 extern f32 frameDelta;
 
-s32 func_150B9560(void *arg0) {
-    f32 *p = (f32 *)((u8 *)arg0 + 0x110);
+s32 func_150B9560(void *effect) {
+    f32 *p = (f32 *)((u8 *)effect + 0x110);
     f32 scale;
 
-    if (*(s16 *)((u8 *)arg0 + 0x1C) < 0x50) {
+    if (*(s16 *)((u8 *)effect + 0x1C) < 0x50) {
         *p += D_8009FDD4 * frameDelta;
-        *(f32 *)((u8 *)arg0 + 0x38) -= *p;
+        *(f32 *)((u8 *)effect + 0x38) -= *p;
     }
-    if (*(s16 *)((u8 *)arg0 + 0x1C) >= 0x73) {
+    if (*(s16 *)((u8 *)effect + 0x1C) >= 0x73) {
         scale = D_8009FDD8;
-        *(f32 *)((u8 *)arg0 + 0x2C) *= scale;
-        *(f32 *)((u8 *)arg0 + 0x30) *= scale;
-    } else if (*(s16 *)((u8 *)arg0 + 0x1C) < 0x41) {
-        *(f32 *)((u8 *)arg0 + 0x30) += D_8009FDDC;
+        *(f32 *)((u8 *)effect + 0x2C) *= scale;
+        *(f32 *)((u8 *)effect + 0x30) *= scale;
+    } else if (*(s16 *)((u8 *)effect + 0x1C) < 0x41) {
+        *(f32 *)((u8 *)effect + 0x30) += D_8009FDDC;
     }
     return 1;
 }
@@ -42,20 +42,20 @@ typedef struct GameE6A10Object {
     s8 field_5C;
 } GameE6A10Object;
 
-s32 func_150B95FC(GameE6A10Object *arg0) {
-    s16 value = arg0->field_1C;
+s32 func_150B95FC(GameE6A10Object *effect) {
+    s16 value = effect->field_1C;
 
     if (value < 0x20) {
-        arg0->field_5C = value * 8;
+        effect->field_5C = value * 8;
     }
 
     return 1;
 }
-s32 func_150B961C(GameE6A10Object *arg0) {
-    s16 value = arg0->field_1C;
+s32 func_150B961C(GameE6A10Object *effect) {
+    s16 value = effect->field_1C;
 
     if (value < 0x40) {
-        arg0->field_28 = value * 4;
+        effect->field_28 = value * 4;
     }
 
     return 1;
@@ -170,7 +170,7 @@ extern f32 D_8009FDF8;
 extern f32 D_8009FDFC;
 extern u8 defaultVertexColors[];
 
-s32 func_150B963C(D9SObject *arg0) {
+s32 func_150B963C(D9SObject *effect) {
     f32 distSq;
     Vec3f p;
 
@@ -181,36 +181,36 @@ s32 func_150B963C(D9SObject *arg0) {
         p.x = ((D9SActor *)D_80088730)->position.x;
         p.y = ((D9SActor *)D_80088730)->position.y;
         p.z = ((D9SActor *)D_80088730)->position.z;
-        distSq = (arg0->origin.x - p.x) * (arg0->origin.x - p.x) + (arg0->origin.y - p.y) * (arg0->origin.y - p.y) + (arg0->origin.z - p.z) * (arg0->origin.z - p.z);
-        if (distSq < arg0->radius * arg0->radius + D_8009FDE0) {
+        distSq = (effect->origin.x - p.x) * (effect->origin.x - p.x) + (effect->origin.y - p.y) * (effect->origin.y - p.y) + (effect->origin.z - p.z) * (effect->origin.z - p.z);
+        if (distSq < effect->radius * effect->radius + D_8009FDE0) {
             if (((D9SActor *)D_80088730)->speed > 15.0f && (randomU32() & 1)) {
                 f32 sine;
                 f32 cosine;
 
                 sine = byteAngleSin(((D9SActor *)D_80088730)->yaw >> 8);
                 cosine = byteAngleSin((((D9SActor *)D_80088730)->yaw >> 8) + 0x40);
-                arg0->field71 = 1;
-                arg0->flags |= 0x7D;
-                arg0->field73 = 1;
-                arg0->field75 = 1;
-                arg0->field78 = 0;
-                arg0->velocity.x = ((D9SActor *)D_80088730)->speed * sine * D_8009FDE4;
-                arg0->velocity.y = randomUnitFloat() * 15.0f + 10.0f;
-                arg0->velocity.z = ((D9SActor *)D_80088730)->speed * cosine * D_8009FDE8;
-                arg0->field64 = 300;
-                arg0->flags |= 0x80;
-                arg0->position.x = 0.0f;
-                arg0->position.y = 0.0f;
-                arg0->position.z = 0.0f;
+                effect->field71 = 1;
+                effect->flags |= 0x7D;
+                effect->field73 = 1;
+                effect->field75 = 1;
+                effect->field78 = 0;
+                effect->velocity.x = ((D9SActor *)D_80088730)->speed * sine * D_8009FDE4;
+                effect->velocity.y = randomUnitFloat() * 15.0f + 10.0f;
+                effect->velocity.z = ((D9SActor *)D_80088730)->speed * cosine * D_8009FDE8;
+                effect->field64 = 300;
+                effect->flags |= 0x80;
+                effect->position.x = 0.0f;
+                effect->position.y = 0.0f;
+                effect->position.z = 0.0f;
                 return 1;
             } else {
                 Vec3f pos;
 
-                pos.x = arg0->origin.x;
-                pos.y = arg0->origin.y + 100.0f;
-                pos.z = arg0->origin.z;
-                if (collisionFindGround(&pos.x, 0, arg0->origin.y - 2000.0f, &arg0->ground) != 0) {
-                    pos.y = arg0->ground;
+                pos.x = effect->origin.x;
+                pos.y = effect->origin.y + 100.0f;
+                pos.z = effect->origin.z;
+                if (collisionFindGround(&pos.x, 0, effect->origin.y - 2000.0f, &effect->ground) != 0) {
+                    pos.y = effect->ground;
                     {
                         D9SDescriptor descriptor;
                         D9SParticle *object;
@@ -242,12 +242,12 @@ s32 func_150B963C(D9SObject *arg0) {
                         descriptor.acceleration.y = 0.0f;
                         descriptor.acceleration.z = 0.0f;
                         rate = (randomUnitFloat() * 80.0f + 50.0f) * D_8009FDF0;
-                        descriptor.field50 = arg0->field128;
+                        descriptor.field50 = effect->field128;
                         object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
                                                (randomU32() & 1) * 2 + (randomU32() & 1),
                                                randomU32() & 0xFF, 500.0f, 500.0f, 0,
-                                               (s32)arg0->field114, arg0->field14C, arg0->field168, 0, 8,
-                                               arg0->field0C, arg0->field01);
+                                               (s32)effect->field114, effect->field14C, effect->field168, 0, 8,
+                                               effect->field0C, effect->field01);
                         if (object != NULL) {
                             func_10022EC0(object->field128, &rate, 8);
                         }
@@ -257,7 +257,7 @@ s32 func_150B963C(D9SObject *arg0) {
             {
                 D9SBurst burst;
 
-                burst.position = arg0->origin;
+                burst.position = effect->origin;
                 burst.sizeBase = 3.0f;
                 burst.sizeRange = D_8009FDF4;
                 burst.growthBase = D_8009FDF8;
@@ -286,8 +286,8 @@ s32 func_150B963C(D9SObject *arg0) {
                 burst.blue = 0;
                 burst.alphaBase = 0x9A;
                 burst.alphaRange = 0x65;
-                burst.field58 = arg0->field14C;
-                burst.field5C = arg0->field168;
+                burst.field58 = effect->field14C;
+                burst.field5C = effect->field168;
                 burst.flags[0] = 0;
                 burst.flags[1] = 0x220005;
                 burst.flags[2] = 0x1D0600;
@@ -299,10 +299,10 @@ s32 func_150B963C(D9SObject *arg0) {
                 burst.field7D = 7;
                 burst.field80 = 0xA;
                 burst.field82 = 0x19;
-                burst.field84 = arg0->field128;
-                func_15151A38(&burst, arg0->field0C, arg0->field01);
+                burst.field84 = effect->field128;
+                func_15151A38(&burst, effect->field0C, effect->field01);
             }
-            func_10010F88(D_80088740, 0x61A8, 0, 0, 0, arg0->origin.x, arg0->origin.y, arg0->origin.z, 1000, 4000);
+            func_10010F88(D_80088740, 0x61A8, 0, 0, 0, effect->origin.x, effect->origin.y, effect->origin.z, 1000, 4000);
             return 0;
         }
     }
@@ -314,9 +314,9 @@ s32 func_150B963C(D9SObject *arg0) {
         D_80088724[1] = ((D9SActor *)D_80088720)->position.y + 50.0f;
         D_80088724[2] = ((D9SActor *)D_80088720)->position.z;
     }
-    arg0->position.x += 0.2f * (D_80088724[0] - arg0->position.x);
-    arg0->position.y += 0.2f * (D_80088724[1] - arg0->position.y);
-    arg0->position.z += 0.2f * (D_80088724[2] - arg0->position.z);
+    effect->position.x += 0.2f * (D_80088724[0] - effect->position.x);
+    effect->position.y += 0.2f * (D_80088724[1] - effect->position.y);
+    effect->position.z += 0.2f * (D_80088724[2] - effect->position.z);
     return 1;
 }
 typedef struct {
@@ -336,10 +336,10 @@ typedef struct {
 
 void matrixBuildFixedLookAt(void *, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-s32 func_150B9D14(void *arg0, GameE6A10TransformCommand *arg1) {
-    matrixBuildFixedLookAt(arg0, arg1->field_18, arg1->field_1C, arg1->field_2C,
-        arg1->field_30, arg1->field_34, arg1->field_38, arg1->field_3C,
-        arg1->field_40, arg1->field_20, arg1->field_24, arg1->field_28);
+s32 func_150B9D14(void *matrix, GameE6A10TransformCommand *command) {
+    matrixBuildFixedLookAt(matrix, command->field_18, command->field_1C, command->field_2C,
+        command->field_30, command->field_34, command->field_38, command->field_3C,
+        command->field_40, command->field_20, command->field_24, command->field_28);
     return 1;
 }
 
@@ -361,13 +361,13 @@ typedef struct GameE6A10SpawnPacket {
     u8 pad_1C[8];
 } GameE6A10SpawnPacket;
 
-void func_150B9D8C(void *arg0) {
+void func_150B9D8C(void *effect) {
     s32 unused0;
     s32 unused1;
     GameE6A10SpawnPacket packet;
     s32 random2;
 
-    if (*(s16 *)((u8 *)arg0 + 0x98) == -1) {
+    if (*(s16 *)((u8 *)effect + 0x98) == -1) {
         s32 random1;
         s32 random0;
 
@@ -377,7 +377,7 @@ void func_150B9D8C(void *arg0) {
         packet.kind = 0x11;
         packet.duration = 0x64;
         packet.field_10 = 0xFF;
-        packet.field_11 = *(s32 *)((u8 *)arg0 + 0x90);
+        packet.field_11 = *(s32 *)((u8 *)effect + 0x90);
         packet.field_12 = 0;
         packet.field_13 = 0;
         packet.field_14 = 0;
@@ -386,10 +386,10 @@ void func_150B9D8C(void *arg0) {
         random0 = randomU32();
         random1 = randomU32();
         random2 = randomU32();
-        func_1513C4EC(&packet, 0, 2, 0, (f32) *(s16 *)((u8 *)arg0 + 0x9C),
-            (f32) (*(s16 *)((u8 *)arg0 + 0xA6) + 2),
-            (f32) *(s16 *)((u8 *)arg0 + 0xA0), ((f32) *(s16 *)((u8 *)arg0 + 0xA2)), ((f32) *(s16 *)((u8 *)arg0 + 0xA2)),
+        func_1513C4EC(&packet, 0, 2, 0, (f32) *(s16 *)((u8 *)effect + 0x9C),
+            (f32) (*(s16 *)((u8 *)effect + 0xA6) + 2),
+            (f32) *(s16 *)((u8 *)effect + 0xA0), ((f32) *(s16 *)((u8 *)effect + 0xA2)), ((f32) *(s16 *)((u8 *)effect + 0xA2)),
             random0 & 0xFF, ((random2 & 1) * 2) + (random1 & 1),
-            3, 0xFF, 0, *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+            3, 0xFF, 0, *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
     }
 }
