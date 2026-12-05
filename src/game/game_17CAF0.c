@@ -845,10 +845,10 @@ typedef struct {
     s32 fieldA0;
 } Game151670Config;
 
-void func_15151670(Game151670Config *config, u8 arg1, s32 arg2) {
+void func_15151670(Game151670Config *config, u8 kind, s32 arg2) {
     Game151A38Spawn spawn;
     Game151A38Motion motion;
-    u8 kind;
+    s32 pad;
     Vec3f basis1;
     f32 magnitude1, inverse1;
     Vec3f basis2;
@@ -861,7 +861,6 @@ void func_15151670(Game151670Config *config, u8 arg1, s32 arg2) {
     s32 count;
     u32 random;
 
-    kind = arg1; // FAKE: kind copies the parameter; using arg1 directly changes codegen (fdiff 1)
     if (triangleGetBasis(config->triangle, &basis1, &basis2, &basis3) != 0) {
         vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
         vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
@@ -1297,25 +1296,23 @@ typedef struct {
 void *func_150CCEB0(Game152874Packet *, u8, u8);
 extern void (*D_8008AC60[])(Game17CAF0Color *);
 
-void func_15152874(Game152874Config *config, u8 arg1, s32 arg2) {
-    u8 mode;
+void func_15152874(Game152874Config *config, u8 mode, s32 priority) {
+    s32 pad;
     Game152874Packet packet;
     s32 count;
+    u32 randomYaw;
     u32 randomPitch;
-    u8 priority;
 
-    mode = arg1; // FAKE: mode copies the parameter; using arg1 directly changes codegen (fdiff 1, with the priority copy)
     count = (randomU32() % (u32)(config->countRange + 1)) + config->countBase;
     packet.position = config->position;
     packet.field18 = config->field24;
     packet.field30 = config->field48;
-    priority = arg2; // FAKE: priority narrows and copies the parameter; using arg2 directly changes codegen (fdiff 1, with the mode copy)
     if (count != 0) {
         do {
-            arg2 = randomU32(); // FAKE: the parameter arg2 is reused for the yaw random draw; a separate local gives fdiff 1
+            randomYaw = randomU32();
             randomPitch = randomU32();
             yawPitchRadiusToVector(
-                ((u32)arg2 % (u32)(config->angleRange + 1)) + config->angleBase,
+                (randomYaw % (u32)(config->angleRange + 1)) + config->angleBase,
                 (randomPitch % (u32)(config->pitchRange + 1)) + config->pitchBase,
                 randomUnitFloat() * config->speedRange + config->speedBase,
                 &packet.direction);

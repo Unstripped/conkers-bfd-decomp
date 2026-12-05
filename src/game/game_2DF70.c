@@ -551,7 +551,7 @@ extern s32 D_800B0DD4;
 extern s16 D_800B0DD8;
 
 void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
-    s16 *sp20;
+    s32 pad;
     s16 *list;
     s16 *cursor;
     s32 i;
@@ -571,11 +571,10 @@ void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
             cursor += 1;
         } while (i < lastSlotTriangleCount);
     }
-    sp20 = list; // FAKE: sp20 is a pointer copy of list freed after the build; freeing list directly gives fdiff 1
     root = func_15001DE0(0, 0, 0x8000, 0x8000, 0, list);
     D_800DBE08[index] = root;
     func_15002560(root, 0);
-    func_10004074((s32)sp20);
+    func_10004074((s32)list);
     if (outNodeCount != 0) {
         *outNodeCount = (s16)nodeCount;
     }

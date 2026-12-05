@@ -266,16 +266,17 @@ void *func_1510D970(s32, s32, s32, s32, s32);
 void func_1502C1A4(void) {
     s32 index;
     s32 needed;
-    s32 flag;
+    s32 active;
+    s32 model;
     u8 *effect;
     Game58F80Actor *actor;
 
-    actor = (Game58F80Actor *)&actors; do {
-        flag = actor->active;
-        if (flag != 0) {
-            flag = actor->model; // FAKE: flag is reused for the active word, the model id and the effect's blob argument; separate locals change the register allocation (fdiff 1)
+    actor = (Game58F80Actor *)&actors; do { // LAYOUT: the actors la shares the loop-head line with the hoisted cutscene/maxPlayerIndex addresses
+        active = actor->active;
+        if (active != 0) {
+            model = actor->model;
             needed = 0;
-            if (actor->kind != 3 && flag != 0xFF &&
+            if (actor->kind != 3 && model != 0xFF &&
                 actor->field123 == 0 && (actor->flags66 & 0x10) != 0x10 &&
                 actor->field160 != 0 && actor->owner65 == 0 &&
                 (cutsceneTrackedActorsOnly == 0 || cutsceneUntrackedActorsVisible != 0 || cutsceneActorHasTrack(actor) != 0) &&
@@ -292,15 +293,16 @@ void func_1502C1A4(void) {
             }
             if (needed != 0) {
                 if (actor->effect2D4 == 0) {
-                    s32 kind;
+                    s32 texture;
+                    s32 shadowFlags;
                     if (actor->model == 0x4D) {
-                        kind = 2;
-                        flag = 1;
+                        texture = 2;
+                        shadowFlags = 1;
                     } else {
-                        kind = 0;
-                        flag = 0;
+                        texture = 0;
+                        shadowFlags = 0;
                     }
-                    effect = func_1510D970(0, (s32)actor, kind, 0, flag);
+                    effect = func_1510D970(0, (s32)actor, texture, 0, shadowFlags);
                     actor->effect2D4 = effect;
                 }
             } else {

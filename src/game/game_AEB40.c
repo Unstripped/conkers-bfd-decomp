@@ -1294,15 +1294,14 @@ void actorResetOpacity(void *);
 extern u8 D_800C35EA;
 extern u8 cutsceneTrackedActorsOnly;
 
-s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
+s32 func_15083AC8(GameAEB40Actor *parent, s32 arg1, s32 model, s32 arg3,
     s32 arg4, s32 arg5, s32 arg6, s32 animation, f32 arg8) {
-    GameAEB40Actor *parent;
+    s32 pad;
     GameAEB40Actor *actor;
     s32 mode;
     s32 i;
     s32 restore;
 
-    parent = arg0; // FAKE: redundant alias of the parameter reserves the extra frame home the target has
     modelLoadCharacterDefaults(model, 0);
     modelLoadAnimationData(model, 0);
     actor = (GameAEB40Actor *)actorAllocateSlot();

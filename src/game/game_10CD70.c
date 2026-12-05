@@ -57,9 +57,10 @@ void func_150DF920(s32 arg0) {
     s32 active;
     Gfx *commands;
     s32 index;
-    s32 opcode;
-    s32 vertical;
+    s32 ult;
+    s32 uls;
     u8 *scroll;
+    s32 opcode;
 
     if (arg0 == 0) {
         levelTextureFrameAdvance(5, 4);
@@ -116,14 +117,14 @@ void func_150DF920(s32 arg0) {
             }
             if (index != -1) { // ORIG: the target re-tests index == -1 (beq s0,s5 at 0x150DFB24) after the continue test at 0x150DFAF0
                 if (active != 0) {
-                    opcode = commands[index].words.w0 & 0xFFF;
-                    vertical = (commands[index].words.w0 >> 12) & 0xFFF;
-                    opcode += (*scroll / 16) * frameTicks;
+                    ult = commands[index].words.w0 & 0xFFF;
+                    uls = (commands[index].words.w0 >> 12) & 0xFFF;
+                    ult += (*scroll / 16) * frameTicks;
                 } else {
-                    opcode = 2;
-                    vertical = 2;
+                    ult = 2;
+                    uls = 2;
                 }
-                commands[index].words.w0 = ((vertical & 0xFFF) << 12) | 0xF2000000 | (opcode & 0xFFF);
+                commands[index].words.w0 = ((uls & 0xFFF) << 12) | 0xF2000000 | (ult & 0xFFF);
             }
         }
     }
