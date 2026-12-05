@@ -36,10 +36,10 @@ void func_80022A60(ThreadState *);
 void func_800039C0(void);
 void func_80024EA0(OSMesgQueue *, OSMesg, s32);
 
-void func_800050A0(OSMesgQueue *arg0) {
+void func_800050A0(OSMesgQueue *messageQueue) {
     D_8003B260[0] = 0xFEFEFEFE;
     schedulerClients = NULL;
-    D_8003B230 = arg0;
+    D_8003B230 = messageQueue;
     retracesSinceFrameStart = 0xFF;
     D_8003B239 = 0;
     D_8003B23A = 0;
@@ -107,7 +107,7 @@ void func_80024F10(void);
 s32 func_800057E0(OSMesgQueue *, D3EPakDevice *, s32);
 s32 func_80005570(D3EPakDevice *);
 
-void func_800052A0(void *arg0) {
+void func_800052A0(void *unused) {
     static u64 D_8003BC20;
     OSMesg msg;
     s32 i;
