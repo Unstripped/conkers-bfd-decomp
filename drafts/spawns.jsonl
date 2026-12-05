@@ -464,3 +464,11 @@
 {"ts":"2026-12-04T16:26:53Z","spawn_key":"decomp-lead-4.CloseReviewA","agent":"CloseReviewA","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-04T16:26:53Z","spawn_key":"decomp-lead-4.CloseReviewB","agent":"CloseReviewB","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-04T16:26:54Z","spawn_key":"decomp-lead-4.CloseReviewC","agent":"CloseReviewC","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:03:39Z","spawn_key":"decomp-lead-5.D10A","agent":"D10A","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:03:40Z","spawn_key":"decomp-lead-5.D10B","agent":"D10B","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:03:41Z","spawn_key":"decomp-lead-5.D10C","agent":"D10C","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:03:43Z","spawn_key":"decomp-lead-5.D10D","agent":"D10D","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:03:44Z","spawn_key":"decomp-lead-5.Cleanfunc_150B2740","agent":"Cleanfunc_150B2740","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:27:18Z","spawn_key":"decomp-lead-5.Cleanfunc_15001BC8","agent":"Cleanfunc_15001BC8","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:49:25Z","spawn_key":"decomp-lead-5.D10E","agent":"D10E","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T17:49:55Z","spawn_key":"decomp-lead-5.Cleanfunc_1513D6FC","agent":"Cleanfunc_1513D6FC","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
