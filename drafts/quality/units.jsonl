@@ -339,3 +339,4 @@
 {"type": "unit", "t": "2026-12-04T18:39:02Z", "unit": "2026-12-03 continue unit names window N3-main-funcs", "commit": "af0e150c25351cce7d508ce6a661804af03982be"}
 {"type": "unit", "t": "2026-12-04T18:41:20Z", "unit": "2026-12-03 continue unit names window", "commit": "3884ba6b44cb0011b758fe8f78933149763b304a"}
 {"type": "unit", "t": "2026-12-05T17:02:16Z", "unit": "2026-12-05: cleanup NamesPolishLead5 CA630 types", "commit": "d3cbd16cf190fceeb1af34394256db77b82b743f"}
+{"type": "unit", "t": "2026-12-05T17:15:24Z", "unit": "2026-12-05: cleanup NamesPolishLead5 11FF10", "commit": "67bf08a80cf0aef828ae6ee61ed0ea8ddc182022"}
