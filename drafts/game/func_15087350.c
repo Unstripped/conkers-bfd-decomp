@@ -1,7 +1,7 @@
-// func_15087350 (src/game/game_B4080.c): stage 3: full=355 text=339 reloc=6 shape=169; 601 vs 604 insns, frame 0x1D8 vs 0x1C8 (target homes: z0 0x1C0, actorX/Z 0x1BC/0x1B8, dx/dz 0x1B4/0x1B0, d 0x1AC, dist 0x1A8, lastDist 0x1A0, segLen 0x19C, xs/ys/zs 0x184/0x174/0x164, actor 0x15C, again s8 0x15A, copy 0xD4, order s8[32] 0xB4, scores f32[16] 0x70, index*0x84 0x68, conversion spill 0x48); callee-saved s0-s4+f20-f24 match. Findings: ranking loops need global bound progressBoundCount (local bound unrolls 2x), sort loop needs j=i+1 local (target move t0,a1 IV), first loop walks e++ pointer, separate sorted flag (t2) so uopt colours t0-t5 and the ugen ring shrinks to t6-t9 -> the pathPointTables s16 stores spill the trunc value to 0x48 naturally (no volatile needed); step/x/angle share one f32 (fs0); D_8009D9F8 (30000.0f) is a literal (value hoisted from a conditional), D_8009D9FC stays extern. Remaining: dist split piece should colour f18 (target mov.s f18,f14 + spills to 0x1A8) so f18 leaves the FP ring; z0 in else-branch is memory in target (f22 here); progressBoundCount-1 hoisted before the first ranking loop in target (t3), D_8009D9FC address coloured here (t1); frame has ~4 extra words (declared/temps split unknown; target offset 0x68 may be a declared memory var); tried index/arg1 reuse as loop counter (colours the param s0, worse), local last bound (unrolls)
+// func_15087350 (src/game/game_B4080.c): stage 3: full=355 text=339 reloc=6 shape=169 (D10N lever pass, base 663c2514; C unchanged from D10A): 600 vs 604 insns, frame 0x1D8 vs 0x1C8. Frame accounted (D10F spill.py on -l4/-l6 + target homes): every home from z0 (0x1C0, 8 below the frame top in both) down to scores (0x70; ours 0x80) has identical offsets relative to the frame top, and both frames hold 9 temp words (72..104), so the 16 bytes are 4 DECLARED words too many, all BELOW scores: the target has exactly one word (0x6C) where the draft declares moving, e, i, j, sorted (5 words); the target's 9 unreferenced named slots are 0x1C4, 0x1A4, 0x198, 0x194, 0x160, 0x15B, 0x159, 0xB0, 0x6C (draft: mag, z, temp, gain, entry, count, tmpOrder, x + the 5). Merging tried: e->entry, sorted->moving, j->inline i+1 each fix the frame size but change codegen (586-594 insns, full 401-430): the target reuses variables in a way not yet found. Temp ORDER: spill.py slot 0 = bit 3 uilod(pathProgressEntries) (region nodes 0,2: the NULL test and the entry sum), slot 1 = index*0x84; the target has index*0x84 at the top slot (0x68). Writing 'entry = index*0x84 + pathProgressEntries;' BEFORE the NULL test fixes the slot (umpy bit first) but hoists the multiply above the load (359). Still open from D10A: dist call-crossing piece in f18, z0 memory in the else arm, progressBoundCount-1 hoist, D_8009D9FC address not coloured.
 #include "game_path.h"
 
-typedef struct D10AProgressEntry {
+typedef struct D10NProgressEntry {
     f32 lateral;
     f32 targetLateral;
     f32 phase;
@@ -26,9 +26,9 @@ typedef struct D10AProgressEntry {
     u8 pad34[0x14];
     u8 active;
     u8 pad49[0x3B];
-} D10AProgressEntry;
+} D10NProgressEntry;
 
-typedef struct D10AProgressActor {
+typedef struct D10NProgressActor {
     u8 pad0[0x14];
     f32 x, y, z;
     f32 speed;
@@ -42,7 +42,7 @@ typedef struct D10AProgressActor {
     u8 flag21E;
     u8 pad21F[0xFD];
     u8 *script;
-} D10AProgressActor;
+} D10NProgressActor;
 
 extern s8 pathProgressUpdated;
 extern u8 actors;
@@ -80,17 +80,17 @@ void func_15087350(s32 index, s32 arg1, f32 arg2) {
     f32 xs[4];
     f32 ys[4];
     f32 zs[4];
-    D10AProgressEntry *entry;
-    D10AProgressActor *actor;
+    D10NProgressEntry *entry;
+    D10NProgressActor *actor;
     s8 count;
     s8 again;
     s8 tmpOrder;
-    D10AProgressEntry copy;
+    D10NProgressEntry copy;
     s8 order[32];
     f32 x;
     f32 scores[16];
     s32 moving;
-    D10AProgressEntry *e;
+    D10NProgressEntry *e;
     s32 i;
     s32 j;
     s32 sorted;
@@ -99,8 +99,8 @@ void func_15087350(s32 index, s32 arg1, f32 arg2) {
     if (pathProgressEntries == 0) {
         return;
     }
-    entry = (D10AProgressEntry *)(index * 0x84 + pathProgressEntries);
-    actor = (D10AProgressActor *)(entry->actor * 0x32C + &actors);
+    entry = (D10NProgressEntry *)(index * 0x84 + pathProgressEntries);
+    actor = (D10NProgressActor *)(entry->actor * 0x32C + &actors);
     actorX = actor->x;
     pathNodeLaunchKind = 0;
     actorZ = actor->z;
@@ -219,7 +219,7 @@ void func_15087350(s32 index, s32 arg1, f32 arg2) {
         pathProgressStartScript((u8 *)entry, (u8 *)actor, 0xD);
     }
     if (index == 0) {
-        e = (D10AProgressEntry *)pathProgressEntries;
+        e = (D10NProgressEntry *)pathProgressEntries;
         for (i = 0; i < progressBoundCount; i++) {
             order[i] = i;
             scores[i] = e->phase + e->steps;
@@ -247,7 +247,7 @@ void func_15087350(s32 index, s32 arg1, f32 arg2) {
             }
         } while (!sorted);
         for (i = 0; i < progressBoundCount; i++) {
-            ((D10AProgressEntry *)(order[i] * 0x84 + pathProgressEntries))->place = i + 1;
+            ((D10NProgressEntry *)(order[i] * 0x84 + pathProgressEntries))->place = i + 1;
         }
     }
 }

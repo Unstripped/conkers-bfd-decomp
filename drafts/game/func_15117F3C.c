@@ -1,5 +1,5 @@
-// func_15117F3C (src/game/game_144C70.c): stage 6: full=7 text=5 reloc=2 shape=7; switch on currentLevel (jtbl_800A3004_game, 65 words) + extern floats D_800A3000/D_800A3108-D_800A3134; int literal 'top = 30' (case 0x3C) keeps the 30.0f web small; one FAKE (dead 'dx = 0.0f' after dist keeps dist a coloured variable: uoptinput same-block substitution refuses only has_ilod/treekilled); remaining: as1 lifts move a0/mfc1 a1/a2 but not mfc1 a3 into the merge block before 'bnezl t8' (target lifts all four, leaves addiu t6 in the call block); scans over records 200-398 find no single ugen edit
-typedef struct D10LActorState {
+// func_15117F3C (src/game/game_144C70.c): stage 6: full=2 text=0 reloc=2 shape=2; TEXT MATCH, no FAKE (D10O): owns jtbl_800A3004_game (65 words, switch currentLevel) - reloc/rodata only; fixes over D10L park: started/timer before accel (as1 XBB lifts all four func_15117DA4 arg setups only when lw packet precedes the accel lwc1/swc1 in the src block), dist = dz*dz; dist += (x-pos0)^2 + dy*dy (inline loads keep dist a uopt variable, replaces dead dx=0 FAKE; dx slot kept as pad2), extern u8 actors[] via (*(D10OActor (*)[])actors) (pointer-to-array keeps ixa; plain (T *) cast = +123)
+typedef struct D10OActorState {
     u8 pad0[0x17];
     u8 unk17;
     u8 pad18[0xF];
@@ -9,9 +9,9 @@ typedef struct D10LActorState {
     s16 unk6C;
     s16 unk6E;
     s16 unk70;
-} D10LActorState;
+} D10OActorState;
 
-typedef struct D10LActor {
+typedef struct D10OActor {
     u8 pad0[0x14];
     f32 x;
     f32 y;
@@ -23,11 +23,11 @@ typedef struct D10LActor {
     u8 padE8[0x1C];
     u8 unk104;
     u8 pad105[0x217];
-    D10LActorState *state;
+    D10OActorState *state;
     u8 pad320[0xC];
-} D10LActor;
+} D10OActor;
 
-typedef struct D10LLift {
+typedef struct D10OLift {
     f32 height;
     u8 pad4[0x28];
     f32 scaleX;
@@ -42,12 +42,13 @@ typedef struct D10LLift {
     s32 packed;
     f32 accel;
     f32 speed;
-} D10LLift;
+} D10OLift;
 
 void actorPlaySound(s32, void *);
 void func_15114D24(void *, s32, s32, s16, s32, s32);
 extern s8 playerActorCount;
-extern D10LActor actors[];
+extern u8 actors[];
+#define D10OActors (*(D10OActor (*)[])actors)
 extern f32 D_800A3000;
 extern f32 D_800A3108;
 extern f32 D_800A310C;
@@ -62,21 +63,21 @@ extern f32 D_800A312C;
 extern f32 D_800A3130;
 extern f32 D_800A3134;
 
-void func_15117F3C(D10LLift *lift) {
+void func_15117F3C(D10OLift *lift) {
     f32 top;
     s32 i;
     f32 speed;
     f32 accel;
-    f32 dx;
+    s32 pad2;
     f32 dy;
     f32 dz;
-    D10LActorState *state;
+    D10OActorState *state;
     s32 pad1;
     s32 stayUp;
     s32 raiseSound;
     f32 range;
     f32 dist;
-    D10LActor *rider;
+    D10OActor *rider;
     s32 pad3;
     f32 offsetX;
     f32 offsetY;
@@ -87,7 +88,7 @@ void func_15117F3C(D10LLift *lift) {
     s32 started;
     s32 held;
     s32 timer;
-    D10LActor *actor;
+    D10OActor *actor;
     s32 pad5;
 
     top = 40.0f;
@@ -176,15 +177,15 @@ void func_15117F3C(D10LLift *lift) {
             lift->height = top;
         }
     }
-    accel = lift->accel;
     started = lift->packed & 1;
     timer = (lift->packed >> 8) & 0xFF;
+    accel = lift->accel;
     speed = lift->speed;
     func_15117DA4((u8 *)lift, offsetX, offsetY, offsetZ, pos);
     rider = NULL;
     if (mode != 3 && mode != 1) {
         for (i = 0; i < playerActorCount; i++) {
-            actor = &actors[i];
+            actor = &D10OActors[i];
             if (actor->unk65 != 0) {
                 continue;
             }
@@ -203,9 +204,8 @@ void func_15117F3C(D10LLift *lift) {
             if (actor->y + 40 < pos[1]) {
                 dy = (actor->y + actor->height) - pos[1];
                 dz = actor->z - pos[2];
-                dx = actor->x - pos[0];
-                dist = dz * dz + (dx * dx + dy * dy);
-                dx = 0.0f; // FAKE: kills dist's operands so it stays a variable
+                dist = dz * dz;
+                dist += (actor->x - pos[0]) * (actor->x - pos[0]) + dy * dy;
                 if (dist < range) {
                     rider = actor;
                     break;
@@ -215,8 +215,8 @@ void func_15117F3C(D10LLift *lift) {
     }
     if (rider == NULL && mode == 2) {
         for (i = 0; i < playerActorCount; i++) {
-            if (actors[i].state->unk6B != 0) {
-                rider = &actors[i];
+            if (D10OActors[i].state->unk6B != 0) {
+                rider = &D10OActors[i];
                 break;
             }
         }
@@ -334,6 +334,6 @@ void func_15117F3C(D10LLift *lift) {
     if (mode == 2 || (mode == 0 && timer != 0)) {
         lift->flags |= 0x20;
     } else {
-        lift->flags |= 0;
+        lift->flags |= 0; // ORIG: re-stores flags 0x4F unchanged (lbu/sb at 0x15118950)
     }
 }
