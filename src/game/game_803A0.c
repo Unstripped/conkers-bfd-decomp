@@ -38,7 +38,7 @@ extern s32 currentLevel;
 extern u8 currentActorIndex;
 extern s32 commandArg;
 
-void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
+s32 func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     u8 *actor;
     s32 subtype;

@@ -12,4 +12,7 @@ Gfx *func_150D765C(Gfx *);
 #ifndef PROTO_SKIP_func_150D7790
 void func_150D7790(u8 *, s32);
 #endif
+#ifndef PROTO_SKIP_func_150D7928
+void func_150D7928(struct127 *);
+#endif
 #endif
