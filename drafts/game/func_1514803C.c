@@ -1,5 +1,5 @@
-// func_1514803C (src/game/game_175250.c): stage 3: full=370 text=365 reloc=0 shape=35; 549 vs 546 insns, frame 0x120 and local offsets match (texture block-scoped, normal reused for scaled offset, no nextPoint var) but saves f20-f30 vs f20-f28; FP loop colours toCam/delta swapped vs target, int constants shifted (0x4000 in ra vs t1, points t4 vs t5); OtherMode arg OR chain reassociated (w40 first) and presets [0]/[1] load order; target's late 'addiu a2,-20' after gSP cmds suggests an explicit nextPoint-- (block-scoped nextPoint lost s3 for viewIndex, 510).
-/* D9AK: needs file-local struct edits: Game175250Collision tail `u8 kind; u8 pad1E[2];` (0x20 bytes) and Game175250Trail `u8 pad80[4]; void *buffers[2]; u8 pad8C[8];` before points (offsets unchanged). */
+// func_1514803C (src/game/game_175250.c): stage 6: full=48 text=48 reloc=0 shape=6 (D10E; registers only). Needs struct levers: Game175250Render words[7] -> named s32 fields otherMode, geometrySet, geometryClear, preset, combine, otherMode14, otherMode18 (an array element in the OR chain gets reassociated, w6 first; func_15148F1C renamed accordingly); Collision tail u8 kind; u8 pad1E[2]; Trail pad80[4]/buffers[2]/pad8C[8]. Levers in C: block-scoped f32 scale beside texture, deltas before toCam, nextIndex-- late, 0x2000 | 0xC00, presets [0] | [1]. Remaining: scale vs cross-product colour order (target scale f2 first), 0x4000 must outrank the gSP words (t1) and points t5.
+/* D10E: needs file-local struct edits: Game175250Collision tail `u8 kind; u8 pad1E[2];` (0x20 bytes); Game175250Trail `u8 pad80[4]; void *buffers[2]; u8 pad8C[8];` after collision (offsets unchanged). */
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
 #endif
@@ -8,7 +8,7 @@
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
-Vec3f *cameraGetPosition(s32);
+s32 cameraGetPosition(s32);
 s32 effectGfxResolveTexture(s32, s32, s32, u8);
 Gfx *spriteEmitTextureLoad(Gfx *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
@@ -62,12 +62,13 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
         }
         if (vtx != NULL) {
             s32 texture;
+            f32 scale;
 
             if (drawBufferIndex != 0) {
                 vtx += trail->capacity * 2 - 2;
             }
             flag = 1;
-            camera = cameraGetPosition(viewIndex);
+            camera = (Vec3f *)cameraGetPosition(viewIndex);
             points = trail->points;
             texture = effectGfxResolveTexture(0, motion->type, 0, 2);
             if (texture != effectCachedTexture) {
@@ -80,15 +81,13 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
                                    motion->color0, motion->render.primColorMode);
             effectResolveEnvColor(&envR, &envG, &envB, &envA, 0, 0, 0, 0, 0, 0, 0, motion->color1,
                                   motion->color0, motion->render.envColorMode);
-            gfx = effectGfxSetGeometryMode(gfx, motion->render.words[1], motion->render.words[2]);
+            gfx = effectGfxSetGeometryMode(gfx, motion->render.geometrySet, motion->render.geometryClear);
             gfx = effectGfxSetEnvColor(gfx, envR, envG, envB, envA, &flag);
             gfx = effectGfxSetPrimColor(gfx, 0, 0, primR, primG, primB, primA, &flag);
-            gfx = effectGfxSetCombine(gfx, motion->render.words[4], &flag);
+            gfx = effectGfxSetCombine(gfx, motion->render.combine, &flag);
             gfx = effectGfxSetOtherMode(gfx,
-                                        motion->render.words[0] | 0x80000 | textureLutMode | 0x2C00 |
-                                            motion->render.words[5] | motion->render.words[6],
-                                        renderModePresets[motion->render.words[3]][1] |
-                                            renderModePresets[motion->render.words[3]][0],
+                                        motion->render.otherMode | 0x80000 | textureLutMode | 0x2000 | 0xC00 | motion->render.otherMode14 | motion->render.otherMode18,
+                                        renderModePresets[motion->render.preset][0] | renderModePresets[motion->render.preset][1],
                                         &flag);
             index = trail->end - 1;
             if (index < 0) {
@@ -100,12 +99,12 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
             }
             cur = points[index].position;
             next = points[nextIndex].position;
-            toCamX = cur.x - camera->x;
-            toCamY = cur.y - camera->y;
-            toCamZ = cur.z - camera->z;
             deltaX = cur.x - next.x;
             deltaY = cur.y - next.y;
             deltaZ = cur.z - next.z;
+            toCamX = cur.x - camera->x;
+            toCamY = cur.y - camera->y;
+            toCamZ = cur.z - camera->z;
             normalX = deltaY * toCamZ - toCamY * deltaZ;
             normalY = deltaZ * toCamX - toCamZ * deltaX;
             normalZ = deltaX * toCamY - toCamX * deltaY;
@@ -115,10 +114,10 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
                 normalY = 0.0f;
                 normalZ = 0.0f;
             } else {
-                length = motion->field0 / length;
-                normalX *= length;
-                normalY *= length;
-                normalZ *= length;
+                scale = motion->field0 / length;
+                normalX *= scale;
+                normalY *= scale;
+                normalZ *= scale;
             }
             vtx->v.ob[0] = cur.x + normalX;
             vtx->v.ob[1] = cur.y + normalY;
@@ -143,14 +142,13 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
             vtx->v.flag = 0;
             vtx++;
             do {
-                toCamX = next.x - camera->x;
-                toCamY = next.y - camera->y;
-                toCamZ = next.z - camera->z;
                 index = nextIndex;
-                nextIndex--;
                 deltaX = cur.x - next.x;
                 deltaY = cur.y - next.y;
                 deltaZ = cur.z - next.z;
+                toCamX = next.x - camera->x;
+                toCamY = next.y - camera->y;
+                toCamZ = next.z - camera->z;
                 normalX = deltaY * toCamZ - toCamY * deltaZ;
                 normalY = deltaZ * toCamX - toCamZ * deltaX;
                 normalZ = deltaX * toCamY - toCamX * deltaY;
@@ -160,10 +158,10 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
                     normalY = 0.0f;
                     normalZ = 0.0f;
                 } else {
-                    length = motion->field0 / length;
-                    normalX *= length;
-                    normalY *= length;
-                    normalZ *= length;
+                    scale = motion->field0 / length;
+                    normalX *= scale;
+                    normalY *= scale;
+                    normalZ *= scale;
                 }
                 vtx->v.ob[0] = next.x + normalX;
                 vtx->v.ob[1] = next.y + normalY;
@@ -190,6 +188,7 @@ Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
                 gSPVertex(gfx++, vtx - 4, 4, 0);
                 gSP1Triangle(gfx++, 0, 1, 2, 0);
                 gSP1Triangle(gfx++, 1, 3, 2, 0);
+                nextIndex--;
                 if (nextIndex < 0) {
                     nextIndex = trail->capacity - 1;
                 }

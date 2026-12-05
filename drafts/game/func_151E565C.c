@@ -1,4 +1,23 @@
-// func_151E565C (src/game/game_20AE20.c): stage 4: full=456 text=403 reloc=18 shape=90; frame 0xC0 + s0-s5 + result home 0x9C/team home 0xAC/cfe temp 0x4C match (block-scoped s8 *entry in the 0x80 arm and s32 *p for the zero loop give the target's two extra words before the call temps); final 4-bit section is a 4-trip loop uopt unrolls (reloc-only D_800E0AB1..3 vs D_800E0AB0+k); case 9 is if/else (key=4 / key=0); switch on u8 field 0x42 uses jtbl_800ABA38_game (11 words). Remaining: battle stats loop regalloc: constant 6 (x*6 and the 3rd call arg) and &playerActorCount win s3/s5 so the actors IV (target s3) and i*2 IV (target s4) spill to 0x44/0x48 (+3 insns); ranking loop shares &stats[i]/&stats[j] between 2nd/3rd compares instead of 1st/2nd; race branch D_800E0AAA=-1 uses s5 (target fresh li -1)
+// func_151E565C (src/game/game_20AE20.c): stage 4: full=425 text=365 reloc=18 shape=90; frame 0xC0, s0-s5, result home 0x9C, team home 0xAC, f4 call temp 0x4C all match. Locals i,j,s16 limit/score/other, s8 key/mask, team, goal(s32), count, alive, result, stats[16]; block-scoped s32 *p (zero loop) and u8 *actor (stats loop body) give the two words before the cfe call temps; D10CMatchState view of D_8008FDD4 (score[] at 0x46, mode at 0x42); final 4-bit section is a 4-trip loop uopt unrolls (reloc-only D_800E0AB1..3); case 9 is if/else; switch uses jtbl_800ABA38_game (11 words). Remaining regalloc only: constant 6 (x*6 + 3rd call arg) and &playerActorCount take callee-saved regs where the target keeps the actors IV (s3) and i*2 IV (s4), so +3 insns of IV spills; ranking loop shares &stats[i]/&stats[j] between the 2nd/3rd compares (target 1st/2nd); race-branch D_800E0AAA=-1 uses the coloured -1 (target fresh li); limit/-1/D_80087270 regs shifted. Tried: (s16)6, 6U, *3*2, dead-if CFG probe (worse), ternary score (frame +8), entry/p/actor block-local combos, D_80087270 as (*(s8 (*)[])).
+typedef struct D10CPlayerTally {
+    s16 kills;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+} D10CPlayerTally;
+
+typedef struct D10CMatchState {
+    u8 pad0[0x42];
+    u8 mode;
+    u8 pad43[3];
+    s16 score[16];
+    D10CPlayerTally tally[4];
+} D10CMatchState;
+
+#define D10C_MATCH ((D10CMatchState *)D_8008FDD4)
+
 s32 func_150859AC(s16, s16);
 extern s32 D_8008FD78;
 extern u16 D_800D18A0;
@@ -33,7 +52,7 @@ s32 func_151E565C(void) {
     if (D_8008FDC8 != 0) {
         limit = -1;
         for (i = 0; i < playerActorCount; i++) {
-            if (D_800E0BE6 != 0 && *(s16 *)(D_8008FDD4 + i * 2 + 0x46) >= D_800E0BE6) {
+            if (D_800E0BE6 != 0 && D10C_MATCH->score[i] >= D_800E0BE6) {
                 result = 1;
                 limit = D_800E0BE6;
             }
@@ -50,12 +69,10 @@ s32 func_151E565C(void) {
                 if (D_800E0AB0[i] != -1) {
                     D_800E0AC0[i] = D_800E0AB0[i];
                 } else {
-                    s8 *entry = (s8 *)(pathProgressEntries + i * 0x84);
-
-                    if (entry[0x2A] == 0x7F) {
-                        D_800E0AC0[i] = entry[0x29];
+                    if (*(s8 *)(pathProgressEntries + i * 0x84 + 0x2A) == 0x7F) {
+                        D_800E0AC0[i] = *(s8 *)(pathProgressEntries + i * 0x84 + 0x29);
                     } else {
-                        D_800E0AC0[i] = entry[0x2A];
+                        D_800E0AC0[i] = *(s8 *)(pathProgressEntries + i * 0x84 + 0x2A);
                     }
                 }
             }
@@ -69,7 +86,7 @@ s32 func_151E565C(void) {
                     continue;
                 }
                 D_800E0AC0[i] = 1;
-                score = *(s16 *)(D_8008FDD4 + i * 2 + 0x46);
+                score = D10C_MATCH->score[i];
                 if (score >= limit) {
                     score += 1000;
                 }
@@ -84,7 +101,7 @@ s32 func_151E565C(void) {
                     if (D10C_D_80087270[j] == 10) {
                         continue;
                     }
-                    other = *(s16 *)(D_8008FDD4 + j * 2 + 0x46);
+                    other = D10C_MATCH->score[j];
                     if (other >= limit) {
                         other += 1000;
                     }
@@ -112,15 +129,17 @@ s32 func_151E565C(void) {
         }
     }
     for (i = 0; i < playerActorCount; i++) {
-        team = *(u8 *)(actors + i * 0x32C + 0x128);
-        stats[team] += *(s16 *)(D_8008FDD4 + i * 2 + 0x46);
+        u8 *actor = actors + i * 0x32C;
+
+        team = actor[0x128];
+        stats[team] += D10C_MATCH->score[i];
         stats[team + 4] += func_150859AC(i, 3) * 6 + func_150859AC(i, 4);
         stats[team + 8] = func_150859AC(team, 6);
-        stats[team + 12] += *(s16 *)(*(u8 **)(actors + i * 0x32C + 0x31C) + 0x1AA);
+        stats[team + 12] += *(s16 *)(*(u8 **)(actor + 0x31C) + 0x1AA);
     }
     key = 8;
     goal = -1;
-    switch (*(u8 *)(D_8008FDD4 + 0x42)) {
+    switch (D10C_MATCH->mode) {
         case 0:
             goal = modeOptions[4];
             break;

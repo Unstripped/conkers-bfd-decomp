@@ -1,91 +1,74 @@
-// func_150611E8 (src/game/game_83300.c): stage 2: full=331 text=326 reloc=0 shape=96 (279 vs 247 lines); old-harness candidate only; target is a 4-way unrolled nearest-point search over s16 pairs (remainder loop first, a2 pointer IV, a3 index, t0 best distance, sp+0x30 best index); not restructured.
-void func_150611E8(u8 *arg0, s32 arg1) {
-    s32 sp30;
-    f32 sp1C;
-    f32 sp18;
-    f32 var_ft4;
-    f32 var_fv1;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    u8 *temp_a2;
-    s16 temp_ft1;
-    s16 temp_ft3;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v0_8;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 var_a3;
-    s32 var_t0;
-    s32 var_t4;
-    s32 var_t4_2;
-    u16 temp_v0_7;
-    u8 temp_t5;
-    u8 *temp_a0_6;
-    u8 *temp_a0_7;
-    u8 *temp_v1_6;
-    u8 *var_a2;
-    u8 *var_a2_2;
+// func_150611E8 (src/game/game_83300.c): stage 6: full=21 text=21 reloc=0 shape=0 (D10F); only FP registers differ (target speed f2 / blend f16 / FP ring one ahead, ours f0/f2). Levers found: (*(T ***)&pathPointTables)[path][i].x ixa field subscripts drop the cvt so uopt unrolls 4x and strength-reduces the whole element address; s32 count; bestIndex != count - 1 (uopt rewrites to count-first beq); byte-offset (u8 *)points + bestIndex * 8 for base-first addu; next-then-prev distances via dx/dz + nextDist; s32 angle + u16 yaw copy (andi early, ori t9 from v0); locals ordered points,bestIndex,best,i,x,z,count,speed,blend for the 0x38 frame
+typedef struct D10FPathPoint {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 speed;
+} D10FPathPoint;
 
-    temp_t5 = *(u8 *)(D_800D2108 + arg1);
-    if ((s32) temp_t5 >= 3) {
-        temp_ft1 = (s32) *(f32 *)((u8 *)arg0 + 0x14);
-        var_t0 = 0x7FFFFFFF;
-        var_a3 = 0;
-        temp_ft3 = (s32) *(f32 *)((u8 *)arg0 + 0x1C);
-        for (var_a3 = 0; var_a3 < temp_t5; var_a3++) {
-            var_a2 = *(u8 **)(D_800D2104 + arg1 * 4) + var_a3 * 8;
-            temp_a0 = temp_ft1 - *(s16 *)(var_a2 + 0);
-            temp_a1 = temp_ft3 - *(s16 *)(var_a2 + 4);
-            if (temp_a0 * temp_a0 + temp_a1 * temp_a1 < var_t0) {
-                sp30 = var_a3;
-                var_t0 = temp_a0 * temp_a0 + temp_a1 * temp_a1;
+void func_150611E8(u8 *actor, s32 path) {
+    D10FPathPoint *points;
+    s32 bestIndex;
+    s32 best;
+    s32 i;
+    s16 x;
+    s16 z;
+    s32 count;
+    f32 speed;
+    f32 blend;
+    D10FPathPoint *point;
+    s32 dx;
+    s32 dz;
+    u32 rawSpeed;
+    u16 yaw;
+    u8 *link;
+    s32 angle;
+    s32 nextDist;
+
+    count = ((u8 *)pathPointCounts)[path];
+    if (count >= 3) {
+        x = *(f32 *)(actor + 0x14);
+        z = *(f32 *)(actor + 0x1C);
+        best = 0x7FFFFFFF;
+        for (i = 0; i < count; i++) {
+            dx = x - (*(D10FPathPoint ***)&pathPointTables)[path][i].x;
+            dz = z - (*(D10FPathPoint ***)&pathPointTables)[path][i].z;
+            if (dx * dx + dz * dz < best) {
+                bestIndex = i;
+                best = dx * dx + dz * dz;
             }
         }
-        var_t4_2 = sp30;
-        if ((var_t4_2 != 0) && (temp_t5 != (var_t4_2 + 1))) {
-            temp_a2 = (void *)(*(u8 **)(D_800D2104 + (arg1 * 4)));
-            if (var_t0 >= 0x6D61) {
-                temp_a0_6 = (void *)(temp_a2 + (var_t4_2 * 8));
-                temp_v0_5 = (s16) temp_ft1 - *(s16 *)((u8 *)temp_a0_6 + 8);
-                temp_v1_4 = (s16) temp_ft3 - *(s16 *)((u8 *)temp_a0_6 + 0xC);
-                temp_v0_6 = (s16) temp_ft1 - *(s16 *)((u8 *)temp_a0_6 + -8);
-                temp_v1_5 = (s16) temp_ft3 - *(s16 *)((u8 *)temp_a0_6 + -4);
-                if (((temp_v0_6 * temp_v0_6) + (temp_v1_5 * temp_v1_5)) < ((temp_v0_5 * temp_v0_5) + (temp_v1_4 * temp_v1_4))) {
-                    var_t4_2 -= 1;
+        if (bestIndex != 0 && bestIndex != count - 1) {
+            points = (*(D10FPathPoint ***)&pathPointTables)[path];
+            if (best >= 0x6D61) {
+                point = (D10FPathPoint *)((u8 *)points + bestIndex * 8);
+                dx = x - point[1].x;
+                dz = z - point[1].z;
+                nextDist = dx * dx + dz * dz;
+                dx = x - point[-1].x;
+                dz = z - point[-1].z;
+                if (dx * dx + dz * dz < nextDist) {
+                    bestIndex--;
                 }
             }
-            temp_a0_7 = (void *)(temp_a2 + (var_t4_2 * 8));
-            temp_v0_7 = *(u16 *)((u8 *)temp_a0_7 + 0xE);
-            if (temp_v0_7 == 0) {
-                var_fv1 = 8.0f;
+            point = (D10FPathPoint *)((u8 *)points + bestIndex * 8);
+            rawSpeed = point[1].speed;
+            if (rawSpeed == 0) {
+                speed = 8.0f;
             } else {
-                var_fv1 = (f32)(u32)temp_v0_7;
+                speed = rawSpeed;
             }
-            var_ft4 = var_fv1 * D_8009968C;
-            if (var_ft4 > 1.0f) {
-                var_ft4 = 1.0f;
+            blend = speed * D_8009968C;
+            if (blend > 1.0f) {
+                blend = 1.0f;
             }
-            sp18 = var_ft4;
-            sp1C = var_fv1;
-            temp_v0_8 = func_1505A630((f32) (*(s16 *)((u8 *)temp_a0_7 + 8) - *(s16 *)((u8 *)temp_a0_7 + 0)), (f32) (*(s16 *)((u8 *)temp_a0_7 + 4) - *(s16 *)((u8 *)temp_a0_7 + 0xC)), 0);
-            temp_v1_6 = (void *)(*(void **)((u8 *)arg0 + 0x31C));
-            if ((temp_v1_6 != 0) && (var_fv1 > 20.0f)) {
-                *(s16 *)((u8 *)temp_v1_6 + 0x68) = (s16) (temp_v0_8 | 1);
+            angle = yawFromXZDelta(point[1].x - point[0].x, point[0].z - point[1].z, 0);
+            yaw = angle;
+            link = *(u8 **)(actor + 0x31C);
+            if (link != NULL && speed > 20.0f) {
+                *(s16 *)(link + 0x68) = angle | 1;
             }
-            func_150593C4((s32) arg0, temp_v0_8 & 0xFFFF, var_fv1, var_ft4);
+            actorBlendDrift((s32)actor, yaw, speed, blend);
         }
     }
 }
