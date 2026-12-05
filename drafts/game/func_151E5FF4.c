@@ -1,20 +1,20 @@
-// func_151E5FF4 (src/game/game_20AE20.c): stage 6: full=13 text=11 reloc=2 shape=13; all control flow, frame 0x58 (unused pad1/pad2[2] after victimIndex/variant reproduce the 4th and 8th-9th home words; block-scoped kind in the 0x80/0x3B arms and roll in the 0x20 arm), callee/temps and rings match (D10CMatchState view of D_8008FDD4 fixes the score/tally ring order; nested && guard keeps the owner/killer home loads CSE'd). Only diff: owner = &actors[victimIndex] multiplies with multu t2 (the 812 divisor constant coloured for both divs) where the target expands 812 into the sll/subu chain (its multiply piece uncoloured); tried u8(*)[0x32C], u8(*)[][0x32C], struct (*)[] ixa, real typed array, 0x32CU, (s16) const, ^0, field-1 index, typed ptr diff (drops the div checks). D_8008FDBC is a raw lui 0x8009/lhu -0x244 in the target (reloc-only).
-typedef struct D10CPlayerTally {
+// func_151E5FF4 (src/game/game_20AE20.c): stage 6 (text-identical, reloc-only): full=4 text=2 reloc=2 shape=4; matched with ONE FAKE (D10G): uopt binopwithconst types a stride constant by its index operand and readnxtinst drops a 32-bit int cvt on a bare variable, so (u32)var/0x32CU/sizeof/u32 copy locals all reuse the divisions' coloured s32 812 (multu); the target's shift chain is a u32 812 of its own, reachable only through a cvt of a non-variable: (u32)(victimIndex | 0) (FAKE) gives text-identical; the remaining reloc diff is splat reading D_8008FDBC raw (lui 0x8009/lhu -0x244; D_8008FDBC=0x8008FDBC, ROM bytes equal). Natural u32-expression forms ((u32)(victim[0x124]-1)) colour the expression separately (v0 + move a3,v0).
+typedef struct D10GPlayerTally {
     s16 kills;
     s16 unk2;
     s16 unk4;
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} D10CPlayerTally;
+} D10GPlayerTally;
 
-typedef struct D10CMatchState {
+typedef struct D10GMatchState {
     u8 pad0[0x46];
     s16 score[16];
-    D10CPlayerTally tally[4];
-} D10CMatchState;
+    D10GPlayerTally tally[4];
+} D10GMatchState;
 
-#define D10C_MATCH ((D10CMatchState *)D_8008FDD4)
+#define D10G_MATCH ((D10GMatchState *)D_8008FDD4)
 
 s32 func_1000F568(s32, s32);
 void func_10010558(u16, void *, s32, s32, s32, s32);
@@ -35,7 +35,7 @@ void func_151E5FF4(u8 *victim, u8 *killer, s32 cause) {
     if (victimIndex >= playerActorCount) {
         victimIndex = victim[0x124] - 1;
         if (victimIndex >= 0) {
-            owner = ((u8 (*)[0x32C])actors)[victimIndex];
+            owner = &actors[(u32)(victimIndex | 0) * 0x32C]; // FAKE: `| 0` keeps the (u32) cast (uopt drops a cast on a bare variable), so 0x32C gets a u32 constant of its own and expands to shifts instead of reusing the divisions' coloured s32 divisor
         }
     }
     if (victimIndex < 0 || victimIndex >= playerActorCount || victimIndex >= playerActorCount) {
@@ -45,25 +45,25 @@ void func_151E5FF4(u8 *victim, u8 *killer, s32 cause) {
     D_800E0BB8[killerIndex] = victimIndex | 0x80;
     if (victimIndex < humanPlayerCount) {
         if (D_800E0C00[victimIndex] != D_800E0C00[killerIndex]) {
-            D10C_MATCH->tally[victimIndex].kills++;
+            D10G_MATCH->tally[victimIndex].kills++;
             if (cause == 0x2E) {
-                D10C_MATCH->tally[victimIndex].unk4++;
+                D10G_MATCH->tally[victimIndex].unk4++;
             }
         }
         if (killer[0x1CA] <= 0 && D_800E0C00[victimIndex] == D_800E0C00[killerIndex] && cause != 0x2D) {
-            D10C_MATCH->tally[victimIndex].unkA++;
+            D10G_MATCH->tally[victimIndex].unkA++;
         }
     }
     if (killer[0x1CA] <= 0) {
-        if (D10C_MATCH->score[victimIndex] < 9999 && D_800E0C00[victimIndex] != D_800E0C00[killerIndex]) {
-            D10C_MATCH->score[victimIndex]++;
+        if (D10G_MATCH->score[victimIndex] < 9999 && D_800E0C00[victimIndex] != D_800E0C00[killerIndex]) {
+            D10G_MATCH->score[victimIndex]++;
             if ((u16)D_8008FDBC & 0x200) {
                 func_15085710(D_800E0C00[victimIndex] != 0, 10, 1);
             }
         }
     }
     if (killerIndex < humanPlayerCount) {
-        D10C_MATCH->tally[killerIndex].unk8++;
+        D10G_MATCH->tally[killerIndex].unk8++;
     }
     if (owner != killer && *(u8 **)(killer + 0x31C) != NULL && owner[0x1CA] != 0) {
         sound = 0;
@@ -76,7 +76,7 @@ void func_151E5FF4(u8 *victim, u8 *killer, s32 cause) {
             }
         } else if (owner[4] == 0x75 && killer[0x1CA] <= 0) {
             if (killer[4] == owner[4]) {
-                if (killerIndex < humanPlayerCount && D10C_MATCH->tally[killerIndex].unkA >= 4) {
+                if (killerIndex < humanPlayerCount && D10G_MATCH->tally[killerIndex].unkA >= 4) {
                     sound = 0x665;
                     variant = 4;
                 }
@@ -101,7 +101,7 @@ void func_151E5FF4(u8 *victim, u8 *killer, s32 cause) {
                 kind = *(u16 *)(victim + 0x278);
             }
             if (killer[4] == owner[4]) {
-                if (killerIndex < humanPlayerCount && D10C_MATCH->tally[killerIndex].unkA >= 4) {
+                if (killerIndex < humanPlayerCount && D10G_MATCH->tally[killerIndex].unkA >= 4) {
                     variant = 8;
                     sound = 0x65A;
                 }
