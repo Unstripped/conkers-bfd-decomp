@@ -116,8 +116,8 @@ void func_1511FC60(R4C14D110Actor *a) {
     s = (R4C14D110State *)((u8 *)a + 0x740);
     kind = a->f23E;
     a->f84A = 0x3C;
-    if ((a->f5F0 & 2) || a->f23E == 9 || a->f23E == 0x38 || a->f23E == 0x39 || a->f23E == 0x37 || a->f23E == 0x3B) {
-        *(volatile u8 *)&s->f4D = 0; // FAKE: keeps the zero store the target emits before the 1 store (plain store is eliminated as dead)
+    if ((a->f5F0 & 2) || a->f23E == 9 || a->f23E == 0x38 || a->f23E == 0x39 || a->f23E == 0x37 || a->f23E == 0x3B) { // FAKE: re-reads f23E while kind holds it (one lbu at 0x10): the tests use the ilod copy in v0 and kind takes a1 by move; testing kind costs 10 lines
+        *(volatile u8 *)&s->f4D = 0; // ORIG: the target stores f4D twice, sb zero at 0x1511FCB8 then sb 1 at 0x1511FCC4; a plain zero store is deleted as redundant
         s->f4D = 1;
     } else {
         s->f4D = 1;
@@ -127,7 +127,7 @@ void func_1511FC60(R4C14D110Actor *a) {
         s->f34 = a->f37C;
     } else if (s->f4D != 0) {
         if (a->f23E == 9 || a->f23E == 0x38 || a->f23E == 0x39 || a->f23E == 0x37 || a->f23E == 0x3B || a->f23E == 0x15 || a->f23E == 0x26 || a->f23E == 0x3A) {
-            s->f34 = (f32)((s32)a->f3D0->f7A - a->f3D4->f12 + 0xC000) * 0.0054931640625f;
+            s->f34 = (f32)(a->f3D0->f7A - a->f3D4->f12 + 0xC000) * 0.0054931640625f;
         } else if (dialogueMessageId == 0x42 && kind == 0x1A) {
             s->f34 = a->f3D0->f40;
         } else {
