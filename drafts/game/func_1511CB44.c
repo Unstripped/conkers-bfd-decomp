@@ -1,4 +1,4 @@
-// func_1511CB44 (src/game/game_1483E0.c): stage 5: full=69 text=65 reloc=4 shape=11; 536 vs 533 insns (u8 angle narrowing adds andi/move twice), frame/stack/callee-saved match; remaining: pre/post-loop angle>>8 var shape, add.s operand order at 12000 add and half add, ring renames
+// func_1511CB44 (src/game/game_1483E0.c): stage 6: full=40 text=36 reloc=4 shape=26; 533/533 insns, callee-saved s0-s2+f20/f22 match, frame 0xA8 match but declared locals 2 words short of target (target homes isLevel13 0x60/first 0x88 need 2 more declared words; this build has 2 extra coloured temp slots instead); float literals 0.81f/12000.0f own D_800A3200/D_800A3204 (hoisted into f22/f20); remaining: state->angle load colours a0 not v0 (so pre-loop shift a2 vs a0, frameTicks addr v0 vs a1), post-loop angle>>8 computed early into a2 vs target t2 after lhu, phaseAdd ring t2 vs target v1 (target looks like a u8 local sharing speed's v1: try add=state->phaseAdd with inline (state->angle>>8)+add, which fixes order but costs L colour), add.s operand order K+x at 12000 lerp and half+prod (Q2090 non-leaf left operand); tried s32/u8 angle var forms, copy-then-shift, inline post-loop, permuter 600s (merges depth/sine vars)
 typedef struct D10AFlameVertex {
     s16 x, y, z, flag, s, t;
     u8 color[4];
@@ -49,7 +49,6 @@ void func_1511CB44(D10AFlameMesh *mesh) {
     D10AFlameState *state;
     f32 scale;
     f32 level;
-    f32 sine;
     s32 first;
     f32 wave;
     f32 y;
@@ -58,8 +57,6 @@ void func_1511CB44(D10AFlameMesh *mesh) {
     u16 speed;
     u16 half;
     u8 color;
-    u8 angle;
-    f32 depth;
     f32 floor;
     s32 pad;
     s32 isLevel13;
@@ -67,6 +64,7 @@ void func_1511CB44(D10AFlameMesh *mesh) {
     f32 rotationSpeed;
     s32 sound;
     s32 mid;
+    s32 angle;
 
     rotationSpeed = 0.0f;
     if (currentLevel == 4) {
@@ -118,8 +116,8 @@ void func_1511CB44(D10AFlameMesh *mesh) {
         dst = mesh->buffers[drawBufferIndex];
         src = mesh->source;
         for (i = 0; i < mesh->count; i++) {
-            depth = level - mesh->source[i].z;
-            state->phases[i] = depth * scale;
+            squash = level - mesh->source[i].z;
+            state->phases[i] = squash * scale;
             dst->x = src->x + mesh->x;
             dst->z = src->z + mesh->z;
             dst++;
@@ -144,18 +142,18 @@ void func_1511CB44(D10AFlameMesh *mesh) {
     dst = mesh->buffers[drawBufferIndex];
     src = mesh->source;
     angle = state->angle >> 8;
+    angle &= 0xFF;
     squash = 0.81f;
-    floor = 12000;
+    floor = 12000.0f;
     for (i = 0; i < mesh->count; i++) {
-        sine = func_150489B0(state->phases[i] + angle);
-        wave = sine;
-        y = (f32)(src->y + mesh->y) + sine * state->amplitude;
+        wave = func_150489B0(state->phases[i] + angle);
+        y = (f32)(src->y + mesh->y) + wave * state->amplitude;
         if (!isLevel13) {
             z = src->z + mesh->z;
-            if (z < 12000) {
+            if (z < floor) {
                 wave += 1.0f;
                 wave *= 0.5f;
-                z = 12000 + (z - 12000) * ((1.0f - squash) * wave + squash);
+                z = floor + (z - floor) * ((1.0f - squash) * wave + squash);
                 dst->z = z;
             }
         }
