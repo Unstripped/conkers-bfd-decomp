@@ -190,7 +190,6 @@ s32 func_1513BAD4(s32 unused1, s32 unused2) {
     return 0;
 }
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 
 typedef struct Game168A90SpawnParams {
     s8 field_00;
@@ -214,6 +213,7 @@ typedef struct Game168A90SpawnParams {
     s8 field_38;
     u8 pad39[3];
 } Game168A90SpawnParams;
+void *func_1513B5E0(Game168A90SpawnParams *, u8, s32, u8, s32);
 
 typedef struct Game168A90Vector5 {
     f32 scrollX;
@@ -225,36 +225,36 @@ typedef struct Game168A90Vector5 {
 
 void *func_1513BAE8(void) {
     Game168A90Allocated *ret;
-    Game168A90SpawnParams sp38;
-    Game168A90Vector5 sp24;
+    Game168A90SpawnParams params;
+    Game168A90Vector5 animation;
 
-    sp38.field_01 = 2;
-    sp38.field_02 = 5;
-    sp38.field_04 = 0x12C;
-    sp38.field_30 = 9;
-    sp24.scrollX = 0.0f;
-    sp24.scrollY = 0.0f;
-    sp24.widthPhase = 0.0f;
-    sp24.heightPhase = 0.0f;
-    sp24.wavePhase = 0.0f;
-    sp38.field_00 = 0;
-    sp38.field_34 = 0x1AE;
-    sp38.field_08 = 1;
-    sp38.field_0C = 0x220205;
-    sp38.field_10 = 0x40600;
-    sp38.field_24 = 0;
-    sp38.field_25 = 0;
-    sp38.field_14 = 1;
-    sp38.field_18 = 0x36;
-    sp38.field_1C = 0x80;
-    sp38.field_20 = 0x20;
-    sp38.field_38 = 3;
-    ret = func_1513B5E0((s8 *)&sp38, 1, 0x14, 0xFF, 1);
+    params.field_01 = 2;
+    params.field_02 = 5;
+    params.field_04 = 0x12C;
+    params.field_30 = 9;
+    animation.scrollX = 0.0f;
+    animation.scrollY = 0.0f;
+    animation.widthPhase = 0.0f;
+    animation.heightPhase = 0.0f;
+    animation.wavePhase = 0.0f;
+    params.field_00 = 0;
+    params.field_34 = 0x1AE;
+    params.field_08 = 1;
+    params.field_0C = 0x220205;
+    params.field_10 = 0x40600;
+    params.field_24 = 0;
+    params.field_25 = 0;
+    params.field_14 = 1;
+    params.field_18 = 0x36;
+    params.field_1C = 0x80;
+    params.field_20 = 0x20;
+    params.field_38 = 3;
+    ret = func_1513B5E0(&params, 1, 0x14, 0xFF, 1);
     if (ret != NULL) {
         if (ret->size != 0x1180) {
             effectNodeDestroy(ret);
         } else {
-            func_10022EC0((u8 *)ret + ret->size + 0xF8, &sp24, 0x14);
+            func_10022EC0((u8 *)ret + ret->size + 0xF8, &animation, 0x14);
         }
     }
     return ret;

@@ -42,7 +42,7 @@ s32 func_151B48DC(struct HoltenRopeEffect *);
 s32 func_151B498C(struct HoltenRopeEffect *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, s8 *, s8 *);
 #endif
 #ifndef PROTO_SKIP_func_151B4A14
-u8 func_151B4A14(void *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, s8 *, s8 *);
+u8 func_151B4A14(struct HoltenRopeEffect *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, s8 *, s8 *);
 #endif
 #ifndef PROTO_SKIP_func_151B4B78
 s32 func_151B4B78(struct HoltenRopeEffect *);

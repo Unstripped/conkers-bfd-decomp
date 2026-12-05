@@ -701,7 +701,7 @@ s32 func_151B48DC(HoltenRopeEffect *effect) {
 
     start = effect->primaryState.x;
     end = effect->secondaryState.x;
-    step = -(start - end) * 0.1f; // FAKE: negated (start - end) instead of (end - start) steers the operand order
+    step = -(start - end) * 0.1f; // ORIG: the target negates start - end (sub.s at 0x151B48EC, neg.s at 0x151B4900, mul.s by 0.1f at 0x151B4908)
     x = start;
     for (i = 0; i < 10; i++, x += step) {
         HoltenRopePoint *point = &effect->points[i];
@@ -731,39 +731,37 @@ s32 func_151B498C(HoltenRopeEffect *unused, u32 *arg1, u32 *arg2, u32 *arg3, u32
 }
 void func_1502EC34(u8 *, s32 *, s32 *, s32 *, s32 *);
 
-u8 func_151B4A14(void *arg0, u32 *arg1, u32 *arg2, u32 *arg3,
-                 u32 *arg4, u32 *arg5, u32 *arg6, u32 *arg7,
-                 u32 *arg8, u32 *arg9, u32 *arg10, u32 *arg11,
-                 s8 *arg12, s8 *arg13) {
+u8 func_151B4A14(HoltenRopeEffect *effect, u32 *geometrySet, u32 *geometryClear, u32 *primRed,
+                 u32 *primGreen, u32 *primBlue, u32 *primAlpha, u32 *envRed,
+                 u32 *envGreen, u32 *envBlue, u32 *envAlpha, u32 *otherMode,
+                 s8 *renderMode, s8 *combine) {
     u8 result;
-    HoltenRopeEffect *effect = (HoltenRopeEffect *)arg0; // FAKE: effect/base alias locals steer register allocation
-    u8 *base;
+    s32 pad[2];
     u8 *data;
     s32 red;
     s32 green;
     s32 blue;
     s32 alpha;
 
-    base = (u8 *)effect + 0x150;
-    data = *(u8 **)base;
+    data = (u8 *)effect->pair.primary;
     result = 1;
     func_1502EC34(data, &red, &green, &blue, &alpha);
     if (data[0xA4] & 1) {
-        *arg1 = 0x200005;
-        *arg2 = 0x60600;
-        *arg3 = red;
-        *arg4 = green;
-        *arg5 = blue;
-        *arg6 = 0xFF;
-        *arg7 = *arg8 = *arg9 = alpha;
-        *arg10 = 0xFF;
-        *arg11 = 0x100000;
-        *arg12 = 5;
-        *arg13 = 0x2F;
+        *geometrySet = 0x200005;
+        *geometryClear = 0x60600;
+        *primRed = red;
+        *primGreen = green;
+        *primBlue = blue;
+        *primAlpha = 0xFF;
+        *envRed = *envGreen = *envBlue = alpha;
+        *envAlpha = 0xFF;
+        *otherMode = 0x100000;
+        *renderMode = 5;
+        *combine = 0x2F;
     } else {
-        result = func_151B498C(effect, arg1, arg2, arg3, arg4,
-                              arg5, arg6, arg7, arg8, arg9, arg10,
-                              arg11, arg12, arg13);
+        result = func_151B498C(effect, geometrySet, geometryClear, primRed, primGreen,
+                              primBlue, primAlpha, envRed, envGreen, envBlue, envAlpha,
+                              otherMode, renderMode, combine);
     }
     return result;
 }
