@@ -710,7 +710,7 @@ s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, 
         if (func_1510E388((s16 **)arg4, (s16 (*)[3])arg5, &slopeX, &slopeZ) == 0) {
             return 0;
         }
-        z = az;
+        z = az; // FAKE: copy of az into the working z after the func_1510E388 call; z keeps f14 and x f16 (using az directly swaps them)
         zy = z * slopeZ;
         zs = fabsf(z) / sqrtf(z * z + zy * zy); // FAKE: dead; the z arm reuses its |z| and length as uopt PRE temps, and cfe's fabsf temp numbers before the x arm
         x *= sinA;
@@ -734,10 +734,9 @@ s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, 
         z = -(arg2 * sinA);
         zy = z * slopeZ;
         zs = fabsf(z) / sqrtf(z * z + zy * zy); // FAKE: dead; the z arm reuses its |z| and length as uopt PRE temps, and cfe's fabsf temp numbers before the x arm
-        x = ax;
-        if (x) {
-            xy = x * slopeX;
-            xs = fabsf(x) / sqrtf(x * x + xy * xy);
+        if (ax) {
+            xy = ax * slopeX;
+            xs = fabsf(ax) / sqrtf(ax * ax + xy * xy);
         } else {
             xy = 0.0f;
             xs = 0.0f;
@@ -749,7 +748,7 @@ s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, 
             zs = 0.0f;
             zy2 = 0.0f;
         }
-        out[3] = xs * x;
+        out[3] = xs * ax;
         out[4] = xs * xy + zs * zy2 + 0.5f;
         out[5] = zs * z;
     } else {

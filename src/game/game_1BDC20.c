@@ -58,7 +58,7 @@ typedef struct D9AJDelay {
 } D9AJDelay;
 
 typedef struct D9AJAnchor {
-    f32 offset[3];
+    Vec3f offset;
     u8 matrix;
     u8 padD[3];
 } D9AJAnchor;
@@ -198,7 +198,7 @@ void func_15190898(D9AJEmitter *effect) {
             for (i = 0, slot = effect->slots; i < type->count; i++, slot++) {
                 if (slot->particle != NULL) {
                     slot->particle->previous = slot->particle->position;
-                    matrixTransformOffset((f32 *)&type->anchors[i], &slot->particle->position.x,
+                    matrixTransformOffset(&type->anchors[i].offset.x, &slot->particle->position.x,
                                           type->anchors[i].matrix * 64 + (s32)effect->owner->matrices);
                     slot->timer -= frameTicks;
                     if (slot->timer < 0) {
@@ -292,7 +292,7 @@ void func_15190898(D9AJEmitter *effect) {
                         state.spreadB = spawnDelay->spreadB;
                         state.unk23 = (randomU32() % 5) + 4;
                         state.unk24 = (randomU32() % 5) + 4;
-                        matrixTransformOffset((f32 *)&type->anchors[index], &quad.position.x,
+                        matrixTransformOffset(&type->anchors[index].offset.x, &quad.position.x,
                                               type->anchors[index].matrix * 64 + (s32)effect->owner->matrices);
                         quad.origin = quad.position;
                         if (effect->owner->groundY < quad.position.y - state.spreadA.b - state.spreadB.b) {
