@@ -2,9 +2,16 @@
 #ifndef PROTO_GAME_GAME_175250_H
 #define PROTO_GAME_GAME_175250_H
 #include "types.h"
+#include "PR/gbi.h"
 struct Game175250Trail;
 #ifndef PROTO_SKIP_func_15147DA0
 void *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_15147EB8
+s8 func_15147EB8(struct Game175250Trail *);
+#endif
+#ifndef PROTO_SKIP_func_1514803C
+Gfx *func_1514803C(struct Game175250Trail *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151488C4
 s32 func_151488C4(struct Game175250Trail *);

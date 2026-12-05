@@ -4,12 +4,6 @@
 /*
  * Reviewed source unit: src/game/game_175250.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_parametric_elements.md
- *
- * TODO: Implement these source-unit functions:
- * - func_15147EB8
- * - func_1514803C
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 void *func_10022EC0(void *, const void *, u32);
@@ -28,7 +22,13 @@ typedef struct Game175250PrimaryPacket {
 } Game175250PrimaryPacket;
 
 typedef struct {
-    s32 words[7];
+    s32 otherMode;
+    s32 geometrySet;
+    s32 geometryClear;
+    s32 preset;
+    s32 combine;
+    s32 otherMode14;
+    s32 otherMode18;
     s8 primColorMode;
     s8 envColorMode;
     u8 pad1E[2];
@@ -52,8 +52,9 @@ typedef struct {
     u8 type;
     u8 color0;
     u8 color1;
-    u8 pad1C[4];
-    s8 state;
+    s16 fadeLife;
+    s16 fadeScale;
+    u8 state;
     u8 callback21;
     u8 callback22;
     u8 callback23;
@@ -67,7 +68,7 @@ typedef struct {
     f32 height;
     u8 data[0x19];
     u8 kind;
-    u8 pad1E[0x16];
+    u8 pad1E[2];
 } Game175250Collision;
 
 typedef struct Game175250Trail {
@@ -80,8 +81,12 @@ typedef struct Game175250Trail {
     s8 count;
     s8 start;
     s8 end;
-    u8 pad2F[0x31];
+    u8 pad2F[0x25];
+    Vec3f head;
     Game175250Collision collision;
+    u8 pad80[4];
+    void *buffers[2];
+    u8 pad8C[8];
     Game175250Point *points;
     Game175250Motion *motion;
 } Game175250Trail;
@@ -115,57 +120,252 @@ extern Game175250Callback D_8008A3E0[];
 extern Game175250Callback D_8008A3F8[];
 extern Game175250Callback D_8008A42C[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15147EB8 CURRENT (2122) */
-s8 func_15147EB8(void *arg0) {
-    u8 *entry = *(u8 **)((u8 *)arg0 + 0x98);
-    s8 state = 0;
-    u8 index;
-    s16 count;
-    s32 product;
-    u8 *list;
-    Vec3i *position;
+s8 func_15147EB8(Game175250Trail *trail) {
+    Game175250Motion *motion;
+    s8 failed;
+    Game175250Point *points;
 
-    index = entry[0x20];
-    if (index != 0) {
-        if (D_8008A3E0[index](arg0) == 0) {
-            state = 1;
+    motion = trail->motion;
+    failed = FALSE;
+    if (motion->state != 0) {
+        if (D_8008A3E0[motion->state](trail) == 0) {
+            failed = TRUE;
         }
     }
-    index = entry[0x21];
-    if (index != 0 && state == 0) {
-        if (D_8008A3F8[index](arg0) == 0) {
-            state = 1;
+    if (motion->callback21 != 0 && !failed) {
+        if (D_8008A3F8[motion->callback21](trail) == 0) {
+            failed = TRUE;
         }
     }
-    if ((entry[0x18] & 0x40) && state == 0) {
-        count = *(s16 *)((u8 *)arg0 + 0x1C);
-        if (count < *(s16 *)(entry + 0x1C)) {
-            product = *(s16 *)(entry + 0x1E) * count;
-            if (product < entry[0x1B]) {
-                entry[0x1B] = product;
+    if ((motion->flags & 0x40) && failed == FALSE) {
+        if (trail->life < motion->fadeLife) {
+            s32 color;
+
+            color = trail->life * motion->fadeScale;
+            if (color < motion->color1) {
+                motion->color1 = color;
             }
         }
     }
-    if (state != 0) {
-        index = entry[0x22];
-        if (index != 0) {
-            D_8008A42C[index](arg0, (s32)(state == 0), (s32)state);
+    if (failed) {
+        if (motion->callback22 != 0) {
+            D_8008A42C[motion->callback22](trail, !failed, failed);
         }
     }
-    list = *(u8 **)((u8 *)arg0 + 0x94);
-    if (*(s8 *)((u8 *)arg0 + 0x2C) > 0) {
-        position = (Vec3i *)((u32)list + (u32)(s32)*(s8 *)((u8 *)arg0 + 0x2D) * 0x14U);
-        *(Vec3i *)((u8 *)arg0 + 0x54) = *position;
+    points = trail->points;
+    if (trail->count > 0) {
+        trail->head = points[trail->start].position;
     } else {
-        *(f32 *)((u8 *)arg0 + 0x54) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x58) = 0.0f;
-        *(f32 *)((u8 *)arg0 + 0x5C) = 0.0f;
+        trail->head.x = 0.0f;
+        trail->head.y = 0.0f;
+        trail->head.z = 0.0f;
     }
-    return (s8)(state == 0);
+    return !failed;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15147EB8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_175250/func_15147EB8.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_175250/func_1514803C.s")
+
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
+s32 cameraGetPosition(s32);
+s32 effectGfxResolveTexture(s32, s32, s32, u8);
+Gfx *spriteEmitTextureLoad(Gfx *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
+void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
+void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+extern u8 drawBufferIndex;
+extern s32 effectCachedTexture;
+extern s32 D_80091564[];
+extern s32 D_800915A4;
+extern s32 textureLutMode;
+extern s32 renderModePresets[][2];
+
+Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
+    Game175250Motion *motion;
+    Vtx *vtx;
+    u8 flag;
+    Vec3f next;
+    Vec3f cur;
+    s32 index;
+    s32 nextIndex;
+    Vec3f *camera;
+    Game175250Point *points;
+    f32 toCamX;
+    f32 toCamY;
+    f32 toCamZ;
+    f32 deltaX;
+    f32 deltaY;
+    f32 deltaZ;
+    f32 normalX;
+    f32 normalY;
+    f32 normalZ;
+    f32 length;
+    s16 primR;
+    s16 primG;
+    s16 primB;
+    s16 primA;
+    s16 envR;
+    s16 envG;
+    s16 envB;
+    s16 envA;
+
+    motion = trail->motion;
+    if (trail->count >= 2) {
+        doubleBufferAcquire(trail->buffers, viewIndex, (trail->capacity * 2 - 2) * sizeof(Vtx), (void **)&vtx, NULL);
+        if (vtx == NULL) {
+            return gfx;
+        }
+        if (vtx != NULL) { // ORIG: the target tests the buffer again at 0x151480CC
+            s32 texture;
+
+            if (drawBufferIndex != 0) {
+                vtx += trail->capacity * 2 - 2;
+            }
+            flag = 1;
+            camera = (Vec3f *)cameraGetPosition(viewIndex);
+            points = trail->points;
+            texture = effectGfxResolveTexture(0, motion->type, 0, 2);
+            if (texture != effectCachedTexture) {
+                D_800915A4 = D_80091564[motion->type];
+                gfx = spriteEmitTextureLoad(gfx, &D_800915A4, 0, 0, 0, 0, 2, 0x100, 0x100,
+                                            (motion->flags & 0x80) ? 0x3E : 3);
+                effectCachedTexture = texture;
+            }
+            effectResolvePrimColor(&primR, &primG, &primB, &primA, 0, 0, 0, 0, 0, 0, 0, motion->color1,
+                                   motion->color0, motion->render.primColorMode);
+            effectResolveEnvColor(&envR, &envG, &envB, &envA, 0, 0, 0, 0, 0, 0, 0, motion->color1,
+                                  motion->color0, motion->render.envColorMode);
+            gfx = effectGfxSetGeometryMode(gfx, motion->render.geometrySet, motion->render.geometryClear);
+            gfx = effectGfxSetEnvColor(gfx, envR, envG, envB, envA, &flag);
+            gfx = effectGfxSetPrimColor(gfx, 0, 0, primR, primG, primB, primA, &flag);
+            gfx = effectGfxSetCombine(gfx, motion->render.combine, &flag);
+            gfx = effectGfxSetOtherMode(gfx,
+                                        motion->render.otherMode | 0x80000 | textureLutMode | 0x2000 | 0xC00 |
+                                            motion->render.otherMode14 | motion->render.otherMode18,
+                                        renderModePresets[motion->render.preset][0] |
+                                            renderModePresets[motion->render.preset][1],
+                                        &flag);
+            index = trail->end - 1;
+            if (index < 0) {
+                index = trail->capacity - 1;
+            }
+            nextIndex = index - 1;
+            if (nextIndex < 0) {
+                nextIndex = trail->capacity - 1;
+            }
+            cur = points[index].position;
+            next = points[nextIndex].position;
+            deltaX = cur.x - next.x;
+            deltaY = cur.y - next.y;
+            deltaZ = cur.z - next.z;
+            toCamX = cur.x - camera->x;
+            toCamY = cur.y - camera->y;
+            toCamZ = cur.z - camera->z;
+            normalX = deltaY * toCamZ - toCamY * deltaZ;
+            normalY = deltaZ * toCamX - toCamZ * deltaX;
+            normalZ = deltaX * toCamY - toCamX * deltaY;
+            length = sqrtf(normalX * normalX + normalY * normalY + normalZ * normalZ);
+            if (length == 0.0f) {
+                normalX = 0.0f;
+                normalY = 0.0f;
+                normalZ = 0.0f;
+            } else {
+                f32 scale = motion->field0 / length;
+
+                normalX *= scale;
+                normalY *= scale;
+                normalZ *= scale;
+            }
+            vtx->v.ob[0] = cur.x + normalX;
+            vtx->v.ob[1] = cur.y + normalY;
+            vtx->v.ob[2] = cur.z + normalZ;
+            vtx->v.tc[1] = points[index].phase + 0x4000;
+            vtx->v.tc[0] = 0x43C0;
+            vtx->v.cn[0] = 0xFF;
+            vtx->v.cn[1] = 0xFF;
+            vtx->v.cn[2] = 0xFF;
+            vtx->v.cn[3] = 0xFF;
+            vtx->v.flag = 0;
+            vtx++;
+            vtx->v.ob[0] = cur.x - normalX;
+            vtx->v.ob[1] = cur.y - normalY;
+            vtx->v.ob[2] = cur.z - normalZ;
+            vtx->v.tc[1] = points[index].phase + 0x4000;
+            vtx->v.tc[0] = 0x4000;
+            vtx->v.cn[0] = 0xFF;
+            vtx->v.cn[1] = 0xFF;
+            vtx->v.cn[2] = 0xFF;
+            vtx->v.cn[3] = 0xFF;
+            vtx->v.flag = 0;
+            vtx++;
+            do {
+                deltaX = cur.x - next.x;
+                deltaY = cur.y - next.y;
+                deltaZ = cur.z - next.z;
+                toCamX = next.x - camera->x;
+                toCamY = next.y - camera->y;
+                toCamZ = next.z - camera->z;
+                normalX = deltaY * toCamZ - toCamY * deltaZ;
+                normalY = deltaZ * toCamX - toCamZ * deltaX;
+                normalZ = deltaX * toCamY - toCamX * deltaY;
+                length = sqrtf(normalX * normalX + normalY * normalY + normalZ * normalZ);
+                if (length == 0.0f) {
+                    normalX = 0.0f;
+                    normalY = 0.0f;
+                    normalZ = 0.0f;
+                } else {
+                    f32 scale = motion->field0 / length;
+
+                    normalX *= scale;
+                    normalY *= scale;
+                    normalZ *= scale;
+                }
+                vtx->v.ob[0] = next.x + normalX;
+                vtx->v.ob[1] = next.y + normalY;
+                vtx->v.ob[2] = next.z + normalZ;
+                vtx->v.tc[1] = points[nextIndex].phase + 0x4000;
+                vtx->v.tc[0] = 0x43C0;
+                vtx->v.cn[0] = 0xFF;
+                vtx->v.cn[1] = 0xFF;
+                vtx->v.cn[2] = 0xFF;
+                vtx->v.cn[3] = 0xFF;
+                vtx->v.flag = 0;
+                vtx++;
+                vtx->v.ob[0] = next.x - normalX;
+                vtx->v.ob[1] = next.y - normalY;
+                vtx->v.ob[2] = next.z - normalZ;
+                vtx->v.tc[1] = points[nextIndex].phase + 0x4000;
+                vtx->v.tc[0] = 0x4000;
+                vtx->v.cn[0] = 0xFF;
+                vtx->v.cn[1] = 0xFF;
+                vtx->v.cn[2] = 0xFF;
+                vtx->v.cn[3] = 0xFF;
+                vtx->v.flag = 0;
+                vtx++;
+                gSPVertex(gfx++, vtx - 4, 4, 0);
+                gSP1Triangle(gfx++, 0, 1, 2, 0);
+                gSP1Triangle(gfx++, 1, 3, 2, 0);
+                index = nextIndex;
+                nextIndex--;
+                if (nextIndex < 0) {
+                    nextIndex = trail->capacity - 1;
+                }
+                cur = points[index].position;
+                next = points[nextIndex].position;
+            } while (index != trail->start);
+        }
+    }
+    return gfx;
+}
+
 extern f32 frameDelta;
 
 s32 func_151488C4(Game175250Trail *trail) {
@@ -406,13 +606,13 @@ void func_15148F1C(u8 type, f32 x, f32 y, f32 z, s32 extraPoints,
     primary.capacity = extraPoints + 3;
     primary.life = life;
 
-    render.words[0] = 0;
-    render.words[1] = 1;
-    render.words[2] = 0x160600;
-    render.words[3] = 3;
-    render.words[4] = 0x10;
-    render.words[5] = 0x80;
-    render.words[6] = 0x20;
+    render.otherMode = 0;
+    render.geometrySet = 1;
+    render.geometryClear = 0x160600;
+    render.preset = 3;
+    render.combine = 0x10;
+    render.otherMode14 = 0x80;
+    render.otherMode18 = 0x20;
     render.primColorMode = 0;
     render.envColorMode = 9;
     func_15147DA0(&primary, &secondary, 0, 1, 0, 0, 0, 0, 0, 0, 0,
