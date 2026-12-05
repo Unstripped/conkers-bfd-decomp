@@ -55,6 +55,9 @@ SECTIONS
     /* func_15072B44's callback-table entry (game data 0x80086388, 87 words): same-TU .data,
        docs/evidence/data-layout/game_981e0_constructor_literal_pool.md. */
     .game_rodata_981e0_data 0x80086388 (INFO) : SUBALIGN(4) { *game_981E0.o(.data) }
+    /* func_151E43DC's function-local `static s8 D_8008FF3C = 0` (same-TU .data):
+       docs/evidence/data-layout/game_20ae20_static_data.md. */
+    .game_rodata_20ae20_data 0x8008FF3C (INFO) : SUBALIGN(4) { *game_20AE20.o(.data) }
     /* func_15104A80's three local `u8 [9]` initializers (same-TU .data):
        docs/evidence/data-layout/game_131f30_local_initializers.md. */
     .game_rodata_131f30_data 0x800A2380 (INFO) : SUBALIGN(4) { *game_131F30.o(.data) }
@@ -1213,6 +1216,8 @@ ASSERT(SIZEOF(.game_rodata_6cea0_data) == 0x10, "game_6CEA0 func_1503F9F0 static
 __game_rodata_6cea0_data_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_981e0_data) == 0x160, "game_981E0 callback table extent changed")
 __game_rodata_981e0_data_payload_size = 0x15C;
+ASSERT(SIZEOF(.game_rodata_20ae20_data) == 0x10, "game_20AE20 func_151E43DC static extent changed")
+__game_rodata_20ae20_data_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_131f30_data) == 0x30, "game_131F30 func_15104A80 initializer extent changed")
 __game_rodata_131f30_data_payload_size = 0x24;
 ASSERT(SIZEOF(.game_rodata_1ef500_data) == 0x60, "game_1EF500 func_151C3B0C initializer extent changed")

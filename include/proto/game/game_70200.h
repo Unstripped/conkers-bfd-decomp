@@ -10,7 +10,7 @@ void hudLayoutReset(void);
 void hudLayoutSetFlags(u8);
 #endif
 #ifndef PROTO_SKIP_hudLayoutQueueAt
-void hudLayoutQueueAt(s32, s32, u8, s32, ...);
+void hudLayoutQueueAt(s32, s32, u8, u8 *, ...);
 #endif
 #ifndef PROTO_SKIP_hudLayoutQueue
 void hudLayoutQueue(u8 *, ...);

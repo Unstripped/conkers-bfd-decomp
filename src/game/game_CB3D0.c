@@ -40,7 +40,7 @@ extern u16 D_8008FDBC;
 extern struct108 *cameras;
 void func_15181E18(s32);
 void hudLayoutSetPrimaryColor(u8, u8, u8, u8);
-void hudLayoutQueueAt(s32, s32, u8, s32, ...);
+void hudLayoutQueueAt(s32, s32, u8, u8 *, ...);
 void func_15093818(s32);
 s32 func_15089BC0(void);
 s32 func_1508A1BC(void);
@@ -78,7 +78,7 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         break;
     case 1:
         hudLayoutSetPrimaryColor(255, 255, 255, 255);
-        hudLayoutQueueAt(150, 86, 1, (s32)D_8009F300, (arg2->first + 59) / 60);
+        hudLayoutQueueAt(150, 86, 1, D_8009F300, (arg2->first + 59) / 60);
         D_8008FDBC |= 0x80;
         break;
     case 2:

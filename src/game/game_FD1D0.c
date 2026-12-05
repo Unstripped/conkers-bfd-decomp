@@ -204,11 +204,11 @@ s32 textFadeDraw(GameFD1D0State *object) {
     }
     if (alpha != 0) {
         hudLayoutSetPrimaryColor(0xCE, 0xC4, 0x61, alpha);
-        hudLayoutQueueAt(0x92, 0xBE, 0x81, (s32)text->buffers[text->page]);
+        hudLayoutQueueAt(0x92, 0xBE, 0x81, text->buffers[text->page]);
     }
     if (fade != 0) {
         hudLayoutSetPrimaryColor(0xCE, 0xC4, 0x61, fade);
-        hudLayoutQueueAt(0x92, 0xBE, 0x81, (s32)text->buffers[text->page ^ 1]);
+        hudLayoutQueueAt(0x92, 0xBE, 0x81, text->buffers[text->page ^ 1]);
     }
     if (fade) { // FAKE: keeps fade live past the last print so it takes s0, not a spilled caller-saved register
     }
@@ -255,7 +255,7 @@ s32 textTypeDraw(GameFD1D0State *object) {
     line[5 + typing->shown] = 0xBB;
     line[6 + typing->shown] = 0;
     hudLayoutSetPrimaryColor(0, 0xFF, 0, 0x96);
-    hudLayoutQueueAt(0xF, 0xBE, 0x80, (s32)line);
+    hudLayoutQueueAt(0xF, 0xBE, 0x80, line);
     return 1;
 }
 void textFadeWhiteCreate(u8 id, u8 *text, s16 initialTimer, u8 arg3, s32 row) {
@@ -289,11 +289,11 @@ s32 textFadeDrawWhite(GameFD1D0State *object) {
     }
     if (alpha != 0) {
         hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
-        hudLayoutQueueAt(0x14, 0x14, 0x80, (s32)text->buffers[text->page]);
+        hudLayoutQueueAt(0x14, 0x14, 0x80, text->buffers[text->page]);
     }
     if (fade != 0) {
         hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, fade);
-        hudLayoutQueueAt(0x14, 0x14, 0x80, (s32)text->buffers[text->page ^ 1]);
+        hudLayoutQueueAt(0x14, 0x14, 0x80, text->buffers[text->page ^ 1]);
     }
     if (fade) { // FAKE: keeps fade live past the last print so it takes s0, not a spilled caller-saved register
     }

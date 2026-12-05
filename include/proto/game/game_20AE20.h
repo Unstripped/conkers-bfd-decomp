@@ -74,6 +74,9 @@ void func_151E4264(void);
 #ifndef PROTO_SKIP_func_151E4314
 void func_151E4314(void);
 #endif
+#ifndef PROTO_SKIP_func_151E43DC
+void func_151E43DC(void);
+#endif
 #ifndef PROTO_SKIP_func_151E4BD8
 void func_151E4BD8(void);
 #endif

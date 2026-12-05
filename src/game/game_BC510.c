@@ -675,12 +675,12 @@ GameBC510Command *func_15091534(GameBC510Command *dl, s32 textureIndex, s8 *load
     }
     return dl;
 }
-extern char D_8009DCC0[];
-extern char D_8009DCC4[];
-extern char D_8009DCCC[];
-extern char D_8009DCD4[];
-extern char D_8009DCD8[];
-extern char D_8009DCE0[];
+extern u8 D_8009DCC0[];
+extern u8 D_8009DCC4[];
+extern u8 D_8009DCCC[];
+extern u8 D_8009DCD4[];
+extern u8 D_8009DCD8[];
+extern u8 D_8009DCE0[];
 
 void func_150916B4(s32 x, s32 y, s32 ticks, s32 flags) {
     s32 seconds;
@@ -705,14 +705,14 @@ void func_150916B4(s32 x, s32 y, s32 ticks, s32 flags) {
         } else {
             shift = 0;
         }
-        hudLayoutQueueAt(x - shift - 8, y, flags, (s32)D_8009DCC0, minutes);
+        hudLayoutQueueAt(x - shift - 8, y, flags, D_8009DCC0, minutes);
         rem = seconds % 60;
-        hudLayoutQueueAt(x, y, flags, (s32)D_8009DCC4, rem);
-        hudLayoutQueueAt(x + 0x10, y, flags, (s32)D_8009DCCC, hundredths);
+        hudLayoutQueueAt(x, y, flags, D_8009DCC4, rem);
+        hudLayoutQueueAt(x + 0x10, y, flags, D_8009DCCC, hundredths);
     } else {
-        hudLayoutQueueAt(x - 8, y, flags, (s32)D_8009DCD4);
-        hudLayoutQueueAt(x, y, flags, (s32)D_8009DCD8);
-        hudLayoutQueueAt(x + 0x10, y, flags, (s32)D_8009DCE0);
+        hudLayoutQueueAt(x - 8, y, flags, D_8009DCD4);
+        hudLayoutQueueAt(x, y, flags, D_8009DCD8);
+        hudLayoutQueueAt(x + 0x10, y, flags, D_8009DCE0);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_150918EC.s")

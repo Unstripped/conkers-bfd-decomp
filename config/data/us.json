@@ -402,6 +402,16 @@
         }
       },
       {
+        "address": "0x8008FF3C",
+        "section": ".data",
+        "owner": {
+          "sources": [
+            "src/game/game_20AE20.c",
+            "src/done/game/game_20AE20.c"
+          ]
+        }
+      },
+      {
         "address": "0x80091970",
         "section": ".data",
         "owner": {

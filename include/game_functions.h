@@ -238,7 +238,7 @@ s32 func_151CEC10(void *, void *, void *);
 void func_151D0058(void *, u8, u8, s32);
 void func_151D0F60(void *, u8, u8, s32);
 s32 particleUpdateWobble(void *, void *);
-void hudLayoutQueueAt(s32, s32, u8, s32, ...);
+void hudLayoutQueueAt(s32, s32, u8, u8 *, ...);
 void hudLayoutQueue(u8 *, ...);
 f32 scenePointVolumeSize(void *);
 void func_1510D630(struct Game13AAE0ValueList *);

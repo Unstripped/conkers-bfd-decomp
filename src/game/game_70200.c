@@ -41,7 +41,7 @@ void hudLayoutSetFlags(u8 flagsRaw) {
     hudLayoutFlags = flagsRaw;
 }
 /* hud_queue_layout_at: set position/flags and pass sixteen argument words to the parser. */
-void hudLayoutQueueAt(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
+void hudLayoutQueueAt(s32 x, s32 y, u8 flagsRaw, u8 *format, ...) {
     Game70200VaList args;
     s32 argumentWords[16];
     s32 argumentIndex;

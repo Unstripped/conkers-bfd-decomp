@@ -74,7 +74,7 @@ void *func_151E84B0(void *dl) {
     }
     if (effect != 0) {
         hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, 0xFF);
-        hudLayoutQueueAt(0x94, 0xC8, 0x81, (s32)textStringTable[effect]);
+        hudLayoutQueueAt(0x94, 0xC8, 0x81, textStringTable[effect]);
     }
     activityCode = 0;
     return dl;
@@ -255,7 +255,7 @@ extern u16 D_8008FDC0;
 extern u8 D_D10[];
 extern s8 D_800E0C00[];
 extern u8 actors[];
-extern char D_800ABAA0[], D_800ABAA4[];
+extern u8 D_800ABAA0[], D_800ABAA4[];
 s32 func_150859AC(s16, s16);
 Game215960Command *func_151E86E4(Game215960Command *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -344,8 +344,8 @@ Game215960Command *func_151E9D18(Game215960Command *dl, s32 baseY, s32 update) {
     dl = func_151E86E4(dl, 0x108, y, 0x148, y + 0x40, 0, leftS, t, 0x400, 0x400);
     dl = func_151E86E4(dl, 0x318, y, 0x358, y + 0x40, 0, 0, t + rightS, 0x400, 0x400);
     hudLayoutSetPrimaryColor(0xC0, 0xC0, 0xC0, 0xFF);
-    hudLayoutQueueAt(0x4F, (y >> 2) + 1, 0x80, (s32)D_800ABAA0, blue);
-    hudLayoutQueueAt(0xD3, (y >> 2) + 1, 0x80, (s32)D_800ABAA4, red);
+    hudLayoutQueueAt(0x4F, (y >> 2) + 1, 0x80, D_800ABAA0, blue);
+    hudLayoutQueueAt(0xD3, (y >> 2) + 1, 0x80, D_800ABAA4, red);
     return dl;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EA15C.s")
@@ -658,7 +658,7 @@ s32 func_151EB96C(s32 dl) {
     index = textBlockIndex;
     text = textStringTable[index];
     while (text[0] != 0x2A) {
-        hudLayoutQueueAt(0x94, x, 1, (s32)text);
+        hudLayoutQueueAt(0x94, x, 1, text);
         hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, opacity);
         if (x == firstX) {
             x += 0xC;
@@ -716,7 +716,7 @@ Game215960Command *func_151EBB50(Game215960Command *dl) {
         }
         hudLayoutSetScale(scale);
         hudLayoutSetPrimaryColor(0xFF, 0, 0, alpha);
-        hudLayoutQueueAt(0x94, 0x69, 1, (s32)textStringTable[0x238 / 4]);
+        hudLayoutQueueAt(0x94, 0x69, 1, textStringTable[0x238 / 4]);
         hudLayoutSetScale(1.0f);
     } else if (menuStateTimer < 0x21C) {
         if (menuStateTimer < 0x12C) {
@@ -740,20 +740,20 @@ Game215960Command *func_151EBB50(Game215960Command *dl) {
         { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
         dl = func_151ED430(dl, D_800917EC, 0x92, 0x1C, 2, 1, 1.0f, 0);
         hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
-        hudLayoutQueueAt(0x94, 0x9D, 1, (s32)textStringTable[0x204 / 4]);
-        hudLayoutQueueAt(0x94, 0xAA, 1, (s32)textStringTable[0x208 / 4]);
-        hudLayoutQueueAt(0x94, 0xBC, 1, (s32)textStringTable[0x20C / 4]);
+        hudLayoutQueueAt(0x94, 0x9D, 1, textStringTable[0x204 / 4]);
+        hudLayoutQueueAt(0x94, 0xAA, 1, textStringTable[0x208 / 4]);
+        hudLayoutQueueAt(0x94, 0xBC, 1, textStringTable[0x20C / 4]);
         hudLayoutSetScale(D_800ABAE8);
-        hudLayoutQueueAt(0x94, 0x2D, 1, (s32)textStringTable[0x210 / 4]);
-        hudLayoutQueueAt(0x94, 0x37, 1, (s32)textStringTable[0x214 / 4]);
-        hudLayoutQueueAt(0x94, 0x41, 1, (s32)textStringTable[0x218 / 4]);
-        hudLayoutQueueAt(0x94, 0x4B, 1, (s32)textStringTable[0x21C / 4]);
-        hudLayoutQueueAt(0x94, 0x55, 1, (s32)textStringTable[0x220 / 4]);
-        hudLayoutQueueAt(0x94, 0x5F, 1, (s32)textStringTable[0x224 / 4]);
-        hudLayoutQueueAt(0x94, 0x69, 1, (s32)textStringTable[0x228 / 4]);
-        hudLayoutQueueAt(0x94, 0x73, 1, (s32)textStringTable[0x22C / 4]);
-        hudLayoutQueueAt(0x94, 0x7D, 1, (s32)textStringTable[0x230 / 4]);
-        hudLayoutQueueAt(0x94, 0x87, 1, (s32)textStringTable[0x234 / 4]);
+        hudLayoutQueueAt(0x94, 0x2D, 1, textStringTable[0x210 / 4]);
+        hudLayoutQueueAt(0x94, 0x37, 1, textStringTable[0x214 / 4]);
+        hudLayoutQueueAt(0x94, 0x41, 1, textStringTable[0x218 / 4]);
+        hudLayoutQueueAt(0x94, 0x4B, 1, textStringTable[0x21C / 4]);
+        hudLayoutQueueAt(0x94, 0x55, 1, textStringTable[0x220 / 4]);
+        hudLayoutQueueAt(0x94, 0x5F, 1, textStringTable[0x224 / 4]);
+        hudLayoutQueueAt(0x94, 0x69, 1, textStringTable[0x228 / 4]);
+        hudLayoutQueueAt(0x94, 0x73, 1, textStringTable[0x22C / 4]);
+        hudLayoutQueueAt(0x94, 0x7D, 1, textStringTable[0x230 / 4]);
+        hudLayoutQueueAt(0x94, 0x87, 1, textStringTable[0x234 / 4]);
         hudLayoutSetScale(1.0f);
         { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
         { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
@@ -804,7 +804,7 @@ s32 func_151EC178(s32 dl) {
             alpha = 0xFF;
         }
         hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
-        hudLayoutQueueAt(0xDC, 0x130, 1, (s32)textStringTable[0x1D0 / 4]);
+        hudLayoutQueueAt(0xDC, 0x130, 1, textStringTable[0x1D0 / 4]);
     }
     return dl;
 }
