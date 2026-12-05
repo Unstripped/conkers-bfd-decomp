@@ -308,9 +308,9 @@ Gfx *func_151AD92C(Gfx *gdl, Game1D9F10Line *line, s32 arg2) {
         nx *= 4.0f;
         ny *= 4.0f;
         nz *= 4.0f;
-        line->vertices[(drawBufferIndex * count + i) * 4 + 0].ob[0] = x + nx;
-        line->vertices[(drawBufferIndex * count + i) * 4 + 0].ob[1] = y + ny;
-        line->vertices[(drawBufferIndex * count + i) * 4 + 0].ob[2] = z + nz;
+        line->vertices[(drawBufferIndex * count + i) * 4].ob[0] = x + nx;
+        line->vertices[(drawBufferIndex * count + i) * 4].ob[1] = y + ny;
+        line->vertices[(drawBufferIndex * count + i) * 4].ob[2] = z + nz;
         line->vertices[(drawBufferIndex * count + i) * 4 + 2].ob[0] = x - nx;
         line->vertices[(drawBufferIndex * count + i) * 4 + 2].ob[1] = y - ny;
         line->vertices[(drawBufferIndex * count + i) * 4 + 2].ob[2] = z - nz;

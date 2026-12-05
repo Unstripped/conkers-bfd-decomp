@@ -597,7 +597,7 @@ extern u8 D_80091100[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-Gfx *func_150D4300(D8HTrail *arg0, Gfx *gdl, s16 cameraIndex) {
+Gfx *func_150D4300(D8HTrail *trail, Gfx *gdl, s16 cameraIndex) {
     s32 i;
     Vec3f next;
     Vec3f cur;
@@ -616,20 +616,20 @@ Gfx *func_150D4300(D8HTrail *arg0, Gfx *gdl, s16 cameraIndex) {
     Vtx_t *vtx;
     u8 fresh;
 
-    if (arg0->count < 2) {
+    if (trail->count < 2) {
         return gdl;
     }
-    track = arg0->track;
-    samples = arg0->samples;
+    track = trail->track;
+    samples = trail->samples;
     if (*(s32 *)(track->id + 0x1D4) == 0 || (track->id[0x74] & 0xF) == 0xF) {
         return gdl;
     }
-    doubleBufferAcquire(arg0->buffers, cameraIndex, (arg0->capacity * 3 + 15) * sizeof(Vtx_t), (void **)&vtx, &fresh);
+    doubleBufferAcquire(trail->buffers, cameraIndex, (trail->capacity * 3 + 15) * sizeof(Vtx_t), (void **)&vtx, &fresh);
     if (fresh) {
         Vtx_t *v;
 
-        v = arg0->buffers[cameraIndex];
-        for (i = 0; i < arg0->capacity * 2 + 10; i++) {
+        v = trail->buffers[cameraIndex];
+        for (i = 0; i < trail->capacity * 2 + 10; i++) {
             v[0].tc[0] = 5;
             v[0].tc[1] = 0;
             v[0].flag = 0;
@@ -649,13 +649,13 @@ Gfx *func_150D4300(D8HTrail *arg0, Gfx *gdl, s16 cameraIndex) {
     gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
     gdl = effectGfxSetCombine(gdl, 0x55, &flag);
     gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
-    previous = arg0->tail - 1;
+    previous = trail->tail - 1;
     if (previous < 0) {
-        previous = arg0->capacity - 1;
+        previous = trail->capacity - 1;
     }
     index = previous - 1;
     if (index < 0) {
-        index = arg0->capacity - 1;
+        index = trail->capacity - 1;
     }
     cur = samples[previous].position;
     curWidth = samples[previous].weight;
@@ -756,14 +756,14 @@ Gfx *func_150D4300(D8HTrail *arg0, Gfx *gdl, s16 cameraIndex) {
         previous = index;
         index--;
         if (index < 0) {
-            index = arg0->capacity - 1;
+            index = trail->capacity - 1;
         }
-        if (previous != arg0->head) {
+        if (previous != trail->head) {
             cur = samples[previous].position;
             next = samples[index].position;
             nextWidth = samples[index].weight;
         }
-    } while (previous != arg0->head);
+    } while (previous != trail->head);
     return gdl;
 }
 

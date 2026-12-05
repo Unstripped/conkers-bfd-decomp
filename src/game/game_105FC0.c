@@ -632,7 +632,7 @@ extern u8 D_80091238[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-Gfx *func_150D9C7C(u8 *effect, Gfx *arg1, s16 viewIndex) {
+Gfx *func_150D9C7C(u8 *effect, Gfx *gdl, s16 viewIndex) {
     Game105FC0TrailRecord *records;
     Vec3f next;
     Vec3f cur;
@@ -651,20 +651,20 @@ Gfx *func_150D9C7C(u8 *effect, Gfx *arg1, s16 viewIndex) {
     Vtx_t *vtx;
 
     if (*(s8 *)(effect + 0x2C) < 2) {
-        return arg1;
+        return gdl;
     }
     state = *(u8 **)(effect + 0x98);
     records = *(Game105FC0TrailRecord **)(effect + 0x94);
     doubleBufferAcquire(effect + 0x84, viewIndex, (effect[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
-        return arg1;
+        return gdl;
     }
     camera = (Vec3f *)cameraGetPosition(viewIndex);
     flag = 1;
-    arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
-    arg1 = effectGfxSetGeometryMode(arg1, 0x220005, 0x1D0600);
-    arg1 = effectGfxSetCombine(arg1, 0x4E, &flag);
-    arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
+    gdl = effectGfxSetGeometryMode(gdl, 0x220005, 0x1D0600);
+    gdl = effectGfxSetCombine(gdl, 0x4E, &flag);
+    gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     if (*(u16 *)(effect + 0x1E) & 2) {
         index = *(s8 *)(effect + 0x2E) - 1;
         if (index < 0) {
@@ -774,9 +774,9 @@ Gfx *func_150D9C7C(u8 *effect, Gfx *arg1, s16 viewIndex) {
         vtx->cn[3] = alpha;
         vtx->flag = 0;
         vtx++;
-        gSPVertex(arg1++, vtx - 4, 4, 0);
-        gSP1Triangle(arg1++, 0, 1, 2, 0);
-        gSP1Triangle(arg1++, 1, 3, 2, 0);
+        gSPVertex(gdl++, vtx - 4, 4, 0);
+        gSP1Triangle(gdl++, 0, 1, 2, 0);
+        gSP1Triangle(gdl++, 1, 3, 2, 0);
         if (nextTexture < curTexture) {
             func_10022EC0(vtx, vtx - 2, 0x20);
             vtx[-2].tc[0] -= 0x8000;
@@ -795,7 +795,7 @@ Gfx *func_150D9C7C(u8 *effect, Gfx *arg1, s16 viewIndex) {
         curTexture = records[previous].texture;
         nextTexture = records[index].texture;
     } while (previous != *(s8 *)(effect + 0x2D));
-    return arg1;
+    return gdl;
 }
 void func_150DA484(void *effect) {
     u8 *state;
