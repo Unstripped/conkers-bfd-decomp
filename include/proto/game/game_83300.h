@@ -170,6 +170,9 @@ void actorReleaseLinkedActors(struct Game83300ActorLink *);
 #ifndef PROTO_SKIP_actorDestroy
 void actorDestroy(u8 *, s32);
 #endif
+#ifndef PROTO_SKIP_func_150611E8
+void func_150611E8(u8 *, s32);
+#endif
 #ifndef PROTO_SKIP_actorResetOpacity
 void actorResetOpacity(void *);
 #endif
