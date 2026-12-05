@@ -488,3 +488,5 @@
 {"ts":"2026-12-05T21:02:28Z","spawn_key":"decomp-lead-5.D10M","agent":"D10M","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-05T21:14:48Z","spawn_key":"decomp-lead-5.W10J","agent":"W10J","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-05T21:15:19Z","spawn_key":"decomp-lead-5.D10N","agent":"D10N","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T21:18:33Z","spawn_key":"decomp-lead-5.D10O","agent":"D10O","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-05T21:26:42Z","spawn_key":"decomp-lead-5.D10P","agent":"D10P","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
