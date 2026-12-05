@@ -75,7 +75,7 @@ void soundEmitterUpdate(D8AASoundEmitter *emitter) {
     s32 px;
     s32 py;
     s32 pz;
-    s32 z;
+    s32 packedZ;
     s32 d2;
 
     emitter->prevX = emitter->x;
@@ -90,8 +90,8 @@ void soundEmitterUpdate(D8AASoundEmitter *emitter) {
     } else {
         tx = emitter->pos.s.x;
         ty = emitter->pos.s.y;
-        z = emitter->pos.s.z; // FAKE: an else-arm variable (as1 drops its move) takes v1, so the entry's x/y/z field loads colour a1-a3
-        tz = z;
+        packedZ = emitter->pos.s.z;
+        tz = packedZ;
     }
     dx = tx - emitter->x;
     dy = ty - emitter->y;
@@ -194,28 +194,25 @@ void soundEmitterSetTargetPosition(u8 id, s32 x, s32 y, s32 z, s16 yOffset) {
         *(s16 *)((u8 *)temp_v0 + 0x30) = yOffset;
     }
 }
-extern s32 actors;
+extern struct127 actors[];
 
 s32 soundEmitterDistanceToActor(u8 id, s32 actorIndex) {
     s32 dz;
     s32 dy;
     s32 dx;
-    u8 *actor;
-    u8 *emitter;
+    struct127 *actor;
+    D8AASoundEmitter *emitter;
 
     emitter = soundEmitterFindById(id);
-    if (emitter != 0) {
-        actor = (actorIndex * 0x32C) + (u8 *)&actors;
-        dx = (s32)(*(f32 *)(actor + 0x14) -
-                             (f32)*(s32 *)(emitter + 0x18));
-        dy = (s32)(*(f32 *)(actor + 0x18) -
-                             (f32)*(s32 *)(emitter + 0x1C));
-        dz = (s32)(*(f32 *)(actor + 0x1C) -
-                             (f32)*(s32 *)(emitter + 0x20));
+    if (emitter != NULL) {
+        actor = &actors[actorIndex];
+        dx = actor->x_position - emitter->x;
+        dy = actor->y_position - emitter->y;
+        dz = actor->z_position - emitter->z;
         dx *= dx;
         dy *= dy;
         dz *= dz;
-        return (s32)sqrtf((f32)(dx + dy + dz));
+        return sqrtf(dx + dy + dz);
     }
     return 1;
 }

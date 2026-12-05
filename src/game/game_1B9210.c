@@ -100,8 +100,8 @@ void func_1518BD60(D8UBD60Owner *arg0) {
         actor = arg0->actor;
         if (actor != NULL && actor->first != 0 && actor->field1D4 != 0 && actor->field3B == arg0->field28) {
             if (arg0->timers[index] < 0) {
-                if (index == 0) {}  // FAKE: deadsweep dead statement: computes the (s8)index copy (s4) the link->index store reuses
-                angle = randomU32() % (u32)(arg0->angleRange + 1);
+                if (index == 0) {}  // FAKE: dead compare computes ucvt(index) at the block head, so uopt keeps it in s4 (move s4,s3 at 0xC4) for the link->index sb at 0x2B8
+                angle = randomU32() % (arg0->angleRange + 1);
                 sine = byteAngleSin(angle);
                 cosine = byteAngleSin(angle - 0x40);
                 speed = randomUnitFloat() * arg0->speedRange + arg0->speedBase;
@@ -115,7 +115,7 @@ void func_1518BD60(D8UBD60Owner *arg0) {
                 setup.field18 = 0x20;
                 setup.field1C = 0;
                 setup.field1D = 9;
-                spawn.count = randomU32() % (u32)(arg0->countRange + 1) + 3;
+                spawn.count = randomU32() % (arg0->countRange + 1) + 3;
                 spawn.kind = 1;
                 spawn.flags = 1;
                 spawn.lifetime = randomU32() % 21 + 0x50;

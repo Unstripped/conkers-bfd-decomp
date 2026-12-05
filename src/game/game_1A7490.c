@@ -129,8 +129,7 @@ void func_1517A1EC(Game1A7490Motion *arg0) {
         arg0->fadeB3 = fade;
     }
     arg0->timerA6 = timer;
-    if (arg0->fadeB3 == 0 ||
-        ((phase = arg0->phaseB2) != 0 && (arg0->phaseB2 >> 4) == (arg0->phaseB2 & 0xF))) { // FAKE: dead phase copy takes v0 so the phaseB2 value lands in v1
+    if (arg0->fadeB3 == 0 || ((phase = arg0->phaseB2) && (phase >> 4) == (phase & 0xF))) {
         effectNodeDestroy(arg0);
     }
 }

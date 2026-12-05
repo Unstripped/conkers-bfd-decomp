@@ -264,7 +264,7 @@ s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == sample) {
         return contribution;
     }
-    if (arg1 == sample + 1U || arg1 + 1 == sample) { // FAKE: unsigned compare puts arg1 first in the beq
+    if (arg1 - 1 == sample || arg1 + 1 == sample) {
         return contribution * 4 / 7;
     }
     return 0;
