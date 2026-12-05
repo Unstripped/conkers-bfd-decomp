@@ -84,8 +84,8 @@ typedef struct D8URibbonQuad {
     Game130240Ribbon ribbon;
 } D8URibbonQuad;
 
-void *func_15102EB8(D8URibbonQuad *arg0, s16 arg1) {
-    s32 camera;
+void *func_15102EB8(D8URibbonQuad *quad, s16 cameraIndex) {
+    Vec3f *camera;
     Vec3f endpoint;
     Vec3f direction;
     f32 scale;
@@ -99,31 +99,31 @@ void *func_15102EB8(D8URibbonQuad *arg0, s16 arg1) {
     u8 fresh;
     Game130240Ribbon *ribbon;
 
-    camera = cameraGetPosition(arg1);
-    ribbon = &arg0->ribbon;
-    if (!(arg0->ribbon.flags & 1)) {
+    camera = (Vec3f *)cameraGetPosition(cameraIndex);
+    ribbon = &quad->ribbon;
+    if (!(ribbon->flags & 1)) {
         return NULL;
     }
-    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&output, &fresh);
+    doubleBufferAcquire(quad->buffers, cameraIndex, 0x40, (void **)&output, &fresh);
     result = output;
     if (output != NULL) {
         if (fresh != 0) {
-            func_10022EC0(arg0->buffers[arg1], arg0->vertexTemplate, 0x40);
-            func_10022EC0((u8 *)arg0->buffers[arg1] + 0x40, arg0->vertexTemplate, 0x40);
+            func_10022EC0(quad->buffers[cameraIndex], quad->vertexTemplate, 0x40);
+            func_10022EC0((u8 *)quad->buffers[cameraIndex] + 0x40, quad->vertexTemplate, 0x40);
         }
     } else {
         return NULL;
     }
-    endpoint.x = ribbon->start.x + (ribbon->end.x - ribbon->start.x) * arg0->fraction;
-    endpoint.y = ribbon->start.y + (ribbon->end.y - ribbon->start.y) * arg0->fraction;
-    endpoint.z = ribbon->start.z + (ribbon->end.z - ribbon->start.z) * arg0->fraction;
+    endpoint.x = ribbon->start.x + (ribbon->end.x - ribbon->start.x) * quad->fraction;
+    endpoint.y = ribbon->start.y + (ribbon->end.y - ribbon->start.y) * quad->fraction;
+    endpoint.z = ribbon->start.z + (ribbon->end.z - ribbon->start.z) * quad->fraction;
     direction.x = endpoint.x - ribbon->start.x;
     direction.y = endpoint.y - ribbon->start.y;
     direction.z = endpoint.z - ribbon->start.z;
-    segmentClosestPoint(&ribbon->start, &direction, (void *)camera, &closest, &parameter);
-    x = closest.x - ((f32 *)camera)[0];
-    y = closest.y - ((f32 *)camera)[1];
-    z = closest.z - ((f32 *)camera)[2];
+    segmentClosestPoint(&ribbon->start, &direction, camera, &closest, &parameter);
+    x = closest.x - camera->x;
+    y = closest.y - camera->y;
+    z = closest.z - camera->z;
     sideX = direction.y * z - y * direction.z;
     sideY = direction.z * x - z * direction.x;
     sideZ = direction.x * y - x * direction.y;
@@ -133,29 +133,29 @@ void *func_15102EB8(D8URibbonQuad *arg0, s16 arg1) {
         sideY = 0.0f;
         sideZ = 0.0f;
     } else {
-        scale = arg0->halfWidth / sqrtf(lengthSquared);
+        scale = quad->halfWidth / sqrtf(lengthSquared);
         sideX *= scale;
         sideY *= scale;
         sideZ *= scale;
     }
-    output->x = (s16)(s32)(ribbon->start.x + sideX);
-    output->y = (s16)(s32)(ribbon->start.y + sideY);
-    output->z = (s16)(s32)(ribbon->start.z + sideZ);
+    output->x = ribbon->start.x + sideX;
+    output->y = ribbon->start.y + sideY;
+    output->z = ribbon->start.z + sideZ;
     output->flags = 0;
     output++;
-    output->x = (s16)(s32)(endpoint.x + sideX);
-    output->y = (s16)(s32)(endpoint.y + sideY);
-    output->z = (s16)(s32)(endpoint.z + sideZ);
+    output->x = endpoint.x + sideX;
+    output->y = endpoint.y + sideY;
+    output->z = endpoint.z + sideZ;
     output->flags = 0;
     output++;
-    output->x = (s16)(s32)(endpoint.x - sideX);
-    output->y = (s16)(s32)(endpoint.y - sideY);
-    output->z = (s16)(s32)(endpoint.z - sideZ);
+    output->x = endpoint.x - sideX;
+    output->y = endpoint.y - sideY;
+    output->z = endpoint.z - sideZ;
     output->flags = 0;
     output++;
-    output->x = (s16)(s32)(ribbon->start.x - sideX);
-    output->y = (s16)(s32)(ribbon->start.y - sideY);
-    output->z = (s16)(s32)(ribbon->start.z - sideZ);
+    output->x = ribbon->start.x - sideX;
+    output->y = ribbon->start.y - sideY;
+    output->z = ribbon->start.z - sideZ;
     output->flags = 0;
     return result;
 }

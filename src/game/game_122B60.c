@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_122B60.c
@@ -94,21 +95,16 @@ s32 func_150F56B0(Game122B60TextureAttachment *attachment,
     attachment->texture18 = D_80090274[frame];
     return 0;
 }
-typedef struct Game122B60Command {
-    u32 w0;
-    u32 w1;
-} Game122B60Command;
-
 typedef struct Game122B60Attachment {
     u8 unknown00[0x24];
-    Game122B60Command **display24;
+    Gfx **display24;
     u8 unknown28[0x10];
     s32 mode38;
 } Game122B60Attachment;
 
 s32 func_150F5A54(Game122B60Attachment *attachment, Game122B60ActorPrefix *actor) {
     Game122B60AnimationPrefix *animation;
-    Game122B60Command *commands;
+    Gfx *commands;
     s32 index;
     s32 count;
     f32 weight; // ORIG: no default case; other modes read the uninitialised home 0x4(sp) (0x150F5A94)
@@ -152,7 +148,7 @@ s32 func_150F5A54(Game122B60Attachment *attachment, Game122B60ActorPrefix *actor
     index = 0;
     do {
         count--;
-        while (*(s8 *)&commands[index].w0 != -14) {
+        while ((commands + index)->settilesize.cmd != -14) { /* G_SETTILESIZE as a signed byte */
             index++;
         }
         if (count != 0) {
@@ -164,7 +160,7 @@ s32 func_150F5A54(Game122B60Attachment *attachment, Game122B60ActorPrefix *actor
     } else {
         value = (s32)(58.0f * weight + 44.0f);
     }
-    commands[index].w0 = (value & 0xFFF) | 0xF2002000;
+    commands[index].words.w0 = (value & 0xFFF) | 0xF2002000;
     return 0;
 }
 void func_150F5C08(void *actor, s16 duration, u8 arg2, s32 arg3) {
@@ -179,9 +175,9 @@ void func_150F5C08(void *actor, s16 duration, u8 arg2, s32 arg3) {
     packet.field_0 = actor;
     packet.field_4 = *(u8 *)((u8 *)actor + 0x3B);
     packet.field_8 = 0.0f;
-    timedEffect = effectTimedCreate(duration, -1, 0x51, -1, 1, 0x3E, 0xC, (s32) arg2, arg3);
+    timedEffect = effectTimedCreate(duration, -1, 0x51, -1, 1, 0x3E, 0xC, arg2, arg3);
     if (timedEffect != 0) {
-        func_10022EC0(timedEffect + 0x28, (void **)&packet, 0xC);
+        func_10022EC0(timedEffect + 0x28, &packet, 0xC);
     }
 }
 typedef struct Game122B60SparkPacket {
@@ -202,7 +198,7 @@ typedef struct Game122B60SparkPacket {
     Vec3f vector1;
     Vec3f vector2;
     f32 field_54;
-    s32 flags;
+    u32 flags;
     s32 field_5C;
     s8 bytes[6];
     u8 byte66;
@@ -315,7 +311,7 @@ void func_150F5C98(u8 *effect) {
                 } else {
                     flags1 = 0;
                 }
-                packet.flags |= (u32)(flags1 | flags2);
+                packet.flags |= flags1 | flags2;
                 result = func_15130280(&packet, 1, NULL, 4, effect[0xC], effect[1]);
                 if (result != NULL) {
                     func_10022EC0((u8 *)result + 0xA8, &tail, 4);

@@ -231,19 +231,19 @@ void func_150F706C(Game124260Root *effect) {
 void func_15149514(s32, u8, s32, s32, s32);
 
 void func_150F7310(void *effect, void *message, u8 messageType) {
-    u8 *temp_a2;
+    u8 *link;
 
-    temp_a2 = (u8 *)effect + 0x28;
+    link = (u8 *)effect + 0x28;
     if (messageType == 0x3E) {
-        if (*(s32 *)temp_a2 == *(s32 *)message) {
+        if (*(s32 *)link == *(s32 *)message) {
             goto hit;
         }
-        if (temp_a2[4] == ((u8 *)message)[4]) {
+        if (link[4] == ((u8 *)message)[4]) {
         hit:
             effectNodeDestroy(effect);
         }
     } else {
-        func_15149514((s32) message, messageType, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) effect);
+        func_15149514((s32) message, messageType, (s32) link, (s32) (link + 4), (s32) effect);
     }
 }
 /* Call context: actorRemoveEffectsByObject: unique active project prototype */
