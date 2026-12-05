@@ -118,29 +118,29 @@ extern u16 *cutsceneTrackEventCounts[];
 extern s32 cutsceneDuration[];
 extern u8 cutsceneTrackEvents[];
 
-s32 func_15023BB0(u32 arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5,
-                  s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+s32 func_15023BB0(u32 afterAddress, s32 kind, s32 track, void **found, s32 checkValue, s32 value,
+                  s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 set) {
     Game50D80Record **slot;
     Game50D80Record *record;
     s32 offset;
     s32 time;
     u32 count;
 
-    slot = (Game50D80Record **)(cutsceneTrackEvents + arg10 * 0x78 + arg2 * 4);
+    slot = (Game50D80Record **)(cutsceneTrackEvents + set * 0x78 + track * 4);
     if (*slot != NULL) {
         time = (*slot)->value;
         record = *slot + 4;
         offset = (u8 *)record - (u8 *)*slot;
-        count = cutsceneTrackEventCounts[arg10][arg2];
+        count = cutsceneTrackEventCounts[set][track];
         while ((u32)(offset >> 3) < count) {
             if (record->step == 0 && record->kind == 0) {
                 time = record->value;
             } else {
-                if ((arg0 < (u32)record) && (arg1 == record->kind) &&
-                    ((arg4 == 0) || ((arg4 == 1) && (arg5 == record->value))) &&
+                if ((afterAddress < (u32)record) && (kind == record->kind) &&
+                    ((checkValue == 0) || ((checkValue == 1) && (value == record->value))) &&
                     ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->field4))) &&
                     ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field5)))) {
-                    *arg3 = record;
+                    *found = record;
                     return time;
                 }
                 while (record->step == 0) {
@@ -153,11 +153,11 @@ s32 func_15023BB0(u32 arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5,
                     if ((u32)(offset >> 3) >= count) {
                         break;
                     }
-                    if ((arg0 < (u32)record) && (arg1 == record->kind) &&
-                        ((arg4 == 0) || ((arg4 == 1) && (arg5 == record->value))) &&
+                    if ((afterAddress < (u32)record) && (kind == record->kind) &&
+                        ((checkValue == 0) || ((checkValue == 1) && (value == record->value))) &&
                         ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->field4))) &&
                         ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field5)))) {
-                        *arg3 = record;
+                        *found = record;
                         return time;
                     }
                 }
@@ -167,58 +167,58 @@ s32 func_15023BB0(u32 arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5,
             record++;
         }
     }
-    *arg3 = NULL;
-    return cutsceneDuration[arg10];
+    *found = NULL;
+    return cutsceneDuration[set];
 }
 
-void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
-                   s32 arg4, s32 arg5, s32 arg6, s32 arg7,
-                   s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
+void func_15023DE0(void **previousRecord, void **nextRecord, s32 *previousTime, s32 *nextTime,
+                   s32 track, s32 kind, s32 checkValue, s32 value,
+                   s32 arg8, s32 arg9, s32 arg10, s32 set) {
     Game50D80Record **slot;
     Game50D80Record *record;
     s32 offset;
     s32 time;
     u32 count;
 
-    if (arg0 != NULL) {
-        *arg0 = NULL;
+    if (previousRecord != NULL) {
+        *previousRecord = NULL;
     }
-    *arg1 = NULL;
-    if (arg2 != NULL) {
-        *arg2 = 0;
+    *nextRecord = NULL;
+    if (previousTime != NULL) {
+        *previousTime = 0;
     }
-    *arg3 = cutsceneDuration[arg11];
-    slot = (Game50D80Record **)(cutsceneTrackEvents + arg11 * 0x78 + arg4 * 4);
+    *nextTime = cutsceneDuration[set];
+    slot = (Game50D80Record **)(cutsceneTrackEvents + set * 0x78 + track * 4);
     if (*slot == NULL) {
         return;
     }
     record = *slot + 4;
     offset = (u8 *)record - (u8 *)*slot;
-    count = cutsceneTrackEventCounts[arg11][arg4];
+    count = cutsceneTrackEventCounts[set][track];
     time = (*slot)->value;
     while ((u32)(offset >> 3) < count) {
         if (record->step == 0 && record->kind == 0) {
             time = record->value;
         } else {
-            if ((arg10 >= time) && (arg5 == record->kind) &&
-                ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->value))) &&
+            if ((arg10 >= time) && (kind == record->kind) &&
+                ((checkValue == 0) || ((checkValue == 1) && (value == record->value))) &&
                 ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field4)))) {
-                if (arg0 != NULL) {
-                    *arg0 = record;
+                if (previousRecord != NULL) {
+                    *previousRecord = record;
                 }
-                if (arg2 != NULL) {
-                    *arg2 = time;
+                if (previousTime != NULL) {
+                    *previousTime = time;
                 }
             }
-            if ((arg10 < time) && (arg5 == record->kind) &&
-                ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->value))) &&
+            if ((arg10 < time) && (kind == record->kind) &&
+                ((checkValue == 0) || ((checkValue == 1) && (value == record->value))) &&
                 ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field4)))) {
-                *arg1 = record;
-                *arg3 = time;
+                *nextRecord = record;
+                *nextTime = time;
                 return;
             }
             offset = (u8 *)record - (u8 *)*slot;
-            count = cutsceneTrackEventCounts[arg11][arg4];
+            count = cutsceneTrackEventCounts[set][track];
             while (record->step == 0) {
                 if (record->kind == 0) {
                     time = record->value;
@@ -229,22 +229,22 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
                 if ((u32)(offset >> 3) >= count) {
                     break;
                 }
-                if ((cutsceneTime[arg11] >= time) && (arg5 == record->kind) &&
-                    ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->value))) &&
+                if ((cutsceneTime[set] >= time) && (kind == record->kind) &&
+                    ((checkValue == 0) || ((checkValue == 1) && (value == record->value))) &&
                     ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field4)))) {
-                    if (arg0 != NULL) {
-                        *arg0 = record;
+                    if (previousRecord != NULL) {
+                        *previousRecord = record;
                     }
-                    if (arg2 != NULL) {
-                        *arg2 = time;
+                    if (previousTime != NULL) {
+                        *previousTime = time;
                     }
                     offset = (u8 *)record - (u8 *)*slot;
-                    count = cutsceneTrackEventCounts[arg11][arg4];
-                } else if ((cutsceneTime[arg11] < time) && (arg5 == record->kind) &&
-                    ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->value))) &&
+                    count = cutsceneTrackEventCounts[set][track];
+                } else if ((cutsceneTime[set] < time) && (kind == record->kind) &&
+                    ((checkValue == 0) || ((checkValue == 1) && (value == record->value))) &&
                     ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field4)))) {
-                    *arg1 = record;
-                    *arg3 = time;
+                    *nextRecord = record;
+                    *nextTime = time;
                     return;
                 }
             }
@@ -258,31 +258,31 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
 void func_1502A8A0(void *, s32, s32, s32, s32);
 extern s32 cutsceneEventQueue;
 
-void func_15024130(s32 arg0, s32 arg1) {
-    s32 i;
-    u8 *entry;
+typedef struct Game50D80QueueEntry {
+    s32 record;
+    s32 time;
+    u8 track;
+    u8 pad9;
+    u16 eventIndex;
+} Game50D80QueueEntry;
 
-    for (i = 0; i < arg0; i++) {
-        entry = (u8 *)cutsceneEventQueue + i * 0xC;
-        func_1502A8A0(*(void **)entry, entry[8], *(u16 *)(entry + 0xA), *(s32 *)(entry + 4), arg1);
+void func_15024130(s32 count, s32 set) {
+    s32 i;
+    Game50D80QueueEntry *entry;
+
+    for (i = 0; i < count; i++) {
+        entry = (Game50D80QueueEntry *)cutsceneEventQueue + i;
+        func_1502A8A0((void *)entry->record, entry->track, entry->eventIndex, entry->time, set);
     }
 }
 extern u16 D_800C3C9A;
 
-typedef struct Game50D80QueueEntry {
-    s32 data;
-    s32 time;
-    u8 kind;
-    u8 pad9;
-    s16 extra;
-} Game50D80QueueEntry;
-
-void func_150241B4(u8 *queue, s32 *count, s32 data, s32 kind, s32 extra, s32 time, s32 flushArg) {
+void func_150241B4(u8 *queue, s32 *count, s32 record, s32 track, s32 eventIndex, s32 time, s32 set) {
     s32 i;
     s32 pos;
 
     if (*count >= D_800C3C9A) {
-        func_15024130(*count, flushArg);
+        func_15024130(*count, set);
         *count = 0;
         return;
     }
@@ -296,9 +296,9 @@ void func_150241B4(u8 *queue, s32 *count, s32 data, s32 kind, s32 extra, s32 tim
     for (i = *count - 1; i >= pos; i--) {
         ((Game50D80QueueEntry *)queue)[i + 1] = ((Game50D80QueueEntry *)queue)[i];
     }
-    ((Game50D80QueueEntry *)queue)[pos].data = data;
-    ((Game50D80QueueEntry *)queue)[pos].kind = kind;
-    ((Game50D80QueueEntry *)queue)[pos].extra = extra;
+    ((Game50D80QueueEntry *)queue)[pos].record = record;
+    ((Game50D80QueueEntry *)queue)[pos].track = track;
+    ((Game50D80QueueEntry *)queue)[pos].eventIndex = eventIndex;
     ((Game50D80QueueEntry *)queue)[pos].time = time;
     *count += 1;
 }
@@ -379,7 +379,7 @@ s32 func_1502460C(void *, s32, s32, s32, s32, void *, void *, void *, s32);
 s32 func_150265CC(void *, s32, s32, s32, s32, void *, void *, void *, s32);
 s32 func_15029BB8(void *, s32, s32, s32, s32, void *, void *, void *, s32, s32);
 
-void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_1502A8A0(void *record, s32 track, s32 eventIndex, s32 time, s32 set) {
     void *actor;
     void *object;
     void *state;
@@ -388,8 +388,8 @@ void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     actor = 0;
     object = 0;
-    flag = D_800C35E8[arg4];
-    entry = &cutsceneTrackTargets[arg4][arg1];
+    flag = D_800C35E8[set];
+    entry = &cutsceneTrackTargets[set][track];
     state = 0;
     if (entry->kind == 2) {
         actor = findActorByUniqueId(entry->index);
@@ -404,22 +404,22 @@ void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
     }
     if (state == 0) {
-        state = &D_800C3958[arg4][arg1];
+        state = &D_800C3958[set][track];
     }
     if (cutsceneSkipState != 2) {
-        if (func_1502460C(arg0, arg1, arg2, arg3, arg4, actor, object, state, flag) != 0) {
+        if (func_1502460C(record, track, eventIndex, time, set, actor, object, state, flag) != 0) {
             return;
         }
-        if (func_150265CC(arg0, arg1, arg2, arg3, arg4, actor, object, state, flag) != 0) {
+        if (func_150265CC(record, track, eventIndex, time, set, actor, object, state, flag) != 0) {
             return;
         }
-        if (func_15029BB8(arg0, arg1, arg2, arg3, arg4, actor, object, state, flag, 0) != 0) {
+        if (func_15029BB8(record, track, eventIndex, time, set, actor, object, state, flag, 0) != 0) {
             return;
         }
     } else {
-        if (func_1502460C(arg0, arg1, arg2, arg3, arg4, actor, object, state, flag) != 0) {
+        if (func_1502460C(record, track, eventIndex, time, set, actor, object, state, flag) != 0) {
             return;
         }
-        func_15029BB8(arg0, arg1, arg2, arg3, arg4, actor, object, state, flag, 1);
+        func_15029BB8(record, track, eventIndex, time, set, actor, object, state, flag, 1);
     }
 }
