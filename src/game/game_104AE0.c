@@ -165,8 +165,8 @@ void func_150D7928(struct127 *actor) {
         actor->unkE4 = 0;
         actor->unk180 = other->unk180;
         actor->unk184 = other->unk184;
-        dst = (s16 *)&actor->unk18C;
-        src = (s16 *)&other->unk18C;
+        dst = (s16 *)actor->groundTriangle;
+        src = (s16 *)other->groundTriangle;
         for (j = 0; j < 9; j++, src++) {
             *dst++ = *src;
         }

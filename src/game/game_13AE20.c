@@ -137,7 +137,7 @@ void func_1510DA84(D9QShadow *obj) {
             y = ground;
         }
         ptrs = (s16 **)actor->pad188;
-        points = (s16 (*)[3])&actor->unk18C;
+        points = actor->groundTriangle;
         scale = actor->xz_scale * (f32)(u32)*(u16 *)&actor->pad160;
         angle = (actor->unk7A >> 8) + 0x20;
         break;

@@ -92,7 +92,7 @@ void func_1504A730(void) {
         actor->unk300 = 0;
         actor->moveFlags &= ~0x11A000;
         currentActorIndex = i;
-        if (actor->y_position <= (f32)*(s16 *)&actor->unk38) {
+        if (actor->y_position <= (f32)actor->unk38) {
             if (actor->playerIndex == 0xFF) {
                 actorDestroy((u8 *)actor, 0);
                 continue;
@@ -106,7 +106,7 @@ void func_1504A730(void) {
             continue;
         }
         currentActor = actor;
-        (*(u16 *)&actor->unk12)++;
+        actor->unk12++;
         D_800D35DC = i + 1;
         D_800CC2BA = j; // FAKE: see j = 0 above (a literal 0 lets uopt colour &D_800CC27C into v0)
         status = 0;
@@ -118,8 +118,8 @@ void func_1504A730(void) {
         }
         maxDelta = 2.0f;
         if (i < playerActorCount) {
-            *(s8 *)&actor->playerData->unk195 -= frameTicks;
-            if (*(s8 *)&actor->playerData->unk195 < 0) {
+            actor->playerData->unk195 -= frameTicks;
+            if (actor->playerData->unk195 < 0) {
                 actor->playerData->unk195 = 0;
             }
             actor->playerData->unk57 = 0;

@@ -150,7 +150,7 @@ void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
 void *func_1513C350(s32, s32, u8, u8, s32, s32, s32, void *, s32, s32, s32);
 void *effectSetQuadVertices(void *, f32, f32, f32, f32, f32, u8);
 
-void *func_1513C4EC(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback, f32 posX,
+void *func_1513C4EC(void *descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback, f32 posX,
     f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags, s32 arg11,
     s32 arg12, s32 payloadSize, u8 arg14, s32 arg15) {
     void *effect;
@@ -163,7 +163,7 @@ void *func_1513C4EC(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     packet.first = posX;
     packet.second = posY;
     packet.third = posZ;
-    effect = func_1513C350(descriptor, vertexColors, updateCallback, expireCallback,
+    effect = func_1513C350((s32)descriptor, vertexColors, updateCallback, expireCallback,
         (s32)flipFlags, arg11, arg12, &packet, payloadSize, (s32)arg14, arg15);
     if (effect == 0) {
         return 0;

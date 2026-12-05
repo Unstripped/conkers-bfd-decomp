@@ -184,7 +184,7 @@ typedef struct {
     u16 pad126;
     u8  unk128;
     u8  pad129[0x6C];
-    u8  unk195;
+    s8  unk195;
     u8  pad196;
     u8  aimMode;
     u8  unk198;
@@ -349,8 +349,7 @@ struct struct127 {
     } unkE;
     s8  unk10;
     s8  unk11;
-    u8  unk12;
-    u8  unk13;
+    u16 unk12;
     /* 0x14 */  f32 x_position;
     /* 0x18 */  f32 y_position;
     /* 0x1C */  f32 z_position;
@@ -360,8 +359,7 @@ struct struct127 {
     /* 0x2C */  f32 old_x_position;
     /* 0x30 */  f32 old_y_position;
     /* 0x34 */  f32 old_z_position;
-    u8  unk38;
-    u8  pad39;
+    s16 unk38;
     s8  unk3A;
     /* 0x3B */  u8  unique_id;
     /* 0x3C */  f32 xz_velocity;
@@ -496,7 +494,8 @@ struct struct127 {
     f32 unk154;
     f32 unk158;
     f32 unk15C;
-    u32 pad160;
+    u16 pad160;
+    u16 pad162;
     f32 unk164;
     f32 unk168;
     f32 unk16C;
@@ -507,17 +506,8 @@ struct struct127 {
     f32 unk180;
     s32 unk184;
     u32 pad188;
-    f32 unk18C; // used
-    u32 pad190;
-    u8  pad194;
-    u8  unk195;
-    u8  pad196;
-    u8  unk197;
-    u8  unk198;
-    u8  pad199;
-    u8  pad19A;
-    u8  pad19B;
-    u32 pad19C;
+    s16 groundTriangle[3][3];
+    u16 pad19E;
     u32 pad1A0;
     u16 pad1A4;
     s16 unk1A6;
