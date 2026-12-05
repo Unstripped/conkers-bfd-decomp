@@ -82,7 +82,7 @@ void func_150C5F40(GameF3270State *effect) {
     s32 owner;
 
     owner = effect->field_18;
-    if (*(GameF3270Data *volatile *)&effect->field_5C != 0) {
+    if (*(GameF3270Data *volatile *)&effect->field_5C != 0) { // FAKE: volatile view keeps the lw 0x5C at 0x150C5F5C after the test's lw at 0x150C5F4C (no store between; Q0820)
         GameF3270Timer *timer = (GameF3270Timer *)((u8 *)effect->field_5C + 0x58);
 
         timer->refreshed = 1;

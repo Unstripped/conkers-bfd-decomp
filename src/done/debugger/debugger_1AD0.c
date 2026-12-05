@@ -65,7 +65,7 @@ void *func_16001B8C(void *dst, const u8 *src, u32 count) {
 }
 /* SDK formatting descriptor shared by the debugger formatting helpers. */
 typedef struct {
-    union { s64 ll; f64 ld; } v;
+    union { s64 ll; f64 ld; u16 w[4]; } v;
     u8 *s;
     s32 n0, nz0, n1, nz1, n2, nz2;
     s32 prec, width;
@@ -290,9 +290,9 @@ void func_160021FC(ConkerPft *x, va_list *args, u8 type, u8 *buff)
 	case 'g':
 	case 'E':
 	case 'G':
-		x->v.ld = x->qual == 'L' ? va_arg(*args, f64) : va_arg(*args, f64);
+		x->v.ld = x->qual == 'L' ? va_arg(*args, f64) : va_arg(*args, f64); // ORIG: each arm runs its own va_arg (ldc1/sdc1 at 0x160025DC/0x160025E4 and 0x16002638/0x1600263C)
 
-		if (*(u16 *)&x->v.ld & 0x8000) {
+		if (x->v.w[0] & 0x8000) {
 			buff[x->n0++] = '-';
 		} else if (x->flags & FLAGS_PLUS) {
 			buff[x->n0++] = '+';
