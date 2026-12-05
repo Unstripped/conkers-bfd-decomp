@@ -50,28 +50,28 @@ extern u8 actors[];
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
+void func_1511650C(void *object, s32 flags, s32 soundId, f32 volumeScale) {
     s32 value;
     s32 timer;
     s32 push;
     s32 adjustment;
 
-    if (!(*(u8 *)((u8 *)arg0 + 0x4F) & 4)) {
+    if (!(*(u8 *)((u8 *)object + 0x4F) & 4)) {
         push = 0;
     } else {
-        push = func_15116888(*(s16 *)((u8 *)arg0 + 0x10),
-                             *(s16 *)((u8 *)arg0 + 0x14),
-                             (s32)((u8 *)arg0 + 0x7C), actors) >> 3;
+        push = func_15116888(*(s16 *)((u8 *)object + 0x10),
+                             *(s16 *)((u8 *)object + 0x14),
+                             (s32)((u8 *)object + 0x7C), actors) >> 3;
     }
-    if ((arg1 & 1) && (push < 0)) {
+    if ((flags & 1) && (push < 0)) {
         push = 0;
     }
-    value = *(s16 *)((u8 *)arg0 + 0x3C);
+    value = *(s16 *)((u8 *)object + 0x3C);
     value += push;
     if (push != 0) {
-        *(s32 *)((u8 *)arg0 + 0x80) = 0;
+        *(s32 *)((u8 *)object + 0x80) = 0;
     }
-    timer = *(s32 *)((u8 *)arg0 + 0x80);
+    timer = *(s32 *)((u8 *)object + 0x80);
     adjustment = (s32) ((f64) value * D_800A2FB8);
     if (timer <= 0) {
         value += adjustment;
@@ -80,9 +80,9 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
             if (value <= 0) {
                 if (push == 0) {
                     if (timer == 0) {
-                        *(s32 *)((u8 *)arg0 + 0x80) = 0x14;
+                        *(s32 *)((u8 *)object + 0x80) = 0x14;
                     } else {
-                        *(s32 *)((u8 *)arg0 + 0x80) = 0;
+                        *(s32 *)((u8 *)object + 0x80) = 0;
                         value = 0;
                     }
                 } else {
@@ -94,9 +94,9 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
             if (value >= 0) {
                 if (push == 0) {
                     if (timer == 0) {
-                        *(s32 *)((u8 *)arg0 + 0x80) = 0x14;
+                        *(s32 *)((u8 *)object + 0x80) = 0x14;
                     } else {
-                        *(s32 *)((u8 *)arg0 + 0x80) = 0;
+                        *(s32 *)((u8 *)object + 0x80) = 0;
                         value = 0;
                     }
                 } else {
@@ -107,53 +107,54 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
     } else if (timer > 0) {
         if (value > 0) {
             value += 1;
-            *(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks;
-            if (*(s32 *)((u8 *)arg0 + 0x80) <= 0) {
-                *(s32 *)((u8 *)arg0 + 0x80) = -1;
+            *(s32 *)((u8 *)object + 0x80) = timer - frameTicks;
+            if (*(s32 *)((u8 *)object + 0x80) <= 0) {
+                *(s32 *)((u8 *)object + 0x80) = -1;
             }
         } else {
             value -= 1;
-            *(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks;
-            if (*(s32 *)((u8 *)arg0 + 0x80) <= 0) {
-                *(s32 *)((u8 *)arg0 + 0x80) = -1;
+            *(s32 *)((u8 *)object + 0x80) = timer - frameTicks;
+            if (*(s32 *)((u8 *)object + 0x80) <= 0) {
+                *(s32 *)((u8 *)object + 0x80) = -1;
             }
         }
     }
     value <<= 16;
-    *(s32 *)((u8 *)arg0 + 0x3C) = (*(s32 *)((u8 *)arg0 + 0x3C) & 0xFFFF) | value;
-    func_1511515C(arg0);
-    if (arg2 != 0) {
+    *(s32 *)((u8 *)object + 0x3C) = (*(s32 *)((u8 *)object + 0x3C) & 0xFFFF) | value;
+    func_1511515C(object);
+    if (soundId != 0) {
         f32 velocity;
         f32 amount;
         f32 scaled;
         u16 sound;
+        u32 pitch;
 
-        velocity = *(f32 *)((u8 *)arg0 + 0x64);
+        velocity = *(f32 *)((u8 *)object + 0x64);
         scaled = fabsf(velocity) * D_800A2FC0;
         amount = scaled; // FAKE: copy steers FP colouring (amount f12, velocity f14, 1.0f f16)
         if (amount > 1.0f) {
             amount = 1.0f;
         }
-        value = (u32) ((D_800A2FC4 * amount) + D_800A2FC8);
-        sound = *(u16 *)((u8 *)arg0 + 0x74);
-        amount = (amount * arg3) - 500.0f;
+        pitch = (u32) ((D_800A2FC4 * amount) + D_800A2FC8);
+        sound = *(u16 *)((u8 *)object + 0x74);
+        amount = (amount * volumeScale) - 500.0f;
         if (sound == 0) {
             if (D_800A2FCC < velocity) {
-                *(u16 *)((u8 *)arg0 + 0x74) = func_10010F88(
-                    arg2, (u16)value, (s16)amount, 0, -1,
-                    *(s16 *)((u8 *)arg0 + 0x10), *(s16 *)((u8 *)arg0 + 0x12),
-                    *(s16 *)((u8 *)arg0 + 0x14), 0x3E8, 0x1770);
+                *(u16 *)((u8 *)object + 0x74) = func_10010F88(
+                    soundId, (u16)pitch, (s16)amount, 0, -1,
+                    *(s16 *)((u8 *)object + 0x10), *(s16 *)((u8 *)object + 0x12),
+                    *(s16 *)((u8 *)object + 0x14), 0x3E8, 0x1770);
             }
         } else {
             if (D_800A2FD0 < velocity) {
-                func_1000F91C(sound, (u16)value, (s16)amount, 0, -1,
-                              *(s16 *)((u8 *)arg0 + 0x10),
-                              *(s16 *)((u8 *)arg0 + 0x12),
-                              *(s16 *)((u8 *)arg0 + 0x14), 0xC8, 0x7D0);
+                func_1000F91C(sound, (u16)pitch, (s16)amount, 0, -1,
+                              *(s16 *)((u8 *)object + 0x10),
+                              *(s16 *)((u8 *)object + 0x12),
+                              *(s16 *)((u8 *)object + 0x14), 0xC8, 0x7D0);
                 return;
             }
             func_100111C8(sound);
-            *(u16 *)((u8 *)arg0 + 0x74) = 0;
+            *(u16 *)((u8 *)object + 0x74) = 0;
         }
     }
 }

@@ -194,7 +194,7 @@ void func_10004514(s32, s32, s32, s32);
 void func_10006240(s32, void *, s32);
 u8 *func_1510D374(s32);
 u8 *func_10003C6C(s32, s32, s32, s32, s32);
-extern u8 textureResourceStoredSizes;
+extern u16 textureResourceStoredSizes[];
 extern u8 D_800D9F68[];
 extern s32 textureResourceAddresses[];
 extern s8 textureResourceStates[];
@@ -285,7 +285,7 @@ u8 *func_1510D374(s32 resourceIndex) {
     romAddress = &D_1A37E0;
     sizeIndex = 0;
     while (sizeIndex < resourceIndex) {
-        romAddress += ((u16 *)&textureResourceStoredSizes)[sizeIndex];
+        romAddress += textureResourceStoredSizes[sizeIndex];
         sizeIndex++;
     }
     return romAddress;

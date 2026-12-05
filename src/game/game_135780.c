@@ -44,13 +44,13 @@ extern f32 D_800A2450, D_800A2454, D_800A245C;
 extern const f32 D_800A2458;
 extern f32 frameDelta;
 
-void func_151082D0(u8 *arg0) {
+void func_151082D0(u8 *effect) {
     u8 *particle;
     Game135780SpawnPacket packet;
     f32 extra[5];
     Game135780EmitterState *state;
 
-    state = (Game135780EmitterState *)(arg0 + 0x28);
+    state = (Game135780EmitterState *)(effect + 0x28);
     state->accumulator += (0.030000001f + randomUnitFloat() * 0.010000001f) * frameDelta;
     if (state->accumulator > 1.0f) {
         if (state->flags & 1) {
@@ -103,9 +103,9 @@ void func_151082D0(u8 *arg0) {
                 packet.x += state->configuration[0];
                 packet.z += state->configuration[2];
                 packet.y = state->configuration[1] + state->configuration[4] * randomUnitFloat();
-                packet.flags58 = (randomU32() & 1 ? 0x40 : 0) | 0x8000 | 0x4000; // FAKE: two OR constants burn one ugen ring temp (0xC000 does not)
+                packet.flags58 = (randomU32() & 1 ? 0x40 : 0) | 0x8000 | 0x4000;
                 packet.byte1B = (randomU32() & 0x7F) + 0x80;
-                particle = func_15130280(&packet, 2, NULL, 0x14, arg0[0xC], arg0[1]);
+                particle = func_15130280(&packet, 2, NULL, 0x14, effect[0xC], effect[1]);
                 if (particle != NULL) {
                     func_10022EC0(particle + 0xA8, extra, 0x14);
                 }

@@ -268,7 +268,6 @@ extern u8 D_800C35E8;
 
 s32 func_151108C4(f32 x, f32 y, f32 z, f32 pitch, f32 yaw) {
     s32 result;
-    s32 flag;
 
     switch (currentLevel) {
     case 6:
@@ -309,8 +308,9 @@ s32 func_151108C4(f32 x, f32 y, f32 z, f32 pitch, f32 yaw) {
             result = 0;
         }
         break;
-    case 11:
-        flag = 0;
+    case 11: {
+        s32 flag = 0;
+
         if (scenePointActorOutside(0, 0x18) == 1) {
             if (scenePointActorOutside(0, 0x2E) == 0) {
                 if (0.0f < pitch) {
@@ -332,11 +332,10 @@ s32 func_151108C4(f32 x, f32 y, f32 z, f32 pitch, f32 yaw) {
             if (y < 2000.0f) {
                 result = 0xA0;
             } else {
-                s32 tailValue = 0x140; // FAKE: block-scoped local gives as1 a block boundary so the else li is hoisted above c.lt (Q1647/Q1650)
-                result = tailValue;
+                result = 0x140;
             }
         }
-        break;
+    } break;
     case 19:
         if (D_800C35EA == 1 && (D_800C35E8 == 2 || D_800C35E8 == 1)) {
             result = 0x140;
