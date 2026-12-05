@@ -329,11 +329,9 @@ SECTIONS
     .game_rodata_157840_24 0x800A3678 (INFO) : SUBALIGN(4) { *game_157840.o(.rodata.157840_24) }
     /* ROM-verified constants: docs/evidence/data-layout/game_1eb6c0_float_constants.md. */
     .game_rodata_1eb6c0 0x800AA89C (INFO) : SUBALIGN(4) { *game_1EB6C0.o(.rodata) }
-    /* ROM-verified constant: docs/evidence/data-layout/game_1ed0f0_float_constant.md. */
-    .game_rodata_1ed0f0 0x800AA9C4 (INFO) : SUBALIGN(4)
-    {
-        *game_1ED0F0.o(.rodata)
-    }
+    /* func_151C0698 and func_151C1D5C literals: docs/evidence/data-layout/game_1ed0f0_float_constant.md. */
+    .game_rodata_1ed0f0_0 0x800AA9A4 (INFO) : SUBALIGN(4) { *game_1ED0F0.o(.rodata.1ed0f0_0) }
+    .game_rodata_1ed0f0_4 0x800AA9C4 (INFO) : SUBALIGN(4) { *game_1ED0F0.o(.rodata.1ed0f0_4) }
     /* ROM-verified constants: docs/evidence/data-layout/game_135d00_float_constants.md. */
     .game_rodata_135d00 0x800A2498 (INFO) : SUBALIGN(4)
     {
@@ -687,8 +685,10 @@ SECTIONS
     .game_bss_cd5a0 0x800D3010 (NOLOAD) : SUBALIGN(16) { *game_CD5A0.o(.bss) }
     /* The TU's own .bss (func_150A25D4's static), defined in C: docs/evidence/data-layout/game_cde80_float_constant.md. */
     .game_bss_cde80 0x800D3090 (NOLOAD) : SUBALIGN(16) { *game_CDE80.o(.bss) }
-    /* ROM-verified constant: docs/evidence/data-layout/game_144c70_float_constant.md. */
-    .game_rodata_144c70 0x800A315C (INFO) : SUBALIGN(4) { *game_144C70.o(.rodata) }
+    /* func_15117F3C switch table and func_151196D4 literal:
+       docs/evidence/data-layout/game_144c70_float_constant.md. */
+    .game_rodata_144c70_0 0x800A3004 (INFO) : SUBALIGN(4) { *game_144C70.o(.rodata.144c70_0) }
+    .game_rodata_144c70_104 0x800A315C (INFO) : SUBALIGN(4) { *game_144C70.o(.rodata.144c70_104) }
     /* ROM-verified constant: docs/evidence/data-layout/game_1b4a90_float_constant.md. */
     .game_rodata_1b4a90 0x8008D578 (INFO) : SUBALIGN(4) { *game_1B4A90.o(.rodata) }
     /* game_179F30 switch tables, setup literals and switch table:
@@ -1028,6 +1028,10 @@ __game_rodata_f9430_8_base = ADDR(.game_rodata_f9430_8) - 0x8;
 __game_rodata_36680_0_base = ADDR(.game_rodata_36680_0);
 __game_rodata_36680_4_base = ADDR(.game_rodata_36680_4) - 0x4;
 __game_rodata_36680_8_base = ADDR(.game_rodata_36680_8) - 0x8;
+__game_rodata_1ed0f0_0_base = ADDR(.game_rodata_1ed0f0_0);
+__game_rodata_1ed0f0_4_base = ADDR(.game_rodata_1ed0f0_4) - 0x4;
+__game_rodata_144c70_0_base = ADDR(.game_rodata_144c70_0);
+__game_rodata_144c70_104_base = ADDR(.game_rodata_144c70_104) - 0x104;
 ASSERT(SIZEOF(.game_rodata_433f0) == 0xA0, "game_433F0 rodata extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_0) == 0x100, "game_58F80 table at 80096DF8 extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_100) == 0x18, "game_58F80 table at 80096F04 extent changed")
@@ -1069,8 +1073,8 @@ ASSERT(SIZEOF(.game_rodata_cde80_4) == 0x2C, "game_CDE80 func_150A25D4 jump tabl
 ASSERT(SIZEOF(.game_bss_c8950) == 0x50, "game_C8950 .bss extent changed")
 ASSERT(SIZEOF(.game_bss_cd5a0) == 0x80, "game_CD5A0 .bss extent changed")
 ASSERT(SIZEOF(.game_bss_cde80) == 0x10, "game_CDE80 .bss extent changed")
-ASSERT(SIZEOF(.game_rodata_144c70) == 0x10, "game_144C70 func_151196D4 literal extent changed")
-__game_rodata_144c70_payload_size = 0x4;
+ASSERT(SIZEOF(.game_rodata_144c70_0) == 0x104, "game_144C70 func_15117F3C switch table extent changed")
+ASSERT(SIZEOF(.game_rodata_144c70_104) == 0x4, "game_144C70 func_151196D4 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1b4a90) == 0x10, "game_1B4A90 func_15187D6C literal extent changed")
 __game_rodata_1b4a90_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_179f30_0) == 0x2EC, "game_179F30 func_1514CA80 first table extent changed")
@@ -1350,8 +1354,8 @@ __game_rodata_155c90_payload_size = 0x20;
 ASSERT(SIZEOF(.game_rodata_13d350_0) == 0x108, "game_13D350 func_151108C4 table extent changed")
 ASSERT(SIZEOF(.game_rodata_13d350_108) == 0x18, "game_13D350 func_151108C4 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_13d350_120) == 0xC, "game_13D350 func_15111858 literal extent changed")
-ASSERT(SIZEOF(.game_rodata_1ed0f0) == 0x10, "game_1ED0F0 trace epsilon literal extent changed")
-__game_rodata_1ed0f0_payload_size = 0x4;
+ASSERT(SIZEOF(.game_rodata_1ed0f0_0) == 0x4, "game_1ED0F0 func_151C0698 literal extent changed")
+ASSERT(SIZEOF(.game_rodata_1ed0f0_4) == 0x4, "game_1ED0F0 trace epsilon literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1eb6c0) == 0x10, "game_1EB6C0 constant pool extent changed")
 __game_rodata_1eb6c0_payload_size = 0x10;
 ASSERT(SIZEOF(.game_rodata_135d00) == 0x10, "game_135D00 billboard literal extent changed")

@@ -120,7 +120,7 @@ void func_151B863C(void *arg0, s16 arg1) {
 extern f32 D_800AA4C8;
 extern f32 effectDensityScale;
 
-void actorBloodTrailCreate(s32 actor, u8 arg1, s32 arg2) {
+void *actorBloodTrailCreate(s32 actor, u8 arg1, s32 arg2) {
     struct {
         s32 x;
         s32 y;
@@ -143,7 +143,7 @@ void actorBloodTrailCreate(s32 actor, u8 arg1, s32 arg2) {
     packet.flag = 0;
     packet.kind = 3;
     packet.extra = 0;
-    bloodTrailCreate(&packet, 0, arg1, arg2);
+    return bloodTrailCreate(&packet, 0, arg1, arg2);
 }
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,

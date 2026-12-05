@@ -12,7 +12,7 @@ s32 func_151B85AC(void *);
 void func_151B863C(void *, s16);
 #endif
 #ifndef PROTO_SKIP_actorBloodTrailCreate
-void actorBloodTrailCreate(s32, u8, s32);
+void *actorBloodTrailCreate(s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151B86F4
 void func_151B86F4(f32, f32, f32, f32, f32, f32, void *);

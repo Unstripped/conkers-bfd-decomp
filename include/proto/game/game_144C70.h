@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_144C70_H
 #define PROTO_GAME_GAME_144C70_H
 #include "types.h"
+struct D10OLift;
 struct Game144C70EventState;
 struct Game144C70MotionState;
 #ifndef PROTO_SKIP_func_151177C0
@@ -15,6 +16,9 @@ void func_15117D3C(struct Game144C70MotionState *, struct Game144C70EventState *
 #endif
 #ifndef PROTO_SKIP_func_15117DA4
 void func_15117DA4(u8 *, f32, f32, f32, f32 *);
+#endif
+#ifndef PROTO_SKIP_func_15117F3C
+void func_15117F3C(struct D10OLift *);
 #endif
 #ifndef PROTO_SKIP_func_1511896C
 void func_1511896C(void *);

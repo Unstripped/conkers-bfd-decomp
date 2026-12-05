@@ -3,6 +3,8 @@
 #define PROTO_GAME_GAME_1ED0F0_H
 #include "types.h"
 #include "game_vec.h"
+struct D10OQuery;
+struct D10OShooter;
 struct Game1ED0F0Burst;
 #ifndef PROTO_SKIP_func_151BFC40
 void func_151BFC40(struct Game1ED0F0Burst *, f32 *);
@@ -36,6 +38,9 @@ void func_151C05F0(f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C0644
 void func_151C0644(s32, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_151C0698
+void func_151C0698(struct D10OShooter *, struct D10OShooter *, struct D10OQuery *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C110C
 s32 func_151C110C(void *, s32, s32 *, s32, s32, s32, s16 *);
