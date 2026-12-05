@@ -12,9 +12,7 @@
  */
 
 typedef struct Game11FF10Actor {
-    u8 pad0[0x120];
-    u8 disabled;
-    u8 pad121[0x1C3];
+    u8 pad0[0x2E4];
     s32 scroll;
     u8 pad2E8[0x34];
     void *unk31C;
@@ -32,21 +30,21 @@ extern void **textureScrollControls;
 extern u8 actors;
 extern u8 D_800CC40C;
 extern s8 D_800CC49A;
-extern void *D_800CC5EC;
+extern struct126 *D_800CC5EC;
 extern s32 placedObjects;
 extern u32 *placedObjectActorMasks;
 
-void func_150F2A60(s32 arg0) {
+void func_150F2A60(s32 unused) {
     s32 i;
     Game11FF10Actor *actor;
     void *placed;
     s32 index;
 
-    /* D_800CC5EC is actors[0].unk31C: the test and the field read use the two spellings, so they are two loads. */
+    /* D_800CC5EC is actors[0].unk31C (struct127.playerData): the test and the field read use the two spellings, so they are two loads. */
     if (((Game11FF10Actor *)&actors)[0].unk31C == NULL) {
         return;
     }
-    if (((Game11FF10Actor *)D_800CC5EC)->disabled == 0) {
+    if (D_800CC5EC->deathState == 0) {
         for (i = 0; i < 2; i++) {
             placed = placedObjectFindById(0xFA - i);
             index = ((s32)placed - placedObjects) / 160;
@@ -85,18 +83,18 @@ typedef struct Game11FF10F2C8CPacket {
     u8 padD[3];
 } Game11FF10F2C8CPacket;
 
-void func_150F2C8C(void *arg0) {
+void func_150F2C8C(void *owner) {
     Game11FF10F2C8CPacket packet;
-    u8 *temp_v0;
+    u8 *effect;
 
-    packet.owner = arg0;
-    packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
+    packet.owner = owner;
+    packet.type = *(u8 *)((u8 *)owner + 0x3B);
     packet.field5 = 0;
     packet.fieldC = 0;
     packet.value = 0.0f;
-    temp_v0 = effectTimedCreate(0x12C, -1, 0x5C, -1, 0, 0x44, 0x10, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x10);
+    effect = effectTimedCreate(0x12C, -1, 0x5C, -1, 0, 0x44, 0x10, 0xFF, 1);
+    if (effect != 0) {
+        func_10022EC0((void *)(effect + 0x28), &packet, 0x10);
     }
 }
 typedef struct Game11FF10Spawn {
@@ -139,11 +137,11 @@ typedef struct Game11FF10Target {
 typedef struct Game11FF10Packet {
     Game11FF10Target *owner;
     u8 type;
-    f32 field8;
-    f32 fieldC;
-    f32 field10;
-    f32 field14;
-    f32 field18;
+    f32 age;
+    f32 lifetime;
+    f32 growth;
+    f32 peak;
+    f32 curvature;
     Vec3f field1C;
     Vec3f field28;
 } Game11FF10Packet;
@@ -179,20 +177,20 @@ extern Vec3f D_800A5480;
 extern u8 defaultVertexColors;
 extern f32 frameDelta;
 
-void func_150F2D14(Game11FF10Owner *arg0) {
+void func_150F2D14(Game11FF10Owner *effect) {
     Game11FF10Emitter *emitter;
     Game11FF10Target *target;
     Game11FF10Spawn spawn;
     Game11FF10Packet packet;
     u8 *result;
 
-    emitter = &arg0->emitter;
+    emitter = &effect->emitter;
     if (D_800C35EA == 1) {
         return;
     }
     target = emitter->target;
     if (target->field0 == 0 || target->field3B != emitter->type) {
-        arg0->fieldE = -1;
+        effect->fieldE = -1;
         return;
     }
     if (emitter->field5 != target->field222) {
@@ -211,11 +209,11 @@ void func_150F2D14(Game11FF10Owner *arg0) {
             do {
                 packet.owner = target;
                 packet.type = target->field3B;
-                packet.field8 = 0.0f;
-                packet.fieldC = randomUnitFloat() * 6.0f + 13.0f;
-                packet.field10 = 58.14f;
-                packet.field14 = randomUnitFloat() * 40.0f + 60.0f;
-                packet.field18 = packet.field14 / (packet.fieldC * packet.fieldC);
+                packet.age = 0.0f;
+                packet.lifetime = randomUnitFloat() * 6.0f + 13.0f;
+                packet.growth = 58.14f;
+                packet.peak = randomUnitFloat() * 40.0f + 60.0f;
+                packet.curvature = packet.peak / (packet.lifetime * packet.lifetime);
                 {
                     f32 *srcs[2];
                     f32 *dsts[2];
@@ -232,7 +230,7 @@ void func_150F2D14(Game11FF10Owner *arg0) {
                     if (func_15146078(&dir, &packet.field1C, &packet.field28) == 0) {
                         return;
                     }
-                    spawn.field44 = packet.field14;
+                    spawn.field44 = packet.peak;
                     spawn.field0 = 0x79;
                     spawn.field1 = 0xC;
                     spawn.field2 = 0x4405;
@@ -259,7 +257,7 @@ void func_150F2D14(Game11FF10Owner *arg0) {
                     spawn.field54 = 1;
                     spawn.field56 = 0xFF;
                     result = effectQuadCreate((s32)&spawn, (s32)&defaultVertexColors, 0x26, 0, 0, 0x25, 0, 0, 0, 0x34,
-                        arg0->fieldC, arg0->field1);
+                        effect->fieldC, effect->field1);
                     if (result != NULL) {
                         func_10022EC0(result + 0x110, &packet, 0x34);
                     }
@@ -283,24 +281,24 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
 s32 func_150F3214(u8 *owner) {
-    u8 *link;
-    u8 *slot;
+    Game11FF10Target *link;
+    Game11FF10Packet *slot;
     f32 scale;
 
-    link = *(u8 **)(owner + 0x110);
-    slot = owner + 0x110;
-    if (*(s32 *)link == 0 || slot[4] != link[0x3B] ||
-        *(s32 *)(link + 0x1D4) == 0) {
+    link = *(Game11FF10Target **)(owner + 0x110);
+    slot = (Game11FF10Packet *)(owner + 0x110);
+    if (link->field0 == 0 || link->field3B != slot->type ||
+        link->field1D4 == 0) {
         return 0;
     }
-    matrixTransformOffset(&D_800A1950, (f32 *)(owner + 0x34), (s32)((u32)*(s32 *)(link + 0x1D4) + 0x3C0U));
-    scale = *(f32 *)(slot + 0x10) * sqrtf(*(f32 *)(slot + 8));
+    matrixTransformOffset(&D_800A1950, (f32 *)(owner + 0x34), (s32)((u32)link->field1D4 + 0x3C0U));
+    scale = slot->growth * sqrtf(slot->age);
     *(f32 *)(owner + 0x30) = scale;
     *(f32 *)(owner + 0x2C) = scale;
-    *(s8 *)(owner + 0x5C) = (s8)(u32)(*(f32 *)(slot + 0x14) -
-        (*(f32 *)(slot + 8) * (*(f32 *)(slot + 8) * *(f32 *)(slot + 0x18))));
-    *(f32 *)(slot + 8) += frameDelta;
-    if (*(f32 *)(slot + 0xC) < *(f32 *)(slot + 8)) {
+    *(s8 *)(owner + 0x5C) = (s8)(u32)(slot->peak -
+        ((slot->curvature * slot->age) * slot->age));
+    slot->age += frameDelta;
+    if (slot->lifetime < slot->age) {
         return 0;
     }
     return 1;
