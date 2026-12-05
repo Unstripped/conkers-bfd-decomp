@@ -193,7 +193,7 @@ f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 
 #endif /* CONKER_DEFERRED_CANDIDATE func_15086D94 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_15086D94.s")
 
-s32 func_150888A8(u8, u8, s8);
+u32 func_150888A8(u8, u8, s8);
 void pathProgressEntryReset(void *);
 s32 func_10003C40(s32, s32, s32, s32);
 extern s32 pathProgressEntries, progressSlotMask;
