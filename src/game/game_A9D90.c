@@ -62,7 +62,7 @@ void commandDispatch(s32, ...);
 void effectSetSpawnAttached(void *);
 void func_150B0348(void *, u8, s32);
 void func_150B7B40(void *, s32, s32);
-void func_150BBB5C(void *);
+s32 func_150BBB5C(void *);
 s32 func_150BC488(void *);
 void func_150BE494(void *, u8, s32);
 void func_150BFFE0(void *);
