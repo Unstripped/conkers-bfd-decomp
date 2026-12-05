@@ -10,39 +10,39 @@ void func_1517E05C(s32, s32, s32);
 void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_15043E68(s32, f32, f32, f32, f32, f32, f32);
 
-void func_151669A0(s32 arg0, s32 arg1, s32 arg2, f32 arg3, u8 arg4, s32 arg5) {
-    u8 *object;
+void func_151669A0(s32 centerX, s32 centerY, s32 centerZ, f32 scale, u8 arg4, s32 arg5) {
+    u8 *effect;
     u8 *cursor;
-    s32 random_offset;
-    s32 byte_offset;
+    s32 yaw;
+    s32 offset;
     f32 x;
     f32 y;
     f32 z;
 
-    object = func_15167A68(0xD, arg5, 0xE0, 1, arg4, 1);
-    if (object != 0) {
-        object[0xD0] = 0xA;
-        *(s16 *)(object + 0xD2) = arg0;
-        *(s16 *)(object + 0xD4) = arg1;
-        *(s16 *)(object + 0xD6) = arg2;
-        *(f32 *)(object + 0xD8) = arg3;
-        random_offset = randomU32() & 0x7F;
-        x = (f32)arg0;
-        y = (f32)arg1;
-        z = (f32)arg2;
-        for (byte_offset = 0, cursor = object + 0x10; byte_offset != 0xC0;
-             byte_offset += 0x40, cursor += 0x40) {
-            if (arg3 != 1.0f) {
-                func_15043D90((s32)cursor, 0.0f, (f32)random_offset, 0.0f,
-                               arg3, arg3, arg3, x, y, z);
+    effect = func_15167A68(0xD, arg5, 0xE0, 1, arg4, 1);
+    if (effect != 0) {
+        effect[0xD0] = 0xA;
+        *(s16 *)(effect + 0xD2) = centerX;
+        *(s16 *)(effect + 0xD4) = centerY;
+        *(s16 *)(effect + 0xD6) = centerZ;
+        *(f32 *)(effect + 0xD8) = scale;
+        yaw = randomU32() & 0x7F;
+        x = (f32)centerX;
+        y = (f32)centerY;
+        z = (f32)centerZ;
+        for (offset = 0, cursor = effect + 0x10; offset != 0xC0;
+             offset += 0x40, cursor += 0x40) {
+            if (scale != 1.0f) {
+                func_15043D90((s32)cursor, 0.0f, (f32)yaw, 0.0f,
+                               scale, scale, scale, x, y, z);
             } else {
-                func_15043E68((s32)cursor, 0.0f, (f32)random_offset, 0.0f,
+                func_15043E68((s32)cursor, 0.0f, (f32)yaw, 0.0f,
                                x, y, z);
             }
-            random_offset += randomU32() & 0x3F;
-            random_offset += 0x5A;
+            yaw += randomU32() & 0x3F;
+            yaw += 0x5A;
         }
-        func_1517E05C(arg0, arg1, arg2);
+        func_1517E05C(centerX, centerY, centerZ);
     }
 }
 typedef struct EffectDescriptor193E50 {
@@ -162,13 +162,13 @@ extern s32 D_800DD224;
 extern u8 *D_800DD228;
 extern u8 D_800DD230;
 
-void func_15166F6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_15166F6C(s32 arg0, s32 unused0, s32 unused1, s32 unused2) {
     spriteLoadTexture(arg0, D_800DD228 = &D_8009054C, D_800DD220, &D_800DD230, 0, 0, 0,
                    D_800DD224, 3);
 }
 extern u8 identityMtx;
 
-DisplayCommand193E50 *func_15166FD8(DisplayCommand193E50 *arg0, s32 arg1, s32 arg2) {
-    { DisplayCommand193E50 *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)&identityMtx; }
-    return arg0;
+DisplayCommand193E50 *func_15166FD8(DisplayCommand193E50 *displayList, s32 unused0, s32 unused1) {
+    { DisplayCommand193E50 *command = displayList++; command->word0 = 0xDA380003; command->word1 = (u32)&identityMtx; }
+    return displayList;
 }
