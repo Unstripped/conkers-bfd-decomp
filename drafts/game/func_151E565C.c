@@ -1,22 +1,22 @@
-// func_151E565C (src/game/game_20AE20.c): stage 4: full=425 text=365 reloc=18 shape=90; frame 0xC0, s0-s5, result home 0x9C, team home 0xAC, f4 call temp 0x4C all match. Locals i,j,s16 limit/score/other, s8 key/mask, team, goal(s32), count, alive, result, stats[16]; block-scoped s32 *p (zero loop) and u8 *actor (stats loop body) give the two words before the cfe call temps; D10CMatchState view of D_8008FDD4 (score[] at 0x46, mode at 0x42); final 4-bit section is a 4-trip loop uopt unrolls (reloc-only D_800E0AB1..3); case 9 is if/else; switch uses jtbl_800ABA38_game (11 words). Remaining regalloc only: constant 6 (x*6 + 3rd call arg) and &playerActorCount take callee-saved regs where the target keeps the actors IV (s3) and i*2 IV (s4), so +3 insns of IV spills; ranking loop shares &stats[i]/&stats[j] between the 2nd/3rd compares (target 1st/2nd); race-branch D_800E0AAA=-1 uses the coloured -1 (target fresh li); limit/-1/D_80087270 regs shifted. Tried: (s16)6, 6U, *3*2, dead-if CFG probe (worse), ternary score (frame +8), entry/p/actor block-local combos, D_80087270 as (*(s8 (*)[])).
-typedef struct D10CPlayerTally {
+// func_151E565C (src/game/game_20AE20.c): stage 4 (D10C; n=707 vs 706 so stage 3 by the instruction count): full=425 text=365 reloc=18 shape=90; D10G diagnosis (uopt_trace -l 5/6 + uoptreg2.c cupcosts): the 6/&playerActorCount saved registers are a consequence, not a cause: the stats-loop IVs (actors+i*0x32C, i*2) are coloured before them (adj 20.5/20.3) and pick caller-saved a2/t2 (spilled around the 3 calls) because their caller cost (about 40 = 4 call boundaries x loop frequency 10) does not beat firstUseCost = 0.25 x curstaticno (161 nodes -> 40.25, ties to caller-saved); the leftover s3/s5 then go to 6 (x6 multu + narrowed arg) and &playerActorCount. Two prerequisites found: (1) the block-scoped 'u8 *actor = actors + i*0x32C' local defeats the shared IV (actor var spilled at 84(sp)); write both accesses as '(actors + i * 0x32C)[0x128]' and '*(u8 **)((actors + i * 0x32C) + 0x31C)' (same pointer-sum form, else ixa vs pointer sum give two IVs, Q2253); (2) about 2 fewer CFG nodes: probes deleting the final 'if (alive == 0 || count < 2)' or the unrolled loop's inner if give the target's whole stats loop (s3/s4 IVs, sll/subu/sll x6, li a1,6, playerActorCount rebuilt each pass) and adding one dead if back undoes it. No natural node-removing spelling found yet: case 9 if->assign+if, continue chains -> || / else-if / else, goal>0 folded into the for, j!=4 / j<=3, p!=end, do-while zero loop all leave the IVs caller-saved. Lever seen: declaring func_150859AC(s16, u16) makes the arg 6 a u32 constant (li a1,6, full 416 with the inline IVs) but conflicts with the s16 definition in game_B21B0.c.
+typedef struct D10GPlayerTally {
     s16 kills;
     s16 unk2;
     s16 unk4;
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} D10CPlayerTally;
+} D10GPlayerTally;
 
-typedef struct D10CMatchState {
+typedef struct D10GMatchState {
     u8 pad0[0x42];
     u8 mode;
     u8 pad43[3];
     s16 score[16];
-    D10CPlayerTally tally[4];
-} D10CMatchState;
+    D10GPlayerTally tally[4];
+} D10GMatchState;
 
-#define D10C_MATCH ((D10CMatchState *)D_8008FDD4)
+#define D10G_MATCH ((D10GMatchState *)D_8008FDD4)
 
 s32 func_150859AC(s16, s16);
 extern s32 D_8008FD78;
@@ -24,7 +24,7 @@ extern u16 D_800D18A0;
 extern s8 D_800E0BE6;
 extern s32 pathProgressEntries;
 extern s32 maxPlayerIndex;
-#define D10C_D_80087270 (*(s8 (*)[])&D_80087270)
+#define D10G_D_80087270 (*(s8 (*)[])&D_80087270)
 
 s32 func_151E565C(void) {
     s32 i;
@@ -52,7 +52,7 @@ s32 func_151E565C(void) {
     if (D_8008FDC8 != 0) {
         limit = -1;
         for (i = 0; i < playerActorCount; i++) {
-            if (D_800E0BE6 != 0 && D10C_MATCH->score[i] >= D_800E0BE6) {
+            if (D_800E0BE6 != 0 && D10G_MATCH->score[i] >= D_800E0BE6) {
                 result = 1;
                 limit = D_800E0BE6;
             }
@@ -78,7 +78,7 @@ s32 func_151E565C(void) {
             }
         } else {
             for (i = 0; i < humanPlayerCount; i++) {
-                if (D10C_D_80087270[i] == 10) {
+                if (D10G_D_80087270[i] == 10) {
                     continue;
                 }
                 if (D_800E0AB0[i] != -1) {
@@ -86,7 +86,7 @@ s32 func_151E565C(void) {
                     continue;
                 }
                 D_800E0AC0[i] = 1;
-                score = D10C_MATCH->score[i];
+                score = D10G_MATCH->score[i];
                 if (score >= limit) {
                     score += 1000;
                 }
@@ -98,10 +98,10 @@ s32 func_151E565C(void) {
                     if (D_800E0AB0[j] != -1) {
                         continue;
                     }
-                    if (D10C_D_80087270[j] == 10) {
+                    if (D10G_D_80087270[j] == 10) {
                         continue;
                     }
-                    other = D10C_MATCH->score[j];
+                    other = D10G_MATCH->score[j];
                     if (other >= limit) {
                         other += 1000;
                     }
@@ -132,14 +132,14 @@ s32 func_151E565C(void) {
         u8 *actor = actors + i * 0x32C;
 
         team = actor[0x128];
-        stats[team] += D10C_MATCH->score[i];
+        stats[team] += D10G_MATCH->score[i];
         stats[team + 4] += func_150859AC(i, 3) * 6 + func_150859AC(i, 4);
         stats[team + 8] = func_150859AC(team, 6);
         stats[team + 12] += *(s16 *)(*(u8 **)(actor + 0x31C) + 0x1AA);
     }
     key = 8;
     goal = -1;
-    switch (D10C_MATCH->mode) {
+    switch (D10G_MATCH->mode) {
         case 0:
             goal = modeOptions[4];
             break;
@@ -192,7 +192,7 @@ s32 func_151E565C(void) {
     mask = 0;
     count = 0;
     for (i = 0; i < playerActorCount; i++) {
-        if (D10C_D_80087270[i] != 10) {
+        if (D10G_D_80087270[i] != 10) {
             team = *(u8 *)(actors + i * 0x32C + 0x128);
             if (!(D_800D18A0 & (1 << i))) {
                 mask |= 1 << team;

@@ -1,14 +1,14 @@
-// func_1511CB44 (src/game/game_1483E0.c): stage 6: full=40 text=36 reloc=4 shape=26; 533/533 insns, callee-saved s0-s2+f20/f22 match, frame 0xA8 match but declared locals 2 words short of target (target homes isLevel13 0x60/first 0x88 need 2 more declared words; this build has 2 extra coloured temp slots instead); float literals 0.81f/12000.0f own D_800A3200/D_800A3204 (hoisted into f22/f20); remaining: state->angle load colours a0 not v0 (so pre-loop shift a2 vs a0, frameTicks addr v0 vs a1), post-loop angle>>8 computed early into a2 vs target t2 after lhu, phaseAdd ring t2 vs target v1 (target looks like a u8 local sharing speed's v1: try add=state->phaseAdd with inline (state->angle>>8)+add, which fixes order but costs L colour), add.s operand order K+x at 12000 lerp and half+prod (Q2090 non-leaf left operand); tried s32/u8 angle var forms, copy-then-shift, inline post-loop, permuter 600s (merges depth/sine vars)
-typedef struct D10AFlameVertex {
+// func_1511CB44 (src/game/game_1483E0.c): stage 6: full=4 text=0 reloc=4 shape=4; TEXT MATCH (D10H, base 95d309d3), only relocs = owned literals 0.81f (D_800A3200) / 12000.0f (D_800A3204). u8 angle (one statement) + inline post-loop (state->angle >> 8) in the arm (no PRE temp across the loop) + u8 phase local fix colours; wave = call; speed = half + (wave + 1)*0.5*half and depth = (z - floor)*k; z = floor + depth fix the add.s orders; pad0/pad1/pad2 unused frame words.
+typedef struct D10HFlameVertex {
     s16 x, y, z, flag, s, t;
     u8 color[4];
-} D10AFlameVertex;
+} D10HFlameVertex;
 
-typedef struct D10AFlameCoord {
+typedef struct D10HFlameCoord {
     s16 s, t;
-} D10AFlameCoord;
+} D10HFlameCoord;
 
-typedef struct D10AFlameState {
+typedef struct D10HFlameState {
     u8 *phases;
     u16 angle;
     u16 speed;
@@ -19,36 +19,37 @@ typedef struct D10AFlameState {
     u8 pulsing;
     u8 phaseAdd;
     f32 rotation;
-    D10AFlameCoord *coords;
-} D10AFlameState;
+    D10HFlameCoord *coords;
+} D10HFlameState;
 
-typedef struct D10AFlameMesh {
+typedef struct D10HFlameMesh {
     u8 pad00[0x10];
     s16 x, y, z;
     u16 count;
     u8 pad18[8];
-    D10AFlameVertex *buffers[2];
-    D10AFlameVertex *source;
+    D10HFlameVertex *buffers[2];
+    D10HFlameVertex *source;
     u8 pad2C[0x46];
     u8 kind;
     u8 pad73[9];
-    D10AFlameState *state;
+    D10HFlameState *state;
     u8 pad80[0xA];
     u8 alpha;
-} D10AFlameMesh;
+} D10HFlameMesh;
 
 extern f32 D_800A31F8;
 extern f32 D_800A31FC;
 extern s32 D_800902D8;
 void func_15094AB8(s32, s32, s32, f32, s32, s32);
 
-void func_1511CB44(D10AFlameMesh *mesh) {
-    D10AFlameVertex *dst;
-    D10AFlameVertex *src;
+void func_1511CB44(D10HFlameMesh *mesh) {
+    D10HFlameVertex *dst;
+    D10HFlameVertex *src;
     s32 i;
-    D10AFlameState *state;
+    D10HFlameState *state;
     f32 scale;
     f32 level;
+    s32 pad0;
     s32 first;
     f32 wave;
     f32 y;
@@ -57,14 +58,16 @@ void func_1511CB44(D10AFlameMesh *mesh) {
     u16 speed;
     u16 half;
     u8 color;
+    u8 angle;
+    u8 phase;
     f32 floor;
-    s32 pad;
+    f32 depth;
+    s32 pad1;
     s32 isLevel13;
     s32 pad2;
     f32 rotationSpeed;
     s32 sound;
     s32 mid;
-    s32 angle;
 
     rotationSpeed = 0.0f;
     if (currentLevel == 4) {
@@ -94,10 +97,8 @@ void func_1511CB44(D10AFlameMesh *mesh) {
             }
             state->rotation = 0.0f;
         }
-        i = 0;
     } else {
         first = 0;
-        i = 0;
     }
     state = mesh->state;
     if (first) {
@@ -116,8 +117,8 @@ void func_1511CB44(D10AFlameMesh *mesh) {
         dst = mesh->buffers[drawBufferIndex];
         src = mesh->source;
         for (i = 0; i < mesh->count; i++) {
-            squash = level - mesh->source[i].z;
-            state->phases[i] = squash * scale;
+            depth = level - mesh->source[i].z;
+            state->phases[i] = depth * scale;
             dst->x = src->x + mesh->x;
             dst->z = src->z + mesh->z;
             dst++;
@@ -142,7 +143,6 @@ void func_1511CB44(D10AFlameMesh *mesh) {
     dst = mesh->buffers[drawBufferIndex];
     src = mesh->source;
     angle = state->angle >> 8;
-    angle &= 0xFF;
     squash = 0.81f;
     floor = 12000.0f;
     for (i = 0; i < mesh->count; i++) {
@@ -153,7 +153,8 @@ void func_1511CB44(D10AFlameMesh *mesh) {
             if (z < floor) {
                 wave += 1.0f;
                 wave *= 0.5f;
-                z = floor + (z - floor) * ((1.0f - squash) * wave + squash);
+                depth = (z - floor) * ((1.0f - squash) * wave + squash);
+                z = floor + depth;
                 dst->z = z;
             }
         }
@@ -168,11 +169,12 @@ void func_1511CB44(D10AFlameMesh *mesh) {
         dst++;
         src++;
     }
-    angle = state->angle >> 8;
     speed = state->speed;
     if (!isLevel13) {
+        phase = state->phaseAdd;
         half = state->speed >> 1;
-        speed = (func_150489B0(angle + state->phaseAdd) + 1.0f) * 0.5f * half + half;
+        wave = func_150489B0((state->angle >> 8) + phase);
+        speed = half + (wave + 1.0f) * 0.5f * half;
     }
     state->angle -= speed * frameTicks;
     if (state->pulsing != 0) {
