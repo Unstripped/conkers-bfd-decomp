@@ -1,4 +1,10 @@
-// func_151E43DC (src/game/game_20AE20.c): stage 4 with the prototype LEVER (stage 3 without): full=304 text=277 reloc=23 shape=60 (D8BQ, base f74181a2, scored with the lever prototype renamed into the copy; 511/511 insns, frame 0x60, s0-s3). LEVER: include/game_functions.h 'void hudLayoutQueueAt(s32, s32, u8, u8 *, ...);' (the game_70200.c definition and every (s32)D_800AB8xx caller cast follow; tested as a shadow header beside the copy). Draft adapted to the TU now defining its .bss (D_800E0AC0/D_800E0C00/menuButtons/fadeCompleteCallback/bestLapTimes/raceTotalTimes are this file's definitions; fadeSpeed, menuChoice, cutsceneEndHoldState, menuFadeInUpdate names). Diagnosis (uopt -l6): colouring order is i (s0, 24.1) > &D_8008FE44[i] uixa item (22.3) > ... > y (17.75): the IV item is ONE candidate across the count loop, the y-loop and the later loops, so it outranks y and takes s1 where the target gives y s1 and the IV s2 (and &D_800E0C00 then s2 instead of s1); count vs &D_800E0AC0 (v1/a0) swap in the first loop follows from the same order. Tried: a separate index j for the y-loop gives y=s1/IV=s2 exactly (full=270 text=224) but splits i so the first loop's i drops to a caller-saved register and one extra insn appears (stage 3); j only in the first loop is worse (493 ndiff). Also open: in the target D_800E0AC0[i] of the y-loop format argument is computed in the loop-test block into v1 (lui v1; addu v1,v1,s0 before bltz) where ours evaluates it after a0-a2 in ring temps; the ring is shifted by one from the first block (lui t8 vs t7 in the bne delay slot).
+// func_151E43DC (src/game/game_20AE20.c): stage 5 (D10J, base b7a09f0e, lever hudLayoutQueueAt(s32,s32,u8,u8 *,...) as a header beside the copy): full=191 text=172 reloc=20 shape=74; whole-file 696/696, frame 0x60, s0-s3, all s/v/a registers but one ternary (v1) as the target. Levers found: (1) shift loop indexed by j with i as the holder (Q2285 holder folds into i's range, the &D_8008FE44[i] IV no longer spans that loop); (2) the y-loop reads D_800E0AC0[i] into count first ('count = D_800E0AC0[i]; ... textStringTable[count + 0x5D]'): count gains 20 loop-weighted refs, 54/bucket(23)=7.7 > ready 7.33 (Q1417), so count=v1, ready=a0, &D_800E0AC0=a0 like the target, and the value is computed into v1 ahead of the bltz. Remaining: ring temps (one-register shifts from 'lui t4,%hi(menuButtons)' on), count==1 ternary in v0 vs v1, menuChoice/D_8008FF3C schedule, D_800E0AC4 reloc name (same address).
+typedef struct {
+    s16 value;
+    s8 alternate;
+    s8 selected;
+} Game20F9A0Selection;
+
 extern Game20F9A0Selection D_800AB7BC[];
 void func_150916B4(s32, s32, s32, s32);
 void func_151E4E00(void);
@@ -21,7 +27,7 @@ extern s16 D_8008FDCC;
 extern s8 D_8008FF3C;
 extern s8 D_800BE91A;
 extern u8 cutsceneEndHoldState;
-extern void *cameras;
+extern struct108 *cameras;
 
 void func_151E43DC(void) {
     Game20F9A0Selection *entry;
@@ -65,20 +71,21 @@ void func_151E43DC(void) {
             D_8008FDCC = 0xFF;
         }
         D_800E0BDC = 0xFF - D_8008FDCC;
-        func_1504332C(0xFF, 0xFF, 0, D_8008FDCC);
+        hudLayoutSetPrimaryColor(0xFF, 0xFF, 0, D_8008FDCC);
         hudLayoutQueueAt(0x94, 0x14, 0x81, D_800AB8CC, 0x4B);
         hudLayoutQueue(D_800AB8D0);
-        func_1504332C(0xFF, 0xFF, 0xFF, D_8008FDCC);
-        func_150432FC(0x94, 0x32);
+        hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, D_8008FDCC);
+        hudLayoutSetPosition(0x94, 0x32);
         if (D_8008FD80 == 4) {
-            *(s32 *)((u8 *)cameras + 0x2C) = 0x80000;
+            cameras->unk2C = 0x80000;
         }
         if (D_800AB691[*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10] < 0) {
             if (*(s8 *)((u8 *)D_8008FDD4 + 0x42) == 0xB || *(s8 *)((u8 *)D_8008FDD4 + 0x42) == 0xC) {
                 y = 0x48;
                 for (i = 0; i < D_8008FD88; i++) {
                     if (D_8008FE44[i] >= 0) {
-                        hudLayoutQueueAt(0x58, y, 0x81, D_800AB8D4, textStringTable[D_800E0AC0[i] + 0x5D]);
+                        count = D_800E0AC0[i];
+                        hudLayoutQueueAt(0x58, y, 0x81, D_800AB8D4, textStringTable[count + 0x5D]);
                         func_150916B4(0x8A, y, raceTotalTimes[i], 0x80);
                         func_150916B4(0xBC, y, bestLapTimes[i], 0x80);
                         hudLayoutQueueAt(0xA8, y, 0x80, D_800AB8E0);
@@ -123,8 +130,8 @@ void func_151E43DC(void) {
         }
         D_8008FF3C = stick;
         hudLayoutQueueAt(0x53, 0xB4, 1, D_800AB8FC, (menuChoice == 0) + 0x21);
-        hudLayoutQueueAt(0xD5, 0xB4, 1, (s32)D_800AB900, (menuChoice == 1) + 0xE);
-        hudLayoutQueueAt(0x94, 0xB4, 1, (s32)D_800AB904, 0x1A);
+        hudLayoutQueueAt(0xD5, 0xB4, 1, D_800AB900, (menuChoice == 1) + 0xE);
+        hudLayoutQueueAt(0x94, 0xB4, 1, D_800AB904, 0x1A);
         if ((menuButtons & 0x8000) || menuStateTimer >= 0x961) {
             if (D_800C35EA == 1 && func_151F2CDC() == 1) {
                 func_151F2D6C(0, 0x2DE0);
@@ -135,10 +142,10 @@ void func_151E43DC(void) {
             menuState = 7;
             if (menuChoice == 0) {
                 if (D_8008FD70 != 0) {
-                    for (i = D_8008FD70; i < 0x10 - D_8008FD70; i++) {
-                        j = i + D_8008FD70;
-                        D_8008FE44[i] = D_8008FE44[j];
-                        D_800E0C00[i] = D_800E0C00[j];
+                    for (j = D_8008FD70; j < 0x10 - D_8008FD70; j++) {
+                        i = j + D_8008FD70;
+                        D_8008FE44[j] = D_8008FE44[i];
+                        D_800E0C00[j] = D_800E0C00[i];
                     }
                     D_8008FD70 = 0;
                 }
@@ -153,7 +160,7 @@ void func_151E43DC(void) {
             }
             fadeSpeed = 8;
             D_8008FD80 = 0;
-            func_151E557C();
+            playerControllerChannelsReset();
             playerActorCount = 1;
             humanPlayerCount = 1;
         }
