@@ -156,6 +156,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US switch table for game_11F780](game_11f780_jump_table.md)
 - [US game_147470 orbit constants](game_147470_float_constants.md)
 - [US sound-event selector table](game_1483e0_jump_table.md)
+- [US game_1483E0 func_1511B7D4 and func_1511CB44 constants](game_1483e0_float_constants.md)
 - [US game_14BC30 switch table, literals and double](game_14bc30_jump_table.md)
 - [US game_14D110 func_1511FC60 constants](game_14d110_float_constants.md)
 - [US switch table for game_CCD00](game_ccd00_jump_table.md)

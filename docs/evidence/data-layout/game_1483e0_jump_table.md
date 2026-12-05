@@ -34,3 +34,8 @@ The source unit remains mixed. The clean batch ended in `BATCH_COMPLETE`: the
 entire 2,072,880-byte US game-code image and all mapped external rodata are
 byte-identical to the owned ROM. All 1,075 tests passed (12 skipped), with
 progress and whitespace gates passing.
+
+The split `game_1483E0.o` keeps this table as `.rodata.1483e0_2c` at `0x800A3218` with an exact 0xD8 assertion: object
+offset 0x2C after the [mover table](game_1483e0_mover_jump_table.md) and the
+[func_1511B7D4 / func_1511CB44 literals](game_1483e0_float_constants.md) (continue unit 2026-12-05). Its HI16/LO16
+sites are `.text` 0x2EAC / 0x2EB4.

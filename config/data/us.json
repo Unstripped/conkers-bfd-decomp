@@ -2456,8 +2456,28 @@
         }
       },
       {
-        "address": "0x800A3218",
+        "address": "0x800A31CC",
         "section": ".rodata.1483e0_20",
+        "owner": {
+          "sources": [
+            "src/game/game_1483E0.c",
+            "src/done/game/game_1483E0.c"
+          ]
+        }
+      },
+      {
+        "address": "0x800A3200",
+        "section": ".rodata.1483e0_24",
+        "owner": {
+          "sources": [
+            "src/game/game_1483E0.c",
+            "src/done/game/game_1483E0.c"
+          ]
+        }
+      },
+      {
+        "address": "0x800A3218",
+        "section": ".rodata.1483e0_2c",
         "owner": {
           "sources": [
             "src/game/game_1483E0.c",

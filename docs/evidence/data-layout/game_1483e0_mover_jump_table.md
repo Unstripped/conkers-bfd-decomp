@@ -18,3 +18,8 @@ payload bytes and 8 zero alignment bytes (0x100) and is split like the other mul
 0xE0 assertion and 0xD8 payload symbol are replaced). The gap `0x800A31B8..0x800A3217` stays separately linked data
 (`D_800A31B8` and neighbours). `config/data/us.json` records both owners. `verify_game_rodata.py` compares both
 relocated tables with the ROM. No `.text`, reference assembly or verifier change is involved.
+
+Matching `func_1511B7D4` and `func_1511CB44` (continue unit 2026-12-05) adds three literals between the two tables
+([record](game_1483e0_float_constants.md)): the object `.rodata` is now 0x110 bytes, `.rodata.1483e0_20` is the
+0x4-byte literal at `0x800A31CC`, `.rodata.1483e0_24` the 0x8-byte pair at `0x800A3200`, and the sound-event table is
+`.rodata.1483e0_2c` (object offset 0x2C, base `ADDR - 0x2C`, same sites) at its unchanged address.

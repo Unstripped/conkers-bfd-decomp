@@ -217,6 +217,10 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_58F80 | 0x100 | 0x18 | 0x80096F04 | table, sites 0x3040 / 0x3048 | `1502EB24 1502EB24 1502EB8C 1502EB5C 1502EBB0 1502EBFC` (func_1502EAFC) |
 | game_58F80 | 0x118 | 0x1C | 0x80096F1C | table, sites 0x3180 / 0x3188 | `1502EC64 1502ED04 1502ED04 1502ED3C 1502ED3C 1502EE24 1502EE24` (func_1502EC34; round-29) |
 | game_58F80 | 0x134 | 0x8 | 0x80096F38 | literals | `40233333 3CC90FDB` = 2.55f, 0.024543693f (func_1502EC34; round-29) |
+| game_1483E0 | 0x0 | 0x20 | 0x800A3198 | table, sites 0x278 / 0x280 | unchanged (func_1511B07C, [record](game_1483e0_mover_jump_table.md)) |
+| game_1483E0 | 0x20 | 0x4 | 0x800A31CC | pool (func_1511B7D4) | `3C8EFA35` (0.017453292; [record](game_1483e0_float_constants.md); continue unit 2026-12-05) |
+| game_1483E0 | 0x24 | 0x8 | 0x800A3200 | pool (func_1511CB44) | `3F4F5C29 463B8000` (0.81, 12000.0; continue unit 2026-12-05) |
+| game_1483E0 | 0x2C | 0xD8 | 0x800A3218 | table, sites 0x2EAC / 0x2EB4 | unchanged (func_1511DD98 sound events; object offset 0x20 before the literals) |
 
 The blood table hashes are SHA-256
 `d321edfcf0ef657c343364be6b03428e24a84df3a377f3acee9bfa8fee19b509` and

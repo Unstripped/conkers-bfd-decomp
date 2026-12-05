@@ -2,10 +2,12 @@
 #ifndef PROTO_GAME_GAME_1483E0_H
 #define PROTO_GAME_GAME_1483E0_H
 #include "types.h"
+struct D10HFlameMesh;
 struct D8BNPulseMesh;
 struct D9AQBobObject;
 struct Game1483E0Mesh;
 struct Game1483E0Mover;
+struct Game1483E0RotateMesh;
 struct Game1483E0Rotation;
 struct Game1483E0State;
 struct Game1483E0WaveMesh;
@@ -17,6 +19,9 @@ void placedObjectSlideUpdate(struct Game1483E0Mover *);
 #endif
 #ifndef PROTO_SKIP_objectSwingUpdate
 void objectSwingUpdate(struct Game1483E0Rotation *);
+#endif
+#ifndef PROTO_SKIP_func_1511B7D4
+void func_1511B7D4(struct Game1483E0RotateMesh *);
 #endif
 #ifndef PROTO_SKIP_objectAlphaFromLightWave
 void objectAlphaFromLightWave(void *);
@@ -41,6 +46,9 @@ void func_1511C638(void *);
 #endif
 #ifndef PROTO_SKIP_func_1511CB2C
 void func_1511CB2C(s32, f32 *);
+#endif
+#ifndef PROTO_SKIP_func_1511CB44
+void func_1511CB44(struct D10HFlameMesh *);
 #endif
 #ifndef PROTO_SKIP_meshUvPulseFollowObject
 void meshUvPulseFollowObject(struct D8BNPulseMesh *);
