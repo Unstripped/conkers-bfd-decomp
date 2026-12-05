@@ -338,3 +338,4 @@
 {"type": "unit", "t": "2026-12-04T17:59:45Z", "unit": "2026-12-03 continue unit names window N2-game-funcs", "commit": "8c70812c153c47180bd2f64e0a83fe167923d7e2"}
 {"type": "unit", "t": "2026-12-04T18:39:02Z", "unit": "2026-12-03 continue unit names window N3-main-funcs", "commit": "af0e150c25351cce7d508ce6a661804af03982be"}
 {"type": "unit", "t": "2026-12-04T18:41:20Z", "unit": "2026-12-03 continue unit names window", "commit": "3884ba6b44cb0011b758fe8f78933149763b304a"}
+{"type": "unit", "t": "2026-12-05T17:02:16Z", "unit": "2026-12-05: cleanup NamesPolishLead5 CA630 types", "commit": "d3cbd16cf190fceeb1af34394256db77b82b743f"}
