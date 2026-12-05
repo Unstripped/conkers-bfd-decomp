@@ -350,3 +350,4 @@
 {"type": "unit", "t": "2026-12-05T19:13:43Z", "unit": "2026-12-05: cleanup Cleanfunc_151AD92C", "commit": "192700e5b0ec85e627f8f5a0f2f2403218944220"}
 {"type": "unit", "t": "2026-12-05T19:22:25Z", "unit": "2026-12-05: cleanup NamesPolishLead5 A9D90 decl", "commit": "a3a4bf9ba7a7c13d6328fcb7c9f72b1561571b66"}
 {"type": "unit", "t": "2026-12-05T19:47:07Z", "unit": "2026-12-05: cleanup Cleanfunc_150F15F8", "commit": "fcbc8868b0971376886c7ecda3b069a3f9ee3137"}
+{"type": "unit", "t": "2026-12-05T20:06:58Z", "unit": "2026-12-05: types NamesPolishLead5 carve", "commit": "9c6e7359462a122aa4182d8be547a2d68e77faa0"}
