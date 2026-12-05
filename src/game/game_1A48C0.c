@@ -217,31 +217,32 @@ void func_15177A94(void) {
     f32 z;
 
     for (i = 0; i < D_800DD418; i++) {
+        void *src;
+
         item = D_800DD410[i];
         obj = placedObjectFindById(item->id);
-        if (obj->f6F & 0xF) {
-            void *src;
-
-            if (item->mode == 0) {
-                src = obj->f28;
+        if ((obj->f6F & 0xF) == 0) {
+            continue;
+        }
+        if (item->mode == 0) {
+            src = obj->f28;
+        } else {
+            src = obj->f20[drawBufferIndex];
+        }
+        if ((item->flags & 3) == 1) {
+            if ((item->flags & 4) == 4) {
+                func_150A7360(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f18, item->f24, item->f20, src);
             } else {
-                src = obj->f20[drawBufferIndex];
+                func_150A71C8(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f18, item->f24, src);
             }
-            if ((item->flags & 3) == 1) {
-                if ((item->flags & 4) == 4) {
-                    func_150A7360(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f18, item->f24, item->f20, src);
-                } else {
-                    func_150A71C8(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f18, item->f24, src);
-                }
-            } else if ((item->flags & 3) == 0) {
-                if ((item->flags & 4) == 4) {
-                    func_150A6FA0(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f24, item->f20, src);
-                } else {
-                    func_150A70C0(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f24, src);
-                }
-            } else if ((item->flags & 3) == 2 && (item->flags & 4) == 4) {
-                func_150A751C(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f28, item->f24, item->f20, src);
+        } else if ((item->flags & 3) == 0) {
+            if ((item->flags & 4) == 4) {
+                func_150A6FA0(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f24, item->f20, src);
+            } else {
+                func_150A70C0(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f24, src);
             }
+        } else if ((item->flags & 3) == 2 && (item->flags & 4) == 4) {
+            func_150A751C(obj->f20[drawBufferIndex], obj->f16, item->f4, item->f28, item->f24, item->f20, src);
         }
     }
     for (i = 0; i < D_800DD418; i++) {
@@ -266,6 +267,5 @@ void func_15177A94(void) {
                 }
             }
         }
-        if (i == 3) {} // FAKE: extra reference to i so uopt colours it (fp) ahead of the strength-reduced pointer
     }
 }
