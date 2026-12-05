@@ -125,6 +125,9 @@ s32 func_151E5F64(s32);
 #ifndef PROTO_SKIP_effectivePlayerCount
 s8 effectivePlayerCount(void);
 #endif
+#ifndef PROTO_SKIP_func_151E5FF4
+void func_151E5FF4(u8 *, u8 *, s32);
+#endif
 #ifndef PROTO_SKIP_textBankLoad
 void textBankLoad(s32);
 #endif
