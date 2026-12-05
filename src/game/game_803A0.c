@@ -115,6 +115,7 @@ s32 func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
     if (removeOwner != 0) {
         actorDestroy(arg0, 0);
     }
+    // ORIG: no return statement: the target never sets v0 at any exit (jr ra at 0x15053274; v0 holds the actorDestroy result after 0x15053260, else an earlier load such as lbu v0,0x124(s0) at 0x15052FE4), yet func_150D7928 tests this call result (beql v0,zero at 0x150D7CC0)
 }
 
 #define ACTOR_OBJECT(index) (*(u8 **)(actors + (index) * 0x32C + 0x31C))
