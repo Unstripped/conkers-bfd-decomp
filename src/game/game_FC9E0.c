@@ -22,7 +22,7 @@ typedef struct GameCollisionHeightActor {
 
 extern GameCollisionHeightActor actors[];
 
-void func_150CF530(s32 arg0) {
+void func_150CF530(s32 unused) {
     func_151CF898(&actors[0], actors[0].y + 300.0f, -10000.0f);
 }
 extern s32 D_80088890;
@@ -30,15 +30,15 @@ extern s32 D_80088894;
 extern s32 D_80088898;
 extern s32 frameTicks;
 
-void func_150CF578(s32 arg0) {
-    s32 count;
-    s32 temp_v1;
+void func_150CF578(s32 unused) {
+    s32 ticks;
+    s32 scrollStep;
 
-    count = frameTicks;
-    D_80088890 += count * 0x1A;
-    temp_v1 = count * 0x1C;
-    D_80088894 -= temp_v1;
-    D_80088898 -= temp_v1;
+    ticks = frameTicks;
+    D_80088890 += ticks * 0x1A;
+    scrollStep = ticks * 0x1C;
+    D_80088894 -= scrollStep;
+    D_80088898 -= scrollStep;
 }
 extern s32 D_8008889C;
 
@@ -47,15 +47,15 @@ typedef struct GameFC9E0Command {
     u32 w1;
 } GameFC9E0Command;
 
-GameFC9E0Command *func_150CF5E8(GameFC9E0Command *arg0) {
-    { GameFC9E0Command *command = arg0++; command->w0 = 0xF2000000 | (((D_80088890 >> 7) & 0xFFF) << 12) | ((D_80088894 >> 7) & 0xFFF); command->w1 = 0x47E47E; }
-    { GameFC9E0Command *command = arg0++; command->w0 = 0xF2000000 | (((D_80088898 >> 7) & 0xFFF) << 12) | ((D_8008889C >> 7) & 0xFFF); command->w1 = 0x0147E47E; }
-    return arg0;
+GameFC9E0Command *func_150CF5E8(GameFC9E0Command *displayList) {
+    { GameFC9E0Command *command = displayList++; command->w0 = 0xF2000000 | (((D_80088890 >> 7) & 0xFFF) << 12) | ((D_80088894 >> 7) & 0xFFF); command->w1 = 0x47E47E; }
+    { GameFC9E0Command *command = displayList++; command->w0 = 0xF2000000 | (((D_80088898 >> 7) & 0xFFF) << 12) | ((D_8008889C >> 7) & 0xFFF); command->w1 = 0x0147E47E; }
+    return displayList;
 }
 void *func_10022EC0(void *, const void *, u32);
 extern s32 maxPlayerIndex;
 
-void func_150CF680(s16 arg0, u8 arg1, s32 arg2) {
+void func_150CF680(s16 lifetime, u8 arg1, s32 arg2) {
     struct {
         struct {
             u8 mode;
@@ -84,7 +84,7 @@ void func_150CF680(s16 arg0, u8 arg1, s32 arg2) {
     spawn.packet.y = 72.0f;
     spawn.packet.scaleX = spawn.packet.scaleY = 7.5f;
     spawn.packet.selector = 0xC1;
-    spawn.packet.lifetime = arg0;
+    spawn.packet.lifetime = lifetime;
     spawn.packet.flags = 0x31;
     spawn.packet.field16 = 1;
     spawn.packet.field18 = 0xFF;
@@ -162,7 +162,7 @@ typedef struct D8WFC9E0Actor {
     GameFC9E0State state;
 } D8WFC9E0Actor;
 
-s32 func_150CF800(D8WFC9E0Actor *arg0) {
+s32 func_150CF800(D8WFC9E0Actor *effect) {
     f32 phase;
     GameFC9E0SpawnPacket packet;
     GameFC9E0Motion motion;
@@ -170,10 +170,9 @@ s32 func_150CF800(D8WFC9E0Actor *arg0) {
     u8 flags1;
     s8 count;
     s8 selectedCount;
-    s8 copiedCount;
     u32 random;
 
-    state = &arg0->state;
+    state = &effect->state;
     if (state->flags & 1) {
         state->phase += D_800A0860 * frameDelta;
         phase = state->phase;
@@ -181,10 +180,9 @@ s32 func_150CF800(D8WFC9E0Actor *arg0) {
             state->phase = 1.0f;
             state->flags &= 0xFFFE;
             selectedCount = (randomU32() & 3) + 2;
-            copiedCount = selectedCount;
-            motion.height = arg0->position.y + 15.0f;
-            count = copiedCount;
-            packet.position = arg0->position;
+            motion.height = effect->position.y + 15.0f;
+            count = selectedCount;
+            packet.position = effect->position;
             packet.field16 = 0xC;
             packet.field18 = 0x15;
             packet.color0 = 0;
@@ -209,7 +207,7 @@ s32 func_150CF800(D8WFC9E0Actor *arg0) {
             packet.field48 = packet.field4C = 1.0f;
             packet.field50 = packet.field54 = 0.0f;
             if (selectedCount > 0) {
-                phase = 2.0f;
+                phase = 2.0f; // FAKE: phase reused as the constant 2.0f radius scale; a literal 2.0f (fdiff 1, 1824 bytes) and a separate local both change the frame
                 do {
                     void *result;
 
@@ -226,12 +224,12 @@ s32 func_150CF800(D8WFC9E0Actor *arg0) {
                         flags1 = 0;
                     }
                     if (randomU32() & 1) {
-                        random = 4;
+                        random = 4; // FAKE: random reused for the burst flag bit (also the else branch); a separate flag local gives 1856 bytes (fdiff 1)
                     } else {
                         random = 0;
                     }
                     packet.flags = random | 1 | (s16)flags1 | 0x38; // FAKE: (s16) on the u8 flag burns two ugen ring temps between the ORs (as1 deletes the sll/sra) -> t4/t9/t7
-                    result = func_1515548C(&packet, 0xD, 0, 0, 0x10, arg0->field0C, arg0->field01);
+                    result = func_1515548C(&packet, 0xD, 0, 0, 0x10, effect->field0C, effect->field01);
                     if (result != NULL) {
                         func_10022EC0((u8 *)result + 0x70, &motion, sizeof(motion));
                     }
@@ -240,25 +238,25 @@ s32 func_150CF800(D8WFC9E0Actor *arg0) {
             }
             phase = state->phase;
         }
-        arg0->position.x = state->originX + phase * state->deltaX;
-        arg0->position.y = func_15047D60(state->phase * D_800A0874) * -17.5f + 72.0f;
+        effect->position.x = state->originX + phase * state->deltaX;
+        effect->position.y = func_15047D60(state->phase * D_800A0874) * -17.5f + 72.0f;
     }
     return 1;
 }
-void func_150CFBEC(u8 *arg0, f32 *arg1, u8 arg2) {
-    u8 *temp_v0;
+void func_150CFBEC(u8 *effect, f32 *payload, u8 message) {
+    GameFC9E0State *state;
 
-    temp_v0 = (void *)(arg0 + 0x70);
-    if (arg2 == 0x52) {
-        *temp_v0 = (u8)(*temp_v0 | 1);
-        *(f32 *)((u8 *)temp_v0 + 4) = 0.0f;
-        *(f32 *)((u8 *)temp_v0 + 8) = (f32) *(f32 *)((u8 *)arg0 + 0x10);
-        *(f32 *)((u8 *)temp_v0 + 0xC) = (f32) (*arg1 - *(f32 *)((u8 *)arg0 + 0x10));
+    state = &((D8WFC9E0Actor *)effect)->state;
+    if (message == 0x52) {
+        state->flags |= 1;
+        state->phase = 0.0f;
+        state->originX = ((D8WFC9E0Actor *)effect)->position.x;
+        state->deltaX = *payload - ((D8WFC9E0Actor *)effect)->position.x;
     }
 }
-void func_150CFC38(f32 arg0) {
-    f32 sp1C;
+void func_150CFC38(f32 targetX) {
+    f32 payload;
 
-    sp1C = arg0;
-    func_1515572C(&sp1C, 0x52);
+    payload = targetX;
+    func_1515572C(&payload, 0x52);
 }
