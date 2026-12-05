@@ -78,7 +78,7 @@ s32 func_1000E46C(s32, s32, s32, s32);
 void func_1000FC18(s32, s16, s16, s16, s32);
 void func_150A23E4(void *);
 
-void scenePointsUpdate(s32 arg0) {
+void scenePointsUpdate(s32 unused) {
     u32 index;
     GameCDE80Zone *zone;
     u32 remaining;
