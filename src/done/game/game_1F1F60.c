@@ -48,111 +48,111 @@ s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32
 void func_151C2050(void *, Vec3f *, Vec3f *, s32, f32);
 extern u8 *placedObjects;
 
-s32 func_151C4B0C(Game1F1F60Hit *arg0, Game1F1F60Hit *arg1, Vec3f *arg2, Vec3f *arg3, f32 *arg4, f32 arg5,
-                  u8 arg6, Vec3f *arg7, Vec3f *arg8, u8 *arg9, u8 arg10, f32 arg11, void *arg12, s8 arg13,
+s32 func_151C4B0C(Game1F1F60Hit *cachedHit, Game1F1F60Hit *result, Vec3f *origin, Vec3f *target, f32 *distanceOut, f32 distanceScale,
+                  u8 castEnabled, Vec3f *altOrigin, Vec3f *altTarget, u8 *flags, u8 flagMask, f32 missDistance, void *arg12, s8 arg13,
                   u8 arg14, u8 arg15, s32 arg16, u8 arg17) {
     Game1F1F60Hit hit;
 
-    if (arg0 != NULL) {
-        *arg1 = *arg0;
-        if (arg2->x != arg1->start.x || arg2->y != arg1->start.y || arg2->z != arg1->start.z) {
-            arg1->end.x = arg1->hit.x - arg2->x;
-            arg1->end.y = arg1->hit.y - arg2->y;
-            arg1->end.z = arg1->hit.z - arg2->z;
-            arg1->start = *arg2;
-            if (vec3Normalize(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
+    if (cachedHit != NULL) {
+        *result = *cachedHit;
+        if (origin->x != result->start.x || origin->y != result->start.y || origin->z != result->start.z) {
+            result->end.x = result->hit.x - origin->x;
+            result->end.y = result->hit.y - origin->y;
+            result->end.z = result->hit.z - origin->z;
+            result->start = *origin;
+            if (vec3Normalize(&result->end.x, &result->end.x, &result->dist, NULL) == 0) {
                 return 0;
             }
         }
-        if (arg17 != 0 && (arg1->type == 2 || arg1->type == 3)) {
-            func_15081690(arg12, arg1->start.x, arg1->start.y, arg1->start.z, arg1->end.x, arg1->end.y,
-                          arg1->end.z, &hit, 0.0f, 0, 1, 1, -1, 0, arg16);
+        if (arg17 != 0 && (result->type == 2 || result->type == 3)) {
+            func_15081690(arg12, result->start.x, result->start.y, result->start.z, result->end.x, result->end.y,
+                          result->end.z, &hit, 0.0f, 0, 1, 1, -1, 0, arg16);
             if (hit.type != 0) {
-                *arg1 = hit;
+                *result = hit;
             }
         }
-        *arg4 = arg1->dist * arg5;
-    } else if (arg6 != 0) {
+        *distanceOut = result->dist * distanceScale;
+    } else if (castEnabled != 0) {
         u8 found;
         s32 index;
 
         index = -1;
-        if (arg7 != NULL && arg8 != NULL) {
-            arg1->start = *arg7;
-            arg1->end = *arg8;
+        if (altOrigin != NULL && altTarget != NULL) {
+            result->start = *altOrigin;
+            result->end = *altTarget;
         } else {
-            arg1->start = *arg2;
-            arg1->end = *arg3;
+            result->start = *origin;
+            result->end = *target;
         }
-        func_15081690(arg12, arg1->start.x, arg1->start.y, arg1->start.z, arg1->end.x, arg1->end.y,
-                      arg1->end.z, arg1, 0.0f, 0, arg14 ? 0 : 1, (arg15 != 0 && arg14 != 0) ? 0 : 1, arg13,
+        func_15081690(arg12, result->start.x, result->start.y, result->start.z, result->end.x, result->end.y,
+                      result->end.z, result, 0.0f, 0, arg14 ? 0 : 1, (arg15 != 0 && arg14 != 0) ? 0 : 1, arg13,
                       0, arg16);
-        if (arg1->field_5C == NULL) {
+        if (result->field_5C == NULL) {
             index = -1;
         } else {
-            index = (arg1->field_5C - placedObjects) / 160;
+            index = (result->field_5C - placedObjects) / 160;
         }
-        if (arg1->type == 0) {
+        if (result->type == 0) {
             found = 0;
-        } else if (arg1->type == 1) {
+        } else if (result->type == 1) {
             found = 1;
-        } else if (arg7 != NULL && arg8 != NULL) {
+        } else if (altOrigin != NULL && altTarget != NULL) {
             f32 dist;
             Game1F1F60Hit saved;
 
-            saved = *arg1;
-            arg1->start = *arg2;
-            arg1->end.x = arg1->hit.x - arg2->x;
-            arg1->end.y = arg1->hit.y - arg2->y;
-            arg1->end.z = arg1->hit.z - arg2->z;
-            if (vec3Normalize(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
+            saved = *result;
+            result->start = *origin;
+            result->end.x = result->hit.x - origin->x;
+            result->end.y = result->hit.y - origin->y;
+            result->end.z = result->hit.z - origin->z;
+            if (vec3Normalize(&result->end.x, &result->end.x, &result->dist, NULL) == 0) {
                 return 0;
             }
-            dist = arg1->dist;
-            found = func_150AC9C0(arg1->hit.x, arg1->hit.y, arg1->hit.z, arg1->end.x, arg1->end.y, arg1->end.z,
-                                  NULL, arg1->surface, &arg1->hit.x, &arg1->hit.y, &arg1->hit.z, &arg1->dist,
-                                  &index, &arg1->field_60, 0.0f);
+            dist = result->dist;
+            found = func_150AC9C0(result->hit.x, result->hit.y, result->hit.z, result->end.x, result->end.y, result->end.z,
+                                  NULL, result->surface, &result->hit.x, &result->hit.y, &result->hit.z, &result->dist,
+                                  &index, &result->field_60, 0.0f);
             if (found) {
-                arg1->dist += dist;
-                arg1->start = *arg2;
+                result->dist += dist;
+                result->start = *origin;
             }
         } else {
-            found = func_150AC9C0(arg2->x, arg2->y, arg2->z, arg1->end.x, arg1->end.y, arg1->end.z, NULL,
-                                  arg1->surface, &arg1->hit.x, &arg1->hit.y, &arg1->hit.z, &arg1->dist, &index,
-                                  &arg1->field_60, 0.0f);
+            found = func_150AC9C0(origin->x, origin->y, origin->z, result->end.x, result->end.y, result->end.z, NULL,
+                                  result->surface, &result->hit.x, &result->hit.y, &result->hit.z, &result->dist, &index,
+                                  &result->field_60, 0.0f);
         }
         if (found) {
-            *arg4 = arg1->dist * arg5;
-            if (arg2->x != arg1->start.x || arg2->y != arg1->start.y || arg2->z != arg1->start.z) {
-                arg1->end.x = arg1->hit.x - arg2->x;
-                arg1->end.y = arg1->hit.y - arg2->y;
-                arg1->end.z = arg1->hit.z - arg2->z;
-                arg1->start = *arg2;
-                if (vec3Normalize(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
+            *distanceOut = result->dist * distanceScale;
+            if (origin->x != result->start.x || origin->y != result->start.y || origin->z != result->start.z) {
+                result->end.x = result->hit.x - origin->x;
+                result->end.y = result->hit.y - origin->y;
+                result->end.z = result->hit.z - origin->z;
+                result->start = *origin;
+                if (vec3Normalize(&result->end.x, &result->end.x, &result->dist, NULL) == 0) {
                     return 0;
                 }
             }
-            func_151C2050(arg12, &arg1->hit, &arg1->end, arg1->field_60, arg1->dist);
+            func_151C2050(arg12, &result->hit, &result->end, result->field_60, result->dist);
             if (index == -1) {
-                arg1->field_5C = NULL;
+                result->field_5C = NULL;
             } else {
-                arg1->field_5C = placedObjects + index * 160;
+                result->field_5C = placedObjects + index * 160;
             }
         } else {
-            *arg9 &= ~arg10;
-            *arg4 = arg11;
-            if (arg3 == NULL && arg8 == NULL) {
+            *flags &= ~flagMask;
+            *distanceOut = missDistance;
+            if (target == NULL && altTarget == NULL) {
                 return 0;
             }
         }
     } else {
-        *arg9 &= ~arg10;
-        *arg4 = arg11;
-        arg1->start = *arg2;
-        if (arg3 != NULL) {
-            arg1->end = *arg3;
-        } else if (arg8 != NULL) {
-            arg1->end = *arg8;
+        *flags &= ~flagMask;
+        *distanceOut = missDistance;
+        result->start = *origin;
+        if (target != NULL) {
+            result->end = *target;
+        } else if (altTarget != NULL) {
+            result->end = *altTarget;
         } else {
             return 0;
         }

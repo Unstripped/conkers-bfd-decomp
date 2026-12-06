@@ -10,8 +10,8 @@ typedef s32 (*Game1797A0Callback)(s32, s16, f32, f32, f32, f32,
                                   f32, f32, s32, s32, f32, s32, f32, s32, s32);
 extern Game1797A0Callback D_8008AA00[];
 
-void func_1514C2F0(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
-                   u8 arg4, s8 arg5, s16 arg6, u8 arg7, s32 arg8,
+void func_1514C2F0(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
+                   u8 startAngle, s8 angleStep, s16 count, u8 callbackIndex, s32 arg8,
                    f32 arg9, s32 arg10, u8 arg11) {
     f32 sine;
     f32 cosine;
@@ -19,25 +19,25 @@ void func_1514C2F0(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     f32 y;
     f32 z;
     Game1797A0Callback callback;
-    u8 angle = arg4;
+    u8 angle = startAngle;
     s16 index;
 
-    for (index = 0; index < arg6; index++, angle += arg5) {
-        y = arg1;
+    for (index = 0; index < count; index++, angle += angleStep) {
+        y = centerY;
         sine = byteAngleSin(angle - 0x40);
         cosine = byteAngleSin(angle);
-        x = arg3 * sine + arg0;
-        z = arg3 * cosine + arg2;
-        callback = D_8008AA00[arg7];
+        x = radius * sine + centerX;
+        z = radius * cosine + centerZ;
+        callback = D_8008AA00[callbackIndex];
         if (callback != 0 &&
-            callback(1, index, x, y, z, arg0, arg1, arg2,
-                     angle, arg4, arg3, arg8, arg9, arg10, arg11) == 0) {
+            callback(1, index, x, y, z, centerX, centerY, centerZ,
+                     angle, startAngle, radius, arg8, arg9, arg10, arg11) == 0) {
             return;
         }
     }
 }
-void func_1514C470(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
-                   f32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8,
+void func_1514C470(f32 startX, f32 startY, f32 startZ, f32 endX,
+                   f32 endY, f32 endZ, f32 arg6, s32 callbackIndex, s32 arg8,
                    f32 arg9, s32 arg10, u8 arg11) {
     f32 x;
     f32 y;
@@ -50,21 +50,21 @@ void func_1514C470(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     if (!(arg6 < 2.0f)) {
         if ((s32)arg6 & 1) {
             inverse = 1.0f / (arg6 - 1.0f);
-            step.x = (arg3 - arg0) * inverse;
-            step.y = (arg4 - arg1) * inverse;
-            step.z = (arg5 - arg2) * inverse;
+            step.x = (endX - startX) * inverse;
+            step.y = (endY - startY) * inverse;
+            step.z = (endZ - startZ) * inverse;
         } else {
             inverse = 1.0f / (arg6 - 1.0f);
-            step.x = (arg3 - arg0) * inverse;
-            step.y = (arg4 - arg1) * inverse;
-            step.z = (arg5 - arg2) * inverse;
+            step.x = (endX - startX) * inverse;
+            step.y = (endY - startY) * inverse;
+            step.z = (endZ - startZ) * inverse;
         }
-        x = arg0;
-        y = arg1;
-        z = arg2;
+        x = startX;
+        y = startY;
+        z = startZ;
         do {
-            if (D_8008AA00[(u8)arg7] != 0 &&
-                D_8008AA00[(u8)arg7](0, index, x, y, z, arg0, arg1, arg2,
+            if (D_8008AA00[(u8)callbackIndex] != 0 &&
+                D_8008AA00[(u8)callbackIndex](0, index, x, y, z, startX, startY, startZ,
                          0, 0, 0.0f, arg8, arg9, arg10, arg11) == 0) {
                 return;
             }
@@ -77,8 +77,8 @@ void func_1514C470(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     }
 }
 
-void func_1514C678(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
-                   s16 arg4, s16 arg5, s16 arg6, u8 arg7, s32 arg8,
+void func_1514C678(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
+                   s16 angleFrom, s16 angleTo, s16 count, u8 callbackIndex, s32 arg8,
                    f32 arg9, s32 arg10, u8 arg11) {
     f32 sine;
     f32 cosine;
@@ -91,30 +91,30 @@ void func_1514C678(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     u8 angle;
     s16 index;
 
-    if (arg5 < arg4) {
-        range = arg4 - arg5 + 1;
-        low = arg5;
+    if (angleTo < angleFrom) {
+        range = angleFrom - angleTo + 1;
+        low = angleTo;
     } else {
-        range = arg5 - arg4 + 1;
-        low = arg4;
+        range = angleTo - angleFrom + 1;
+        low = angleFrom;
     }
-    for (index = 0; index < arg6; index++) {
-        y = arg1;
+    for (index = 0; index < count; index++) {
+        y = centerY;
         angle = randomU32() % range + low;
         sine = byteAngleSin(angle - 0x40);
         cosine = byteAngleSin(angle);
-        x = arg3 * sine + arg0;
-        z = arg3 * cosine + arg2;
-        callback = D_8008AA00[arg7];
+        x = radius * sine + centerX;
+        z = radius * cosine + centerZ;
+        callback = D_8008AA00[callbackIndex];
         if (callback != 0 &&
-            callback(2, index, x, y, z, arg0, arg1, arg2, angle, arg4, arg3,
+            callback(2, index, x, y, z, centerX, centerY, centerZ, angle, angleFrom, radius,
                      arg8, arg9, arg10, arg11) == 0) {
             return;
         }
     }
 }
-void func_1514C858(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
-                   s16 arg4, s16 arg5, s16 arg6, s16 arg7, u8 arg8,
+void func_1514C858(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
+                   s16 baseAngle, s16 pitchFrom, s16 pitchTo, s16 count, u8 callbackIndex,
                    s32 arg9, f32 arg10, s32 arg11, u8 arg12) {
     f32 baseCosine;
     f32 baseSine;
@@ -128,24 +128,24 @@ void func_1514C858(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     u8 angle;
     s16 index;
 
-    baseCosine = byteAngleSin(arg4 - 0x40);
-    baseSine = byteAngleSin(arg4);
-    if (arg6 < arg5) {
-        range = arg5 - arg6 + 1;
-        low = arg6;
+    baseCosine = byteAngleSin(baseAngle - 0x40);
+    baseSine = byteAngleSin(baseAngle);
+    if (pitchTo < pitchFrom) {
+        range = pitchFrom - pitchTo + 1;
+        low = pitchTo;
     } else {
-        range = arg6 - arg5 + 1;
-        low = arg5;
+        range = pitchTo - pitchFrom + 1;
+        low = pitchFrom;
     }
-    for (index = 0; index < arg7; index++) {
+    for (index = 0; index < count; index++) {
         angle = randomU32() % range + low;
         cosine = byteAngleSin(angle - 0x40);
         sine = byteAngleSin(angle);
-        x = arg3 * baseCosine * sine + arg0;
-        y = arg1 - arg3 * cosine;
-        z = arg3 * baseSine * sine + arg2;
-        if (D_8008AA00[arg8] != 0 &&
-            D_8008AA00[arg8](3, index, x, y, z, arg0, arg1, arg2, angle, arg4, arg3,
+        x = radius * baseCosine * sine + centerX;
+        y = centerY - radius * cosine;
+        z = radius * baseSine * sine + centerZ;
+        if (D_8008AA00[callbackIndex] != 0 &&
+            D_8008AA00[callbackIndex](3, index, x, y, z, centerX, centerY, centerZ, angle, baseAngle, radius,
                      arg9, arg10, arg11, arg12) == 0) {
             return;
         }

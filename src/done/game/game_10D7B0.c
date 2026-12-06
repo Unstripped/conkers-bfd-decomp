@@ -65,35 +65,35 @@ void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32, s32, s32, 
 
 extern f32 frameDeltaInverse;
 
-void func_150E03F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, void *arg6) {
+void func_150E03F8(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY, f32 velocityZ, void *arg6) {
     f32 position[3];
     f32 direction[3];
     f32 acceleration[3];
     f32 scale;
-    f32 size_random;
-    u32 random_b;
-    u32 random_a;
-    f32 alpha_random;
+    f32 sizeRandom;
+    u32 randomB;
+    u32 randomA;
+    f32 alphaRandom;
 
-    position[0] = arg0;
-    position[1] = arg1;
-    position[2] = arg2;
-    random_a = randomU32();
-    random_b = randomU32();
-    alpha_random = randomUnitFloat();
-    yawPitchRadiusToVector((s16) (random_a & 0xFF), (s16) ((random_b % 65U) - 0x20), alpha_random * 5.87f, &direction[0]);
+    position[0] = x;
+    position[1] = y;
+    position[2] = z;
+    randomA = randomU32();
+    randomB = randomU32();
+    alphaRandom = randomUnitFloat();
+    yawPitchRadiusToVector((s16) (randomA & 0xFF), (s16) ((randomB % 65U) - 0x20), alphaRandom * 5.87f, &direction[0]);
     scale = (randomUnitFloat() * 0.16900001f) + 0.186f;
     acceleration[0] = 0.0f;
     acceleration[1] = 0.0f;
     acceleration[2] = 0.0f;
-    direction[0] += -arg3 * frameDeltaInverse * scale;
-    direction[1] += -arg4 * frameDeltaInverse * scale;
-    direction[2] += -arg5 * frameDeltaInverse * scale;
-    alpha_random = randomUnitFloat();
-    size_random = randomUnitFloat();
-    random_a = randomU32();
-    random_b = randomU32();
-    func_151A26EC(&position[0], &acceleration[0], &direction[0], 0.986891f, (alpha_random * 0.23f) + -0.337f, (size_random * 200.0f) + 150.0f, (random_a % 26U) + 0x28, (random_b % 201U) + 0x37, 0x1E, 0x14, 0, -1, 0x34, 0x35, 0x34, (s32) *((u8 *)arg6 + 0xC), (s32) *((u8 *)arg6 + 1));
+    direction[0] += -velocityX * frameDeltaInverse * scale;
+    direction[1] += -velocityY * frameDeltaInverse * scale;
+    direction[2] += -velocityZ * frameDeltaInverse * scale;
+    alphaRandom = randomUnitFloat();
+    sizeRandom = randomUnitFloat();
+    randomA = randomU32();
+    randomB = randomU32();
+    func_151A26EC(&position[0], &acceleration[0], &direction[0], 0.986891f, (alphaRandom * 0.23f) + -0.337f, (sizeRandom * 200.0f) + 150.0f, (randomA % 26U) + 0x28, (randomB % 201U) + 0x37, 0x1E, 0x14, 0, -1, 0x34, 0x35, 0x34, (s32) *((u8 *)arg6 + 0xC), (s32) *((u8 *)arg6 + 1));
 }
 extern f32 D_800A0FD4;
 extern void *cameras;
@@ -101,23 +101,23 @@ extern void *cameras;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void func_150E05F8(void *arg0) {
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 var_v0;
-    temp_fv1 = *(f32 *)((u8 *)cameras + 0x300) - (f32) *(s16 *)((u8 *)arg0 + 0x14);
-    temp_fa0 = *(f32 *)((u8 *)cameras + 0x2F8) - (f32) *(s16 *)((u8 *)arg0 + 0x10);
-    temp_fa1 = *(f32 *)((u8 *)cameras + 0x2FC) - (f32) *(s16 *)((u8 *)arg0 + 0x12);
-    temp_fv0 = sqrtf((temp_fv1 * temp_fv1) + ((temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1)));
-    if (temp_fv0 <= 2570.0f) {
-        var_v0 = 0xFF;
-    } else if (temp_fv0 >= D_800A0FD4) {
-        var_v0 = 0;
+    f32 dx;
+    f32 dy;
+    f32 distance;
+    f32 dz;
+    s32 fade;
+    dz = *(f32 *)((u8 *)cameras + 0x300) - (f32) *(s16 *)((u8 *)arg0 + 0x14);
+    dx = *(f32 *)((u8 *)cameras + 0x2F8) - (f32) *(s16 *)((u8 *)arg0 + 0x10);
+    dy = *(f32 *)((u8 *)cameras + 0x2FC) - (f32) *(s16 *)((u8 *)arg0 + 0x12);
+    distance = sqrtf((dz * dz) + ((dx * dx) + (dy * dy)));
+    if (distance <= 2570.0f) {
+        fade = 0xFF;
+    } else if (distance >= D_800A0FD4) {
+        fade = 0;
     } else {
-        var_v0 = 255 - (temp_fv0 - 2570.0f) * (1 / (D_800A0FD4 - 2570.0f)) * 255.0f;
+        fade = 255 - (distance - 2570.0f) * (1 / (D_800A0FD4 - 2570.0f)) * 255.0f;
     }
-    *(s8 *)((u8 *)arg0 + 0x8A) = var_v0;
+    *(s8 *)((u8 *)arg0 + 0x8A) = fade;
 }
 void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
@@ -125,7 +125,7 @@ extern u8 D_80088988;
 extern Vec3f D_800A0F70[];
 extern Vec3f D_800A0F88[];
 
-void func_150E06D8(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
+void func_150E06D8(void *arg0, u8 tableIndex, u8 arg2, s32 arg3) {
     f32 position[3];
     f32 dimensions[3];
     f32 *source;
@@ -134,13 +134,13 @@ void func_150E06D8(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     if (*(s32 *)((u8 *)arg0 + 0x1D4) == 0) {
         return;
     }
-    source = &D_800A0F70[*(u8 *)&arg1].x; // FAKE: address-taken read keeps arg1 in its home, so the index is recomputed from lbu sp+0x77 after the calls instead of CSEd and spilled
+    source = &D_800A0F70[*(u8 *)&tableIndex].x; // FAKE: address-taken read keeps arg1 in its home, so the index is recomputed from lbu sp+0x77 after the calls instead of CSEd and spilled
     target = position;
     matrixTransformOffsets(&source, &target,
                   *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088988 << 6), 1);
     dimensions[1] = (randomUnitFloat() * 1) + 2.0f;
     dimensions[0] = (randomUnitFloat() * 14.0f) + 28.0f;
-    func_15102B38(arg0, D_80088988, &D_800A0F70[arg1], &D_800A0F88[arg1],
+    func_15102B38(arg0, D_80088988, &D_800A0F70[tableIndex], &D_800A0F88[tableIndex],
                    dimensions, (randomU32() % 3U) + 4,
                    (randomU32() % 156U) + 0x64,
                    (randomUnitFloat() * 300.0f) + 400.0f,
