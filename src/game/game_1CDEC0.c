@@ -13,7 +13,7 @@
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1510F8CC(s32);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 typedef struct {
     f32 field_0;
@@ -39,7 +39,7 @@ void func_151A0A10(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
     if (arg0 != 0) {
         packet.field_0 = *(f32 *)(arg0 + 0x14);
         packet.field_8 = *(f32 *)(arg0 + 0x1C);
-        if (D_800C35EA != 1) {
+        if (cutsceneState != 1) {
             packet.field_4 = *(f32 *)(arg0 + 0x180);
             packet.field_10 = 0.0f;
             kind = func_1510F8CC(*(s32 *)(arg0 + 0x184));

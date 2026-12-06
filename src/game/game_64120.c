@@ -95,7 +95,7 @@ void func_15036C70(Game64120InitState *state) {
 }
 void func_150379DC(f32 *, s32, s32, s32, f32, s32, s32);
 void func_15038620(s32, s32, f32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_800C35EA[];
+extern u8 cutsceneState[];
 extern f32 D_800C3FE8[3];
 extern Game64120Record *currentActor;
 extern u8 currentActorIndex;
@@ -134,7 +134,7 @@ void func_15036CE8(void) {
             }
             break;
         }
-        if (D_800C35EA[0] == 1 && D_800C3FFA == 0) {
+        if (cutsceneState[0] == 1 && D_800C3FFA == 0) {
             D_800C3FFA = 1;
             return;
         }
@@ -656,7 +656,7 @@ s32 func_150380C0(f32 *output, s32 originJoint, s32 facingJoint, s32 ownerIndex,
     found = -1;
     includeSameType = 1;
     excludedType = -1;
-    if (D_800C35EA[0] == 1 || D_800C35EA[1] == 1) {
+    if (cutsceneState[0] == 1 || cutsceneState[1] == 1) {
         output[0] = -99999.0f;
         output[1] = -99999.0f;
         output[2] = -99999.0f;

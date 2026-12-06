@@ -170,7 +170,7 @@ void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 func_15146078(void *, void *, void *);
 f32 randomUnitFloat(void);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern f32 D_800A1950;
 extern f32 D_800A195C;
 extern Vec3f D_800A5480;
@@ -185,7 +185,7 @@ void func_150F2D14(Game11FF10Owner *effect) {
     u8 *result;
 
     emitter = &effect->emitter;
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return;
     }
     target = emitter->target;

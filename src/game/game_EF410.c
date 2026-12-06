@@ -708,7 +708,7 @@ void actorDestroy(struct127 *, s32);
 void func_1506AC8C(void *, s32, void *);
 extern u8 multiplayerActive;
 extern s32 frameTicks;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 D_800CC028[];
 extern struct127 actors[];
 
@@ -771,7 +771,7 @@ void func_150C3230(struct127 *actor) {
         } else {
             linked = NULL;
         }
-        if (multiplayerActive == 0 && D_800C35EA == 0 && actor->linkedActorSlot == 0) {
+        if (multiplayerActive == 0 && cutsceneState == 0 && actor->linkedActorSlot == 0) {
             actor->unk2E4 = 0;
         }
         if (frameTicks < actor->unk2E4) {

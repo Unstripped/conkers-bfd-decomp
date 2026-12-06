@@ -98,8 +98,8 @@ u16 *cutsceneTrackKeyCounts[2];
 u16 *D_800C35D0[2];
 u16 *cutsceneTrackEventCounts[2];
 s32 D_800C35E0[2];
-u8 D_800C35E8[2];
-u8 D_800C35EA[2];
+u8 cutsceneIndex[2];
+u8 cutsceneState[2];
 Game49D30Selection *cutsceneTrackTargets[2];
 u8 cutsceneCameraTrack;
 Game49D30CameraCommand D_800C3600;
@@ -383,7 +383,7 @@ void cutsceneReset(s32 set) {
     cutsceneEventsDispatched[set] = 0;
     cutsceneStartTime = 0;
     cutsceneTrackCount[set] = 0;
-    D_800C35EA[set] = 0;
+    cutsceneState[set] = 0;
     cutsceneEventQueue = 0;
     cutsceneCameraTrack = 0xFF;
     cutsceneFovOffset = zero;
@@ -482,7 +482,7 @@ void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
     s32 count;
     s32 size;
 
-    if (D_800C35EA[set] == 1 || pendingCutscene != 0) {
+    if (cutsceneState[set] == 1 || pendingCutscene != 0) {
         return;
     }
     cutsceneStartMode = mode;
@@ -490,15 +490,15 @@ void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
     if (level != currentLevel) {
         pendingCutscene = index + 1;
         func_1501C730(1, level, 0, 0, 0);
-        if (D_800C35EA[set] != 0) {
+        if (cutsceneState[set] != 0) {
             pendingCutsceneFromIdle = 0;
         } else {
             pendingCutsceneFromIdle = 1;
         }
         return;
     }
-    D_800C35E8[set] = index;
-    if (D_800C35EA[set] != 2) {
+    cutsceneIndex[set] = index;
+    if (cutsceneState[set] != 2) {
         D_800C35A8 = currentLevel;
         D_800C3C98 = index;
     }
@@ -581,7 +581,7 @@ void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
         cutsceneTrackBuildLengths(i, set);
     }
     func_150238D0();
-    D_800C35EA[set] = 1;
+    cutsceneState[set] = 1;
     cutsceneTrackedActorsOnly = 1;
     cutsceneSpawnedActorsClear(set);
     cutsceneSuspendedObjectsClear(set);
@@ -742,7 +742,7 @@ s32 cutsceneSkipRequested(s32 set) {
             menuCutsceneSkipRequest = 0;
             return 1;
         }
-        if (D_800C35E8[0] != 5) {
+        if (cutsceneIndex[0] != 5) {
             return 0;
         }
     }
@@ -756,7 +756,7 @@ s32 cutsceneSkipRequested(s32 set) {
         if (D_800D2E40 != 0) {
             return 1;
         }
-        if ((cutsceneIsViewed(currentLevel, *(u8 *)((u32)&D_800C35E8 + (u32)set)) != 0) &&
+        if ((cutsceneIsViewed(currentLevel, *(u8 *)((u32)&cutsceneIndex + (u32)set)) != 0) &&
             ((cutsceneHasFollowUp != 0) || ((s32)(*(u32 *)((u32)cutsceneTime + ((u32)set << 2)) + 0x1EU) < *(s32 *)((u32)cutsceneDuration + ((u32)set << 2))))) {
             return 1;
         }
@@ -772,7 +772,7 @@ s32 func_151F2CDC(void);
 
 void cutsceneUpdateSkip(s32 set) {
     if (cutsceneSkipState == 0) {
-        if (D_800C35EA[set] != 1) {
+        if (cutsceneState[set] != 1) {
             return;
         }
         if (cutsceneSkipRequested(set) == 0) {
@@ -803,10 +803,10 @@ void cutsceneUpdateSkip(s32 set) {
 void cutsceneAdvanceTime(s32);
 
 void cutsceneEndIfFinished(s32 set) {
-    if ((D_800C35EA[set] == 1) && (cutsceneTime[set] >= cutsceneDuration[set])) {
+    if ((cutsceneState[set] == 1) && (cutsceneTime[set] >= cutsceneDuration[set])) {
         if (cutsceneEndHoldState == 0) {
             cutsceneEnd(0, set);
-            if (D_800C35EA[set] == 1) {
+            if (cutsceneState[set] == 1) {
                 cutsceneAdvanceTime(0);
                 func_150242F8(1, 0);
                 func_1501EC38(0);
@@ -829,7 +829,7 @@ void cutsceneAdvanceTime(s32 set) {
         postCutsceneFrames -= 1;
     }
     cutscenePreviousTime[set] = cutsceneTime[set];
-    if (D_800C35EA[set] == 1) {
+    if (cutsceneState[set] == 1) {
         cutsceneUpdateSkip(set);
         if ((set != 0) || (gamePaused == 0)) {
             cutsceneTime[set] += unscaledFrameTicks;
@@ -939,19 +939,19 @@ void cutsceneEnd(s32 jumpedToEnd, s32 set) {
     Game49D30TransitionView *view;
 
     view = cameras;
-    if (D_800C35EA[set] != 0) {
+    if (cutsceneState[set] != 0) {
         {
             u8 event[1];
             s32 code;
 
-            event[0] = D_800C35E8[set];
+            event[0] = cutsceneIndex[set];
             code = jumpedToEnd != 0 ? 0xF : 0x10;
             effectBroadcastAll((s32)event, code);
         }
         cutscenePreviousTime[set] = -0x64;
         cutsceneTime[set] = cutsceneStartTime;
-        cutsceneMarkViewed(currentLevel, D_800C35E8[set]);
-        D_800C35EA[set] = 0;
+        cutsceneMarkViewed(currentLevel, cutsceneIndex[set]);
+        cutsceneState[set] = 0;
         cutsceneTrackedActorsOnly = 0;
         func_1501E73C(set);
         cutsceneResourceSlotsFree();
@@ -968,7 +968,7 @@ void cutsceneEnd(s32 jumpedToEnd, s32 set) {
             s32 previousMode;
             s32 mode;
 
-            D_800C35EA[set] = 2;
+            cutsceneState[set] = 2;
             mode = followUpCutsceneLevel;
             if (followUpCutsceneLevel == 0x25) {
                 previousMode = currentLevel;
@@ -1436,7 +1436,7 @@ void func_15020EC4(s32 set) {
     D10UActor *actor;
     D10UPlacedObject *object;
 
-    if (D_800C35EA[set] != 1) {
+    if (cutsceneState[set] != 1) {
         return;
     }
     cutsceneTrackedActorsOnly = 0;
@@ -1614,7 +1614,7 @@ void cutsceneApplyTrackToActor(void *trackedActor, s32 set, s32 index) {
     f32 clamped;
     s16 yaw;
 
-    if (D_800C35EA[set] == 1) {
+    if (cutsceneState[set] == 1) {
         cutsceneTrackedActorsOnly = 0;
         if (index != -1) {
             start = index;
@@ -1724,7 +1724,7 @@ s32 func_15021DB8(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, s32 actorIndex, s3
     u8 *camera;
     f32 sentinel;
 
-    if (D_800C35EA[set] != 1) {
+    if (cutsceneState[set] != 1) {
         return 0;
     }
     for (index = 0; index < cutsceneTrackCount[set]; index++) {
@@ -1777,7 +1777,7 @@ s32 func_15021DB8(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, s32 actorIndex, s3
 s32 func_15022024(f32 *arg0, f32 *arg1, s32 actorIndex, s32 set) {
     s32 index;
 
-    if (D_800C35EA[set] != 1) {
+    if (cutsceneState[set] != 1) {
         return 0;
     }
     for (index = 0; index < cutsceneTrackCount[set]; index++) {
@@ -2011,7 +2011,7 @@ void func_15022848(s32 set) {
     s32 index;
     u8 *count;
 
-    if (D_800C35EA[set] == 1) {
+    if (cutsceneState[set] == 1) {
         cutsceneTrackedActorsOnly = 0;
         count = &cutsceneTrackCount[set];
         index = 0;

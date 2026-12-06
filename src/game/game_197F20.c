@@ -64,7 +64,7 @@ typedef struct D10XCameraState {
 
 struct Game197F20Camera;
 extern struct108 *cameras;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 D_800BE9A0;
 extern f32 frameDelta;
 extern u16 playerButtonsPressed[];
@@ -85,7 +85,7 @@ void textBoxUpdate(D10XTextBox *box) {
 
     camera = (D10XCameraState *)cameras;
     skip = box->config->flags & 0x400;
-    if (box->config->unk2B != 0 && D_800C35EA != 1) {
+    if (box->config->unk2B != 0 && cutsceneState != 1) {
         box->config->lineCount = 0;
         effectNodeDestroy(box);
         return;

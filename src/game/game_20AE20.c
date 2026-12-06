@@ -1169,7 +1169,7 @@ void func_151E30C4(void) {
 }
 /* Call context: func_1501C730: unique active declaration in the allowed source */
 extern void func_151F2D6C(s32 arg0, s32 arg1);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void menuLoadSavedGame(void) {
     D_80087260 = 3;
@@ -1558,8 +1558,8 @@ void func_151E4264(void) {
         return;
     }
     menuFadeInUpdate();
-    if ((menuButtons != 0) || (D_800C35EA != 1)) {
-        if ((D_800C35EA == 1) && (func_151F2CDC() == 1)) {
+    if ((menuButtons != 0) || (cutsceneState != 1)) {
+        if ((cutsceneState == 1) && (func_151F2CDC() == 1)) {
             func_151F2D6C(0, 0x2DE0);
         }
         menuState = 7;
@@ -1729,7 +1729,7 @@ void func_151E43DC(void) {
         hudLayoutQueueAt(0xD5, 0xB4, 1, D_800AB900, (menuChoice == 1) + 0xE);
         hudLayoutQueueAt(0x94, 0xB4, 1, D_800AB904, 0x1A);
         if ((menuButtons & 0x8000) || menuStateTimer >= 0x961) {
-            if (D_800C35EA == 1 && func_151F2CDC() == 1) {
+            if (cutsceneState == 1 && func_151F2CDC() == 1) {
                 func_151F2D6C(0, 0x2DE0);
             }
             if (menuStateTimer >= 0x961) {

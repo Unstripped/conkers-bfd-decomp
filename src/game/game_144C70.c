@@ -620,7 +620,7 @@ extern f32 D_800A313C;
 extern f32 D_800A3140;
 extern f32 D_800A3144;
 extern u8 levelJustLoaded;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 placedObjects;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -728,7 +728,7 @@ void func_151189AC(void *object, s32 requestedMode) {
     }
     *(f32 *)(((u8 *)object) + 0x84) = speed;
     if (levelJustLoaded != 0 || angle != *(f32 *)(((u8 *)object) + 4)) {
-        if (D_800C35EA == 1 && cutsceneObjectHasTrack(((s32)object - placedObjects) / 160, 0) != 0) {
+        if (cutsceneState == 1 && cutsceneObjectHasTrack(((s32)object - placedObjects) / 160, 0) != 0) {
             angle = *(f32 *)(((u8 *)object) + 4);
         } else {
             *(f32 *)(((u8 *)object) + 4) = angle;

@@ -353,7 +353,7 @@ void func_1507F54C(struct127 *actor) {
 }
 typedef struct GameFC2CFrame { u16 anim; u8 speed; u8 blend; u8 next; u8 pad5; u8 flags; u8 pad7; } GameFC2CFrame;
 extern GameFC2CFrame idleFrameRecords[];
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s8 playerActorCount;
 extern u8 multiplayerActive;
 void func_1507CD64(void *, s32);
@@ -369,7 +369,7 @@ void idleUpdate(void) {
 
     speed = 1.0f;
     blend = 4.0f;
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return;
     }
     if (currentActor->unk5 == 4) {
@@ -655,7 +655,7 @@ void idleTick(struct127 *actor) {
     if (forcedSequenceTimer != 0) {
         *((u8 *)actor + 0x13A) = forcedSequenceTimer - 1;
     }
-    if ((anim->mode == 1) && (D_800C35EA != 1)) {
+    if ((anim->mode == 1) && (cutsceneState != 1)) {
         limit = 0xFFFF - frameTicks;
         timer = anim->timer;
         if (timer < limit) {

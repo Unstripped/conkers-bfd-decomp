@@ -13,7 +13,7 @@ typedef struct Game12B1C0Actor {
 
 void func_15103828(void);
 void func_150ED638(void *, s32, s32);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern Game12B1C0Actor actors[];
 extern Game12B1C0Actor D_800D121C;
 
@@ -21,7 +21,7 @@ void func_150FDD10(s32 arg0) {
     Game12B1C0Actor *var_s0;
 
     func_15103828();
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         var_s0 = actors;
         do {
             if (var_s0->field4 == 0x28) {

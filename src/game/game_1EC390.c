@@ -434,7 +434,7 @@ s32 func_15181CC8(s32);
 extern f32 D_800AA918, D_800AA91C, D_800AA920;
 extern f32 D_800AA924, D_800AA928, D_800AA92C;
 extern f32 frameDelta;
-extern u8 levelJustLoaded, gamePaused, pauseRequested, D_800C35EA, D_800D2458;
+extern u8 levelJustLoaded, gamePaused, pauseRequested, cutsceneState, D_800D2458;
 
 void func_151BF81C(void *arg0) {
     f32 amount;
@@ -446,7 +446,7 @@ void func_151BF81C(void *arg0) {
         return;
     }
     if (!(animation->flags & 1)) {
-        if (D_800C35EA == 1) return;
+        if (cutsceneState == 1) return;
         if (func_15181CC8(0) == 0) return;
         if (screenFadeAlpha(0) != 0 || levelJustLoaded != 0) return;
         animation->flags |= 1;

@@ -452,7 +452,7 @@ extern Game58F80LodView *cameras;
 extern f32 D_80096DE0;
 extern f32 D_80096DE4;
 extern u8 multiplayerActive;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 void actorAssignModel(s32, s32, s32);
 
 /* Semantic role: actor_update_distance_representation.
@@ -511,7 +511,7 @@ void actorUpdateDistanceRepresentation(s32 index, s16 viewIndex, s32 mode) {
             } else if (multiplayerActive != 0) {
                 selected = 1;
             }
-            if (D_800C35EA == 1) {
+            if (cutsceneState == 1) {
                 selected = 0;
             }
             if (maximum < selected) {
@@ -1189,7 +1189,7 @@ void func_1502E4C4(s32 index) {
         yoff = (f32)(*(s16 *)((u8 *)modelInfoTable[id] + 0x10) + actor->unkCC) * y;
         *(f32 *)((u8 *)actor + 0x270) = radius;
         value = *(u16 *)((u8 *)actor + 0x10);
-        if (D_800C35EA == 1 && D_800C3660 == 0) {
+        if (cutsceneState == 1 && D_800C3660 == 0) {
             value = 0;
         }
         maxHit = 0;
@@ -1227,7 +1227,7 @@ void func_1502E4C4(s32 index) {
                     if (maxHit < hit) {
                         maxHit = hit;
                     }
-                    if ((actor->pad66 & 0x80) != 0x80 && (f32)hit <= minDist && D_800C35EA != 1) {
+                    if ((actor->pad66 & 0x80) != 0x80 && (f32)hit <= minDist && cutsceneState != 1) {
                         failed = 1;
                     }
                 }
@@ -1244,7 +1244,7 @@ void func_1502E4C4(s32 index) {
                         func_1506160C((u8 *)actor, 9, 0, 0, i);
                         action = -1;
                     }
-                    if ((actor->unkF8 & 0x800000) && action != 8 && D_800C35EA != 1 && func_1503F904(actor, i, old) != 0) {
+                    if ((actor->unkF8 & 0x800000) && action != 8 && cutsceneState != 1 && func_1503F904(actor, i, old) != 0) {
                         failed = 1;
                     }
                 } else {
@@ -1266,7 +1266,7 @@ void func_1502E4C4(s32 index) {
         if (*(u8 **)((u8 *)actor + 0x318) != 0 && (*(s32 *)(*(u8 **)((u8 *)actor + 0x318) + 0x2C) == 0x10000 || (*(u8 **)((u8 *)actor + 0x31C))[0x197] != 0)) {
             actor->hiddenFromPlayerMask |= 1 << index;
         }
-        if (D_800C35EA != 1) {
+        if (cutsceneState != 1) {
             if (*((u8 *)actor + 0x2FC) != 0) {
                 actor->hiddenFromPlayerMask |= *((u8 *)actor + 0x2FC);
             }
@@ -1802,7 +1802,6 @@ void *func_1502F9FC(Game58F80Command *gdl, s32 index) {
     }
     return gdl;
 }
-extern u8 D_800C35EA;
 extern u16 modelAnimationCounts[];
 extern void *modelDataTable[];
 void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
@@ -1834,7 +1833,7 @@ void actorApplyRepresentationOverride(struct127 *actor) {
     selection = (*(u8 **)((u8 *)actor + 0x2C4))[next];
     actorAssignModel(((u8 *)actor - &actors) / 0x32C, selection, 0);
     ((u8 *)actor)[0x1C8] = next;
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         cutsceneTrackedActorsOnly = 0;
     }
     if (old != modelDataTable[selection]) {
@@ -1848,7 +1847,7 @@ void actorApplyRepresentationOverride(struct127 *actor) {
             actorStartAnimation(actor, anim, 1.0f, 0.0f, 0.0f, 0.0f, 0);
         }
     }
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         cutsceneTrackedActorsOnly = 1;
     }
     actorRestoreDefaultExpression(actor);

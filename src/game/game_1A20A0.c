@@ -390,8 +390,8 @@ extern s32 frameTicks, effectDisplayLists[];
 extern s8 resourceSlotKeepAlive[];
 extern u8 effectGroupInUse[];
 extern u8 D_800DDF60[];
-extern u8 D_800C35EA;
-extern u8 D_800C35E8;
+extern u8 cutsceneState;
+extern u8 cutsceneIndex;
 extern s32 currentLevel;
 extern s32 cutsceneTime[];
 extern s32 D_800D2138;
@@ -429,9 +429,9 @@ void effectWanderUpdate(void *arg) {
         return;
     }
     alpha = effect->opacity;
-    if ((effect->slot == 8 || effect->slot == 9) && currentLevel == 6 && D_800C35EA != 0 && D_800C35E8 == 0xF) {
+    if ((effect->slot == 8 || effect->slot == 9) && currentLevel == 6 && cutsceneState != 0 && cutsceneIndex == 0xF) {
         effect->flags &= ~8;
-        if (D_800C35EA == 0 || D_800C35E8 != 0xF) {
+        if (cutsceneState == 0 || cutsceneIndex != 0xF) {
             effectNodeDestroy(effect);
             return;
         }
@@ -636,7 +636,7 @@ void effectWanderUpdate(void *arg) {
         effect->x = effect->rollStep * cosPitch + (-3478.0f);
         effect->z = effect->rollStep * sinPitch + 3858.0f;
         effect->y -= 100.0f / ((effect->rollStep - 60.0f) + 4.0f);
-        if (effect->y < -3100.0f || D_800C35EA == 0 || D_800C35E8 != 0xF) {
+        if (effect->y < -3100.0f || cutsceneState == 0 || cutsceneIndex != 0xF) {
             effectNodeDestroy(effect);
             return;
         }

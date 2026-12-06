@@ -1072,10 +1072,10 @@ s32 func_1503327C(GameCoreNode *node, s32 arg1) {
     }
     return 0;
 }
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 s32 func_15033328(GameCoreNode *node, struct127 *actor) {
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return 0;
     }
     if ((actor->in_water == 0) && (actor->groundY < actor->unk180)) {
@@ -1093,7 +1093,7 @@ extern f32 D_80097B68;
 s32 func_150333A8(GameCoreNode *node, struct127 *actor) {
     struct126 *player;
 
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return 0;
     }
     if (actor->in_water != 0) {
@@ -1318,7 +1318,7 @@ extern u8 slowMotionDivisor;
 
 s32 func_150339C8(GameCoreNode *node, struct127 *actor) {
     func_150334B8(node, actor);
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         if (slowMotionDivisor != 0) {
             if (node->field_3C != 0) {
                 func_1000FD38((void *)&func_15033BDC, node, (s32)actor);
@@ -1521,7 +1521,7 @@ void func_15033EC4(s32 idA, s32 idB) {
 s32 func_15033F0C(s32 arg0, struct127 *actor) {
     void *player;
 
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return 0;
     }
     player = actor->playerData;
@@ -1535,7 +1535,7 @@ s32 func_15033F70(s32 arg0, struct127 *actor) {
     u8 mode;
     void *player;
 
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return 0;
     }
     player = actor->playerData;

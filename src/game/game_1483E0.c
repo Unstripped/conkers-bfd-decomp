@@ -64,7 +64,7 @@ typedef struct Game1483E0Mover {
     s32 homeY;
     f32 speed;
 } Game1483E0Mover;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 placedObjects;
 extern f32 D_800A31B8;
 s32 cutsceneObjectHasTrack(s32, s32);
@@ -88,7 +88,7 @@ void placedObjectSlideUpdate(Game1483E0Mover *mover) {
     moveX = 0;
     moveY = 0;
     sound = 0;
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         if (cutsceneObjectHasTrack(((s32)mover - placedObjects) / 0xA0, 0) != 0) {
             return;
         }

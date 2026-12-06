@@ -438,7 +438,7 @@ s32 func_8000BCBC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
     }
     return callbackState;
 }
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 frameTicks;
 void func_800086FC(u8, u8, u8);
 void func_80008744(u8, u8, u8);
@@ -461,7 +461,7 @@ s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     packed = callbackState >> 8;
     if (!(callbackState & 0x80)) {
         sequenceSetTargetVolume(0x22, 0x5DC0);
-        if (D_800C35EA == 1) {
+        if (cutsceneState == 1) {
             sequenceSetVolumeScale(0x22, 0x14, 1);
         }
         callbackState = 0x80;
@@ -541,8 +541,7 @@ s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     }
     return callbackState | packed;
 }
-extern u8 D_800C35E8;
-extern u8 D_800C35EA;
+extern u8 cutsceneIndex;
 void func_85178EFC(s32);
 void func_8000886C(u8, s32, u8);
 void func_80008F24(u8);
@@ -552,14 +551,14 @@ s32 func_8000C350(s32 callbackState, u8 channel, s32 unusedX, s32 unusedY) {
 
     if (!(callbackState & 0x80)) {
         callbackState |= 0x80;
-        if (D_800C35EA != 1) {
+        if (cutsceneState != 1) {
             func_8000886C(channel, 0x1E, 1);
             func_8000886C(channel, 1, 1);
             sequenceSetTargetVolume(0x23, 0x61A8);
-        } else if (D_800C35E8 == 3) {
+        } else if (cutsceneIndex == 3) {
             sequenceSetTargetVolume(0x23, 0xFA);
             func_85178EFC(2);
-        } else if (D_800C35E8 == 6) {
+        } else if (cutsceneIndex == 6) {
             func_8000886C(channel, 0x1E, 1);
             func_8000886C(channel, 1, 0x40);
             func_85178EFC(2);

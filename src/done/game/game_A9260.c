@@ -61,7 +61,7 @@ f32 actorRunEventTimeline(void *, f32, u8);
 extern f32 frameDelta;
 extern s32 frameTicks;
 extern u8 slowMotionDivisor;
-extern u8 D_800C35EA[];
+extern u8 cutsceneState[];
 extern u8 cutsceneActorEventsRun[];
 extern s8 currentActorIndex;
 extern GameA9260Character *currentActor;
@@ -81,7 +81,7 @@ void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s3
         return;
     }
     if (actor != NULL) {
-        if (D_800C35EA[0] == 0) {
+        if (cutsceneState[0] == 0) {
             if (frameDelta < 2.0f) {
                 delta = frameDelta * delta;
             } else {
@@ -111,7 +111,7 @@ void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s3
         currentActor = actor;
     }
     changed = 0;
-    if (actor != NULL && (D_800C35EA[arg3] != 1 || cutsceneActorEventsRun[arg3] != 0)) {
+    if (actor != NULL && (cutsceneState[arg3] != 1 || cutsceneActorEventsRun[arg3] != 0)) {
         result = actorRunEventTimeline(currentActor, time, 0);
         if (result != 0.0f) {
             time = result;
@@ -126,7 +126,7 @@ void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s3
                 actor->unk1C4 = 0;
                 anim->speed = 0.0f;
             }
-            if (D_800C35EA[0] == 0) {
+            if (cutsceneState[0] == 0) {
                 anim->callback(time);
             }
             if (id != anim->id) {

@@ -117,11 +117,11 @@ void func_1511A6FC(void *arg0) {
 }
 s32 cutsceneObjectHasTrack(s32, s32);
 void func_151162D4(void *);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 placedObjects;
 
 void func_1511A738(void *arg0) {
-    if ((D_800C35EA == 1) &&
+    if ((cutsceneState == 1) &&
         (cutsceneObjectHasTrack(((s32)arg0 - placedObjects) / 160, 0) != 0)) {
         *(s32 *)((u8 *)arg0 + 0x7C) = 0;
         *(f32 *)((u8 *)arg0 + 0x18) = 0.0f;

@@ -193,7 +193,7 @@ extern SchedulerTask *D_8002AC58;
 extern s8 D_8003A580;
 extern OSMesgQueue *retraceMessageQueue;
 extern s32 frameTicks;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void func_80004F00(void) {
     if (prenmiReceived == 0) {
@@ -203,7 +203,7 @@ void func_80004F00(void) {
         D_8002AC58 = currentGfxTask;
         gfxTaskRunning = 1;
         gfxRdpDone = 0;
-        if ((retracesSinceFrameStart == 0xFF) || ((retracesSinceFrameStart >= 0xB) && ((retracesSinceFrameStart >= 0x15) || (D_800C35EA != 1)))) {
+        if ((retracesSinceFrameStart == 0xFF) || ((retracesSinceFrameStart >= 0xB) && ((retracesSinceFrameStart >= 0x15) || (cutsceneState != 1)))) {
             retracesSinceFrameStart = 2;
         }
         frameTicks = retracesSinceFrameStart;

@@ -27,7 +27,7 @@ extern s32 D_800894B0;
 extern f32 D_800A34D0;
 extern s32 unscaledFrameTicks;
 extern u8 gamePaused;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 scriptedCameraActive;
 extern struct108 *cameras;
 
@@ -40,7 +40,7 @@ void func_15122AE0(void) {
         camera = cameras + i;
         if (func_150859AC((s16)i, 0) != 0 || i == 0) {
             camera->smoothingStep = scale;
-            if (gamePaused == 0 || D_800C35EA != 0 || scriptedCameraActive != 0) {
+            if (gamePaused == 0 || cutsceneState != 0 || scriptedCameraActive != 0) {
                 cameraPopState(camera, 5);
                 func_15122C5C(camera);
             } else {

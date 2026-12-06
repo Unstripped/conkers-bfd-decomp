@@ -163,7 +163,7 @@ extern s32 scenePointTable;
 extern s32 D_80089520, D_80089524[], D_80089534[];
 extern Vec3f D_80089544;
 extern f32 D_800D2DB0;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern void *D_800C367C;
 extern void *D_800C3678;
 extern u8 D_800DBFF4;
@@ -413,7 +413,7 @@ void cameraProcessCommands(D11DCamera *camera) {
                     camera->unk38C = 0.0f;
                     break;
                 }
-                if ((&D_800C35EA)[shot->viewIndex] == 1) {
+                if ((&cutsceneState)[shot->viewIndex] == 1) {
                     cutsceneFovOffset = shot->fovOffset;
                     viewSetFov(camera->playerIndex, camera->fovOffsetX, camera->fovOffsetY, 1.0f, 0.0f);
                 }

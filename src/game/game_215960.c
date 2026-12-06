@@ -413,7 +413,7 @@ typedef struct Game215960Sprite {
 
 extern Game215960Sprite D_80090060;
 extern s32 currentLevel;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s16 D_800C3C9E;
 extern s32 *D_800891BC[];
 extern void *levelSettings;
@@ -537,7 +537,7 @@ Game215960Command *func_151EB06C(Game215960Command *dl) {
                 value = 0;
             }
         }
-        if (D_800C35EA == 1) {
+        if (cutsceneState == 1) {
             if (D_800C3C9E != -1) {
                 if (D_800C3C9E == 0) {
                     value = 0;
@@ -877,7 +877,7 @@ Game215960Command *func_151EC3E8(Game215960Command *arg0) {
     Game215960MenuOption *option;
     u8 *fadeAlpha = &D_800900D4;
 
-    if (1 == D_800C35EA) {
+    if (1 == cutsceneState) {
         *fadeAlpha = 0;
         return arg0;
     }

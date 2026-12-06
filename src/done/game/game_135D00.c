@@ -182,7 +182,7 @@ void func_15108B80(u8 *arg0) {
         }
     }
 }
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 typedef struct {
     u8 pad0[4];
     f32 height;
@@ -203,7 +203,7 @@ void func_15108BC0(u8 *arg0) {
     index = state->lifetime;
     if (index == 999) {
         state->values[4] = 226.0f;
-    } else if (D_800C35EA == 1) {
+    } else if (cutsceneState == 1) {
         Game135D00HeightEntry *entry = (Game135D00HeightEntry *)D_800C3958 + index;
 
         state->values[4] = entry->height;

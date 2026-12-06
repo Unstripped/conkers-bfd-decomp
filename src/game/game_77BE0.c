@@ -16,7 +16,7 @@ void func_100226F0(void *, s32);
 void func_150ED578(void *);
 extern s8 playerActorCount;
 extern void **playerPadTable;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s8 currentActorIndex;
 extern struct127 actors[];
 extern void *currentControllerPad;
@@ -224,7 +224,7 @@ void func_1504ADD0(void) {
     struct127 *p;
     u8 idlePad[6];
 
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         for (i = 0; i < 25; i++) {
             p = &actors[i];
             if (p->interaction_state == 0) {
@@ -462,7 +462,7 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
             playerSteerTarget = playerSteerTarget / 3;
         }
     }
-    if ((D_800C35EA == 0) && (*((u8 *)arg0->playerData + 0x16) == 0)) {
+    if ((cutsceneState == 0) && (*((u8 *)arg0->playerData + 0x16) == 0)) {
         *(s16 *)((u8 *)arg0 + 0x282) = 0x1E;
         *((u8 *)arg0 + 0x276) = 0;
     }

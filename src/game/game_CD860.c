@@ -69,7 +69,7 @@ s32 func_150A2EE4(s32, s32);
 s32 func_150A2FA4(s32, s32);
 s32 scenePointFindPlayerInside(s32);
 extern u8 actors[];
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s8 humanPlayerCount;
 extern s32 commandWordCount;
 extern void *D_800CC5EC;
@@ -136,7 +136,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         if (c == 0) {
             break;
         }
-        if (D_800C35EA != 0) {
+        if (cutsceneState != 0) {
             break;
         }
         return 1;
@@ -151,7 +151,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         if (c == 0) {
             break;
         }
-        if (D_800C35EA != 1) {
+        if (cutsceneState != 1) {
             break;
         }
         return 1;

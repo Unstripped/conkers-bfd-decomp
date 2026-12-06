@@ -243,7 +243,7 @@ void cameraQueueCommand();
 void func_15124B18(u8 *);
 extern f32 D_800959F0;
 extern s32 currentLevel;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 typedef struct {
     u8 pad0[0xC];
     f32 fieldC;
@@ -286,7 +286,7 @@ void func_15005818(u8 *view, u8 *actor, Vec3f *position) {
     cameraUpdatePitch(view);
     cameraUpdateTargetYawDelta((struct108 *)view);
     *(s32 *)(view + 0x5F0) |= 4;
-    if (currentLevel != 0x21 && D_800C35EA != 1) {
+    if (currentLevel != 0x21 && cutsceneState != 1) {
         cameraQueueCommand(view, 5, 0);
         D_800C3600.fieldC = *(f32 *)(view + 0x37C);
         cameraQueueCommand(view, 8, &D_800C3600);

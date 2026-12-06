@@ -22,7 +22,7 @@ extern s8 followUpCutsceneLevel;
 extern s8 cutsceneHasFollowUp;
 extern s8 cutsceneSkipBlocked;
 extern s32 commandWordCount;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void func_1509C8FC(s32, s32);
 
@@ -35,7 +35,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, s32 *arg2) {
 
     switch (arg1) {
     case 1:
-        if (D_800C35EA == 0) {
+        if (cutsceneState == 0) {
             level = currentLevel;
             if (commandWordCount == 6) {
                 func_15022190(arg2[2], arg2[3], arg2[4], arg2[5] * 0.0000152587890625f);
@@ -51,7 +51,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, s32 *arg2) {
         }
         return 0;
     case 4:
-        if (D_800C35EA == 0) {
+        if (cutsceneState == 0) {
             if (commandWordCount == 6) {
                 func_15022190(arg2[2], arg2[3], arg2[4], arg2[5] * 0.0000152587890625f);
             }
@@ -63,7 +63,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, s32 *arg2) {
         }
         return 0;
     case 3:
-        if (D_800C35EA == 0) {
+        if (cutsceneState == 0) {
             mode = arg2[2];
             extra = arg2[3];
             level3 = currentLevel;
@@ -109,8 +109,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, s32 *arg2) {
 }
 
 extern u8 pendingCutscene;
-extern u8 D_800C35E8;
-extern u8 D_800C35EA;
+extern u8 cutsceneIndex;
 extern u8 D_800C3C98;
 
 extern u8 cutsceneWasSkipped;
@@ -121,7 +120,7 @@ s32 func_1509C7C8(s32 arg0, s32 arg1, s32 arg2) {
         if (pendingCutscene != 0) {
             return 0;
         }
-        if (D_800C35EA == 0) {
+        if (cutsceneState == 0) {
             return 1;
         }
         if (arg0 == D_800C3C98) {
@@ -129,21 +128,21 @@ s32 func_1509C7C8(s32 arg0, s32 arg1, s32 arg2) {
         }
         return 1;
     case 2:
-        if ((D_800C35EA == 1) && (arg0 == D_800C3C98)) {
+        if ((cutsceneState == 1) && (arg0 == D_800C3C98)) {
             return 1;
         }
         return 0;
     case 3:
-        if ((D_800C35EA == 1) && (arg0 == D_800C35E8)) {
+        if ((cutsceneState == 1) && (arg0 == cutsceneIndex)) {
             return 1;
         }
         return 0;
     case 4:
-        return D_800C35EA != 1;
+        return cutsceneState != 1;
     case 5:
         return cutsceneWasSkipped;
     case 6:
-        if ((D_800C35EA == 1) && (arg0 == D_800C35E8)) {
+        if ((cutsceneState == 1) && (arg0 == cutsceneIndex)) {
             return 1;
         }
         return 0;

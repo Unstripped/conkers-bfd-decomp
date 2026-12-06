@@ -1289,7 +1289,7 @@ void actorApplyCharacterDefaults(GameAEB40Actor *actor, s32 modelIndex, GameAEB4
 s32 modelLoadAnimationData(s32, s32);
 s32 modelLoadCharacterDefaults(s32, s32);
 void actorResetOpacity(void *);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 cutsceneTrackedActorsOnly;
 
 s32 func_15083AC8(GameAEB40Actor *parent, s32 arg1, s32 model, s32 arg3,
@@ -1352,7 +1352,7 @@ s32 func_15083AC8(GameAEB40Actor *parent, s32 arg1, s32 model, s32 arg3,
         actor->field_301 = 1;
     }
     actor->field_314 = effectAttachmentSharedCreate();
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         restore = 1;
     } else {
         restore = 0;

@@ -215,7 +215,7 @@ s32 func_1503F800(void *, s16, s16, s32, s32);
 extern PlacedObjectDrawEntry **viewDrawLists[];
 extern u16 viewDrawListCounts[];
 extern Matrix4 viewFloatMatrices[];
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 cutsceneUntrackedObjectsActive;
 extern u8 *renderViews;
 extern struct108 *cameras;
@@ -266,11 +266,11 @@ void func_15112A80(s32 arg0) {
                 if (obj->alpha == 0) {
                     continue;
                 }
-                if ((&cutsceneUntrackedObjectsActive)[arg0] == 0 && (&D_800C35EA)[arg0] == 1 &&
+                if ((&cutsceneUntrackedObjectsActive)[arg0] == 0 && (&cutsceneState)[arg0] == 1 &&
                     cutsceneObjectHasTrack(i, arg0) == 0) {
                     continue;
                 }
-                if (((&D_800C35EA)[arg0] != 1 || cutsceneObjectHasTrack(i, arg0) == 0) &&
+                if (((&cutsceneState)[arg0] != 1 || cutsceneObjectHasTrack(i, arg0) == 0) &&
                     (obj->effectFlags & 0x100) &&
                     func_1503F800(obj->pad98, obj->position[0], obj->position[2], view, 0) != 0) {
                     continue;
@@ -563,7 +563,7 @@ void placedObjectsUpdateEffects(void) {
         }
         if ((object->stateFlags & 8) || (object->enabled == 0) || ((object->flags & 0x10) == 0x10) ||
             (blocked != 0) ||
-            ((cutsceneUntrackedObjectsActive == 0) && (D_800C35EA == 1) && (cutsceneObjectHasTrack(index, 0) == 0)) ||
+            ((cutsceneUntrackedObjectsActive == 0) && (cutsceneState == 1) && (cutsceneObjectHasTrack(index, 0) == 0)) ||
             !(object->flags & 1)) {
             active = 0;
         } else {

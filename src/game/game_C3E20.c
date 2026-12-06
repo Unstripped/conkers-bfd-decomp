@@ -171,12 +171,12 @@ s32 func_15096A68(s32 arg0) {
 }
 
 s32 func_15096A68(s32);                             /* extern */
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void cameraMoveUpdateAll(void) {
     s32 i;
 
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         for (i = 0; i < 3; i++) {
             if ((&cameraMoveCommands)[i * 0x24] != 0 && func_15096A68(i) != 0) {
                 return;

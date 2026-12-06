@@ -22,7 +22,7 @@ void func_10010F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 extern u8 D_80088B44;
 extern s32 frameTicks;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 D_800CC454;
 
 void func_150F51E8(s32 arg0) {
@@ -30,7 +30,7 @@ void func_150F51E8(s32 arg0) {
 
     if ((state == 3) || (state == 4)) {
         if (frameTicks < D_80088B44) {
-            if (D_800C35EA == 1) {
+            if (cutsceneState == 1) {
                 return;
             }
             D_80088B44 -= frameTicks;

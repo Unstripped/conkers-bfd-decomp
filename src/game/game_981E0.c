@@ -49,7 +49,7 @@ typedef struct {
 typedef void Game6AD30Callback(void);
 extern Game6AD30Callback *D_800863FC[];
 extern u8 D_80099A30[];
-extern u8 D_800C35EA, cutsceneActorEventsRun;
+extern u8 cutsceneState, cutsceneActorEventsRun;
 extern s32 commandArg, eventTimelineRunning;
 extern f32 commandArgFloat, eventTimelineJumpTime;
 
@@ -70,7 +70,7 @@ f32 actorRunEventTimeline(Game6AD30Actor *actor, f32 time, u8 filterIds) {
             commandArg = actor->events[actor->index].parameter;
             commandArgFloat = *(f32 *)&commandArg;
             token = actor->state->token;
-            if (D_800C35EA == 0 || cutsceneActorEventsRun != 0) {
+            if (cutsceneState == 0 || cutsceneActorEventsRun != 0) {
                 id = actor->events[actor->index].id;
                 if (filterIds) {
                     s32 i;
@@ -1219,10 +1219,10 @@ void func_1506D4F4(void) {
     actorStartAnimation(currentActor, *(u16 *)(currentActor + 0x84),
                    0.01f, 0.0f, 0.0f, 0.0f, 0);
 }
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void func_1506D538(void) {
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         func_1507D4F8(currentActorIndex);
     }
 }
@@ -3220,10 +3220,9 @@ void func_15071F14(void) {
 void func_15071F54(void) {
     func_1507C8E0(currentActor, commandArg);
 }
-extern u8 D_800C35EA;
 
 void func_15071F80(void) {
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         *(u8 *)((u8 *)currentActor + 0x138) = (u8) (*(u8 *)((u8 *)currentActor + 0x138) + 1);
     }
 }

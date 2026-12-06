@@ -38,7 +38,7 @@ typedef struct GameAB760State {
     /* 0x31C */ struct126 *playerData;
 } GameAB760State;
 
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 /* Descriptive role: actor_update_blink. A player actor whose player is dying keeps both eye
  * channels closed; otherwise the channels toggle when the blink timer runs out (closed for one
@@ -49,7 +49,7 @@ void func_1507E2B0(GameAB760State *actor) {
     u32 closed;
     s32 ticks;
 
-    if ((actor->id != 0x2B) && (D_800C35EA != 1)) {
+    if ((actor->id != 0x2B) && (cutsceneState != 1)) {
         if (actor->playerIndex != 0xFF) {
             closed = 1;
             if (actor->playerData->deathState != 0) {

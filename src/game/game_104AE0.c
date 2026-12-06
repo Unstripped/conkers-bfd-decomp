@@ -101,7 +101,7 @@ void func_150D7790(u8 *arg0, s32 arg1) {
 }
 extern u8 actors[];
 extern s32 contactSlotMask;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern f32 D_800A0AF0;
 extern f32 D_800A0AF4;
 extern f32 D_800A0AF8;
@@ -303,7 +303,7 @@ void func_150D7928(struct127 *actor) {
         } else {
             actor->unkC8 = 44.0f;
         }
-        if (D_800A0B08 < speed && actor->heightAboveGround < 10.0f && actor->health != 0 && D_800C35EA != 1) {
+        if (D_800A0B08 < speed && actor->heightAboveGround < 10.0f && actor->health != 0 && cutsceneState != 1) {
             volume = 1000.0f * speed;
             if (volume > 0x4650) {
                 volume = 0x4650;

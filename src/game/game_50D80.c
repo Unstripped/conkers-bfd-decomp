@@ -37,7 +37,7 @@ typedef struct Game50D80FadeOwner {
 } Game50D80FadeOwner;
 void func_10004074(s32);
 extern s32 frameTicks, cutsceneTime[], cutsceneDuration[];
-extern u8 D_800C35E8[], cutsceneSkipState, cutsceneSkipTimer;
+extern u8 cutsceneIndex[], cutsceneSkipState, cutsceneSkipTimer;
 extern Game50D80DispatchState *D_800C3958[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150238D8 CURRENT (1150) */
@@ -57,7 +57,7 @@ s32 func_150238D8(Game50D80FadeOwner *arg0, s32 arg1, u32 *arg2,
         return 1;
     }
     owner = fade->owner;
-    if (fade->event == D_800C35E8[owner]) {
+    if (fade->event == cutsceneIndex[owner]) {
         state = D_800C3958[owner];
         if (state != 0) {
             arg0->x = (s16)(s32)*(f32 *)(state[fade->index].bytes + 0);
@@ -305,7 +305,7 @@ void func_150241B4(u8 *queue, s32 *count, s32 record, s32 track, s32 eventIndex,
 void func_15024130(s32, s32);
 void func_150241B4(u8 *, s32 *, s32, s32, s32, s32, s32);
 extern s32 cutscenePreviousTime[];
-extern u8 cutsceneEventsDispatched[], D_800C35EA[], cutsceneTrackCount[], cutsceneEndHoldState;
+extern u8 cutsceneEventsDispatched[], cutsceneState[], cutsceneTrackCount[], cutsceneEndHoldState;
 extern u8 cutsceneTrackedActorsOnly;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150242F8 CURRENT (4995) */
@@ -315,7 +315,7 @@ void func_150242F8(s32 mode, s32 owner) {
     s32 track;
     s32 queued;
 
-    if (cutsceneEndHoldState != 2 && D_800C35EA[owner] == 1 && D_800C3C9A != 0) {
+    if (cutsceneEndHoldState != 2 && cutsceneState[owner] == 1 && D_800C3C9A != 0) {
         cutsceneTrackedActorsOnly = 0;
         queued = 0;
         for (track = 0; track < cutsceneTrackCount[owner]; track++) {
@@ -370,7 +370,7 @@ typedef struct {
 } Game50D80DispatchEntry;
 
 
-extern u8 D_800C35E8[];
+extern u8 cutsceneIndex[];
 extern Game50D80DispatchEntry *cutsceneTrackTargets[];
 extern Game50D80DispatchState *D_800C3958[];
 extern u8 cutsceneSkipState;
@@ -388,7 +388,7 @@ void func_1502A8A0(void *record, s32 track, s32 eventIndex, s32 time, s32 set) {
 
     actor = 0;
     object = 0;
-    flag = D_800C35E8[set];
+    flag = cutsceneIndex[set];
     entry = &cutsceneTrackTargets[set][track];
     state = 0;
     if (entry->kind == 2) {

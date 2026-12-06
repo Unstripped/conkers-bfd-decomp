@@ -80,7 +80,7 @@ void ambientParticlesSetRequest(s32 request) {
 void *func_10003C40(s32, s32, s32, s32);
 void func_1000F85C(u16, s32, s32);
 s32 func_10010F30(s32, s32, s32, s32, s32);
-extern u8 D_800C35EA[];
+extern u8 cutsceneState[];
 extern s32 frameTicks;
 void ambientParticlesUpdateCenter(void);
 void ambientParticleSpawn(s32, s32);
@@ -119,7 +119,7 @@ void ambientParticlesUpdate(s32 set) {
                     D_800DD444 = 0;
                     ambientParticleSound = func_10010F30(0x6F, 0xC8, 0x40, 0, 0x80);
                 }
-            } else if (D_800C35EA[set] == 0) {
+            } else if (cutsceneState[set] == 0) {
                 D_800DD444 += frameTicks;
             }
         }
@@ -148,7 +148,7 @@ void ambientParticlesUpdate(s32 set) {
         } else if (ambientParticleRequest == AMBIENT_REQUEST_FADE || D_800DD444 >= 120) {
             ambientParticleState = AMBIENT_PARTICLE_FADING;
             D_800DD444 = ambientParticleCount;
-        } else if (ambientParticleRequest == AMBIENT_REQUEST_TIMED && D_800C35EA[set] == 0) {
+        } else if (ambientParticleRequest == AMBIENT_REQUEST_TIMED && cutsceneState[set] == 0) {
             D_800DD444 += frameTicks;
         }
         break;

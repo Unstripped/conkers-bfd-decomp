@@ -5,11 +5,11 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_direct_helper_pairs.md
  */
 
-extern u8 D_800C35E8;
-extern u8 D_800C35EA;
+extern u8 cutsceneIndex;
+extern u8 cutsceneState;
 
 s32 func_150C5280(void) {
-    if ((D_800C35EA == 1) && ((D_800C35E8 == 0xB) || (D_800C35E8 == 0xC) || (D_800C35E8 == 0xD))) {
+    if ((cutsceneState == 1) && ((cutsceneIndex == 0xB) || (cutsceneIndex == 0xC) || (cutsceneIndex == 0xD))) {
         return 1;
     }
     return 0;

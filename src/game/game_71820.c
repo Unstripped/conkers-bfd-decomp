@@ -310,10 +310,10 @@ void func_15044DA0(void) {
     }
 }
 /* Call context: func_1505D024: unique active project prototype */
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void func_15044DE8(void) {
-    if ((actors[0x104] == 0) && (actors[0x125] == 0) && (D_800C35EA != 1)) {
+    if ((actors[0x104] == 0) && (actors[0x125] == 0) && (cutsceneState != 1)) {
         func_1505D024(actors, 4, *(u16 *)(actors + 0x7A), -1);
     }
 }

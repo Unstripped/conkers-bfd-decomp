@@ -97,7 +97,7 @@ typedef struct D9VTextureInfo {
 } D9VTextureInfo;
 
 extern s32 renderPlayerIndex;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern D9VTextureInfo effectTextureDescriptors[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -130,7 +130,7 @@ Gfx *func_15154D80(Gfx *gfx, D9VEffectRect *node, s16 player) {
     if ((node->flags & 0x10) && (player != node->player)) {
         return gfx;
     }
-    if ((node->flags & 0x40) && (D_800C35EA == 1)) {
+    if ((node->flags & 0x40) && (cutsceneState == 1)) {
         return gfx;
     }
     if (node->flags & (1 << (player + 11))) {

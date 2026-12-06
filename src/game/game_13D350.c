@@ -56,7 +56,7 @@ extern u8 D_800D9B81;
 extern u8 D_800D9B82;
 extern u8 D_800D9B83;
 extern u8 D_800BE635;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 cutsceneHidesSky;
 extern u8 cutsceneSkyFill;
 extern s32 renderPlayerIndex;
@@ -109,7 +109,7 @@ Game13D350ViewWord *viewDrawSky(Game13D350ViewWord *commands, s32 unused) {
     if (D_800BE635 != 0) {
         commands = (Game13D350ViewWord *)screenFillRect((struct Game13D350Command *)commands, 0, 0, framebufferWidth, framebufferHeight, 0, 0, 0);
     }
-    if (D_800C35EA == 1 && cutsceneHidesSky != 0) {
+    if (cutsceneState == 1 && cutsceneHidesSky != 0) {
         return commands;
     }
     pitch = 360.0f - (*(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x388) + cameraOscillationOffsets[renderPlayerIndex].pitch);
@@ -264,7 +264,7 @@ Game13D350Command *func_151106A8(Game13D350Command *commands) {
     }
     return commands;
 }
-extern u8 D_800C35E8;
+extern u8 cutsceneIndex;
 
 s32 func_151108C4(f32 x, f32 y, f32 z, f32 pitch, f32 yaw) {
     s32 result;
@@ -337,7 +337,7 @@ s32 func_151108C4(f32 x, f32 y, f32 z, f32 pitch, f32 yaw) {
         }
     } break;
     case 19:
-        if (D_800C35EA == 1 && (D_800C35E8 == 2 || D_800C35E8 == 1)) {
+        if (cutsceneState == 1 && (cutsceneIndex == 2 || cutsceneIndex == 1)) {
             result = 0x140;
             break;
         }

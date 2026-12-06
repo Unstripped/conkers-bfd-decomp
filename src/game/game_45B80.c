@@ -257,7 +257,7 @@ void func_15085ABC(s16);
 void func_1507C370(void);
 void playersUpdateDeathStates(void);
 extern s32 frameTicks;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s16 activePlayerMask;
 
 void func_15018DFC(void) {
@@ -265,7 +265,7 @@ void func_15018DFC(void) {
     func_150619A8();
     func_1501C870();
     if (gamePaused == 0) {
-        if (D_800C35EA == 1) {
+        if (cutsceneState == 1) {
             func_1502378C();
         } else {
             func_1504A730();

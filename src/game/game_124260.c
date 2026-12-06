@@ -169,7 +169,7 @@ void actorGetFacingBasis(void *, void *, void *, void *, f32);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
 extern f32 D_800D9A50[3];
 extern f32 D_800A1BB4, D_800A1BB8;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void func_150F706C(Game124260Root *effect) {
     Game124260Spawn *state;
@@ -185,7 +185,7 @@ void func_150F706C(Game124260Root *effect) {
         effect->status = -1;
         return;
     }
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         if (state->children[0] != 0 && state->children[1] != 0) {
             ((Game124260Child *)state->children[0])->mode = 3;
             ((Game124260Child *)state->children[1])->mode = 3;

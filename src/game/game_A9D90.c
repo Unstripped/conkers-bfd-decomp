@@ -108,7 +108,7 @@ extern u8 savedWarpEntry;
 extern s8 D_800BE618;
 extern u16 playerButtonsPressed[];
 extern s16 D_800BE9F2;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s8 cutsceneViewedOverride;
 extern s8 D_800C3671;
 extern u16 D_800D18A0;
@@ -581,7 +581,7 @@ s32 func_1507D754(struct127 *actor) {
                 spawn = placedObjectFindById(1);
             }
             target = findFirstActiveOwnedActor((s32)actor);
-            if (target != NULL && D_800C35EA != 1) {
+            if (target != NULL && cutsceneState != 1) {
                 actorSpawnHitFragments(target, 1, 1, 1, 1, 0, 0xFF, 1);
             }
         }
@@ -743,7 +743,7 @@ void func_1507DFE4(s32 entry, s32 unused) {
     s32 sp3C;
     s32 sp38;
 
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         func_15084D70(0, entry, 1, position, sp50, &sp4F, &yaw,
                       &sp44, &sp48, 1, &sp38);
         angle = ((f32)(yaw - 0x40) * 1.40625f) + 180.0f;

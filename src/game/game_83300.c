@@ -1642,7 +1642,7 @@ void *actorModelHeader(void *actor) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505C7D8.s")
 s32 func_1505C1E4(s32 *, void *, void *, s32, s32, s32, s32);
 void func_1505B9C4(s32 *, void *, void *, void *, s32, s32, s32);
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern s32 D_800D121C;
 extern u16 D_800D1292;
 extern u16 D_800D1296;
@@ -1656,7 +1656,7 @@ s32 func_1505D024(void *actor, s32 flags, u16 angle, s32 sourceSlot) {
     void *record;
 
     record = &D_8009A9F8;
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         return 0;
     }
     if (flags & 0x20000) {
@@ -2292,7 +2292,7 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
         } else {
             *(u16 *)(arg2 + 4) &= ~0x8000;
         }
-        if (D_800C35EA == 1 && (*(u16 *)(arg2 + 4) & 0x8000)) {
+        if (cutsceneState == 1 && (*(u16 *)(arg2 + 4) & 0x8000)) {
             *(f32 *)(arg2 + 8) = arg9;
         }
     }
@@ -2542,7 +2542,7 @@ void func_1506045C(void *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 result = 0;
     s32 saved;
 
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         special = 0;
         flag = 0;
         expired = 0;

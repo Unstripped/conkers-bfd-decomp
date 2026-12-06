@@ -149,7 +149,7 @@ typedef struct Game128D70Descriptor {
 void *func_151D8868(Game128D70Descriptor *, s32, u8, s32);
 extern f32 frameDelta;
 extern s32 frameTicks;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void func_150FC614(u8 *arg0) {
     u8 *actor;
@@ -160,7 +160,7 @@ void func_150FC614(u8 *arg0) {
     owner = (Game128D70Owner *)(arg0 + 0x28);
     actor = (u8 *)owner->owner;
     if (*(s32 *)actor == 0 || actor[4] == 0xFF ||
-        owner->type != actor[0x3B] || D_800C35EA == 1) {
+        owner->type != actor[0x3B] || cutsceneState == 1) {
         *(s16 *)(arg0 + 0xE) = -1;
         return;
     }

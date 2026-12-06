@@ -710,13 +710,13 @@ s32 lightEffectCreateCutsceneTrack(s32 payloadWord, s16 lifetime, u8 arg2, s32 a
     }
     return result;
 }
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 *D_800C3958[];
 
 s32 lightUpdateCutsceneTrack(void *effect) {
     u8 *object = effect;
 
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         f32 *light;
         f32 red;
         f32 green;

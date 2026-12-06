@@ -70,7 +70,7 @@ void viewUpdateFrustumScale(s32 arg0) {
 }
 extern u8 *cameras;
 extern u8 D_800BEBA0;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 cutsceneHidesLevel;
 extern u16 D_800D18A0;
 extern LookAt D_800D9B90[];
@@ -110,7 +110,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     player = cameras + arg1 * 0x9A0;
     D_800BEBA0 = 1;
     skip = 0;
-    if (D_800C35EA == 1 && cutsceneHidesLevel != 0) {
+    if (cutsceneState == 1 && cutsceneHidesLevel != 0) {
         skip = 1;
     }
     if (D_800D18A0 & (1 << arg1)) {

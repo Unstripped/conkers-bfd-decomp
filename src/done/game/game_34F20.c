@@ -163,7 +163,7 @@ extern s8 D_800E0A00;
 extern u8 menuState;
 extern u8 D_800E0B99;
 extern u8 D_800E0BD1;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 
 void levelLoad(void) {
     s32 i;
@@ -326,7 +326,7 @@ void levelLoad(void) {
     if ((D_800E0B99 != 0) || (D_800DDE38 == 2)) {
         u32 enabled = 1;
 
-        if ((D_800C35EA == 1U) || (D_800DDE38 == 1U)) {
+        if ((cutsceneState == 1U) || (D_800DDE38 == 1U)) {
             enabled = 0;
         }
         if (enabled) {
@@ -424,7 +424,7 @@ void pendingCutsceneStart(void) {
 
     if (pendingCutscene != 0) {
         if (pendingCutsceneFromIdle == 0) {
-            D_800C35EA = 2;
+            cutsceneState = 2;
         }
         pendingCutscene = 0;
         func_1501D348(currentLevel, index, 0, cutsceneStartMode, D_800C3C94);

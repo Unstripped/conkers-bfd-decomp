@@ -136,7 +136,7 @@ void func_15043F6C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern f32 frameDelta;
 extern u8 levelJustLoaded;
 extern u8 drawBufferIndex;
-extern u8 D_800C35E8, D_800C35EA;
+extern u8 cutsceneIndex, cutsceneState;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
@@ -159,9 +159,9 @@ void meshVerticalMoverUpdate(Game150BF21CObj *object) {
     spE4 = object->pos;
     scale = 0.0f;
     rate = step;
-    if (D_800C35EA == 0) {
+    if (cutsceneState == 0) {
         skip = 0;
-    } else if (D_800C35E8 == 1) {
+    } else if (cutsceneIndex == 1) {
         skip = 0;
     } else {
         skip = 1;
@@ -258,7 +258,7 @@ void func_150BF760(u8 *object) {
     s32 index;
     f32 ratio = 0.0f;
 
-    if (D_800C35EA != 1 || D_800C35E8 == 1) {
+    if (cutsceneState != 1 || cutsceneIndex == 1) {
         objectSwingUpdate(object);
         if (*(void **)(object + 0x124) == 0) {
             *(void **)(object + 0x124) = func_15195FB0((struct CharacterFlamethrowerDispatch *)object, D_800902B8, 1, -1, 0, 0, -8);

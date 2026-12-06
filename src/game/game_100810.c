@@ -448,7 +448,7 @@ s32 func_150D3A68(Game100810Follower *arg0) {
     return 1;
 }
 extern f32 D_800A0A10;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern void *cameras;
 
 typedef struct D8HTrailSample {
@@ -491,7 +491,7 @@ s32 func_150D3FD4(D8HTrail *arg0) {
 
     track = arg0->track;
     samples = arg0->samples;
-    if (D_800C35EA != 1) {
+    if (cutsceneState != 1) {
         if (func_1515C0F8((struct Game1890A0State *)track->id, &velocity) != 0) {
             distance = vec3Length(velocity);
         } else {
@@ -1048,7 +1048,7 @@ s32 func_150D5124(u8 *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg5, 
     *(s16 *)(arg0 + 2) = (s32)*(f32 *)(*(u8 **)state + 0x14);
     *(s16 *)(arg0 + 4) = (s32)*(f32 *)(*(u8 **)state + 0x18);
     *(s16 *)(arg0 + 6) = (s32)*(f32 *)(*(u8 **)state + 0x1C);
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         *(s32 *)(arg0 + 0xC) = level >> 1;
         *arg2 >>= 1;
     } else {

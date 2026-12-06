@@ -19,7 +19,7 @@ void func_15054F74(u8 *);
 void func_150562FC(u8 *);
 void actorTryGetPickedUp();
 extern f32 D_80099344;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 cutsceneRunsNormalActorUpdate;
 extern u8 currentActorIndex;
 
@@ -55,7 +55,7 @@ void func_15052590(Game7FA40Owner *arg0) {
         func_150AFC68(currentActorIndex, 3, 0x3FC, 6, 0xFF, 0);
         func_150AFC68(currentActorIndex, 2, 0x3FC, 6, 0xFF, 0);
     }
-    if ((D_800C35EA != 1) || ((cutsceneRunsNormalActorUpdate != 0) && (cutsceneActorHasTrack(arg0) == 0))) {
+    if ((cutsceneState != 1) || ((cutsceneRunsNormalActorUpdate != 0) && (cutsceneActorHasTrack(arg0) == 0))) {
         func_15053750((u8 *)arg0);
         func_1504BB88((u8 *)arg0);
         arg0->state80 = 0xA;

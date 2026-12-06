@@ -345,7 +345,7 @@ GameBC510Command *func_150911F4(GameBC510Command *);
 void *spriteBeginDraw(void *);
 void *func_15096934(void *);
 void displayListRelease(s32);
-extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
+extern u8 D_8008CD00, multiplayerActive, cutsceneState, D_800D2458;
 extern f32 uiScaleX, healthHudPosition;
 extern u16 hudPerspNorm;
 extern s32 currentLevel, gfxListCommandLimit, healthSliceModel;
@@ -370,7 +370,7 @@ GameBC510Command *hudDraw(register GameBC510Command *dl) {
         return dl;
     }
     if (D_800D2458 != 0) dl = func_150938BC(dl);
-    if (D_800C35EA == 1) return dl;
+    if (cutsceneState == 1) return dl;
     if (D_8008CD00 != 0) {
         step = 0x400;
         if (uiScaleX != 1.0f) {

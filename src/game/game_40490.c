@@ -254,8 +254,8 @@ typedef void (*Game40490Callback)(Game40490CallbackState *, f32);
 extern Game40490Callback D_80082F28[];
 extern f32 D_80096650;
 extern s32 currentLevel;
-extern u8 D_800C35E8;
-extern u8 D_800C35EA;
+extern u8 cutsceneIndex;
+extern u8 cutsceneState;
 extern u8 *gameFlags;
 
 s32 func_15013C38(Game40490CallbackState *state) {
@@ -268,8 +268,8 @@ s32 func_15013C38(Game40490CallbackState *state) {
     if ((gameFlags[0x11] & 4) && (currentLevel == 0x13)) {
         return 1;
     }
-    if ((D_800C35EA == 1) &&
-        ((D_800C35E8 == 0xF) || (D_800C35E8 == 0x10) || (D_800C35E8 == 0x11))) {
+    if ((cutsceneState == 1) &&
+        ((cutsceneIndex == 0xF) || (cutsceneIndex == 0x10) || (cutsceneIndex == 0x11))) {
         return 1;
     }
     if (index >= 6) {

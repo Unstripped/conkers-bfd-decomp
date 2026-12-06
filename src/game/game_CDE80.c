@@ -72,7 +72,7 @@ extern s32 scenePointTable;
 extern s32 cameras;
 extern s32 maxPlayerIndex;
 extern GameCDE80Actor actors[];
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u8 effectGroupInUse[];
 s32 func_1000E46C(s32, s32, s32, s32);
 void func_1000FC18(s32, s16, s16, s16, s32);
@@ -95,7 +95,7 @@ void scenePointsUpdate(s32 unused) {
                 func_1000FC18((zone->packed.word >> 16) & 0xFFFF, zone->x, zone->y, zone->z, zone->value.word);
                 ((GameCDE80Zone *)scenePointTable)[index].state = 0;
             }
-            if (D_800C35EA == 1 && func_150A1DA0(actors, index * 0x34 + scenePointTable, 0) == 0) {
+            if (cutsceneState == 1 && func_150A1DA0(actors, index * 0x34 + scenePointTable, 0) == 0) {
                 func_150A23E4((void *)(index * 0x34 + scenePointTable));
             }
             break;
@@ -569,7 +569,7 @@ void scenePointActorUpdate(D11LActor *actor) {
                     func_100267A0(func_150A1040(0xB0000054), &piValue);
                     func_10023764();
                     id = func_150A1040(piValue);
-                    if (id == 0x01090C2B && D_800C35EA == 0 && actor->field_1CA != 0) {
+                    if (id == 0x01090C2B && cutsceneState == 0 && actor->field_1CA != 0) {
                         zone = &((GameCDE80Zone *)scenePointTable)[i];
                         warpStart((struct Game1A0100Actor *)actor, zone->mode, zone->value.word);
                         if (currentLevel != (&((GameCDE80Zone *)scenePointTable)[i])->mode) {
@@ -591,7 +591,7 @@ void scenePointActorUpdate(D11LActor *actor) {
                     break;
                 case 13:
                     if (cameraIndex != 0xFF && !(prev & 1) && menuState == 0 && actor->field_1CA != 0 &&
-                        D_800C35EA == 0) {
+                        cutsceneState == 0) {
                         if (zone->mode == 0) {
                             zone->disabled = 1;
                             zone = &((GameCDE80Zone *)scenePointTable)[i];

@@ -47,8 +47,8 @@ extern Game113D60Source D_800A1190[];
 extern f32 D_800A12F8;
 extern f32 D_800A12FC;
 extern f32 D_800A1300;
-extern u8 D_800C35E8;
-extern u8 D_800C35EA;
+extern u8 cutsceneIndex;
+extern u8 cutsceneState;
 f32 randomUnitFloat();
 
 void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
@@ -59,7 +59,7 @@ void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     Game113D60Emission emission;
     Game113D60Effect *effect;
 
-    if ((arg0 != 0) && ((D_800C35EA != 1) || (D_800C35E8 != 9))) {
+    if ((arg0 != 0) && ((cutsceneState != 1) || (cutsceneIndex != 9))) {
         source = &D_800A1190[arg3];
         if ((randomUnitFloat() < source->chance) && (source->start != -1)) {
             if (source->end != -1) {

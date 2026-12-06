@@ -184,7 +184,7 @@ s32 func_15035714(s32 arg0, struct127 *arg1, u8 *arg2, f32 arg3) {
 extern struct127 actors[];
 extern u8 *cameras;
 extern u8 drawBufferIndex;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern u16 actorMatrixCount;
 extern u16 actorMatrixCapacity;
 extern s32 actorMatrixCursor;
@@ -238,7 +238,7 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     if ((u32)(actorMatrixCapacity * 64) < (u32)(actorMatrixCursor + size * 64 - D_800C3E8C)) {
         return;
     }
-    if (D_800C35EA == 1) {
+    if (cutsceneState == 1) {
         limit = 10000;
     }
     dist = func_150AD9A0(*(f32 *)(cameras + 0x2F8) - actors[arg1].x_position,

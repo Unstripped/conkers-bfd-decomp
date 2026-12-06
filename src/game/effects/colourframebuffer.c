@@ -27,7 +27,7 @@ typedef struct ColourFramebufferGroup {
 extern ColourFramebufferGroup D_800DCF20[];
 extern ColourFramebufferEffect *effectTraversalNext[];
 extern s8 effectTraversalDepth;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern void (*D_8008B0D8[])(ColourFramebufferEffect *, s32);
 s32 screenFadeAlpha(s32);
 s32 func_15181CC8(s32);
@@ -59,7 +59,7 @@ void func_1515FDA0(s32 arg0) {
                 }
                 if ((s8)effect->payload[2] != -1) {
                     enabled = 1;
-                    if ((flags & 2) && D_800C35EA == 1) {
+                    if ((flags & 2) && cutsceneState == 1) {
                         enabled = 0;
                     }
                     if ((flags & 8) && (func_15181CC8(0) == 0 || screenFadeAlpha(0) != 0)) {

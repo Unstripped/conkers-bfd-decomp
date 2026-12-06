@@ -176,7 +176,7 @@ void *bloodDripCreate(void *template, s32 extraSize, u8 arg2, s32 arg3) {
 
 extern s32 frameTicks;
 extern u8 drawBufferIndex;
-extern u8 D_800C35EA;
+extern u8 cutsceneState;
 extern void (*D_80089A70[])(f32, f32, f32, f32, f32, f32, void *);
 extern s32 (*D_80089AA0[])(void *);
 f32 randomUnitFloat(void);
@@ -241,7 +241,7 @@ void func_151342BC(BloodDrip *drip) {
     if (drip->accumulator > 7.0f) {
         drip->accumulator = 7.0f;
     }
-    if ((drip->flags & 0x20) && (D_800C35EA == 1)) {
+    if ((drip->flags & 0x20) && (cutsceneState == 1)) {
         while (drip->accumulator > 1.0f) {
             drip->accumulator -= 1.0f;
         }
