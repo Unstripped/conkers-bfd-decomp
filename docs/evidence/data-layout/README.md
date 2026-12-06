@@ -66,7 +66,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_DBA60 spark burst float constants](game_dba60_float_constants.md)
 - [US game_DC6B0 particle float constants](game_dc6b0_float_constants.md)
 - [US game_155C90 camera blend constants](game_155c90_float_constants.md)
-- [US game_156160 camera follow constants](game_156160_float_constants.md)
+- [US game_156160 camera follow constants and func_15128CB0 command switch table](game_156160_float_constants.md)
 - [US game_1ED0F0 trace epsilon and func_151C0698 constants](game_1ed0f0_float_constant.md)
 - [US game_1EB6C0 sway constants](game_1eb6c0_float_constants.md)
 - [US game_135D00 billboard constants](game_135d00_float_constants.md)

@@ -228,6 +228,10 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1ED0F0 | 0x0 | 0x4 | 0x800AA9A4 | pool (func_151C0698) | `3D408313` (0.047000002; [record](game_1ed0f0_float_constant.md); continue unit 2026-12-05) |
 | game_1ED0F0 | 0x4 | 0x4 | 0x800AA9C4 | pool (func_151C1D5C) | `3DCCCCCD` (0.1; unchanged, object offset 0 before func_151C0698's literal) |
 | game_1B1600 | 0x0 | 0x28 | 0x800A7350 | pool (func_15184368) | 10 words `459C4000` ... `3CA3D70A` (5000.0 ... 0.02; [record](game_1b1600_float_constants.md); continue unit 2026-12-05) |
+| game_156160 | 0x0 | 0x8 | 0x800A35D0 | pool (func_15128CB0) | `4479C000 3C8EFA35` (999.0, 0.017453292; [record](game_156160_float_constants.md); continue unit 2026-12-05) |
+| game_156160 | 0x8 | 0x28 | 0x800A35D8 | table, sites 0x15C / 0x164 | 10 words `jtbl_800A35D8_game` `151297C8` ... `15129414` (func_15128CB0) |
+| game_156160 | 0x30 | 0x4 | 0x800A3600 | pool (func_15128CB0) | `C61C4000` (-10000.0) |
+| game_156160 | 0x34 | 0x10 | 0x800A3610 | pool (func_151298C0, func_15129934) | `3C360B61 3F99999A C61C4000 C61C4000` (1/90, 1.2, -10000.0 x2; replaces the whole-object section at 0x800A3614) |
 
 The blood table hashes are SHA-256
 `d321edfcf0ef657c343364be6b03428e24a84df3a377f3acee9bfa8fee19b509` and
