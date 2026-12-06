@@ -2,7 +2,11 @@
 #ifndef PROTO_GAME_GAME_197F20_H
 #define PROTO_GAME_GAME_197F20_H
 #include "types.h"
+struct D10XTextBox;
 struct Game197F20Camera;
+#ifndef PROTO_SKIP_func_1516AA70
+void func_1516AA70(struct D10XTextBox *);
+#endif
 #ifndef PROTO_SKIP_func_1516C878
 u8 *func_1516C878(void *, s32, s16);
 #endif

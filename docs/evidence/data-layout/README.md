@@ -126,6 +126,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_12BD10 trail float constants](game_12bd10_float_constants.md)
 - [US game_13D350 angle float constants](game_13d350_float_constants.md)
 - [US game_13D350 func_151108C4 switch table and literals](game_13d350_jump_table.md)
+- [US game_197F20 func_1516AA70 state switch table and 1/3 literal](game_197f20_jump_table.md)
 - [US game_45B80 func_150198FC function-local static](game_45b80_static_data.md)
 - [US game_6CEA0 func_1503F9F0 function-local static](game_6cea0_static_data.md)
 - [US game_13F9D0 func_15112520 function-local static](game_13f9d0_static_data.md)
