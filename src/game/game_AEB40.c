@@ -651,7 +651,7 @@ extern s8 playerActorCount;
 extern f32 D_8009CC30, D_8009CC34, D_8009CC38, D_8009CC3C;
 extern u8 frameSteps;
 extern u8 *descriptorActorSlots;
-extern s16 *D_800D2110;
+extern u16 *D_800D2110;
 extern GameAEB40MaskView D_800D2138;
 extern f32 viewFloatMatrices[][16];
 extern s32 maxPlayerIndex;
@@ -664,7 +664,6 @@ s32 func_150825C0(s32 descriptorIndex, s32 unused) {
     u8 allowed;
     f32 dx, dz, rangeSq;
     s32 rejected;
-    u16 *timer;
     s32 remaining;
     s32 decrement;
     s32 i;
@@ -679,14 +678,13 @@ s32 func_150825C0(s32 descriptorIndex, s32 unused) {
     if (x == 0x7FFF) {
         return 0;
     }
-    timer = (u16 *)D_800D2110 + descriptorIndex; // FAKE: u16 view of the s16 timer table steers the load order of the timer address
-    if (*timer != 0) {
+    if (D_800D2110[descriptorIndex] != 0) {
         decrement = frameSteps;
-        remaining = *timer;
+        remaining = D_800D2110[descriptorIndex];
         if (decrement >= remaining) {
-            *timer = 0;
+            D_800D2110[descriptorIndex] = 0;
         } else {
-            *timer = remaining - decrement;
+            D_800D2110[descriptorIndex] = remaining - decrement;
         }
         return 0;
     }

@@ -65,7 +65,7 @@ s32 getDescriptorPackedId(s32 descriptorIndex) {
 }
 
 s32 findDescriptorByResourceId(s32 resourceId) {
-    s32 i = 0; // FAKE: declaration init plus while; for (i = 0; ...) moves the counter's move v1,zero by one instruction
+    s32 i = 0; // LAYOUT: counter init on its own line before the loop line; on the loop line (for-init, or i = 0; while on one line) as1 schedules move v1,zero after the loop-line hoists ori a1/addiu v0 (Q1022, Q2255)
 
     while (i < RESOURCE_DESCRIPTOR_COUNT) {
         if (resourceDescriptors[i].name != NULL && resourceId == (resourceDescriptors[i].packedId & 0x1FFFFFFF) + 1) {
@@ -173,11 +173,15 @@ typedef struct ResourceSlot {
     s32 resourceCount;
 } ResourceSlot;
 
-/* A slot paired with its successor: the resource header sits one slot past the indexed entry. */
-typedef struct ResourceSlotPair {
-    ResourceSlot current;
-    ResourceSlot next;
-} ResourceSlotPair;
+/*
+ * Header of the resource with 0-based index resourceIndex. Entry 0 of a loaded table is not a resource:
+ * in every table of asset bank 08 sub-index 0 (the path loadResourceTable requests) it is the
+ * {offset, size} pair of the table's name string, while entries
+ * 1..count-1 point to the 0x14-byte ResourceHeader records. loadResourceTable overwrites entry 0
+ * size word with the resource count (sw t9,4(v1) at 0x1509CF98) and relocates headers only from
+ * entry 1 (li t1,1 at 0x1509CFA0), so resources are 1-based in the data.
+ */
+#define RESOURCE_HEADER(table, resourceIndex) ((table)[(resourceIndex) + 1].header)
 
 s32 func_1502B6BC(u32 *, s32, u32 *, s32, s32, s32, s32);
 extern ResourceSlot *loadedResourceTable;
@@ -209,7 +213,7 @@ s32 loadResourceTable(s32 resourceId, s32 *countOut) {
             reloc->flags &= 0x0FFFFFFF;
             reloc++;
         }
-        header = *(ResourceHeader **)(((u8 (*)[8])base)[index - 1] + 8); // FAKE: byte offset past the indexed slot, base[index].header moves the strength-reduced cursor
+        header = RESOURCE_HEADER(base, index - 1);
         header->dependencyCount = (header->dependencyCount & 0x0FFFFFFF) >> 1;
     }
     return 1;
@@ -224,16 +228,13 @@ void unloadResourceTable(void) {
     }
 }
 
-s32 lookupResourceDependencies(s32 unusedResourceId, s32 slotIndex, s32 *descriptorIndexOut, s32 *valuesOut) {
+s32 lookupResourceDependencies(s32 unusedResourceId, s32 resourceIndex, s32 *descriptorIndexOut, s32 *valuesOut) {
     ResourceSlot *table;
-    ResourceSlotPair *slot;
-    ResourceHeader *header;
     s16 *dependencies;
     u32 index;
     u32 count;
 
     table = loadedResourceTable;
-    slot = (ResourceSlotPair *)((u8 *)table + slotIndex * 8); // FAKE: byte-pointer base-first sum, &table[slotIndex] swaps the addu operands
     if (table == NULL) {
         if (descriptorIndexOut != NULL) {
             *descriptorIndexOut = 0xBF;
@@ -243,8 +244,7 @@ s32 lookupResourceDependencies(s32 unusedResourceId, s32 slotIndex, s32 *descrip
         }
         return 0;
     }
-    header = slot->next.header;
-    if (header == NULL) {
+    if (RESOURCE_HEADER(table, resourceIndex) == NULL) {
         if (descriptorIndexOut != NULL) {
             *descriptorIndexOut = 0xBF;
         }
@@ -254,17 +254,15 @@ s32 lookupResourceDependencies(s32 unusedResourceId, s32 slotIndex, s32 *descrip
         return 0;
     }
     if (descriptorIndexOut != NULL) {
-        *descriptorIndexOut = header->dependencies[0];
-        header = slot->next.header;
+        *descriptorIndexOut = RESOURCE_HEADER(table, resourceIndex)->dependencies[0];
     }
     if (valuesOut != NULL) {
-        *valuesOut = header->values[0];
-        header = slot->next.header;
+        *valuesOut = RESOURCE_HEADER(table, resourceIndex)->values[0];
     }
     index = 0;
-    count = header->dependencyCount;
+    count = RESOURCE_HEADER(table, resourceIndex)->dependencyCount;
     if (count != 0) {
-        dependencies = header->dependencies;
+        dependencies = RESOURCE_HEADER(table, resourceIndex)->dependencies;
         do {
             index++;
             if (!(gameFlags[*dependencies >> 3] & (1 << (*dependencies & 7)))) {

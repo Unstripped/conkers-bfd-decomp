@@ -285,25 +285,26 @@ void func_1507E7E4(GameAB760State *actor, u8 expressionIndex, u8 priority, u16 t
 
 /* Relocated eight-byte indexed-asset descriptor; field widths are unchanged. */
 typedef struct GameAB760ValueRecord {
-    s32 dataAddress;
-    s32 sizeBytes;
+    u8 *dataAddress;
+    u32 sizeBytes;
 } GameAB760ValueRecord;
 
 /* Descriptive role: actor_get_expression_record.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
 u8 *actorGetExpressionRecord(void *actor, s32 expressionIndex) {
-    s32 expressionAddress;
+    u8 *expressionAddress;
     GameAB760ValueRecord *descriptor;
 
     descriptor = modelInfoTable[actorGetOverrideOrBaseModel(actor)];
-    if (descriptor != 0) {
-        expressionAddress = (--descriptor)->dataAddress; // FAKE: pre-decrement steers the descriptor -8 adjust (descriptor[-1] fails)
-        if (expressionAddress != 0) {
-            return (u8 *)((expressionIndex * 0xA) + expressionAddress);
+    if (descriptor != NULL) {
+        descriptor--;
+        expressionAddress = descriptor->dataAddress;
+        if (expressionAddress != NULL) {
+            return expressionAddress + expressionIndex * 0xA;
         }
     }
-    return 0;
+    return NULL;
 }
 /* Descriptive role: actor_get_expression_count.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
@@ -325,8 +326,9 @@ s32 actorGetExpressionCount(void *actor) {
         return 0;
     }
     descriptor = modelInfoTable[defaultsModelIndex];
-    if (descriptor != 0) {
-        return (u32)(--descriptor)->sizeBytes / 10U; // FAKE: pre-decrement steers the descriptor -8 adjust (descriptor[-1] fails)
+    if (descriptor != NULL) {
+        descriptor--;
+        return descriptor->sizeBytes / 10U;
     }
     return 0;
 }
