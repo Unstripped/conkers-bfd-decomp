@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_render_view.h"
 
 /*
  * Reviewed source unit: src/game/game_B4080.c
@@ -1734,7 +1735,373 @@ s8 func_1508CA88(void) {
     }
     return *(s8 *)((u8 *)D_800D23B0 + 0x1703);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508CAD8.s")
+
+typedef struct D11BLinkInput {
+    u16 flags;
+    s8 yawInput;
+    s8 pitchInput;
+} D11BLinkInput;
+
+typedef struct D11BLink {
+    u8 pad0[0x1A4];
+    f32 height1A4;
+    f32 height1A8;
+    u8 pad1AC[0x1C0];
+    D11BLinkInput *input36C;
+} D11BLink;
+
+typedef struct D11BAimState {
+    u8 pad0[0x78];
+    u8 kind78;
+    u8 pad79[0xC];
+    s8 yawInput85;
+    s8 pitchInput86;
+    u8 pad87[3];
+    u16 flags8A;
+    s16 field8C;
+    s8 field8E;
+    u8 field8F;
+    f32 height90;
+    u8 pad94[0xAC];
+    f32 field140;
+    u8 pad144[0x28];
+    f32 yaw16C;
+    f32 pitch170;
+    f32 yaw174;
+    f32 pitch178;
+} D11BAimState;
+
+typedef struct D11BActor {
+    s32 type;
+    u8 pad4[0x10];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0xC];
+    f32 prevX;
+    u8 pad30[4];
+    f32 prevZ;
+    u8 pad38[8];
+    f32 yaw40;
+    u8 pad44[0x32];
+    u16 angle76;
+    u8 pad78[2];
+    u16 angle7A;
+    u8 pad7C[0x128];
+    s16 pointX;
+    s16 pointY;
+    s16 pointZ;
+    u8 pad1AA[0x16E];
+    D11BLink *link;
+    D11BAimState *state;
+} D11BActor;
+
+void wrapDegreesInPlace(f32 *);
+void func_150DA5EC(void *, f32);
+extern s32 elapsedFrameTicks;
+extern s8 D_800872D8[];
+extern f32 D_8009DA6C;
+extern f32 D_8009DA70;
+extern f32 D_8009DA74;
+extern f32 D_8009DA78;
+extern f32 D_8009DA7C;
+extern f32 D_8009DA80;
+extern f32 D_8009DA84;
+extern f32 D_8009DA88;
+
+#define D11B_TABLE_F32(offset, field) (*(f32 *)((u8 *)D_800D23B0 + (offset) + (field)))
+#define D11B_TABLE_S32(offset, field) (*(s32 *)((u8 *)D_800D23B0 + (offset) + (field)))
+
+s32 func_1508CAD8(s32 actorIndex, s32 targetIndex, s32 arg2, s32 arg3, s32 speed, s32 arg5) {
+    D11BActor *target;
+    D11BActor *actor;
+    f32 dx;
+    f32 dy;
+    f32 strafe;
+    f32 blend;
+    f32 angle;
+    f32 current;
+    f32 delta;
+    f32 pitchDelta;
+    f32 dz;
+    f32 dist;
+    f32 pitchRate;
+    f32 yawRate;
+    f32 *heightPtr;
+    f32 aspect;
+    f32 yOffset;
+    s32 lock;
+    s32 rotate;
+    s32 mode;
+    s32 offset;
+    f32 amount;
+    s32 kind;
+    s32 hasLink;
+    s32 result;
+    D11BLink *link;
+    f32 lead;
+
+    rotate = 1;
+    result = 0;
+    actor = (D11BActor *)(&actors + actorIndex * 0x32C);
+    aspect = renderViews->scale_y / renderViews->scale_x;
+    if (targetIndex != -1) {
+        link = actor->link;
+        if (link != NULL) {
+            hasLink = 1;
+        } else {
+            hasLink = 0;
+        }
+        kind = actor->state->kind78;
+        if (kind == 9 || kind == 0x38 || kind == 0x15) {
+            hasLink = 0;
+        }
+        target = findActorBySpawnIndex(targetIndex & 0xFFFF0FFF);
+        if (target == NULL) {
+            return 1;
+        }
+        lock = 0;
+        mode = 0;
+        if (kind == 0x24 || kind == 0x18 || kind == 0x23 || kind == 0x41) {
+            lock = 1;
+        } else if (kind == 9) {
+            mode = 1;
+        } else if (kind == 0x15 || kind == 0x1B || kind == 3) {
+            mode = 1;
+            if (kind != 0x1B) {
+                mode = 3;
+            }
+            rotate = 0;
+        } else if (kind == 0x38) {
+            mode = 2;
+        }
+        if (kind == 3) {
+            arg3 = 0;
+        }
+        yOffset = 40.0f;
+        if (target->type == 0x1F) {
+            arg3 = 0;
+            yOffset = 80.0f;
+        }
+        dx = 0.0f;
+        dz = 0.0f;
+        if (*(s16 *)((u8 *)D_800D23B0 + 0x16BC) == 0xB9 || D_800E0BD0 >= 3) {
+            switch (actor->state->kind78) {
+            default:
+                lead = 0.0f;
+                break;
+            case 0x18:
+            case 0x41:
+                lead = D_8009DA6C;
+                break;
+            case 0x14:
+            case 0x3F:
+                lead = D_8009DA70;
+                break;
+            case 0x1B:
+                lead = D_8009DA74;
+                break;
+            case 0x16:
+                lead = D_8009DA78;
+                break;
+            }
+            if (lead != 0.0f) {
+                dx = target->x - actor->x;
+                dz = target->z - actor->z;
+                dy = target->y - actor->y;
+                dist = sqrtf(dx * dx + dy * dy + dz * dz);
+                lead = dist * lead / *(f32 *)((u8 *)D_800D23B0 + 0x16B4);
+                dx = (target->x - target->prevX) * lead;
+                dz = (target->z - target->prevZ) * lead;
+            }
+        }
+        offset = actorIndex * 4;
+        if (arg3 == 0) {
+            dx = (target->x + dx) - D11B_TABLE_F32(offset, 0x17A8);
+            dz = (target->z + dz) - D11B_TABLE_F32(offset, 0x1828);
+        } else {
+            dx = ((f32)target->pointX + dx) - D11B_TABLE_F32(offset, 0x17A8);
+            dz = ((f32)target->pointZ + dz) - D11B_TABLE_F32(offset, 0x1828);
+        }
+        blend = D11B_TABLE_F32(offset, 0x1868) * frameTicks;
+        if (kind == 3) {
+            blend = 1.0f;
+            arg5 = 0;
+            speed = 0;
+        }
+        if (blend > 1.0f) {
+            blend = 1.0f;
+        }
+        D11B_TABLE_F32(offset, 0x17A8) += dx * blend;
+        D11B_TABLE_F32(offset, 0x1828) += dz * blend;
+        dx = D11B_TABLE_F32(offset, 0x17A8) - actor->x;
+        dz = D11B_TABLE_F32(offset, 0x1828) - actor->z;
+        dist = sqrtf(dx * dx + dz * dz);
+        if (dist < 1.0f) {
+            dist = 1.0f;
+        } else {
+            f32 oldDx;
+
+            if ((dist < 100.0f || kind == 3) && arg5 != 0) {
+                arg5 = 0;
+                if (speed == 0) {
+                    speed = 50;
+                }
+            }
+            strafe = speed;
+            if (kind == 9) {
+                strafe *= 1.25f;
+            }
+            strafe /= dist;
+            oldDx = dx;
+            dx = dx - dz * strafe;
+            dz += oldDx * strafe;
+        }
+        angle = (f32)(u32)yawFromXZDelta(dx, -dz, 0) * 0.005493164f;
+        if (kind != 3) {
+            current = actor->state->yaw16C;
+        } else {
+            current = actor->yaw40 - 90.0f;
+        }
+        angle = wrapDegrees(angle);
+        current = wrapDegrees(current);
+        delta = wrapDegrees(current - angle);
+        if (delta > 180.0f) {
+            delta = -360.0f + delta;
+        }
+        if (delta > 45.0f || delta < -45.0f) {
+            result = 1;
+        }
+        if (arg3 == 0) {
+            amount = ((target->y + yOffset) - arg5) - D11B_TABLE_F32(offset, 0x17E8);
+        } else {
+            amount = ((f32)target->pointY - arg5) - D11B_TABLE_F32(offset, 0x17E8);
+        }
+        D11B_TABLE_F32(offset, 0x17E8) += amount * blend;
+        amount = actor->state->field140 - D11B_TABLE_F32(offset, 0x17E8);
+        angle = (f32)(u32)yawFromXZDelta(dist, amount, 0) * 0.005493164f;
+        current = actor->state->pitch170;
+        while (angle > 180.0f) {
+            angle -= 360.0f;
+        }
+        while (current > 180.0f) {
+            current -= 360.0f;
+        }
+        pitchDelta = wrapDegrees(current - angle);
+        while (pitchDelta > 180.0f) {
+            pitchDelta -= 360.0f;
+        }
+        yawRate = delta * 8.0f;
+        pitchRate = pitchDelta * 8.0f;
+        if (yawRate < -90.0f) {
+            yawRate = -90.0f;
+        }
+        if (yawRate > 90.0f) {
+            yawRate = 90.0f;
+        }
+        if (pitchRate < -30.0f) {
+            pitchRate = -30.0f;
+        }
+        if (pitchRate > 30.0f) {
+            pitchRate = 30.0f;
+        }
+        amount = sqrtf(yawRate * yawRate + pitchRate * pitchRate);
+        amount *= 1.5f;
+        dz = amount - 20.0f;
+        if (amount < 20.0f) {
+            dz = 0.0f;
+        }
+        dz = -80.0f + dz;
+        if (kind == 3) {
+            dz = 35.0f;
+            pitchRate = 0.0f;
+        }
+        if (rotate != 0) {
+            heightPtr = &actor->state->height90;
+            actor->state->yaw16C -= delta;
+            actor->state->pitch170 = angle;
+            wrapDegreesInPlace(&actor->state->yaw16C);
+            actor->state->yaw174 = actor->state->yaw16C;
+            actor->state->pitch178 = actor->state->pitch170;
+            actor->state->yawInput85 = 0;
+            actor->state->pitchInput86 = 0;
+        } else if (hasLink != 0) {
+            heightPtr = &link->height1A4;
+            link->input36C->yawInput = yawRate;
+            link->input36C->pitchInput = -pitchRate;
+        } else {
+            heightPtr = &actor->state->height90;
+            actor->state->yawInput85 = yawRate;
+            actor->state->pitchInput86 = -pitchRate;
+        }
+        if (mode != 0) {
+            if (kind == 0x1B) {
+                if (dz < -50.0f && (D11B_TABLE_S32(offset, 0x16C0) & (0x10001 << targetIndex))) {
+                    actor->state->flags8A |= 0x2000;
+                    actor->state->field8E = 2;
+                }
+            } else if (kind == 3) {
+                f32 weight;
+
+                weight = (dist - 136.0f) / 664.0f;
+                if (weight < 0.0f) {
+                    weight = 0.0f;
+                }
+                weight = func_15047D60((elapsedFrameTicks & 0x3F) * D_8009DA7C) * D_8009DA80 + weight;
+                if (weight > 1.0f) {
+                    weight = 1.0f;
+                }
+                weight = weight * D_8009DA84 + D_8009DA88;
+                actor->state->pitchInput86 = 0;
+                actor->state->yawInput85 = 0;
+                actor->angle7A = actor->angle76 -= (s32)(yawRate * 16.0f);
+                actor->yaw40 = (s16)(actor->angle7A + 0x4000) * 0.005493164f;
+                func_150DA5EC(actor, weight);
+            } else if (D11B_TABLE_S32(offset, 0x29C) >= 0) {
+                actor->state->flags8A = 0x2000;
+                if (mode == 1) {
+                    actor->state->field8E = 2;
+                    if (D_800872D8[D_800E0BD0] < D11B_TABLE_S32(offset, 0x29C)) {
+                        actor->state->flags8A &= ~0x2000;
+                        actor->state->field8E = 0;
+                    }
+                } else if (mode == 2) {
+                    if (arg2 != 0) {
+                        actor->state->field8E = 10;
+                    } else {
+                        actor->state->flags8A &= ~0x2000;
+                    }
+                } else {
+                    actor->state->field8E = 2;
+                }
+            }
+        } else if (arg2 != 0) {
+            if (lock != 0) {
+                actor->state->field8C = 0;
+                actor->state->flags8A = 0;
+            } else {
+                actor->state->field8C = 0x2000;
+                actor->state->field8F = 1;
+            }
+        } else if (lock != 0) {
+            if (link != NULL) {
+                link->input36C->flags |= 0x2000;
+            }
+            actor->state->flags8A = 0x2000;
+            actor->state->field8E = 2;
+        }
+        actor->state->flags8A |= 0x10;
+        actor->state->field8E = 1;
+        *heightPtr += (dz - *heightPtr) * 0.125f;
+        if (hasLink != 0) {
+            link->height1A8 = link->height1A4 * aspect;
+        }
+        if (link != NULL) {
+            link->input36C->flags |= 0x10;
+        }
+    }
+    return result;
+}
 typedef struct GameB4080TargetState {
     u8 pad0[0x129];
     s8 target129;
