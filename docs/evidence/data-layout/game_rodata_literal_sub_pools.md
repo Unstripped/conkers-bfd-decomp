@@ -98,7 +98,7 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1EF500 | 0x0 | 0x4 | 0x800AAA38 | pool (func_151C2734) | `3F666666` (0.9, [record](game_1ef500_float_constants.md); round-28) |
 | game_1EF500 | 0x4 | 0x4 | 0x800AAA7C | pool (func_151C436C) | `3E6A2596` (0.228659, unchanged) |
 | game_1A20A0 | 0x0 | 0x4 | 0x800A7174 | pool (func_15174BF0) | `3C23D70A` (0.01) |
-| game_1A20A0 | 0x4 | 0x10 | 0x800A71AC | pool (func_1517725C) | `3C8EFA35` ×4 ([record](game_1a20a0_float_constants.md)) |
+| game_1A20A0 | 0x4 | 0x40 | 0x800A717C | pool (func_15175958, func_1517725C) | 12 words `C5596000` ... `3C8EFA35` (func_15175958; continue unit 2026-12-05), `3C8EFA35` ×4 ([record](game_1a20a0_float_constants.md); was 0x10 at 0x800A71AC) |
 | game_6B320 | 0x0 | 0x8 | 0x80098918 | pool (func_1503E5F8) | `38D1B717 42652EE0` (0.0001, 57.295776, [record](game_6b320_float_constants.md)) |
 | game_6B320 | 0x8 | 0x8 | 0x80098928 | pool (func_1503ECA0) | `3ECCCCCD 3F4CCCCD` (0.4, 0.8) |
 | game_F3270 | 0x0 | 0x4 | 0x800A041C | pool (func_150C60D8) | `3E4CCCCD` (0.2, [record](game_burst_velocity_literals.md)) |

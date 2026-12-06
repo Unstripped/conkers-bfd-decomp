@@ -304,7 +304,7 @@ SECTIONS
     }
     /* ROM-verified constants: docs/evidence/data-layout/game_1a20a0_float_constants.md. */
     .game_rodata_1a20a0_0 0x800A7174 (INFO) : SUBALIGN(4) { *game_1A20A0.o(.rodata.1a20a0_0) }
-    .game_rodata_1a20a0_4 0x800A71AC (INFO) : SUBALIGN(4) { *game_1A20A0.o(.rodata.1a20a0_4) }
+    .game_rodata_1a20a0_4 0x800A717C (INFO) : SUBALIGN(4) { *game_1A20A0.o(.rodata.1a20a0_4) }
     /* ROM-verified constants: docs/evidence/data-layout/game_1199d0_float_constants.md. */
     .game_rodata_1199d0 0x800A1570 (INFO) : SUBALIGN(4)
     {
@@ -1360,7 +1360,7 @@ __game_rodata_113d60_payload_size = 0x8;
 ASSERT(SIZEOF(.game_rodata_fd1d0) == 0x10, "game_FD1D0 prompt literal extent changed")
 __game_rodata_fd1d0_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_1a20a0_0) == 0x4, "game_1A20A0 func_15174BF0 literal extent changed")
-ASSERT(SIZEOF(.game_rodata_1a20a0_4) == 0x10, "game_1A20A0 radian literal extent changed")
+ASSERT(SIZEOF(.game_rodata_1a20a0_4) == 0x40, "game_1A20A0 func_15175958 and radian literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1199d0) == 0x20, "game_1199D0 smoke literal extent changed")
 __game_rodata_1199d0_payload_size = 0x20;
 ASSERT(SIZEOF(.game_rodata_11a680) == 0x20, "game_11A680 func_150ED298 literal extent changed")

@@ -12,6 +12,9 @@ void func_15174FA4(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
 #ifndef PROTO_SKIP_func_15175390
 void func_15175390(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u32, s32, s32, s32, f32, f32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15175958
+void func_15175958(void *);
+#endif
 #ifndef PROTO_SKIP_func_15176B84
 void func_15176B84(struct Game176B84Actor *);
 #endif
