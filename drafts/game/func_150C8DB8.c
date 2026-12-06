@@ -1,6 +1,8 @@
-// func_150C8DB8 (src/game/game_F5D80.c): stage 3: full=816 text=759 reloc=29 shape=171; 761 vs 768 insns, frame 0x1D0 vs 0x1B8 (layout of referenced slots matches: effect 0x1B4/palette 0x1B0/sync 0x1AF/buffer -120/rgb -188/rgb2 -248/next -288 relative to top; 6 extra words below next), callee-saved set matches. Needs F3DEX_GBI_2 + PR/mbi.h at file top (gbi macros: 21 header _g words explain the target gap after sync), literal pool D_800A0538..D_800A056C is this function's (D_800A053C/D_800A0554 hoisted into fs5 across func_150CCD90 = C literals 0.03988662f etc). Open: ring must get s2 shared with the part-2 flag and gdl s3 (target colours part-2 flag before gdl; mine gdl 58 > flag2 44, ring falls to v1 spilled at -24); part-1 &buffer[vtxIndex] is folded (target keeps sll s7,4); then-arm of each dist<K test is 'b join; li s5,1' in the target (if/else and ternary give no change); points indexed by pointer sum (D_80088820.points + j) stops the strength-reduced IV.
-/* needs: #define F3DEX_GBI_2 and #include <PR/mbi.h> at the file top (instead of <PR/gbi.h>);
- * GameF5D80RadialEffect: pad24[4] -> s32 angleCount; after pending: Vtx *vertices[2]; u8 pad5C[0x304]; f32 (*angles)[2]; */
+// func_150C8DB8 (src/game/game_F5D80.c): stage 3: full=695 text=647 reloc=29 shape=150; frame 0x1B8 now matches (was 0x1D0), 762 vs 767 insns. D10W rule: sp+148 (-292) is the spill home of ring's split live range, not a declared next: 'if (ring + 1 == effect->angleCount) index = 0; else index = ring + 1; ... ring++;' gives the target's per-arm 'addiu; sw 148(sp)' and bottom reload; part-2 block = D10T's locals through blue + s32 pad4[2] (no next). Open: ring/gdl/flag registers (target ring s2 shared with flag2, gdl s3; ours still reads ring's declared home -28), part-1 vtx = &buffer[vtxIndex] unfolded in target (sll s7,4, buffer reloaded), 5 missing insns
+/* needs (applied as levers in the D10W copy): #define F3DEX_GBI_2 + #include <PR/mbi.h> at the file top;
+ * GameF5D80RadialEffect: pad24[4] -> s32 angleCount; after pending: Vtx *vertices[2]; u8 pad5C[0x304]; f32 (*angles)[2];
+ * literals 10894295.0f, 0.03988662f, 0.03713737f, 110.230064f, 0.054123953f, -0.058144543f, 50.14429f (x2) are
+ * the pool D_800A0538..D_800A056C. Frame 0x1B8 matches; 762 vs 767 insns. */
 typedef struct D10TRingPoint {
     f32 u;
     f32 v;
@@ -129,14 +131,12 @@ Gfx *func_150C8DB8(Gfx *gdl, GameF5D80RadialEffect *arg1, s32 arg2) {
             f32 red;
             f32 green;
             f32 blue;
-            s32 pad4[7];
-            s32 next;
+            s32 pad4[2];
 
-            next = ring + 1;
-            if (next == effect->angleCount) {
+            if (ring + 1 == effect->angleCount) {
                 index = 0;
             } else {
-                index = next;
+                index = ring + 1;
             }
             cosine = effect->angles[index][0];
             sine = effect->angles[index][1];
@@ -171,7 +171,7 @@ Gfx *func_150C8DB8(Gfx *gdl, GameF5D80RadialEffect *arg1, s32 arg2) {
                 gSP1Triangle(gdl++, j, j + 1, j + D_80088820.count + 1, 0);
                 gSP1Triangle(gdl++, j, j + D_80088820.count + 1, j + D_80088820.count, 0);
             }
-            ring = next;
+            ring++;
         }
     }
     return gdl;

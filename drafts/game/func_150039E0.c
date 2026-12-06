@@ -1,9 +1,11 @@
-// func_150039E0 (src/game/game_30E90.c): stage 6: full=15 text=14 reloc=1 shape=12 (741/741, frame/regs match; reloc=1 is D_800DBED0+16 vs D_800DBEE0 for the LFTR end pointer, same address); D10W levers (rules): loop2 'if (baseVertices == NULL) continue;' (Q1374 LFTR drops i, so const 1 can take s1), drop pad2, origin chain after spin chain (vertOff mtc1 last), own counter k for search loop 2 (a counter shared by several loops outranks the IV pointer: v0/v1 swap), type = records[i].type in the asset path (t1, ring), resource path unk9C before vertexCount, asset path vertexCount before baseVertices, effectFlags before resource=0, D10QObject.displayList u32 (constant 1 of the displayList==1 test leaves the int-1 class, so loop2's 1 range is colourable: s1). Open (13 lines): prologue mflo/lui order (as1probe scan 66-80, 2 rounds: no edit), trunc temp at 88 not 84 (records[i].type load item must precede the origin cvt item in bit order), loop-head lw placedObjects needs no .noalias (scan: delete record before lw), behavior load v1 then move v0 (target loads the local first, E copy)
-/* Draft for func_150039E0 (game_30E90.c), stage 4: same frame 0xB8 and s0-s7/fp set, 736 vs 741 insns.
- * Remaining (opcode diff vs expected): second loop keeps i in s1 (target: LFTR'd offset loop, constant 1
- * coloured in s1, `move a1,s1`), verticalOffset zero store order, prologue mflo/bne delay-slot schedule,
- * type in t1 for the asset path (`type = records[i].type` there), resource=0 vs effectFlags order,
- * temp slots 0x5C/0x60 (target) vs 0x58/0x5C.
+// func_150039E0 (src/game/game_30E90.c): stage 5: full=12 text=11 reloc=1 shape=9 (741/741, frame 0xB8, s0-s7/fp and all temp slots match; reloc=1 is D_800DBED0+16 vs D_800DBEE0, same address; 1 FAKE: a dead early 'type = records[i].type;' gives the type load an earlier candidate bit than the origin cvt so spilltemps puts the cvt at 0x54). D10W rules: (1) loop2 'if (baseVertices == NULL) continue;' (Q1374: continue path -> LFTR drops i, offset IV + per-path bound rebuild), (2) a counter shared by several loops outranks their IV pointers (j v0/v1 swaps): own counter k per search loop, (3) a constant compared in an earlier loop joins one function-wide live range: displayList==1 test moves to another class via u32 field -> loop2's 1 colours s1, (4) type = records[i].type in asset path (t1, no ring temp), (5) store order = symmetric with sibling arm (unk9C before vertexCount; asset vertexCount before baseVertices; effectFlags before resource=0), (6) origin chain after spin chain. Open (10 lines): prologue lui between divu/mflo (as1probe scans 20-90: no single edit), loop-1 head needs no .noalias on lw placedObjects (delete it = target), behavior lw into local then copy (ours E then copy)
+/* Draft for func_150039E0 (game_30E90.c), stage 5: 741/741 insns, frame 0xB8, s0-s7/fp, temp slots match.
+ * Remaining 10 text lines: prologue `lui v1` (la D_800DBF00) between divu and mflo in the target;
+ * loop-1 head `lw v0,0(s3)` before `move s4,zero` with `sw zero,0x84(sp)` in the bne slot (the target's
+ * as1 treats that placedObjects load as aliasing $sp: deleting uopt's `.noalias $19,$sp` gives it);
+ * behavior load: target `lw v1; sltu v1; beqz; move v0,v1` (local first, compare copy) vs ours
+ * `lw v0; ...; move v1,v0` with the same v0/v1 roles everywhere else. Reloc-only: the LFTR end pointer
+ * D_800DBED0+16 is D_800DBEE0 in expected/.
  */
 typedef struct D10QRecord {
     /* 0x00 */ s16 position[3];
@@ -192,6 +194,7 @@ void func_150039E0(s32 arg0, s32 arg1) {
         object->nearFadeDistance = 0;
         object->disabled = records[i].disabled;
         object->unk3C = records[i].unk18;
+        type = records[i].type; // FAKE: dead; numbers the records[i].type load before the origin cvt (temp slot 0x54)
         behavior = records[i].behavior;
         if (behavior < 0xFFFF) {
             if (records[i].behavior == 0x28 || records[i].behavior == 0x42) {

@@ -1,4 +1,4 @@
-// func_15128CB0 (src/game/game_156160.c): stage 6: full=120 text=114 reloc=6 shape=11; frame/saved regs/CFG match (773 vs 774 insns). Levers found: case blocks with locals (cases 6/8/10/7) give the b;nop delay slots; empty else after if(D_800DBFF4) lets PRE put the headingDegrees reload in its own block (f12); switch on shot->mode adds the CFG node that raises first-use cost to >=30 (keeps the int/u8 constant 1 out of s5-s7). Remaining: case 7 follow address (camera+0x2A4) piece uncoloured (spilled in head block, reload in mode 0/2 path) where target colours a0 for head+mode0/2 path and spills before the first sin call; then ring-temp renames downstream
+// func_15128CB0 (src/game/game_156160.c): stage 6: full=14 text=8 reloc=6 shape=6; frame/saved regs/CFG/instruction count match (773). Only diff: case 7 mode load in v0 (target v1) and camera+0x2A4 follow-address piece in v1 (target a0); reloc diffs are own .rodata (999.0f, 0.017453292f literals + jtbl). Steers in draft: empty else after if(D_800DBFF4) (FAKE: gives PRE a block for the headingDegrees reload into f12), dead if(D_80089520){} at case 7 head (FAKE, deadsweep: grows the follow-address split piece), switch(shot->mode) adds the CFG node that keeps const 1 out of s5-s7. Natural levers found: case blocks with locals (6/8/10/7) give b;nop slots; mode then snapToTarget order; angle=heading; angle+=delta(headingDegrees,..)*blend; angle*=DEG2RAD. Next: find what occupies v0 at case 7 head in target (command piece?) - deadsweep round 2 found nothing
 typedef struct D10XCameraShot {
     /* 0x00 */ s32 mode;
     /* 0x04 */ s32 viewIndex;
@@ -323,6 +323,7 @@ void func_15128CB0(D10XCamera *camera) {
                 f32 angle;
                 f32 blend;
 
+                if (D_80089520) {} // FAKE: deadsweep
                 camera->position.x = shot->x;
                 camera->position.y = shot->y;
                 camera->position.z = shot->z;
