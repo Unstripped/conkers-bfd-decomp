@@ -379,3 +379,4 @@
 {"type": "unit", "t": "2026-12-06T03:32:10Z", "unit": "2026-12-05: cleanup Cleanfunc_1511DF6C", "commit": "92931b19f318758b787cef684eb4be3c7697c05b"}
 {"type": "unit", "t": "2026-12-06T04:29:12Z", "unit": "2026-12-05: polish 1861B0 1FFB70 1048D0", "commit": "f1ec65f6c3cf3982c01bfa026a2338cd0f8c4c8b"}
 {"type": "unit", "t": "2026-12-06T04:45:29Z", "unit": "2026-12-05: cleanup CleanlevelAssetsLoad", "commit": "2059765211e87e72d645208d613504139a034068"}
+{"type": "unit", "t": "2026-12-06T05:02:08Z", "unit": "2026-12-05: types NamesPolishLead5 R5R8", "commit": "45650d5b537cfbd334ff103fc0e21cc820189a4a"}
