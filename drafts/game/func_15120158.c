@@ -1,4 +1,4 @@
-// func_15120158 (src/game/game_14D110.c): stage 3: full=298 text=317 reloc=0 shape=68; 1227 vs 1230 insns, frame 0xB0 and s0/ra match; mode dispatch is an if/else-if chain on f73C (switch lowers compare-first); mode 1's f4D==0 arm must jump to the shared tail before the past/spring code (goto tail here; the empty fabsf(angleDelta) < D_800A33A0 if keeps its branch only with that exit and a dead past = 1 inside); s = a + 0x740 is sunk into arms unless kept a variable (FAKE-ish copy-then-modify s = a; s = s + 0x740 gives the target's single addiu t0 but spills t0 to its home 0x60, target spills it to temp 0x54 and the && temp to 0x60); free = !a->f3E8 before the f4D test reproduces the hoisted lbu/sltiu; remaining: target re-materialises li 1 for one f3D4->f198 = 1 store, and the draft PREs the tail's a->f37C load into three predecessor delay slots (target: nops, tail loads D_800A33FC first); 3.91f/4.3f/10.0f/5.0f/9.0f are lui-immediate literals (no rodata), D_800A338C..D_800A3404 externs
+// func_15120158 (src/game/game_14D110.c): stage 3: full=298 text=317 reloc=0 shape=68 (scored on the goto form; this saved form: 1228 vs 1230 insns, objdump difflines 799 -> see qm); frame 0xB0 and s0/ra match; mode dispatch is an if/else-if chain on f73C; mode 1's f4D==0 arm sets f198/f73C and the past/spring code sits under a second if (s->f4D != 0) (no goto; better than goto and switch); the empty fabsf(angleDelta) < D_800A33A0 if keeps its branch with a dead past = 1; f3D4->f198 typed u8 restores the target's separate li 1; s = a + 0x740 is sunk into arms unless kept a variable (copy-then-modify s = a; s = s + 0x740 gives the single addiu t0 but spills t0 to its home 0x60, target spills to temp 0x54 and the && temp to 0x60); free = !a->f3E8 before the f4D test reproduces the hoisted lbu/sltiu; remaining: draft PREs the tail's a->f37C load into predecessor delay slots (target nops, tail loads D_800A33FC first); 3.91f/4.3f/10.0f/5.0f/9.0f are lui-immediate literals, D_800A338C..D_800A3404 externs
 #include "types.h"
 #include "game_functions.h"
 
@@ -30,7 +30,7 @@ typedef struct R4C14D110Link4 {
     f32 f16C;
     f32 f170;
     u8 pad174[0x24];
-    s8 f198;
+    u8 f198;
 } R4C14D110Link4;
 
 typedef struct R4C14D110State {
@@ -297,8 +297,8 @@ void func_15120158(R4C14D110Actor *a) {
         } else {
             a->f3D4->f198 = 1;
             a->f73C = 2;
-            goto tail;
         }
+        if (s->f4D != 0) {
         if (s->f4E == -1) {
                 past = a->f370 < s->f48;
             } else {
@@ -314,6 +314,7 @@ void func_15120158(R4C14D110Actor *a) {
                 springApproach(&a->f18C, a->f190, &a->f7D4, 5.0f, 9.0f, a->f7B4);
                 a->f39C = a->f37C * D_800A33A4;
             }
+        }
     } else if (a->f73C == 2) {
         if (kind != 0) {
             scale = D_800A33A8;
@@ -472,7 +473,6 @@ void func_15120158(R4C14D110Actor *a) {
             springApproachAngle(&a->f37C, s->f20, &s->f18, 5.0f, 9.0f, a->f7B4);
         }
     }
-tail:
     a->f39C = a->f37C * D_800A33FC;
     if ((kind == 2 || kind == 0x13 || kind == 0x12 || kind == 0xA || kind == 0x34) && kind != 0xD) {
         if (a->f5F0 & 2) {

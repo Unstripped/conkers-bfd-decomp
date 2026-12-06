@@ -1,4 +1,4 @@
-// func_150538CC (src/game/game_80B80.c): stage 3: full=381 text=373 reloc=8 shape=17; D11I first pass. Frame 0xF8/s0-only/slot map match (block-scoped locals: entry, progress-block, other/yaw, dist/pitch, hasHit, else-block nested, vec in else-arm; groundY in its own block = as1 barrier before func_15104634 args). Register-normalised diff = 71 lines: (1) target keeps a dead 'move a0,v0' after the unk282 lhu (1027 vs 1028 insns; Q2136 var=CSE copy, but u16/s32 timer locals, bare/!=0 tests, -= all fail); (2) &pathProgressEntries is coloured a0 from the join after if(target) (B14) in the target, draft builds it at the use (so target ptr is a0 not v1; pointer-local p variants worse); (3) jtbl lw addend 0 vs 68 (rodata order). Rest is cascaded regalloc. Floats D_80099368..D_80099404 interleave with the two jtbls in ROM in code-reference order = this function's literal pool (kept as externs per brief).
+// func_150538CC (src/game/game_80B80.c): stage 3: full=21 text=1 reloc=20 shape=21; D11M. reloc = own literal-pool .rodata relocs vs D_ names (expected). Text identical except ONE missing instruction: target has a dead 'move a0,v0' in the 0x282 timer block (after lw frameTicks, before slt; 1027 vs 1028). Levers applied: (1) literal pool as C literals 0.2f/1e6f/0.18f/0.18f/57.29578f/1e-4f/0.3f/0.4f (pool + jtbls in ROM order D_80099368..D_80099404); (2) unk124 early/late split: Q1417 bucket(n): one cvt candidate over 4 blocks = 6/2 = 3.0 > target var 2.333 (wrong v1/a0); typed index in ONE region ((struct127 *)&actors + obj->unk124 - 1) makes two candidates of 3/2 = 1.5, target then takes v1 and as1 hoists &pathProgressEntries (a0) to the join; (3) late test via actor[0x124] (early candidate number beats victim->0x31C load at tied 1.5); (4) (u8 *)pathProgressEntries + entry*0x84 for base-first addu; (5) u16 yaw local (one ring alloc); (6) pitch operands (s16 cvt + other->y) (Q0562 swap); (7) len = sum; len = sqrtf(len) (Q2323); (8) FAKE *(s32 *)&contactSlotMask for ugen left-first evaluation (Q0356). Dead move: X must be a uopt-coloured copy of the 0x282 CSE coloured after frameTicks (v1); s32 timer locals become code-free phantoms (take v1, frameTicks -> a0), u16 locals emit andi, assignment-in-condition forms put the copy in bb3 or read it; entry reused as timer is propagated away; dead if(timer){} uses go to memory or vanish; volatile reloads show as1 does not forward load->load; matched corpus has no dead-copy example; permuter 600s: no gain (base 100).
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 findProgressEntry(s32);
@@ -47,14 +47,6 @@ extern s32 D_800CC260;
 extern f32 D_800D239C;
 extern f32 D_800D23A0;
 extern f32 D_800D23A4;
-extern f32 D_80099368;
-extern f32 D_8009936C;
-extern f32 D_80099370;
-extern f32 D_80099374;
-extern f32 D_800993BC;
-extern f32 D_800993FC;
-extern f32 D_80099400;
-extern f32 D_80099404;
 
 void func_150538CC(u8 *actor) {
     s8 done;
@@ -95,7 +87,7 @@ void func_150538CC(u8 *actor) {
             u8 *target;
 
             if (state == 0xD) {
-                progress = D_80099368;
+                progress = 0.2f;
                 sign = 1;
                 maxStep = 200.0f;
             } else {
@@ -107,7 +99,7 @@ void func_150538CC(u8 *actor) {
             actor[0x328] = 1;
             if (obj->unk221 == -1) {
                 target = func_150883B0(entry, sign, &speed, &group);
-                if (obj->unk124 != 0 && target == &actors + (obj->unk124 - 1) * 0x32C) {
+                if (obj->unk124 != 0 && target == (u8 *)((struct127 *)&actors + obj->unk124 - 1)) {
                     target = NULL;
                 }
             } else {
@@ -129,12 +121,12 @@ void func_150538CC(u8 *actor) {
             if (obj->unk81 < 10) {
                 target = NULL;
             }
-            if (target == NULL || progress > D_8009936C || state == 0xE) {
+            if (target == NULL || progress > 1000000.0f || state == 0xE) {
                 dx = D_800D239C - obj->x_position;
                 dy = (D_800D23A0 + 100.0f) - obj->y_position;
                 dz = D_800D23A4 - obj->z_position;
-                *(f32 *)(entry * 0x84 + pathProgressEntries) += (speed - *(f32 *)(entry * 0x84 + pathProgressEntries)) * 0.125f;
-                *(s8 *)(entry * 0x84 + pathProgressEntries + 0x2F) = group;
+                *(f32 *)((u8 *)pathProgressEntries + entry * 0x84) += (speed - *(f32 *)((u8 *)pathProgressEntries + entry * 0x84)) * 0.125f;
+                *(s8 *)((u8 *)pathProgressEntries + entry * 0x84 + 0x2F) = group;
             } else {
                 obj->unk221 = (target - &actors) / 0x32C;
             }
@@ -180,7 +172,7 @@ void func_150538CC(u8 *actor) {
     }
     if (obj->unk80 < 100) {
         u8 *other;
-        s32 yaw;
+        u16 yaw;
 
         if (obj->unk102 != 0) {
             obj->unk82 = 40;
@@ -193,7 +185,7 @@ void func_150538CC(u8 *actor) {
             f32 pitch;
 
             other = &actors + actor[0x126] * 0x32C;
-            pitch = ((*(f32 *)(other + 0x18) + *(s16 *)(actor + 0x224)) - obj->y_position) * D_80099370;
+            pitch = ((*(s16 *)(actor + 0x224) + *(f32 *)(other + 0x18)) - obj->y_position) * 0.18f;
             dist = actorDistance3D(other, actor);
             actorTurnMovingAngle(actor, 0x300);
             if (obj->unk102 != 0 && dist < obj->xz_velocity * 16.0f) {
@@ -202,7 +194,7 @@ void func_150538CC(u8 *actor) {
                 } else if (pitch < -90.0f) {
                     pitch = -90.0f;
                 }
-                obj->y_velocity += (pitch - obj->y_velocity) * D_80099374;
+                obj->y_velocity += (pitch - obj->y_velocity) * 0.18f;
             }
         }
     }
@@ -233,7 +225,7 @@ void func_150538CC(u8 *actor) {
         case 13:
         case 15:
         case 17:
-            obj->pitchDegrees = -func_150484A0(obj->y_velocity, obj->xz_velocity) * D_800993BC;
+            obj->pitchDegrees = -func_150484A0(obj->y_velocity, obj->xz_velocity) * 57.29578f;
             switch (state) {
                 case 4:
                 case 5:
@@ -278,11 +270,12 @@ void func_150538CC(u8 *actor) {
         dir[0] = obj->x_position - obj->old_x_position;
         dir[1] = obj->y_position - obj->old_y_position;
         dir[2] = obj->z_position - obj->old_z_position;
-        len = sqrtf(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
+        len = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        len = sqrtf(len);
         if (len != 0.0f) {
             inv = 1.0f / len;
         } else {
-            inv = D_800993FC;
+            inv = 0.0001f;
         }
         dir[0] *= inv;
         dir[1] *= inv;
@@ -292,7 +285,7 @@ void func_150538CC(u8 *actor) {
         result = func_15081E78(obj, *(u8 **)(actor + 0x31C) + 0xB0, state);
         if (result != 0) {
             done = 1;
-            if (result == 1 && obj->unk124 > 0) {
+            if (result == 1 && actor[0x124] > 0) {
                 victim = &actors + (obj->unk124 - 1) * 0x32C;
                 if (*(u8 **)(victim + 0x31C) != NULL && (*(u8 **)(victim + 0x31C))[0xAF] != 0) {
                     if (func_10010894(victim) == 0) {
@@ -328,7 +321,7 @@ void func_150538CC(u8 *actor) {
                 D_800CC260 = contact;
                 obj->disable_run = 1;
                 flags |= 8;
-                obj->xz_velocity *= D_80099400;
+                obj->xz_velocity *= 0.3f;
                 if (state == 0xF) {
                     struct127 *found;
 
@@ -339,7 +332,7 @@ void func_150538CC(u8 *actor) {
                             obj->unk83 = 6;
                         }
                         obj->movingAngle = yawFromXZDelta(found->x_position - obj->x_position, obj->z_position - found->z_position, 0);
-                        obj->y_velocity *= D_80099404;
+                        obj->y_velocity *= 0.4f;
                     }
                 } else {
                     s32 slot;
@@ -360,7 +353,7 @@ void func_150538CC(u8 *actor) {
             actorCollideWithActors(actor, currentActorIndex);
             if ((contactSlotMask >> 1) != 0) {
                 found = findActorByUniqueId(6);
-                if (contactSlotMask & (1 << (((u8 *)found - &actors) / 0x32C))) {
+                if (*(s32 *)&contactSlotMask & (1 << (((u8 *)found - &actors) / 0x32C))) { // FAKE: indirect read makes ugen load the mask before the shift (Q0356 left-first)
                     commandArg = 0xFF0100A7;
                     func_1506E6FC();
                     if (found != NULL) {
