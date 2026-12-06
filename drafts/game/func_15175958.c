@@ -1,4 +1,4 @@
-// func_15175958 (src/game/game_1A20A0.c): stage 3 (WIP D11G): full=231 text=221 reloc=10 shape=71; frame 0xC0 vs 0xC8, text 961 insns equal; fixed: nested ternary clamps (pitch/roll/speed), if/else hoisted-zero for inside and surface flags, turnTimer before phase, 0.2f and 0.14999999f literals, int-zero class (roll decay arm + pitch>=0) = target's f14 zero piece, rad[3] array keeps the dead roll store, empty else on !(flags&1) gives the v1 flags&0x200 join + redundant b, block-scoped f32 ticks in orbit arm (scope barrier keeps 0.15 li.s first), pointer-sum slot address ((T*)effectResourceSlots + effect->slot) removes the slot widening move, s32 sound local gives the andi; remaining: flags&4 test load not v0, sound in v1 not a1, model-swap swapLimit load order, frame -8
+// func_15175958 (src/game/game_1A20A0.c): stage 6: full=11 text=1 reloc=10 shape=11; D11G: TEXT-identical in whole-file copy .scratch/D11G/game_1A20A0.c (961 insns, frame 0xC8); text=1 is addiu a0,a0,64 (viewFloatMatrices+0x40 = D_800D9C50) and the other diffs are relocs: C literals 0.2f (D_800A718C, 0x3E4CCCCD) and 0.14999999f (D_800A7190, 0x3E199999) need rodata lever LAYOUTS game_1A20A0 = (0x20, [(0,4),(4,8),(0xC,0x10)]) with .game_rodata_1a20a0_4 at 0x800A718C (8 bytes) and the radian range renamed _c at 0x800A71AC; viewFrustumScale+4 = D_800D35E4 name-only. 1 FAKE (empty else on !(flags & 1)). Rules: block-scoped locals (f32 step in flags&4 arm, f32 ticks in orbit arm) give the separate then-end block PRE needs (+2 frame words); pointer-sum (T *)effectResourceSlots + effect->slot drops the u8 widening candidate; per-arm limit = params->swapLimit puts the limit load before the model bne; reused int locals (dist for surface range and trig distance, inside for the sound handle) give v0/a1
 typedef struct Game17725CState {
     u8 maxSpeed;
     u8 minSpeed;
@@ -19,7 +19,7 @@ typedef struct Game17725CState {
     f32 secondRadius;
 } Game17725CState;
 
-typedef struct D11AEffect {
+typedef struct D11GEffect {
     u8 kind;
     u8 pad1[0x8F];
     u8 group;
@@ -47,14 +47,14 @@ typedef struct D11AEffect {
     u16 sound;
     u8 opacity;
     u8 fading;
-} D11AEffect;
+} D11GEffect;
 
-typedef struct D11AResourceSlot {
+typedef struct D11GResourceSlot {
     s32 loaded;
     u8 *forwardModel;
     u8 *backwardModel;
     u8 pad0C[8];
-} D11AResourceSlot;
+} D11GResourceSlot;
 
 f32 fabsf(f32);
 f32 sqrtf(f32);
@@ -95,30 +95,30 @@ extern f32 D_800A71A4;
 extern f32 D_800A71A8;
 
 void func_15175958(void *arg) {
-    D11AEffect *effect = arg;
+    D11GEffect *effect = arg;
     f32 dir[3];
     f32 rad[3];
     f32 sinPitch;
     f32 sinYaw;
     f32 cosPitch;
     f32 cosYaw;
-    f32 distance;
-    f32 step;
+    f32 limit;
+    f32 pad1;
     s32 dist;
     s32 angle;
-    s32 slot;
+    s32 pad2;
     u32 flags;
     f32 delta[3];
     s32 surface;
     Game17725CState *params;
-    D11AResourceSlot *slotInfo;
+    D11GResourceSlot *slotInfo;
     s32 alpha;
     f32 dx;
     f32 dz;
-    s32 sound;
+    s32 pad3;
     s32 inside;
 
-    if (((D11AResourceSlot *)effectResourceSlots + effect->slot)->loaded == 0 || effectDisplayLists[effect->slot] == 0) {
+    if (((D11GResourceSlot *)effectResourceSlots + effect->slot)->loaded == 0 || effectDisplayLists[effect->slot] == 0) {
         effectNodeDestroy(effect);
         return;
     }
@@ -159,18 +159,20 @@ void func_15175958(void *arg) {
         }
         effect->opacity = alpha;
     }
-    slotInfo = (D11AResourceSlot *)effectResourceSlots + effect->slot;
+    slotInfo = (D11GResourceSlot *)effectResourceSlots + effect->slot;
     params = &D_8008D0B0[effect->slot];
     resourceSlotKeepAlive[effect->slot] = 1;
-    sound = effect->sound;
-    if (sound != 0) {
-        if (func_1000F3D0(sound) != 0) {
+    inside = effect->sound; /* reused as the sound handle */
+    if (inside != 0) {
+        if (func_1000F3D0(inside) != 0) {
             func_1000F91C(effect->sound, 0x7D00, 0, 0, 0, (s32)effect->x, (s32)effect->y, (s32)effect->z, 1000, 4000);
         } else {
             effect->sound = 0;
         }
     }
     if (effect->flags & 4) {
+        f32 step;
+
         dist = func_150AD960((s32)effect->x, (s32)effect->z, effect->centerX, effect->centerZ);
         if ((effect->flags & 0x10) && dist < effect->innerRadius) {
             inside = 1;
@@ -227,17 +229,14 @@ void func_15175958(void *arg) {
             }
         }
         if (params->maxYawStep < fabsf(effect->yawStep)) {
-            if (effect->yawStep > 0.0f) {
-                effect->yawStep = params->maxYawStep;
-            } else {
-                effect->yawStep = -params->maxYawStep;
-            }
+            effect->yawStep = (effect->yawStep > 0.0f) ? params->maxYawStep : -params->maxYawStep;
         }
     }
     if (effect->flags & 0x80) {
         effect->baseHeight = collisionNearestGroundBelow((s32)effect->x, (s32)effect->y, (s32)effect->z, &surface);
         if (surface != 0) {
-            flags = ((u32 *)triangleAttributes)[(surface - collisionTriangles) / 12];
+            dist = (surface - collisionTriangles) / 12;
+            flags = ((u32 *)triangleAttributes)[dist];
         } else {
             flags = 0;
         }
@@ -302,15 +301,17 @@ void func_15175958(void *arg) {
     }
     if (!(effect->flags & 1)) {
         if (effect->pitch >= 0) {
-            if (effect->model == slotInfo->forwardModel && params->swapLimit > params->scale &&
-                -params->swapLimit < params->scale) {
+            limit = params->swapLimit;
+            if (effect->model == slotInfo->forwardModel && params->scale < limit && -limit < params->scale) {
                 effect->model = slotInfo->backwardModel;
             }
-        } else if (effect->model == slotInfo->backwardModel && params->swapLimit > params->scale &&
-                   -params->swapLimit < params->scale) {
-            effect->model = slotInfo->forwardModel;
+        } else {
+            limit = params->swapLimit;
+            if (effect->model == slotInfo->backwardModel && params->scale < limit && -limit < params->scale) {
+                effect->model = slotInfo->forwardModel;
+            }
         }
-    } else {
+    } else { // FAKE: empty else keeps the then-arm's ujp block where uopt inserts the flags & 0x200 test (v1)
     }
     if (effect->flags & 0x200) {
         f32 ticks = frameTicks;
@@ -325,7 +326,8 @@ void func_15175958(void *arg) {
             effect->rollStep = 60.0f;
         }
         sinPitch = func_150AD78C(effect->velocity);
-        effect->x = effect->rollStep * func_150AD780(effect->velocity) + D_800A719C;
+        cosPitch = func_150AD780(effect->velocity);
+        effect->x = effect->rollStep * cosPitch + D_800A719C;
         effect->z = effect->rollStep * sinPitch + D_800A71A0;
         effect->y -= 100.0f / ((effect->rollStep - 60.0f) + 4.0f);
         if (effect->y < D_800A71A4 || D_800C35EA == 0 || D_800C35E8 != 0xF) {
@@ -343,10 +345,10 @@ void func_15175958(void *arg) {
         dir[0] = cosPitch * sinYaw;
         dir[1] = -sinPitch;
         dir[2] = cosPitch * cosYaw;
-        distance = effect->speed * frameTicks;
-        effect->x += dir[0] * distance;
-        effect->y += dir[1] * distance;
-        effect->z += dir[2] * distance;
+        dist = effect->speed * frameTicks;
+        effect->x += dir[0] * dist;
+        effect->y += dir[1] * dist;
+        effect->z += dir[2] * dist;
     }
     if (effect->kind == 0x13 && D_800DDF60[effect->group] == 0) {
         func_10010F88(0x10, 0x7FFF, randomU32() & 0x7F, 0, 0, (s32)effect->x, (s32)effect->y, (s32)effect->z, 500, 4000);

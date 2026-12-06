@@ -1,4 +1,4 @@
-// func_15186794 (src/game/game_1B1600.c): stage 3: full=653 text=455 reloc=4 shape=213; CFG/ops match (CURRENT 17465); frame 0x130 vs 0x138 (target has 2 more uopt coloured-item temp words: IV temp at 0x74 vs 0x6C here; gSPVertex macros with _g give 0x138 but shift named slots); remaining = regalloc: target keeps IV+i uncoloured in the actor filter (view piece in a1), &D_8008D3E0 coloured in fp in the pass loop, triCount uncoloured (here ra), tris in s5 in pass loop; overflow ternary v0=0 hoisted (target beql copy)
+// func_15186794 (src/game/game_1B1600.c): stage 4: full=621 text=454 reloc=4 shape=169; frame 0x138 and callee-saved set (s0-s7,fp,fs0,fs1) match with a named actor = &actors[i] local; CFG/ops match (GBI F3DEX2 macros, explicit gSPVertex words on one line, tri4 custom 0x10 command, overflow if/else). Remaining = regalloc: target keeps the IV (0x74) and i uncoloured in the actor filter (view piece in a1, field_74 load CSE'd in a0, AND recomputed), &D_8008D3E0 coloured in fp in the pass loop, triCount uncoloured (here ra -> tri loop registers shift by one), tris in s5 in the pass loop; overflow v0=0 hoisted (target beql copy). Needs Game184DF0Actor fields split (field_0/5/65/66/74/84/124/2C8/31C) and func_15184FA4 returning Game1B1600Command * (text-identical).
 /* D11F draft. Needs, in game_1B1600.c: Game184DF0Actor pads split into fields
  * field_0 (s32 @0), field_5 (u8), field_65, field_66, field_74 (u8), field_84 (u16),
  * field_124 (u8), field_2C8 (u8), struct D11FShadowLink *field_31C (@0x31C);
@@ -69,6 +69,7 @@ Game1B1600Command *func_15186794(Game1B1600Command *gdl, s32 view) {
     s32 j;
     s32 first;
     s32 overflow;
+    Game184DF0Actor *actor;
 
     shadowCount = 0;
     start = gdl;
@@ -103,22 +104,23 @@ Game1B1600Command *func_15186794(Game1B1600Command *gdl, s32 view) {
     saved = gdl;
     used = 0;
     for (i = 0; i < 25; i++) {
-        if (actors[i].field_0 == 0 || actors[i].matrices == NULL || (actors[i].field_74 & (1 << view)) ||
-            actors[i].field_5 != 0 || (actors[i].field_66 & 0x10) != 0x10 ||
-            (actors[i].field_74 & (1 << view)) == (1 << view) || actors[i].field_84 == 0x2D8 ||
-            (actors[i].field_31C != NULL &&
-             (actors[i].field_31C->field_95 != 0 || actors[i].field_31C->field_98 != 0)) ||
+        actor = &actors[i];
+        if (actor->field_0 == 0 || actor->matrices == NULL || (actor->field_74 & (1 << view)) ||
+            actor->field_5 != 0 || (actor->field_66 & 0x10) != 0x10 ||
+            (actor->field_74 & (1 << view)) == (1 << view) || actor->field_84 == 0x2D8 ||
+            (actor->field_31C != NULL &&
+             (actor->field_31C->field_95 != 0 || actor->field_31C->field_98 != 0)) ||
             (D_800DF0E0 & (1 << i))) {
             continue;
         }
-        if (actors[i].field_65 != 0 && actors[i].model != 0x62) {
+        if (actor->field_65 != 0 && actor->model != 0x62) {
             continue;
         }
-        if (actors[i].field_2C8 != 0) {
-            model = actorGetOverrideOrLastAutomaticModel(&actors[i], &variant);
-            func_1503DA9C(&actors[i], model, variant, 0);
+        if (actor->field_2C8 != 0) {
+            model = actorGetOverrideOrLastAutomaticModel(actor, &variant);
+            func_1503DA9C(actor, model, variant, 0);
         } else {
-            model = actors[i].model;
+            model = actor->model;
             variant = 0;
         }
         if (modelAlternateDisplayLists[model] == NULL) {
@@ -134,18 +136,18 @@ Game1B1600Command *func_15186794(Game1B1600Command *gdl, s32 view) {
                 break;
             }
             mtx = &D_800DF0F8[shadowCount];
-            triCount = func_151873E4((s32)actors[i].x, (s32)actors[i].z, 230, (s32)tris, (s32)mtx,
+            triCount = func_151873E4((s32)actor->x, (s32)actor->z, 230, (s32)tris, (s32)mtx,
                                      (s32)&tris[D_8008D3E0 - 2],
-                                     func_1518652C((s32)actors[i].x, (s32)actors[i].z, 230, (s32)tris, (s32)mtx,
+                                     func_1518652C((s32)actor->x, (s32)actor->z, 230, (s32)tris, (s32)mtx,
                                                    (s32)&tris[D_8008D3E0 - 2]));
             if (triCount != 0) {
                 batch = 0;
                 k = 0;
                 gdl = func_15184FA4(gdl, i, shadowCount, view);
-                if (actors[i].field_127 != 0xFF && actors[i].field_1C8 < 2) {
+                if (actor->field_127 != 0xFF && actor->field_1C8 < 2) {
                     flag = 1;
-                } else if (i + 1 == actors[actors[i].field_124].field_65 &&
-                           actors[actors[i].field_124].field_127 != 0xFF && actors[i].model == 0x53) {
+                } else if (i + 1 == actors[actor->field_124].field_65 &&
+                           actors[actor->field_124].field_127 != 0xFF && actor->model == 0x53) {
                     flag = 1;
                 } else {
                     flag = 0;
