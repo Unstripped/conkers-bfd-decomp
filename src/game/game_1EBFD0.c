@@ -40,7 +40,9 @@ s32 func_151BEC94(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s8 *arg4) {
     return arg0;
 }
 typedef struct Game1EBFD0Actor {
-    u8 pad0[0x127];
+    s32 active;
+    u8 field4;
+    u8 pad5[0x122];
     u8 player;
     u8 pad128[0x204];
 } Game1EBFD0Actor;
@@ -72,7 +74,7 @@ typedef struct Game1EBFD0Owner {
 } Game1EBFD0Owner;
 
 void func_1515C1A0(void *, void *, f32 *, f32 *);
-s32 func_151BEE94(void *);
+s32 func_151BEE94(Game1EBFD0Actor *);
 void func_15085710(s16, s32, u8);
 void func_10010F30(s32, s32, s32, s32, s32);
 void func_151BF340(s32, s32);
@@ -132,14 +134,14 @@ s32 func_151BECB8(Game1EBFD0Owner *arg0) {
     }
     return ready;
 }
-s32 func_151BEE94(void *arg0) {
-    if (*(u8 *)((u8 *)arg0 + 0x127) == 0xFF) {
+s32 func_151BEE94(Game1EBFD0Actor *actor) {
+    if (actor->player == 0xFF) {
         return 0;
     }
-    if (*(s32 *)((u8 *)arg0 + 0) == 0) {
+    if (actor->active == 0) {
         return 0;
     }
-    if (*(u8 *)((u8 *)arg0 + 4) == 0xFF) {
+    if (actor->field4 == 0xFF) {
         return 0;
     }
     return 1;

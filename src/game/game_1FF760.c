@@ -129,7 +129,7 @@ void func_151D22B0(void *arg0, u8 arg1, s32 arg2) {
         descriptor.f2C = 0x50;
         descriptor.f2E = 0x1E;
         descriptor.f30 = 1 * middle;
-        descriptor.f34 = 0 * middle;
+        descriptor.f34 = 0 * middle; // ORIG: the target multiplies middle by a materialised 0.0f (mtc1 zero,$f16 at 0x151D2354; mul.s $f18,$f16,$f2 at 0x151D23B0; swc1 at 0x151D2404), as it does 1.0f for f30 at 0x151D23A4
         descriptor.f38 = D_800AB120;
         descriptor.f3C = 1.0f;
         descriptor.f40 = 0xB;

@@ -80,8 +80,8 @@ void func_151D61B0(void *arg0) {
             green += (next >> 7) & 15;
             blue = (current >> 1) & 31;
             blue += (previous >> 2) & 15;
-            blue = (blue + ((next >> 2) & 15)) & 0x3E;
-            previous = ((red & 0x3E) << 10) | ((green & 0x3E) << 5) | blue | 1; // FAKE: packed pixel computed into previous's register (t4 at 0x151D629C/6344/63E0); a fresh local stops the 2x unroll
+            blue += (next >> 2) & 15;
+            previous = ((red & 0x3E) << 10) | ((green & 0x3E) << 5) | (blue & 0x3E) | 1; // FAKE: packed pixel computed into the register of previous (t4 at 0x151D629C/6344/63E0); a direct cursor[1] store leaves it in ring temp t6, a fresh local stops the 2x unroll
             cursor[1] = previous;
             cursor++;
         }

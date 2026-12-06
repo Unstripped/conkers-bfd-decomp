@@ -223,14 +223,6 @@ void func_151C6A28(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     s32 inputs[3];
     f32 *outputs[3];
     s32 matrix;
-    Vec3f position;
-    void *entry;
-    u8 *object;
-    u8 *state;
-    Game1F3780EffectPacket *original;
-    s32 mode;
-    f32 deltaZ; /* function scope: the frame has one more word above packet than below it */
-    Game1F3780EffectPacket packet;
 
     if (arg0 == NULL) {
         return;
@@ -243,61 +235,69 @@ void func_151C6A28(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     }
     func_151D5148(arg0);
     matrix = *(s32 *)((u8 *)arg0 + 0x1D4);
-    if (matrix == 0) {
-        return;
-    }
-    transform = D_800AAB00[arg1] + matrix;
-    inputs[0] = (s32)&((Vec3f *)D_800AAB08)[arg1];
-    inputs[1] = (s32)&D_800AAB38[arg1];
-    inputs[2] = (s32)&D_800AAB50[arg1];
-    outputs[0] = &first.x;
-    outputs[1] = &second.x;
-    outputs[2] = &third.x;
-    matrixTransformOffsets(inputs, (s32 *)outputs, transform, 3);
-    do { // FAKE: adds two ghost CFG nodes (arg0 stays in its home) and its storage-free scope keeps the third.z store out of the jal delay slot
-        typedef s32 D8YBarrier;
-
+    if (matrix != 0) {
+        transform = D_800AAB00[arg1] + matrix;
+        inputs[0] = (s32)&((Vec3f *)D_800AAB08)[arg1];
+        inputs[1] = (s32)&D_800AAB38[arg1];
+        inputs[2] = (s32)&D_800AAB50[arg1];
+        outputs[0] = &first.x;
+        outputs[1] = &second.x;
+        outputs[2] = &third.x;
+        matrixTransformOffsets(inputs, (s32 *)outputs, transform, 3);
         third.x -= second.x;
         third.y -= second.y;
         third.z -= second.z;
-    } while (0);
-    func_151D3F14(&first, arg2, arg3);
-    func_151D4408(&second, &third, transform, arg0, 1.0f, arg2, arg3);
-    func_151C6D70((s32)arg0, arg1, (s32)&first, -1, arg2, arg3);
-    if (effectListFindByKind(*(void **)((u8 *)arg0 + 0x2F4), 0x1B, &entry) == 0) {
+    } else {
         return;
     }
-    object = *(u8 **)((u8 *)entry + 0x10);
-    state = *(u8 **)((u8 *)entry + 0x10) + 0x28;
-    if (!(object[0x9C] & 1)) {
-        return;
-    }
-    original = (Game1F3780EffectPacket *)(state + 0x10);
-    if (state[0x69] == 0) {
-        return;
-    }
-    if (original->count >= 2) {
-        f32 deltaX, deltaY;
+    {
+        Vec3f position;
+        void *entry;
+        u8 *object;
+        u8 *state;
+        Game1F3780EffectPacket *original;
+        s32 mode;
+        f32 deltaZ; /* beside packet, not deltaX/deltaY: the frame has one more word above packet than below it */
+        Game1F3780EffectPacket packet;
 
-        deltaX = original->position.x - first.x;
-        deltaY = original->position.y - first.y;
-        deltaZ = original->position.z - first.z;
-        position.x = deltaX * 1.1f + first.x;
-        position.y = deltaY * 1.1f + first.y;
-        position.z = deltaZ * 1.1f + first.z;
-    } else {
-        position = original->position;
+        func_151D3F14(&first, arg2, arg3);
+        func_151D4408(&second, &third, transform, arg0, 1.0f, arg2, arg3);
+        func_151C6D70((s32)arg0, arg1, (s32)&first, -1, arg2, arg3);
+        if (effectListFindByKind(*(void **)((u8 *)arg0 + 0x2F4), 0x1B, &entry) == 0) {
+            return;
+        }
+        object = *(u8 **)((u8 *)entry + 0x10);
+        state = *(u8 **)((u8 *)entry + 0x10) + 0x28; // FAKE: re-reads entry+0x10 (one lw at 0x151C6BBC feeds object and, via addiu at 0x151C6BC4, state); state = object + 0x28 grows the frame 0x130 -> 0x138
+        if (!(object[0x9C] & 1)) {
+            return;
+        }
+        original = (Game1F3780EffectPacket *)(state + 0x10);
+        if (state[0x69] == 0) {
+            return;
+        }
+        if (original->count >= 2) {
+            f32 deltaX, deltaY;
+
+            deltaX = original->position.x - first.x;
+            deltaY = original->position.y - first.y;
+            deltaZ = original->position.z - first.z;
+            position.x = deltaX * 1.1f + first.x;
+            position.y = deltaY * 1.1f + first.y;
+            position.z = deltaZ * 1.1f + first.z;
+        } else {
+            position = original->position;
+        }
+        packet = *original;
+        packet.end = position;
+        if (original->count >= 2) {
+            mode = 0;
+        } else {
+            mode = 1;
+        }
+        func_150F7470(&first, NULL, 0, NULL, 0, (s32)&packet,
+                      D_800AAC08, D_800AAC0C, 500.0f, arg0,
+                      0, mode, 1, 0, 0x1A, -1, 0, 1, arg2, arg3);
     }
-    packet = *original;
-    packet.end = position;
-    if (original->count >= 2) {
-        mode = 0;
-    } else {
-        mode = 1;
-    }
-    func_150F7470(&first, NULL, 0, NULL, 0, (s32)&packet,
-                  D_800AAC08, D_800AAC0C, 500.0f, arg0,
-                  0, mode, 1, 0, 0x1A, -1, 0, 1, arg2, arg3);
 }
 
 void func_151C6D70(s32 arg0, u8 arg1, s32 arg2, s16 arg3, u8 arg4,
