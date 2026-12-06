@@ -27,20 +27,36 @@ typedef struct {
     f32 intensity;
 } GameFF0E0Motion;
 
+typedef struct GameFF0E0Beam {
+    u8 pad_0[9];
+    u8 noHit;
+    u8 pad_A[4];
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 pad_14[0x1B];
+    u8 intensity;
+} GameFF0E0Beam;
+
+typedef struct GameFF0E0Child {
+    u8 pad_0[0x14];
+    GameFF0E0Beam *beam;
+} GameFF0E0Child;
+
 void func_150A8050(void *, f32, f32, f32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 extern f32 D_800A08F0[][3];
 extern f32 frameDelta;
 
-void func_150D1C30(u8 *arg0) {
+void func_150D1C30(u8 *effect) {
     GameFF0E0Motion *state;
-    u8 *child;
+    GameFF0E0Child *child;
     f32 matrix[4][4];
     s32 index;
 
-    state = (GameFF0E0Motion *)(arg0 + 0x28);
-    if (arg0[0x6C] & 1) {
+    state = (GameFF0E0Motion *)(effect + 0x28);
+    if (effect[0x6C] & 1) {
         state->rotation[0] += state->velocity[0] * frameDelta;
         state->rotation[1] += state->velocity[1] * frameDelta;
         state->rotation[2] += state->velocity[2] * frameDelta;
@@ -57,21 +73,21 @@ void func_150D1C30(u8 *arg0) {
                 if (func_150AC9C0(state->position[0], state->position[1], state->position[2],
                                   targetX, targetY, targetZ, NULL, NULL,
                                   &pointX, &pointY, &pointZ, &fraction, NULL, NULL, 0.0f)) {
-                    (*(u8 **)(child + 0x14))[9] = 0;
-                    *(s16 *)(*(u8 **)(child + 0x14) + 0xE) = (s32)pointX;
-                    *(s16 *)(*(u8 **)(child + 0x14) + 0x10) = (s32)pointY;
-                    *(s16 *)(*(u8 **)(child + 0x14) + 0x12) = (s32)pointZ;
-                    (*(u8 **)(child + 0x14))[0x2F] = (u32)(state->intensity * fraction);
+                    child->beam->noHit = 0;
+                    child->beam->x = (s32)pointX;
+                    child->beam->y = (s32)pointY;
+                    child->beam->z = (s32)pointZ;
+                    child->beam->intensity = (u32)(state->intensity * fraction);
                 } else {
-                    (*(u8 **)(child + 0x14))[9] = 1;
+                    child->beam->noHit = 1;
                 }
             }
         }
     } else {
         for (index = 0; index < 6; index++) {
-            u8 *disabledChild = state->children[index];
+            GameFF0E0Child *disabledChild = state->children[index];
             if (disabledChild != NULL) {
-                (*(u8 **)(disabledChild + 0x14))[9] = 1;
+                disabledChild->beam->noHit = 1;
             }
         }
     }
@@ -82,17 +98,17 @@ typedef struct {
     f32 scale;
 } GameFF0E0Placement;
 
-void func_150D1F6C(u8 *arg0, u8 *arg1, u8 arg2) {
-    GameFF0E0State *state = (GameFF0E0State *)(arg0 + 0x28);
+void func_150D1F6C(u8 *effect, u8 *eventData, u8 event) {
+    GameFF0E0State *state = (GameFF0E0State *)(effect + 0x28);
 
-    if (arg2 == 0x32) {
-        GameFF0E0Placement *placement = (GameFF0E0Placement *)arg1;
+    if (event == 0x32) {
+        GameFF0E0Placement *placement = (GameFF0E0Placement *)eventData;
 
         *(Vec3f *)&state->field_18 = placement->position;
         state->field_3C = placement->scale;
-    } else if ((arg2 == 0x30) || (arg2 == 0x31)) {
-        if (arg1 == state->field_40) {
-            if (arg2 == 0x30) {
+    } else if ((event == 0x30) || (event == 0x31)) {
+        if (eventData == state->field_40) {
+            if (event == 0x30) {
                 state->field_44 |= 1;
             } else {
                 u8 *flags = &state->field_44;
@@ -100,36 +116,36 @@ void func_150D1F6C(u8 *arg0, u8 *arg1, u8 arg2) {
                 *flags &= 0xFFFE;
             }
         }
-    } else if (arg2 == 0x4E) {
-        *(Vec3f *)(arg0 + 0x40) = *(Vec3f *)&D_800A5480;
-    } else if (arg2 == 0x4F) {
-        effectNodeDestroy(arg0);
+    } else if (event == 0x4E) {
+        *(Vec3f *)(effect + 0x40) = *(Vec3f *)&D_800A5480;
+    } else if (event == 0x4F) {
+        effectNodeDestroy(effect);
     }
 }
 void func_150D2054(u8 *arg0);
 
-void func_150D2054(u8 *arg0) {
-    u8 var_s0;
-    void *temp_a0;
-    u8 *var_s1;
+void func_150D2054(u8 *effect) {
+    u8 index;
+    void *child;
+    GameFF0E0Motion *state;
 
-    var_s0 = 0;
-    var_s1 = (u8 *)arg0 + 0x28;
+    index = 0;
+    state = (GameFF0E0Motion *)(effect + 0x28);
     do {
-        temp_a0 = ((void **)(var_s1 + 0x24))[var_s0];
-        if (temp_a0 != 0) {
-            effectNodeDestroy(temp_a0);
+        child = state->children[index];
+        if (child != 0) {
+            effectNodeDestroy(child);
         }
-        var_s0++;
-    } while (var_s0 < 6);
+        index++;
+    } while (index < 6);
 }
 
-void func_150D20B0(void *arg0) {
-    func_150D2054(arg0);
-    effectNodeFreeWithViewBuffers(arg0);
+void func_150D20B0(void *effect) {
+    func_150D2054(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }
 
-void func_150D20DC(void *arg0) {
-    func_150D2054(arg0);
-    effectNodeDestroyWithViewBuffers(arg0);
+void func_150D20DC(void *effect) {
+    func_150D2054(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }

@@ -28,19 +28,19 @@ extern Game61950Actor actors[];
 extern u8 D_800CC2D4[];
 void func_1503B9BC(void);
 
-s16 *func_150344A0(s16 *arg0, s32 arg1) {
+s16 *func_150344A0(s16 *output, s32 actorIndex) {
     s32 value;
 
-    arg0[0] = 0x12;
-    value = actors[arg1].field_2E6;
-    arg0[1] = value * 3.640889f;
-    arg0[2] = 0xE;
-    value = -actors[arg1].field_2E4;
-    arg0[3] = value * 3.640889f;
-    return arg0 + 4;
+    output[0] = 0x12;
+    value = actors[actorIndex].field_2E6;
+    output[1] = value * 3.640889f;
+    output[2] = 0xE;
+    value = -actors[actorIndex].field_2E4;
+    output[3] = value * 3.640889f;
+    return output + 4;
 }
-void func_1503453C(s32 arg0) {
-    switch (D_800CC2D4[arg0 * 0x32C]) {
+void func_1503453C(s32 actorIndex) {
+    switch (D_800CC2D4[actorIndex * 0x32C]) {
     case MODEL_CONKER:
     case MODEL_CONKER_VARIANT_1:
     case MODEL_CONKER_VARIANT_2:
@@ -58,36 +58,36 @@ void func_150F1A00(void *);
 void func_15036310(s32, s32, s32, s32);
 extern u8 multiplayerActive;
 
-void func_150345E4(s32 arg0) {
-    if (actors[arg0].matrices != 0) {
-        if (actors[arg0].field_0 == 1 || actors[arg0].mode == 7) {
-            func_1503453C(arg0);
+void func_150345E4(s32 actorIndex) {
+    if (actors[actorIndex].matrices != 0) {
+        if (actors[actorIndex].field_0 == 1 || actors[actorIndex].mode == 7) {
+            func_1503453C(actorIndex);
         }
-        if (actors[arg0].field_0 == 0x22) {
-            func_1503453C(arg0);
+        if (actors[actorIndex].field_0 == 0x22) {
+            func_1503453C(actorIndex);
         }
-        switch (actors[arg0].kind) {
+        switch (actors[actorIndex].kind) {
         case MODEL_CONKER_VARIANT_4:
             if (multiplayerActive == 0) {
-                func_15036310(0, arg0, 9, 0);
-                func_15036310(0, arg0, 4, 0);
+                func_15036310(0, actorIndex, 9, 0);
+                func_15036310(0, actorIndex, 4, 0);
                 return;
             }
             break;
         case MODEL_GREGG_THE_GRIM_REAPER_SCYTHE:
-            func_15034EB4(&actors[arg0], 10, 11);
+            func_15034EB4(&actors[actorIndex], 10, 11);
             return;
         case MODEL_THE_EXPERIMENT:
-            func_150F1A00(&actors[arg0]);
+            func_150F1A00(&actors[actorIndex]);
             return;
         case 0x60:
-            func_150DFDA4(&actors[arg0]);
+            func_150DFDA4(&actors[actorIndex]);
             break;
         }
     }
 }
 
-void func_15034728(Game61950Actor *arg0) {
+void func_15034728(Game61950Actor *actor) {
     s32 count;
     s32 i;
     s32 row;
@@ -95,15 +95,15 @@ void func_15034728(Game61950Actor *arg0) {
     Game61950Matrix *matrices;
     u8 *matrix;
 
-    if (arg0->matrices != 0 && arg0->field_9C != 0) {
-        count = func_1502DB20(arg0->kind) - 1;
-        matrices = arg0->matrices;
+    if (actor->matrices != 0 && actor->field_9C != 0) {
+        count = func_1502DB20(actor->kind) - 1;
+        matrices = actor->matrices;
         i = 31;
         if (count < 31) {
             i = count;
         }
         for (; i >= 0; i--) {
-            if (arg0->field_9C & (1U << i)) {
+            if (actor->field_9C & (1U << i)) {
                 matrix = (i << 6) + (u8 *)matrices;
                 for (row = 0; row < 3; row++) {
                     for (column = 0; column < 3; column++) {

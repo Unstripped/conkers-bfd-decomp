@@ -23,14 +23,14 @@ extern s16 activePlayerMask;
 extern u8 healthSliceCount;
 extern u8 displayedHealthSlices;
 
-void func_15017300(s16 arg0, s16 arg1) {
+void func_15017300(s16 arg0, s16 playerMask) {
     s32 i;
     s32 *state = (s32 *)D_800D2138;
 
     func_100226F0(state, 0x20C);
     *state = arg0;
     for (i = 0; i < 16; i++) {
-        if ((1 << i) & arg1) {
+        if ((1 << i) & playerMask) {
             func_15085710(i, 0, D_80087270[i]);
             displayedHealthSlices = healthSliceCount = 6;
             func_15085710(i, 5, D_8008726C);
@@ -39,12 +39,12 @@ void func_15017300(s16 arg0, s16 arg1) {
                 func_15085710(i, 9, D_80087264);
             }
         }
-        func_1501748C(arg1);
+        func_1501748C(playerMask);
     }
-    activePlayerMask = arg1;
+    activePlayerMask = playerMask;
     D_800D2132 = 0;
 }
-void func_1501748C(s16 arg0) {
+void func_1501748C(s16 unused) {
 
 }
 void func_15017498(void) {
@@ -60,14 +60,14 @@ typedef struct Game447B0Record {
     u16 entries[8];
 } Game447B0Record;
 
-void func_150174C0(s32 arg0) {
+void func_150174C0(s32 offset) {
     s32 i;
     s32 j;
 
     for (i = 0; i < (s32)descriptorGroupCount; i++) {
         for (j = 0; j < ((Game447B0Record *)descriptorGroups)[i].count; j++) {
             if ((((Game447B0Record *)descriptorGroups)[i].entries[j] >> 12) == 2) {
-                ((Game447B0Record *)descriptorGroups)[i].entries[j] += arg0;
+                ((Game447B0Record *)descriptorGroups)[i].entries[j] += offset;
             }
         }
     }
@@ -77,10 +77,10 @@ void func_150174C0(s32);
 extern u8 D_800DBF00;
 
 void func_15017578(s32 arg0) {
-    u32 sp24;
+    u32 groupBytes;
 
-    sp24 = 0;
-    descriptorGroups = func_1502B5C8(&sp24, 3, 0xC, arg0, 4);
-    descriptorGroupCount = sp24 / 24U;
+    groupBytes = 0;
+    descriptorGroups = func_1502B5C8(&groupBytes, 3, 0xC, arg0, 4);
+    descriptorGroupCount = groupBytes / 24U;
     func_150174C0(D_800DBF00);
 }
