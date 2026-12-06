@@ -2,11 +2,15 @@
 #ifndef PROTO_GAME_GAME_1BA670_H
 #define PROTO_GAME_GAME_1BA670_H
 #include "types.h"
+struct D10VEmitter;
 struct Game1BA670Owner;
 struct Game1BA670Spawn;
 struct Game1BA670State;
 #ifndef PROTO_SKIP_func_1518D1C0
 void *func_1518D1C0(struct Game1BA670Owner *, s16, s16, u8, u8, s32, void *);
+#endif
+#ifndef PROTO_SKIP_func_1518D6E0
+void func_1518D6E0(struct D10VEmitter *);
 #endif
 #ifndef PROTO_SKIP_func_1518E298
 s32 func_1518E298(void *, s32, s32, s32);
