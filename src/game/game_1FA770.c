@@ -648,7 +648,7 @@ void func_151CE51C(void *actor, void *arg1) {
     }
 }
 extern s32 D_800A5760[];
-extern u8 effectListHeads[];
+extern u8 *effectListHeads[2][104];
 
 void *func_151CE634(s32 id) {
     u8 i;
@@ -657,7 +657,7 @@ void *func_151CE634(s32 id) {
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
-            for (node = ((u8 **)&effectListHeads[j * 0x1A0])[D_800A5760[i]]; node != 0; node = *(u8 **)(node + 8)) {
+            for (node = effectListHeads[j][D_800A5760[i]]; node != 0; node = *(u8 **)(node + 8)) {
                 if (*(s32 *)(node + 0x20) == 0xB) {
                     u8 *owner = *(u8 **)(node + 0x98);
 

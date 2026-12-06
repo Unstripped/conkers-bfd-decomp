@@ -533,13 +533,6 @@ typedef struct Game1EF500EmitterParticle {
     s8 fields70[4];
 } Game1EF500EmitterParticle;
 
-typedef struct Game1EF500EmitterLight {
-    u8 field0;
-    s8 field1;
-    s16 field2;
-    u8 field4;
-} Game1EF500EmitterLight;
-
 typedef struct Game1EF500EmitterState {
     u8 pad0[0x30];
     Vec3f position30;
@@ -560,7 +553,7 @@ typedef struct Game1EF500EmitterOwner {
 } Game1EF500EmitterOwner;
 
 s32 func_15102920(f32, u8, void *, void *, s16, u8, u8, s32, u8, s32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15152B38(void *, u8, s32);
 f32 randomUnitFloat();
 extern f32 D_800AAA3C;
@@ -570,7 +563,7 @@ extern f32 effectDensityScale;
 
 void func_151C2F48(Game1EF500EmitterOwner *effect) {
     Game1EF500EmitterState *state;
-    Game1EF500EmitterLight light;
+    GameLightDescriptor light;
     s32 coordinates[3];
 
     state = &effect->state110;
@@ -578,14 +571,14 @@ void func_151C2F48(Game1EF500EmitterOwner *effect) {
                  (randomU32() % 46U) + 0x19, 1, 1, state->field88,
                  effect->fieldC, effect->field1);
     if (randomUnitFloat() < D_800AAA3C * effectDensityScale) {
-        light.field0 = 3;
-        light.field1 = -1;
-        light.field2 = (randomU32() % 7U) + 4;
-        light.field4 = 0;
+        light.flags = 3;
+        light.updateIndex = -1;
+        light.lifetime = (randomU32() % 7U) + 4;
+        light.typeIndex = 0;
         coordinates[0] = (s32)state->position30.x;
         coordinates[1] = (s32)state->position30.y;
         coordinates[2] = (s32)state->position30.z;
-        lightEffectCreate((u8 *)&light, coordinates, (randomU32() % 9U) + 0xC,
+        lightEffectCreate(&light, coordinates, (randomU32() % 9U) + 0xC,
                      0xFF, 0xFF, 0xFF, 0xFF, 0, 0, effect->fieldC, effect->field1);
         {
             Game1EF500EmitterParticle descriptor;
@@ -689,7 +682,7 @@ extern f32 D_800AAA50;
 void func_151C329C(Vec3f *position, u8 arg1, s32 arg2) {
     Game1EF500EmitterParticle descriptor;
     Game1EF500EmitterSpawn spawn;
-    Game1EF500EmitterLight light;
+    GameLightDescriptor light;
     s32 coordinates[3];
 
     descriptor.field0 = 5;
@@ -782,20 +775,20 @@ void func_151C329C(Vec3f *position, u8 arg1, s32 arg2) {
     spawn.fields60[4] = -1;
     spawn.fields60[5] = 4;
     func_15130280(&spawn, 1, 0, 0, arg1, arg2);
-    light.field0 = 3;
-    light.field1 = -1;
-    light.field2 = (randomU32() % 7U) + 6;
-    light.field4 = 0;
+    light.flags = 3;
+    light.updateIndex = -1;
+    light.lifetime = (randomU32() % 7U) + 6;
+    light.typeIndex = 0;
     coordinates[0] = (s32)position->x;
     coordinates[1] = (s32)position->y;
     coordinates[2] = (s32)position->z;
-    lightEffectCreate((u8 *)&light, coordinates, (randomU32() & 1) + 5,
-                 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
+    lightEffectCreate(&light, coordinates, (randomU32() & 1) + 5,
+                 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg1, arg2);
 }
 void func_151C36D8(Vec3f *position, u8 arg1, s32 arg2) {
     Game1EF500EmitterParticle descriptor;
     Game1EF500EmitterSpawn spawn;
-    Game1EF500EmitterLight light;
+    GameLightDescriptor light;
     s32 coordinates[3];
 
     descriptor.field0 = 8;
@@ -888,15 +881,15 @@ void func_151C36D8(Vec3f *position, u8 arg1, s32 arg2) {
     spawn.fields60[4] = -1;
     spawn.fields60[5] = 4;
     func_15130280(&spawn, 1, 0, 0, arg1, arg2);
-    light.field0 = 3;
-    light.field1 = -1;
-    light.field2 = (randomU32() % 7U) + 6;
-    light.field4 = 0;
+    light.flags = 3;
+    light.updateIndex = -1;
+    light.lifetime = (randomU32() % 7U) + 6;
+    light.typeIndex = 0;
     coordinates[0] = (s32)position->x;
     coordinates[1] = (s32)position->y;
     coordinates[2] = (s32)position->z;
-    lightEffectCreate((u8 *)&light, coordinates, (randomU32() & 1) + 5,
-                 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
+    lightEffectCreate(&light, coordinates, (randomU32() & 1) + 5,
+                 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg1, arg2);
 }
 extern s32 currentLevel;
 extern f32 D_800AAA64;
@@ -1100,20 +1093,20 @@ void func_151C3B0C(Game1EF500EmitterOwner *effect, f32 debrisChance, f32 quadCha
         func_15153634(&burst, arg6, effect->fieldC, effect->field1);
     }
     if (randomUnitFloat() < lightChance) {
-        Game1EF500EmitterLight light;
+        GameLightDescriptor light;
         s32 coordinates[3];
         u8 colors[2][3] = { { 0xFF, 0xFF, 0xFF }, { 0xFF, 0xA7, 0xA7 } };
         u8 pick;
 
-        light.field0 = 3;
-        light.field1 = -1;
-        light.field2 = randomU32() % 6 + 3;
-        light.field4 = 0;
+        light.flags = 3;
+        light.updateIndex = -1;
+        light.lifetime = randomU32() % 6 + 3;
+        light.typeIndex = 0;
         coordinates[0] = (s32)state->position30.x;
         coordinates[1] = (s32)state->position30.y;
         coordinates[2] = (s32)state->position30.z;
         pick = randomU32() & 1;
-        lightEffectCreate((u8 *)&light, coordinates, randomU32() % 6 + 10, colors[pick][0], colors[pick][1],
+        lightEffectCreate(&light, coordinates, randomU32() % 6 + 10, colors[pick][0], colors[pick][1],
                           colors[pick][2], 0xFF, 0, 0, effect->fieldC, effect->field1);
     }
 }
