@@ -202,7 +202,7 @@ void func_151938FC(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
 
     if (func_1515C0F8(arg5->owner, &velocity) != 0) {
         if (*(u8 *)((u8 *)arg5->owner + 0xAD) == 0) {
-            delta.x = *(f32 *)(velocity + 0);
+            delta.x = *(f32 *)velocity;
             delta.y = *(f32 *)(velocity + 4);
             delta.z = *(f32 *)(velocity + 8);
             if (!(sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) < D_800A81EC)) {

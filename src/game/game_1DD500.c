@@ -41,7 +41,7 @@ s32 func_151B0050(s32 unused1, s32 unused2, f32 x, f32 y, f32 z, s32 unused3, s3
     random_int1 = randomU32();
     random_float1 = randomUnitFloat();
     random_int2 = randomU32();
-    particleSpawn(position, velocity, (random_float0 * 0) + D_800AA294, (s16) ((random_int0 % 20U) + 0x1F), (random_int1 % 101U) + 0x9B, (random_float1 * D_800AA298) + D_800AA29C, (random_int2 & 1) + 3, 1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg14, 1);
+    particleSpawn(position, velocity, (random_float0 * 0) + D_800AA294, (s16) ((random_int0 % 20U) + 0x1F), (random_int1 % 101U) + 0x9B, (random_float1 * D_800AA298) + D_800AA29C, (random_int2 & 1) + 3, 1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg14, 1); // ORIG: target multiplies random_float0 by a materialised 0.0f (mtc1 zero at 0x151B0100, mul.s at 0x151B0108)
     return 1;
 }
 typedef struct Game1DD500Impact {
@@ -303,12 +303,9 @@ void func_151B0B88(u8 *effect) {
         s32 i;
         u32 count;
 
-        if (list->owner->transform == 0) {
-            goto clear;
-        }
-        head = NULL;
-        last = NULL;
-        if ((list->owner->flags74 & 0xF) != 0xF) {
+        if (list->owner->transform != 0 && (list->owner->flags74 & 0xF) != 0xF) {
+            head = NULL;
+            last = NULL;
             count = 0;
             for (i = 0; i < 11; i++) {
                 Game1DD500Node *node = &list->nodes[i];
@@ -411,11 +408,8 @@ void func_151B0B88(u8 *effect) {
                     } while (list->time > 1.0f && count != 0);
                 }
             }
-        } else {
-        clear:
-            if (list->count != 0) {
-                func_151B1918(effect);
-            }
+        } else if (list->count != 0) {
+            func_151B1918(effect);
         }
     }
     if (failed) {

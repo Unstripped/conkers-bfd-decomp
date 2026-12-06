@@ -372,14 +372,13 @@ s32 func_1519D454(Game1CA420Trail *arg0) {
         delta.y = arg0->current.y - data->transformed.y;
         delta.z = arg0->current.z - data->transformed.z;
         angleDelta = data->field38 - angle;
-        do {} while (0); // FAKE: uopt block boundary so frameDeltaInverse and stepX colour like the target (no as1 label)
-        velocity.x = (arg0->current.x - oldX) * frameDeltaInverse;
-        velocity.y = 0.0f;
-        velocity.z = (arg0->current.z - oldZ) * frameDeltaInverse;
         stepX = delta.x * inverse;
         stepY = delta.y * inverse;
         stepZ = delta.z * inverse;
         stepAngle = angleDelta * inverse;
+        velocity.x = (arg0->current.x - oldX) * frameDeltaInverse;
+        velocity.y = 0.0f;
+        velocity.z = (arg0->current.z - oldZ) * frameDeltaInverse;
         do {
             Game1CA420Particle *particle = &particles[arg0->tail];
 
