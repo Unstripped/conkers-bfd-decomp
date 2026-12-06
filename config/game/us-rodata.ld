@@ -797,6 +797,8 @@ SECTIONS
     .game_rodata_169510 0x800A5188 (INFO) : SUBALIGN(4) { *game_169510.o(.rodata) }
     /* Slot-type switch and scale constants: docs/evidence/data-layout/game_1b0740_jump_table_constants.md. */
     .game_rodata_1b0740 0x800A72F0 (INFO) : SUBALIGN(4) { *game_1B0740.o(.rodata) }
+    /* func_15184368 literal pool: docs/evidence/data-layout/game_1b1600_float_constants.md. */
+    .game_rodata_1b1600_0 0x800A7350 (INFO) : SUBALIGN(4) { *game_1B1600.o(.rodata.1b1600_0) }
     /* Character blood-profile switch: docs/evidence/data-layout/game_blood_jump_tables.md;
      * spray literals: docs/evidence/data-layout/game_rodata_literal_sub_pools.md. */
     .game_rodata_blood_0 0x800A4350 (INFO) : SUBALIGN(4) { *blood.o(.rodata.blood_0) }
@@ -1036,6 +1038,7 @@ __game_rodata_1ed0f0_0_base = ADDR(.game_rodata_1ed0f0_0);
 __game_rodata_1ed0f0_4_base = ADDR(.game_rodata_1ed0f0_4) - 0x4;
 __game_rodata_144c70_0_base = ADDR(.game_rodata_144c70_0);
 __game_rodata_144c70_104_base = ADDR(.game_rodata_144c70_104) - 0x104;
+__game_rodata_1b1600_0_base = ADDR(.game_rodata_1b1600_0);
 ASSERT(SIZEOF(.game_rodata_433f0) == 0xA0, "game_433F0 rodata extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_0) == 0x100, "game_58F80 table at 80096DF8 extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_100) == 0x18, "game_58F80 table at 80096F04 extent changed")
@@ -1618,6 +1621,7 @@ ASSERT(SIZEOF(.game_rodata_169510) == 0x40, "game_169510 table extent changed")
 __game_rodata_169510_payload_size = 0x34;
 ASSERT(SIZEOF(.game_rodata_1b0740) == 0x60, "game_1B0740 table and literal extent changed")
 __game_rodata_1b0740_payload_size = 0x54;
+ASSERT(SIZEOF(.game_rodata_1b1600_0) == 0x28, "game_1B1600 func_15184368 literal pool extent changed")
 
 ASSERT(SIZEOF(.game_rodata_blood_0) == 0x204, "effects/blood first table extent changed")
 ASSERT(SIZEOF(.game_rodata_blood_204) == 0x5C, "effects/blood second table extent changed")

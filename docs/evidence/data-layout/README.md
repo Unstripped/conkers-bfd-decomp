@@ -29,6 +29,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_19F150 func_151720C4 switch table](game_19f150_jump_table.md)
 - [US game_1A5C00 func_151787AC constant](game_1a5c00_float_constant.md)
 - [US game_1BDC20 func_15190898 constant](game_1bdc20_float_constant.md)
+- [US game_1B1600 func_15184368 constants](game_1b1600_float_constants.md)
 - [US pipeexplode func_150B2740 constant](pipeexplode_float_constant.md)
 - [US game_1F3780 func_151C6A28 constant](game_1f3780_float_constant.md)
 - [US game_1D0840 func_151A37C0 constant](game_1d0840_float_constant.md)
