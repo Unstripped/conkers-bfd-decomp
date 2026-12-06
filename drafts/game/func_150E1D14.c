@@ -1,16 +1,16 @@
-// func_150E1D14 (src/game/game_10EF60.c): stage 4: full=496 text=470 reloc=0 shape=84; D10R first pass: control flow, callee-saved set (s0 only) and frame 0x128 match, 756 vs 754 insns; float zero spelling classes matter (all 0.0f colours one zero into f20; first ribbonEffectCreate's f32 zeros as int 0 avoids it); first rotation needs scalar x/y/z = -1/0/0 folded into an f32 dir[3] (memory, dir[2] stored and reloaded); remaining: yaw rotation mul operand order (array dir[2] deeper -> (z,c); Vec3f dir with dead 'dirp = &dir' gives target (c,z) arithmetic but +2 uopt temp words, frame 0x130), fieldD6 load not PRE'd into predecessors at the fieldD6 > 0 join (target reuses v0, mine reloads in beqzl slot x2), stepY kept in its home (0x120) in target, temp slots 0x98/0x9C vs mine 0x94
-typedef struct D10RPlayerSlot {
+// func_150E1D14 (src/game/game_10EF60.c): stage 4: full=496 text=470 reloc=0 shape=84; D10V lever pass (rules derived, no match): (1) target's second-rotation dir.x/dir.z loads are uopt-coloured f12/f2 with real multiplies by the reloaded zero: only a vreg Vec3f whose .z def is an expression uopt folds after copy propagation (dir.z = cosine * z, as1probe-free test y6: struct 116->81, 755 insns) reproduces it; f32 dir[3] gives memory-var loads in ring temps; dir.z = z (0.0f, 0, chained, z = y, at function top) is constant-propagated and the products fold (753 insns); natural form not found. (2) target uop temps start at -140: one fewer declared/cfe word than this draft (its cfe temp for fieldFD-- == 0 is at -140), so drop one unreferenced trailing local (dist/x/y/z) once the Vec3f items add their temp words. (3) fieldD6 > 0 join: target's compare-block reload lh v0 (after sh) is the same PRE candidate as the join load; here it is a ring temp (t4), so the join reloads; spellings -= vs = x - , swapped compare, nested (x -= f) < tested in .scratch/D10V z1-z3. Notes: .scratch/D10V/notes.txt
+typedef struct D10VPlayerSlot {
     /* 0x00 */ s16 angle;
     /* 0x02 */ s8 pitch;
     /* 0x03 */ u8 chance;
     /* 0x04 */ Vec3f position;
     /* 0x10 */ Vec3f normal;
-} D10RPlayerSlot;
+} D10VPlayerSlot;
 
-typedef struct D10RPlayerData {
+typedef struct D10VPlayerData {
     /* 0x00 */ u8 pad0[0x12];
     /* 0x12 */ s16 angle;
-} D10RPlayerData;
+} D10VPlayerData;
 
 extern s32 frameTicks;
 extern u8 multiplayerActive;
@@ -113,19 +113,19 @@ void func_150E1D14(Game10EF60Effect *effect) {
             surface = 0;
             if (player != 0xFF) {
                 owner = (struct127 *)effect->owner;
-                angle = owner->movingAngle - ((D10RPlayerData *)owner->playerData)->angle;
-                if (angle == ((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->angle &&
-                    owner->unk1D1 == ((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->pitch) {
-                    effect->target_x = ((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->position.x;
-                    effect->target_y = ((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->position.y;
-                    effect->target_z = ((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->position.z;
+                angle = owner->movingAngle - ((D10VPlayerData *)owner->playerData)->angle;
+                if (angle == ((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->angle &&
+                    owner->unk1D1 == ((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->pitch) {
+                    effect->target_x = ((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->position.x;
+                    effect->target_y = ((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->position.y;
+                    effect->target_z = ((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->position.z;
                     if (!multiplayerActive &&
-                        func_151EF610() % 100 < ((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->chance) {
+                        func_151EF610() % 100 < ((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->chance) {
                         delta.x = effect->target_x - effect->x;
                         delta.y = effect->target_y - effect->y;
                         delta.z = effect->target_z - effect->z;
-                        vec3Scale(&((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->normal,
-                                  func_150AD900(&((D10RPlayerSlot *)&D_800D9960[player * 0x1C])->normal.x, &delta.x) *
+                        vec3Scale(&((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->normal,
+                                  func_150AD900(&((D10VPlayerSlot *)&D_800D9960[player * 0x1C])->normal.x, &delta.x) *
                                       2.0f,
                                   &bounce);
                         vec3Subtract(&delta, &bounce, &bounce);
