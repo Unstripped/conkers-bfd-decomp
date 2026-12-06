@@ -235,7 +235,7 @@ enum SoundOutputMode {
 
 extern s8 D_800E0BE9;
 extern s32 unlockFlags;
-void func_151E3344(s32, s32, s32, s32, s32);
+void func_151E3344();
 extern s32 frameTicks;
 
 void func_151DF1BC(void) {
@@ -1190,7 +1190,368 @@ void menuLoadSavedGame(void) {
     D_800E0BB1 = 1;
     func_151E7EF8();
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_20AE20/func_151E3344.s")
+f32 func_15047D60(f32);
+f32 catmullRomEvaluate(f32 *, s32, f32);
+extern f32 D_8008FE38;
+extern f32 D_8008FE3C;
+extern s8 D_8008FDE4;
+extern s8 D_800E0BE3;
+extern s8 D_800AB64C[];
+extern u8 D_800AB89C[];
+extern u8 D_800AB8A0[];
+extern u8 D_800AB8A4[];
+extern u8 D_800AB8A8[];
+extern u8 D_800AB8AC[];
+extern u8 D_800AB8B0[];
+extern u8 D_800AB8B4[];
+extern u8 D_800AB8B8[];
+extern u8 D_800AB8BC[];
+extern u8 D_800AB8C4[];
+extern u8 D_800AB8C8[];
+
+void func_151E3344(mask, animate, slide, alpha, fade)
+s32 mask;
+s32 animate;
+s32 slide;
+u8 alpha;
+s8 fade;
+{
+    s32 i;
+    s32 j;
+    s32 x;
+    s32 y;
+    s32 row;
+    s32 count;
+    s32 k;
+    s32 half;
+    s32 top;
+    s32 rows;
+    s32 step;
+    s32 offset;
+    s32 value;
+    s32 orig;
+    s32 kind;
+    s32 selRow;
+    s32 itemAlpha;
+    f32 xs[15];
+    f32 ys[14];
+    f32 t;
+    s8 shown;
+    s32 old;
+    s32 yoff;
+    s32 x0;
+    s32 x1;
+
+    count = 0;
+    for (i = 0; i < 23; i++) {
+        if ((1 << i) & mask) {
+            count++;
+        }
+    }
+    half = count >> 1;
+    k = half;
+    if (slide && menuSlideOffset != 0.0f) {
+        *(u16 *)(D_8008FDD4 + 0x20) &= ~3;
+    }
+    top = 0x46;
+    if (animate) {
+        rows = half;
+        if (count >= 4 && (count & 1)) {
+            rows = half + 1;
+        }
+        step = 0x82 / (rows + 1);
+        if (count >= 4) {
+            step -= 5;
+        }
+        for (i = 0; i < count; i++) {
+            j = i + 1;
+            ys[i + 1] = top;
+            if (i == 0) {
+                xs[j] = 148.0f;
+                top += step;
+            } else if (i < half) {
+                xs[j] = 222.0f;
+                top += step;
+                if (i + 1 != half || (count & 1)) {
+                    top += 0x10;
+                }
+            } else if (i == half) {
+                if (count & 1) {
+                    xs[j] = 222.0f;
+                } else {
+                    xs[j] = 148.0f;
+                    top -= step;
+                }
+            } else {
+                top -= step;
+                top -= 0x10;
+                xs[j] = 74.0f;
+            }
+        }
+        top = 0x46;
+        xs[0] = xs[count];
+        ys[0] = ys[count];
+        xs[count + 1] = xs[1];
+        ys[count + 1] = ys[1];
+        xs[count + 2] = xs[2];
+        ys[count + 2] = ys[2];
+        t = func_15047D60(D_8008FE38 * 3.14159f - 1.570795f) * 0.5f + 0.5f;
+        k = 0;
+        for (i = 0; i < 23; i++) {
+            if (i < optionsCursor && ((1 << i) & mask)) {
+                k++;
+            }
+        }
+        if (k >= count) {
+            k = 0;
+        }
+    }
+    if (fade) {
+        D_800E0A82 += 0x5C;
+        if (D_800E0A82 >= 0x100) {
+            D_800E0A82 = 0xFF;
+        }
+        itemAlpha = D_800E0A82;
+        if (itemAlpha < 0) {
+            itemAlpha = -itemAlpha;
+        }
+        itemAlpha = (alpha * itemAlpha) >> 8;
+        if (itemAlpha >= 0xFE) {
+            itemAlpha = 0xFF;
+        }
+        if (D_800E0A82 < 0) {
+            shown = D_800E0A84;
+        } else {
+            shown = modeOptions[optionsCursor];
+        }
+    } else {
+        D_800E0A82 = 0xFF;
+        itemAlpha = alpha;
+    }
+    selRow = 0;
+    offset = 0;
+    row = 0;
+    for (i = 0; i < 23; i++) {
+        kind = D_800AB64C[offset + 1];
+        if ((1 << i) & mask) {
+            value = modeOptions[i];
+            if (i == optionsCursor) {
+                selRow = row;
+            }
+            if (animate) {
+                x = catmullRomEvaluate(xs, k, t);
+                y = catmullRomEvaluate(ys, k, t);
+                k--;
+                if (k < 0) {
+                    k += count;
+                }
+            } else {
+                y = top;
+                x = 0x94;
+                top += 0x22;
+            }
+            hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, itemAlpha);
+            hudLayoutSetPosition(x, y);
+            if (D_800AB64C[offset] >= 0) {
+                hudLayoutQueue(textStringTable[D_800AB64C[offset]]);
+            } else if (D_800AB64C[offset] < -1) {
+                hudLayoutSetPosition(x, y + 9);
+                hudLayoutQueue(D_800AB89C, -D_800AB64C[offset]);
+                hudLayoutSetPosition(x, y + 0x16);
+            }
+            if (i == optionsCursor && D_8008FE38 <= 0.0f) {
+                hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, itemAlpha);
+                if (fade) {
+                    value = shown;
+                }
+            } else if (fade) {
+                hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
+            } else {
+                hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha >> 2);
+            }
+            if (kind < 0) {
+                if (kind < -1) {
+                    hudLayoutQueue(D_800AB8A0, value - kind);
+                }
+            } else {
+                switch (kind) {
+                case 0x7F:
+                    hudLayoutQueue(textStringTable[value != 0]);
+                    break;
+                case 0x7E:
+                    hudLayoutQueue(D_800AB8A4, value);
+                    break;
+                case 0x7A:
+                    if (value == 0) {
+                        hudLayoutQueue(D_800AB8A8, textStringTable[0x73]);
+                    } else {
+                        hudLayoutQueue(D_800AB8AC, value);
+                    }
+                    break;
+                case 0x7B:
+                    if (D_800E0BE3 >= 3) {
+                        hudLayoutQueue(D_800AB8B0, textStringTable[0x2D]);
+                    } else {
+                        hudLayoutQueue(D_800AB8B4, value);
+                    }
+                    break;
+                case 0x7C:
+                    hudLayoutQueue(D_800AB8B8, value * 1000);
+                    break;
+                case 0x7D:
+                    if (value >= 3) {
+                        hudLayoutQueue(D_800AB8BC, value, textStringTable[0x72]);
+                    } else {
+                        hudLayoutQueue(textStringTable[0x73]);
+                    }
+                    break;
+                default:
+                    hudLayoutQueue(textStringTable[D_800AB64C[offset + value + 1]]);
+                    break;
+                }
+            }
+            row++;
+        }
+        switch (kind) {
+        case 0x7A:
+        case 0x7B:
+        case 0x7C:
+        case 0x7D:
+        case 0x7E:
+        case 0x7F:
+            offset += 2;
+            break;
+        default:
+            if (kind >= 0) {
+                offset += modeOptionMaximums[i] + 2;
+            } else {
+                offset += 2;
+            }
+            break;
+        }
+        if (modeOptions[i] < modeOptionMinimums[i]) {
+            modeOptions[i] = modeOptionMinimums[i];
+            modeOptionsChanged = 1;
+        }
+        if (modeOptionMaximums[i] < modeOptions[i]) {
+            modeOptions[i] = modeOptionMaximums[i];
+            modeOptionsChanged = 1;
+        }
+    }
+    offset = optionsCursor;
+    top = 1;
+    if (D_800E0A82 != 0xFF) {
+        *(u16 *)(D_8008FDD4 + 0x20) = 0;
+    }
+    old = modeOptions[offset];
+    orig = offset;
+    if (D_8008FE38 <= 0.0f) {
+        i = 0;
+        if (animate) {
+            if (*(u16 *)(D_8008FDD4 + 0x20) & 1) {
+                modeOptions[offset]++;
+                modeOptionsChanged = 1;
+                i = 1;
+            } else if (*(u16 *)(D_8008FDD4 + 0x20) & 2) {
+                modeOptions[offset]--;
+                modeOptionsChanged = 1;
+                i = 1;
+            } else if (*(u16 *)(D_8008FDD4 + 0x20) & 8) {
+                D_8008FE3C = 0.075f;
+            } else if (*(u16 *)(D_8008FDD4 + 0x20) & 4) {
+                offset--;
+                if (offset < 0) {
+                    offset += 23;
+                }
+                top = 0;
+                D_8008FE3C = -0.075f;
+                D_8008FE38 = 1.0f;
+            }
+            if (i && offset == 2) {
+                modeOptions[3] = 2;
+            }
+        } else {
+            if (*(u16 *)(D_8008FDD4 + 0x20) & 4) {
+                modeOptions[offset]--;
+                modeOptionsChanged = 1;
+                i = 1;
+            } else if (*(u16 *)(D_8008FDD4 + 0x20) & 8) {
+                modeOptions[offset]++;
+                modeOptionsChanged = 1;
+                i = 1;
+            } else if (*(u16 *)(D_8008FDD4 + 0x20) & 2) {
+                D_8008FE3C = 1.0f;
+            } else if (*(u16 *)(D_8008FDD4 + 0x20) & 1) {
+                offset--;
+                if (offset < 0) {
+                    offset += 23;
+                }
+                top = 0;
+                D_8008FE38 = 0.0f;
+            }
+            if (i && offset == 2) {
+                modeOptions[3] = 2;
+            }
+        }
+        if (*(u16 *)(D_8008FDD4 + 0x20) & 0xF) {
+            func_10010F30(0x4FF, 0x4650, 0x40, 0, 0);
+        }
+        if (modeOptions[offset] < modeOptionMinimums[offset]) {
+            modeOptions[offset] = modeOptionMaximums[offset];
+            modeOptionsChanged = 1;
+        }
+        if (modeOptionMaximums[offset] < modeOptions[offset]) {
+            modeOptions[offset] = modeOptionMinimums[offset];
+            modeOptionsChanged = 1;
+        }
+    }
+    D_8008FE38 += D_8008FE3C * frameTicks;
+    if (D_8008FE38 >= 1.0f) {
+        offset++;
+        if (offset >= 23) {
+            offset -= 23;
+        }
+        D_8008FE3C = 0.0f;
+        D_8008FE38 = 0.0f;
+    } else if (D_8008FE38 <= 0.0f) {
+        D_8008FE3C = 0.0f;
+        D_8008FE38 = 0.0f;
+    }
+    while (top && !((1 << offset) & mask)) {
+        offset++;
+        if (offset >= 23) {
+            offset -= 23;
+        }
+    }
+    while (!top && !((1 << offset) & mask)) {
+        offset--;
+        if (offset < 0) {
+            offset += 23;
+        }
+    }
+    if (offset == orig && old != modeOptions[offset]) {
+        D_800E0A82 = -0xFF;
+        D_800E0A84 = old;
+    }
+    optionsCursor = offset;
+    if (slide) {
+        x0 = 100;
+        x1 = 100;
+        i = (x0 + menuSlideOffset * (x1 - x0)) * 0.5f;
+        yoff = (D_8008FDE4 * 0x22 + 0x46) + menuSlideOffset * ((selRow - D_8008FDE4) * 0x22);
+        i += 20.0f * func_15047D60(menuSlideOffset * 3.1415f);
+        hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
+        hudLayoutQueueAt(i + 0x94, yoff, 1, D_800AB8C4, 0x1A);
+        hudLayoutQueueAt(0x94 - i, yoff, 1, D_800AB8C8, 0x1A);
+        if (selRow != D_8008FDE4) {
+            menuSlideOffset += 0.1f * frameTicks;
+            if (menuSlideOffset >= 1.0f) {
+                D_8008FDE4 = selRow;
+                menuSlideOffset = 0.0f;
+            }
+        }
+    }
+}
 void func_151E4264(void) {
     if (D_8008FD80 != 0) {
         D_8008FD80 = 0;

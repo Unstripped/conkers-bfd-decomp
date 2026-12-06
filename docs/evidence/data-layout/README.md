@@ -132,6 +132,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_6CEA0 func_1503F9F0 function-local static](game_6cea0_static_data.md)
 - [US game_13F9D0 func_15112520 function-local static](game_13f9d0_static_data.md)
 - [US game_20AE20 func_151E43DC function-local static](game_20ae20_static_data.md)
+- [US game_20AE20 func_151E3344 option-menu switch tables and literals](game_20ae20_jump_tables.md)
 - [US game_131F30 func_15104A80 local initializers](game_131f30_local_initializers.md)
 - [US game_1EF500 func_151C3B0C local initializers](game_1ef500_local_initializers.md)
 - [US game_121A20 streak float constants](game_121a20_float_constants.md)

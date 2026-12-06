@@ -823,7 +823,7 @@ SECTIONS
     .game_rodata_39750 0x800960F0 (INFO) : SUBALIGN(4) { *game_39750.o(.rodata) }
     /* Sixteen ROM-proven entries: docs/evidence/data-layout/game_3ba70_jump_table.md. */
     .game_rodata_3ba70 0x800961D0 (INFO) : SUBALIGN(4) { *game_3BA70.o(.rodata) }
-    /* Two ten-entry ROM-proven tables: docs/evidence/data-layout/game_20bda0_jump_table.md. */
+    /* Four ROM-proven tables and six literals: docs/evidence/data-layout/game_20ae20_jump_tables.md. */
     .game_rodata_20ae20 0x800AB994 (INFO) : SUBALIGN(4) { *game_20AE20.o(.rodata) }
     /* The TU's own .bss, defined in C: docs/evidence/data-layout/game_20ae20_bss.md. */
     .game_bss_20ae20 0x800E0A80 (NOLOAD) : SUBALIGN(16) { *game_20AE20.o(.bss) }
@@ -1265,8 +1265,8 @@ __game_rodata_3ba70_payload_size = 0x40;
 ASSERT(SIZEOF(.game_rodata_39750) == 0xE0, "game_39750 table and literal pool extent changed")
 __game_rodata_39750_payload_size = 0xD4;
 
-ASSERT(SIZEOF(.game_rodata_20ae20) == 0x50, "game_20AE20 table extent changed")
-__game_rodata_20ae20_payload_size = 0x50;
+ASSERT(SIZEOF(.game_rodata_20ae20) == 0xA0, "game_20AE20 table and literal extent changed")
+__game_rodata_20ae20_payload_size = 0x98;
 ASSERT(SIZEOF(.game_bss_20ae20) == 0x1B0, "game_20AE20 .bss extent changed")
 
 ASSERT(SIZEOF(.game_rodata_138b40) == 0x90, "game_138B40 table extent changed")

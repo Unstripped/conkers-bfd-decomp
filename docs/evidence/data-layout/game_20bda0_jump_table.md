@@ -94,3 +94,11 @@ emits the same two tables and nothing else: `.game_rodata_20ae20` places
 symbol, and `config/data/us.json` names the merged source. The TU's `.rodata` holds the former
 20F9A0's literals and tables too (`0x800AB570..0x800ABA8F`), so a newly matched function of the
 file that emits `.rodata` changes this extent and needs a `scripts/split_game_rodata.py` layout.
+
+## func_151E3344 (continue unit 2026-12-05)
+
+`func_151E3344` follows `func_151E2404` in the file, and its two six-entry tables and six float literals continue
+these tables contiguously in ROM (`0x800AB9E4..0x800ABA2B`). The object's `.rodata` becomes 0xA0 bytes with a 0x98
+payload, so the mapping stays whole at `0x800AB994` with a new size assertion and payload-size symbol; a split
+layout is needed only when a new function's words do not continue the object in ROM. See
+[func_151E3344 tables and literals](game_20ae20_jump_tables.md).
