@@ -15,8 +15,8 @@ f32 func_15047C00(f32);
 void func_1517E05C(s32, s32, s32);
 extern f32 D_800A6C94;
 
-void func_15165F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                   s32 arg5, s32 arg6, u8 arg7, s32 arg8) {
+void func_15165F80(s32 heading, s32 x, s32 y, s32 z, s32 growthRate,
+                   s32 life, s32 arg6, u8 arg7, s32 arg8) {
     u8 *cursor;
     u8 *effect;
     f32 angle;
@@ -27,16 +27,16 @@ void func_15165F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     if (effect == 0) {
         return;
     }
-    if (arg0 == -1) {
+    if (heading == -1) {
         i = 0;
         cursor = effect;
         do {
             i += 0x40;
             cursor += 0x40;
-            *(s16 *)(cursor - 0x2E) = arg2;
-            *(s16 *)(cursor - 0x1E) = arg2;
-            *(s16 *)(cursor - 0xE) = arg2;
-            *(s16 *)(cursor + 2) = arg2;
+            *(s16 *)(cursor - 0x2E) = y;
+            *(s16 *)(cursor - 0x1E) = y;
+            *(s16 *)(cursor - 0xE) = y;
+            *(s16 *)(cursor + 2) = y;
             *(s16 *)(cursor - 0x2A) = 0;
             *(s16 *)(cursor - 0x1A) = 0;
             *(s16 *)(cursor - 0xA) = 0;
@@ -44,7 +44,7 @@ void func_15165F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         } while (i != 0x80);
         effect[0x95] = 0;
     } else {
-        angle = (f32)arg0 * D_800A6C94;
+        angle = (f32)heading * D_800A6C94;
         effect[0x91] = (s32)(func_15047D60(angle) * 127.0f);
         effect[0x90] = (s32)(-func_15047C00(angle) * 127.0f);
         effect[0x95] = 1;
@@ -64,15 +64,15 @@ void func_15165F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         *(s16 *)(cursor2 + 8) = 0x2000;
         *(s16 *)(cursor2 + 0xA) = 0x2800;
     } while (j != 2);
-    *(s16 *)(effect + 0x9A) = arg2;
+    *(s16 *)(effect + 0x9A) = y;
     *(s16 *)(effect + 0x9E) = 1;
-    effect[0x92] = arg5;
-    effect[0x93] = arg5;
-    *(s16 *)(effect + 0x98) = arg1;
-    *(s16 *)(effect + 0x9C) = arg3;
-    *(s16 *)(effect + 0x96) = arg4;
+    effect[0x92] = life;
+    effect[0x93] = life;
+    *(s16 *)(effect + 0x98) = x;
+    *(s16 *)(effect + 0x9C) = z;
+    *(s16 *)(effect + 0x96) = growthRate;
     effect[0x94] = arg6;
-    func_1517E05C(arg1, arg2, arg3);
+    func_1517E05C(x, y, z);
     }
 }
 void func_1517E05C(s32, s32, s32);
@@ -88,8 +88,8 @@ typedef struct Game193430Quad {
     Game193430Vertex vertices[4];
 } Game193430Quad;
 
-void func_15166118(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                   s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
+void func_15166118(s32 pitch, s32 yaw, s32 x, s32 y, s32 z,
+                   s32 growthRate, s32 life, s32 arg7, u8 arg8, s32 arg9) {
     s32 i;
     u8 *effect;
 
@@ -107,43 +107,43 @@ void func_15166118(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
             ((Game193430Quad *)(effect + 0x10))[i].vertices[3].texcoord[1] = 0x2800;
         }
         *(s16 *)(effect + 0x9E) = 1;
-        effect[0x92] = arg6;
-        effect[0x93] = arg6;
-        *(s16 *)(effect + 0x98) = arg2;
-        *(s16 *)(effect + 0x9A) = arg3;
-        *(s16 *)(effect + 0x9C) = arg4;
-        *(s16 *)(effect + 0x96) = arg5;
+        effect[0x92] = life;
+        effect[0x93] = life;
+        *(s16 *)(effect + 0x98) = x;
+        *(s16 *)(effect + 0x9A) = y;
+        *(s16 *)(effect + 0x9C) = z;
+        *(s16 *)(effect + 0x96) = growthRate;
         effect[0x94] = arg7;
-        effect[0xA0] = arg0;
-        effect[0xA1] = arg1;
-        func_1517E05C(arg2, arg3, arg4);
+        effect[0xA0] = pitch;
+        effect[0xA1] = yaw;
+        func_1517E05C(x, y, z);
     }
 }
 typedef struct {
     u8 pad_0[0x92];
-    u8 field_92;
+    u8 life;
     u8 pad_93[3];
-    s16 field_96;
+    s16 growthRate;
     u8 pad_98[6];
-    s16 field_9E;
+    s16 size;
 } Game193430State;
 
 extern s32 frameTicks;
 
-void func_15166204(Game193430State *arg0) {
-    s32 temp_v0;
+void func_15166204(Game193430State *effect) {
+    s32 remaining;
 
-    arg0->field_9E = arg0->field_9E + (arg0->field_96 * frameTicks);
-    temp_v0 = arg0->field_92;
-    temp_v0 -= frameTicks;
-    if (temp_v0 <= 0) {
-        effectNodeDestroy(arg0);
+    effect->size = effect->size + (effect->growthRate * frameTicks);
+    remaining = effect->life;
+    remaining -= frameTicks;
+    if (remaining <= 0) {
+        effectNodeDestroy(effect);
         return;
     }
-    arg0->field_92 = temp_v0;
+    effect->life = remaining;
 }
 extern u8 drawBufferIndex;
-Gfx *func_15166268(Gfx *gdl, u8 *effect, s32 arg2) {
+Gfx *func_15166268(Gfx *gdl, u8 *effect, s32 unused) {
     s32 i;
     s32 x;
     s32 y;
@@ -257,7 +257,7 @@ extern s32 D_800DD224;
 extern void *D_800DD228;
 extern s32 D_800DD230;
 
-void func_151668B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_151668B8(void *arg0, s32 unused0, s32 unused1, s32 unused2) {
     u8 changed;
     s16 offset;
 
