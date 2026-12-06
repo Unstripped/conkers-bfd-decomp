@@ -1528,10 +1528,10 @@ void func_15079A28(void) {
     currentActor->pad252[0] = scriptOperand0;
     currentActor->pad252[1] = scriptOperand1;
 }
-extern s16 *D_800D2110;
+extern s16 *descriptorSpawnTimers;
 
 void func_15079A58(void) {
-    D_800D2110[currentActor->pad10F[0x30]] = (scriptOperand0 << 8) + scriptOperand1;
+    descriptorSpawnTimers[currentActor->pad10F[0x30]] = (scriptOperand0 << 8) + scriptOperand1;
 }
 
 

@@ -13,7 +13,7 @@
  * - func_1509093C
  * - func_150911F4
  * - func_150918EC
- * - func_15093B58
+ * - hudRadarDraw
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -339,7 +339,7 @@ typedef struct GameBC510Command {
 GameBC510Command *healthSlicesDraw(GameBC510Command *, s32);
 GameBC510Command *func_150918EC(GameBC510Command *);
 GameBC510Command *func_150938BC(GameBC510Command *);
-GameBC510Command *func_15093B58(GameBC510Command *, s32, s16 *, s32, s32);
+GameBC510Command *hudRadarDraw(GameBC510Command *, s32, s16 *, s32, s32);
 GameBC510Command *screenParticlesDraw(GameBC510Command *);
 GameBC510Command *func_150911F4(GameBC510Command *);
 void *spriteBeginDraw(void *);
@@ -379,7 +379,7 @@ GameBC510Command *hudDraw(register GameBC510Command *dl) {
         } else {
             for (index = 0; index < 33; index++) *(rows + index) = index;
         }
-        dl = func_15093B58(dl, step, rows, 0x2C30, 1);
+        dl = hudRadarDraw(dl, step, rows, 0x2C30, 1);
     }
     if (healthHudPosition != (f32)healthHudPositions) dl = healthSlicesDraw(dl, 0);
     else if (healthSliceModel != 0) {
@@ -778,4 +778,4 @@ GameBC510Command *func_150938BC(GameBC510Command *dl) {
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = D_800D2448; }
     return dl;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_15093B58.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/hudRadarDraw.s")

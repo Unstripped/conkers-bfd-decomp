@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - scenePointsUpdate
- * - func_150A11C4
+ * - scenePointActorUpdate
  * - func_150A1DA0
  * - func_150A24C0
  * - scenePointApplyMode
@@ -338,7 +338,7 @@ void dialogueRequest(void *, void *, s32, s32, s32);
 void func_151AE06C(void *, void *);
 void func_1501D348(s32, s32, s32, s32, s32);
 
-void func_150A11C4(D11LActor *actor) {
+void scenePointActorUpdate(D11LActor *actor) {
     u32 i;
     u32 base;
     u64 *wordp;

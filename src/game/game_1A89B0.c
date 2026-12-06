@@ -10,7 +10,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_sorted_record_object_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1517BBAC
+ * - recordBillboardsBuild
  * - func_1517D7B0
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -176,7 +176,7 @@ void recordTableSort(s32 first, s32 last) {
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1A89B0/func_1517BBAC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_1A89B0/recordBillboardsBuild.s")
 void func_1517CFC4(void) {
     s32 i;
 
@@ -374,7 +374,7 @@ typedef struct Game1A89B0StateSlot {
     s32 active;
     u8 pad4[0x64];
 } Game1A89B0StateSlot;
-void func_1517BBAC(s32, s32, s32, s32, f32, s32, s32, s32);
+void recordBillboardsBuild(s32, s32, s32, s32, f32, s32, s32, s32);
 extern u8 actors[];
 
 void func_1517DE5C(void) {
@@ -384,7 +384,7 @@ void func_1517DE5C(void) {
         for (i = 0; i < 15; i++) {
             ((Game1A89B0ActiveRecord *)&D_800DDA90)[i].active = 0;
         }
-        func_1517BBAC((s32)*(f32 *)(actors + 0x14),
+        recordBillboardsBuild((s32)*(f32 *)(actors + 0x14),
             (s32)*(f32 *)(actors + 0x18),
             (s32)*(f32 *)(actors + 0x1C), 1500,
             *(f32 *)((u8 *)cameras + 0x380),

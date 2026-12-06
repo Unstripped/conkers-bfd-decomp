@@ -12,8 +12,8 @@ s32 func_15081C20(Vec3f *, Vec3f *, struct127 *, Vec3f *, Vec3f *, f32 *, f32 *)
 #ifndef PROTO_SKIP_func_15081E0C
 void func_15081E0C(struct127 *, u16, u8);
 #endif
-#ifndef PROTO_SKIP_func_150825C0
-s32 func_150825C0(s32, s32);
+#ifndef PROTO_SKIP_descriptorTrySpawnActor
+s32 descriptorTrySpawnActor(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1508295C
 void func_1508295C(s32, s32, s32);

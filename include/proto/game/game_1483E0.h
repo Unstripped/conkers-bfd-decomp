@@ -20,8 +20,8 @@ void placedObjectSlideUpdate(struct Game1483E0Mover *);
 #ifndef PROTO_SKIP_objectSwingUpdate
 void objectSwingUpdate(struct Game1483E0Rotation *);
 #endif
-#ifndef PROTO_SKIP_func_1511B7D4
-void func_1511B7D4(struct Game1483E0RotateMesh *);
+#ifndef PROTO_SKIP_meshRotateVerticesByNeighborAngle
+void meshRotateVerticesByNeighborAngle(struct Game1483E0RotateMesh *);
 #endif
 #ifndef PROTO_SKIP_objectAlphaFromLightWave
 void objectAlphaFromLightWave(void *);
@@ -47,8 +47,8 @@ void func_1511C638(void *);
 #ifndef PROTO_SKIP_func_1511CB2C
 void func_1511CB2C(s32, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1511CB44
-void func_1511CB44(struct D10HFlameMesh *);
+#ifndef PROTO_SKIP_meshWaveSurfaceUpdate
+void meshWaveSurfaceUpdate(struct D10HFlameMesh *);
 #endif
 #ifndef PROTO_SKIP_meshUvPulseFollowObject
 void meshUvPulseFollowObject(struct D8BNPulseMesh *);

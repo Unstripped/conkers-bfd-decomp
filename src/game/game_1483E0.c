@@ -7,9 +7,9 @@
  *
  * TODO: Implement these source-unit functions:
  * - objectSwingUpdate
- * - func_1511B7D4
+ * - meshRotateVerticesByNeighborAngle
  * - func_1511BEBC
- * - func_1511CB44
+ * - meshWaveSurfaceUpdate
  * - meshUvPulseFollowObject
  * - func_1511D9E4
  * - func_1511DF6C
@@ -341,7 +341,7 @@ typedef struct Game1483E0RotateMesh {
     f32 previous[2];
 } Game1483E0RotateMesh;
 
-void func_1511B7D4(Game1483E0RotateMesh *mesh) {
+void meshRotateVerticesByNeighborAngle(Game1483E0RotateMesh *mesh) {
     u8 *pairs;
     s32 count;
     s32 dx;
@@ -712,7 +712,7 @@ extern f32 D_800A31FC;
 extern s32 D_800902D8;
 void func_15094AB8(s32, s32, s32, f32, s32, s32);
 
-void func_1511CB44(D10HFlameMesh *mesh) {
+void meshWaveSurfaceUpdate(D10HFlameMesh *mesh) {
     D10HFlameVertex *dst;
     D10HFlameVertex *src;
     s32 i;

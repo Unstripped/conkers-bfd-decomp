@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_code_selected_callback_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1518D6E0
+ * - effectAttachedEmitterUpdate
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -332,7 +332,7 @@ void matrixTransformOffset(f32 *, f32 *, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 f32 randomUnitFloat(void);
 
-void func_1518D6E0(D10VEmitter *effect) {
+void effectAttachedEmitterUpdate(D10VEmitter *effect) {
     D10VEmitter *self;
     s8 destroy;
     u8 mode;

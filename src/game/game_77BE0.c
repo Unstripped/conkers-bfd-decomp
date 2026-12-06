@@ -54,7 +54,7 @@ void func_1508295C(s32, s32, s32);
 void actorDestroy(u8 *, s32);
 void func_1507D4F8(s32);
 s32 func_1504C8BC(struct127 *);
-void func_150A11C4(void *);
+void scenePointActorUpdate(void *);
 void func_150A278C(void *);
 void func_1507E73C(s32 *);
 void func_1504AF10(struct127 *actor, s32 destroying, s32 detach);
@@ -140,7 +140,7 @@ void func_1504A730(void) {
             D_800CC280 = 0;
         }
         if (actor->playerIndex != 0xFF) {
-            func_150A11C4(actor);
+            scenePointActorUpdate(actor);
         } else if (actor->unkF8 & 0x400000) {
             func_150A278C(actor);
         }

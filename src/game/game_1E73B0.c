@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_151BA084
- * - func_151BA518
+ * - effectSpawnObjectBursts
  * - func_151BB0E0
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -316,7 +316,7 @@ extern Vec3f D_800AA6A8[];
 extern Vec3f D_800AA6D8[];
 extern f32 D_800AA708[];
 
-void func_151BA518(void *arg0, u8 arg1, s32 arg2) {
+void effectSpawnObjectBursts(void *arg0, u8 arg1, s32 arg2) {
     D11KEffect effect;
     D11KHit hit;
     Vec3f angles;

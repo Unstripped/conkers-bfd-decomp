@@ -1423,7 +1423,7 @@ typedef struct D10UActor {
 #define D10U_TARGET(set, i) ((D10UCameraTarget *)((u8 *)cutsceneTrackTargets[set] + (i) * 8))
 
 s32 func_15023264(s32, s32);
-void func_15128CB0(void *);
+void cameraProcessCommands(void *);
 void billboardQueuePushForCamera(s16, s16, s16, s32, s32, s32);
 
 void func_15020EC4(s32 set) {
@@ -1466,7 +1466,7 @@ void func_15020EC4(s32 set) {
                     if ((u8)D_800C3671 == 0) {
                         cameraQueueCommand(camera, 5, set);
                     }
-                    func_15128CB0(camera);
+                    cameraProcessCommands(camera);
                 }
                 if (D10U_KEY(set, i)->alpha == -9999.0f) {
                     D_800C3600.fov = 0.0f;

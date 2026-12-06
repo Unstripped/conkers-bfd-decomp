@@ -75,7 +75,7 @@ void func_15145A50(u8 *);
 void func_15181D70(s32);
 void func_15181DC8(s32);
 void func_151A6C90(void *, u8, s32);
-void func_151BA518(void *, s32, s32);
+void effectSpawnObjectBursts(void *, s32, s32);
 void func_151C9740(u8 *, u8, s32);
 void func_151CFA4C(void *, s32, s32);
 void func_151D22B0(void *, s32, s32);
@@ -571,7 +571,7 @@ s32 func_1507D754(struct127 *actor) {
     case 0x28:
     case 0x77:
         spawn = NULL;
-        func_151BA518(actor, 0xFF, 1);
+        effectSpawnObjectBursts(actor, 0xFF, 1);
         func_15145A50((u8 *)actor);
         if (multiplayerActive != 0) {
             func_1507CD64(actor, 6);

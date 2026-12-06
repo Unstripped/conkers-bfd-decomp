@@ -16,7 +16,7 @@ extern f32 D_800CC2C0;
 extern f32 D_800CC2C4;
 extern f32 D_800CC2C8;
 extern u32 D_80043B40[];
-void func_150A11C4(void *);
+void scenePointActorUpdate(void *);
 s32 func_150A1DA0();
 u32 func_10024770(void);
 void collisionHitFromState(void *, void *);
@@ -38,7 +38,7 @@ void actorSpawnHitEffect(struct127 *actor, u8 arg1, u8 arg2, s32 arg3) {
         u32 *end;
         u32 checksum;
 
-        cursor = (u32 *)func_150A11C4;
+        cursor = (u32 *)scenePointActorUpdate;
         end = (u32 *)func_150A1DA0;
         checksum = 0;
         for (; cursor < end; cursor++) {

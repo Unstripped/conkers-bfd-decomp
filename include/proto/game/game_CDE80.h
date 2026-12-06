@@ -18,8 +18,8 @@ s32 func_150A1040(s32);
 #ifndef PROTO_SKIP_func_150A104C
 void func_150A104C(u8 *, u8 **, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A11C4
-void func_150A11C4(struct D11LActor *);
+#ifndef PROTO_SKIP_scenePointActorUpdate
+void scenePointActorUpdate(struct D11LActor *);
 #endif
 #ifndef PROTO_SKIP_func_150A23E4
 void func_150A23E4(void *);

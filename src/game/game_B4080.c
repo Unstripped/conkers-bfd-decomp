@@ -8,7 +8,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15086D94
- * - func_15087350
+ * - pathProgressUpdate
  * - func_150883B0
  * - func_150888A8
  * - pathProgressControlPoints
@@ -21,7 +21,7 @@
  * - func_1508BC20
  * - func_1508BF14
  * - func_1508C5B8
- * - func_1508CAD8
+ * - actorAimAtTarget
  * - func_1508D850
  * - func_1508DA1C
  * - func_1508DC24
@@ -302,7 +302,7 @@ void pathProgressCreate(s32 startNodeId, s32 arg1, s32 extraCount) {
     nextFinishPlace = 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_15087350.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/pathProgressUpdate.s")
 void func_150891E8(void *, void *);
 void pathCameraRailUpdate(void *, void *, s32);
 extern s8 pathProgressUpdated;
@@ -1812,7 +1812,7 @@ extern f32 D_8009DA88;
 #define D11B_TABLE_F32(offset, field) (*(f32 *)((u8 *)D_800D23B0 + (offset) + (field)))
 #define D11B_TABLE_S32(offset, field) (*(s32 *)((u8 *)D_800D23B0 + (offset) + (field)))
 
-s32 func_1508CAD8(s32 actorIndex, s32 targetIndex, s32 arg2, s32 arg3, s32 speed, s32 arg5) {
+s32 actorAimAtTarget(s32 actorIndex, s32 targetIndex, s32 arg2, s32 arg3, s32 speed, s32 arg5) {
     D11BActor *target;
     D11BActor *actor;
     f32 dx;

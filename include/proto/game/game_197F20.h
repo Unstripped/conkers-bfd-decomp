@@ -4,8 +4,8 @@
 #include "types.h"
 struct D10XTextBox;
 struct Game197F20Camera;
-#ifndef PROTO_SKIP_func_1516AA70
-void func_1516AA70(struct D10XTextBox *);
+#ifndef PROTO_SKIP_textBoxUpdate
+void textBoxUpdate(struct D10XTextBox *);
 #endif
 #ifndef PROTO_SKIP_func_1516C878
 u8 *func_1516C878(void *, s32, s16);

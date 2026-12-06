@@ -651,12 +651,12 @@ extern s8 playerActorCount;
 extern f32 D_8009CC30, D_8009CC34, D_8009CC38, D_8009CC3C;
 extern u8 frameSteps;
 extern u8 *descriptorActorSlots;
-extern u16 *D_800D2110;
+extern u16 *descriptorSpawnTimers;
 extern GameAEB40MaskView D_800D2138;
 extern f32 viewFloatMatrices[][16];
 extern s32 maxPlayerIndex;
 
-s32 func_150825C0(s32 descriptorIndex, s32 unused) {
+s32 descriptorTrySpawnActor(s32 descriptorIndex, s32 unused) {
     s32 x;
     s32 view;
     u8 flags;
@@ -678,13 +678,13 @@ s32 func_150825C0(s32 descriptorIndex, s32 unused) {
     if (x == 0x7FFF) {
         return 0;
     }
-    if (D_800D2110[descriptorIndex] != 0) {
+    if (descriptorSpawnTimers[descriptorIndex] != 0) {
         decrement = frameSteps;
-        remaining = D_800D2110[descriptorIndex];
+        remaining = descriptorSpawnTimers[descriptorIndex];
         if (decrement >= remaining) {
-            D_800D2110[descriptorIndex] = 0;
+            descriptorSpawnTimers[descriptorIndex] = 0;
         } else {
-            D_800D2110[descriptorIndex] = remaining - decrement;
+            descriptorSpawnTimers[descriptorIndex] = remaining - decrement;
         }
         return 0;
     }
@@ -743,7 +743,7 @@ s32 func_150825C0(s32 descriptorIndex, s32 unused) {
     }
     return actorSpawnFromDescriptor(&actorDescriptors[descriptorIndex], descriptorIndex, 0, 0, 0);
 }
-s32 func_150825C0(s32, s32);
+s32 descriptorTrySpawnActor(s32, s32);
 
 extern u8 actorDescriptorCount;
 extern u8 D_800D2101;
@@ -763,7 +763,7 @@ void func_1508295C(s32 arg0, s32 arg1, s32 arg2) {
     current = start;
     if (start < end) {
         do {
-            func_150825C0(current, arg1);
+            descriptorTrySpawnActor(current, arg1);
             current++;
         } while (current != end);
     }

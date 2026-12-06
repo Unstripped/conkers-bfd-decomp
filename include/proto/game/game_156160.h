@@ -4,8 +4,8 @@
 #include "types.h"
 struct D11DCamera;
 struct Game156160State;
-#ifndef PROTO_SKIP_func_15128CB0
-void func_15128CB0(struct D11DCamera *);
+#ifndef PROTO_SKIP_cameraProcessCommands
+void cameraProcessCommands(struct D11DCamera *);
 #endif
 #ifndef PROTO_SKIP_func_151298C0
 void func_151298C0(struct Game156160State *, s32);

@@ -6,8 +6,8 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_owner_point_lifecycle.md
  *
  * TODO: Implement these source-unit functions:
- * - func_151ACBD4
- * - func_151AD174
+ * - ropeCreate
+ * - ropeUpdate
  * - func_151AD92C
  * - actorCurveFollowPlace
  *
@@ -138,8 +138,8 @@ void *func_10003C40(s32, s32, s32, s32);
 extern Game1D9F10LineTexture effectTextureDescriptors[];
 extern s32 currentLevel;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151ACBD4 CURRENT (15046) */
-Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
+#if 0 /* CONKER_DEFERRED_CANDIDATE ropeCreate CURRENT (15046) */
+Game1D9F10Line *ropeCreate(void *arg0, s32 arg1) {
     Game1D9F10Line *line;
     s32 i;
     s32 x;
@@ -233,9 +233,9 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     line->field4C = 0.0f;
     return line;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151ACBD4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/func_151ACBD4.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/func_151AD174.s")
+#endif /* CONKER_DEFERRED_CANDIDATE ropeCreate */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/ropeCreate.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/ropeUpdate.s")
 
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2

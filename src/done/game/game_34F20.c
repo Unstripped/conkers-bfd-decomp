@@ -128,7 +128,7 @@ void func_1500C1E0(void);
 void func_150169A0(s32);
 void func_15017930(s32);
 void func_15085710(s32, s32, s32);
-void func_150A11C4(void *);
+void scenePointActorUpdate(void *);
 void menuClearPreviewActors(void);
 extern s32 audioBufferReleasePending;
 extern s32 maxPlayerIndex;
@@ -341,7 +341,7 @@ void levelLoad(void) {
     levelRomRangesLoad();
     for (i = 0; i < 25; i++) {
         if ((actors[i].field_0 != 0) && (actors[i].field_127 != 0xFF)) {
-            func_150A11C4(&actors[i]);
+            scenePointActorUpdate(&actors[i]);
         }
     }
     if ((D_800D18A8 != 0) && (currentLevel != 0x22)) {

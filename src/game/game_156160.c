@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_directly_called_families.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15128CB0
+ * - cameraProcessCommands
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -185,7 +185,7 @@ void sightCreateForCameraMode(u8 *, s32);
 void func_1512E8E0(void *);
 void func_15126138(struct108 *);
 void scenePointsUpdate(s32);
-void func_150A11C4(void *);
+void scenePointActorUpdate(void *);
 void func_151287E0(void *, f32 *, f32 *);
 void func_151283B8(void *);
 void func_15127FEC(void *, void *, void *);
@@ -197,7 +197,7 @@ void viewTintLightDirectionUpdate(s32);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 void func_151236D0(u8 *);
 
-void func_15128CB0(D11DCamera *camera) {
+void cameraProcessCommands(D11DCamera *camera) {
     D11DCameraCommand *command;
 
     camera->unk6CC = 0;
@@ -306,7 +306,7 @@ void func_15128CB0(D11DCamera *camera) {
                         camera->unk2C8 = camera->lookAt;
                         camera->unk304 = camera->position;
                         scenePointsUpdate(frameTicks);
-                        func_150A11C4(&actors[camera->playerIndex * 0x32C]);
+                        scenePointActorUpdate(&actors[camera->playerIndex * 0x32C]);
                         func_1512E8E0(camera);
                         func_151287E0(camera, NULL, NULL);
                         func_151283B8(camera);

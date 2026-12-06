@@ -132,8 +132,8 @@ s32 func_1508C9CC(void);
 #ifndef PROTO_SKIP_func_1508CA88
 s8 func_1508CA88(void);
 #endif
-#ifndef PROTO_SKIP_func_1508CAD8
-s32 func_1508CAD8(s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_actorAimAtTarget
+s32 actorAimAtTarget(s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1508D850
 s32 func_1508D850(s32);

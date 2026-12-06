@@ -14,7 +14,7 @@
  * - func_151E0424
  * - func_151E1744
  * - func_151E2834
- * - func_151E3344
+ * - menuModeOptionsListUpdate
  * - func_151E43DC
  * - func_151E50C8
  * - func_151E565C
@@ -235,7 +235,7 @@ enum SoundOutputMode {
 
 extern s8 D_800E0BE9;
 extern s32 unlockFlags;
-void func_151E3344();
+void menuModeOptionsListUpdate();
 extern s32 frameTicks;
 
 void func_151DF1BC(void) {
@@ -276,7 +276,7 @@ void func_151DF1BC(void) {
     alpha = (menuOpacity * alpha) >> 8;
     if (alpha >= 0xFE) alpha = 0xFF;
     if (D_8008FEF8 == 0) {
-        func_151E3344(0x200200, 0, 1, (u8)alpha, 1);
+        menuModeOptionsListUpdate(0x200200, 0, 1, (u8)alpha, 1);
         if (optionsCursor == 9 && (*(u16 *)(D_8008FDD4 + 0x20) & 0xC)) {
             soundOutputModeApply();
             func_1000DE1C(D_800E0A97, 0);
@@ -645,7 +645,7 @@ void func_151E09DC(void) {
     if (alpha != 0xFF) {
         *(u16 *)(D_8008FDD4 + 0x20) = 0;
     }
-    func_151E3344(sp24, 1, 0, alpha & 0xFF, 0);
+    menuModeOptionsListUpdate(sp24, 1, 0, alpha & 0xFF, 0);
     if (*(u16 *)(D_8008FDD4 + 0x20) & 0x20) {
         menuPendingScreen = 0;
     }
@@ -1209,7 +1209,7 @@ extern u8 D_800AB8BC[];
 extern u8 D_800AB8C4[];
 extern u8 D_800AB8C8[];
 
-void func_151E3344(mask, animate, slide, alpha, fade)
+void menuModeOptionsListUpdate(mask, animate, slide, alpha, fade)
 s32 mask;
 s32 animate;
 s32 slide;

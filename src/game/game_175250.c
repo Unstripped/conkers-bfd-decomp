@@ -120,7 +120,7 @@ extern Game175250Callback D_8008A3E0[];
 extern Game175250Callback D_8008A3F8[];
 extern Game175250Callback D_8008A42C[];
 
-s8 func_15147EB8(Game175250Trail *trail) {
+s8 trailElementUpdate(Game175250Trail *trail) {
     Game175250Motion *motion;
     s8 failed;
     Game175250Point *points;
@@ -188,7 +188,7 @@ extern s32 D_800915A4;
 extern s32 textureLutMode;
 extern s32 renderModePresets[][2];
 
-Gfx *func_1514803C(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
+Gfx *trailElementDraw(Game175250Trail *trail, Gfx *gfx, s16 viewIndex) {
     Game175250Motion *motion;
     Vtx *vtx;
     u8 flag;

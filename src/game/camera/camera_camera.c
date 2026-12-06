@@ -68,7 +68,7 @@ void func_1512C200(s32);
 void func_15130230(void *, void *);
 
 void func_151287E0(void *, void *, void *);
-void func_15128CB0(void *);
+void cameraProcessCommands(void *);
 void func_1512BB10(void *);
 void func_1512C068(void *);
 void func_1512C20C(void *);
@@ -139,7 +139,7 @@ void func_15122C5C(struct108 *camera) {
                   renderViews[camera->playerIndex].field84, heightOffset);
     scriptedCameraPullBack(camera->playerIndex);
     func_15125A6C(camera);
-    func_15128CB0(camera);
+    cameraProcessCommands(camera);
     func_15125DB4((u8 *)camera);
     if (camera->playerData->deathState != 0 && camera->playerData->aimMode != 0) {
         func_15127EB8(camera);

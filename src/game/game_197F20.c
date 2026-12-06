@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_reconciled_empty_stub_splits.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1516AA70
+ * - textBoxUpdate
  * - func_1516B6BC
  * - func_1516C934
  * - func_1516D0CC
@@ -75,7 +75,7 @@ void func_150428D4(void *, s32 *, s32 *, s32 *);
 void func_1516CC58(struct Game197F20Camera *);
 s32 func_151F2CDC(void);
 
-void func_1516AA70(D10XTextBox *box) {
+void textBoxUpdate(D10XTextBox *box) {
     s32 flags;
     D10XCameraState *camera;
     s32 width;

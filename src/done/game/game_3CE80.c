@@ -39,7 +39,7 @@ typedef struct {
     u8 flags, pad21[3];
 } Game3CE80Descriptor;
 
-void *func_151ACBD4(Game3CE80Descriptor *, void *);
+void *ropeCreate(Game3CE80Descriptor *, void *);
 extern Game3CE80Bounds D_80096320, D_80096338, D_80096350, D_80096368, D_80096380;
 extern u8 defaultLightColor[], fallbackColorB[];
 extern u8 fallbackAmountA, fallbackAmountB;
@@ -55,22 +55,22 @@ void func_1500FA64(void) {
     descriptor.bounds = D_80096320;
     descriptor.kind = 1;
     descriptor.height = fabsf(descriptor.bounds.y1 - descriptor.bounds.y2);
-    func_151ACBD4(&descriptor, 0);
+    ropeCreate(&descriptor, 0);
     descriptor.bounds = D_80096338;
     descriptor.kind = 2;
     descriptor.height = fabsf(descriptor.bounds.y1 - descriptor.bounds.y2);
-    func_151ACBD4(&descriptor, 0);
+    ropeCreate(&descriptor, 0);
     descriptor.bounds = D_80096350;
     descriptor.kind = 3;
     descriptor.height = fabsf(descriptor.bounds.y1 - descriptor.bounds.y2);
-    func_151ACBD4(&descriptor, 0);
+    ropeCreate(&descriptor, 0);
     descriptor.bounds = D_80096368;
     descriptor.kind = 4;
     descriptor.height = fabsf(descriptor.bounds.y1 - descriptor.bounds.y2);
     descriptor.bounds = D_80096380;
     descriptor.kind = 5;
     descriptor.height = fabsf(descriptor.bounds.y1 - descriptor.bounds.y2);
-    func_151ACBD4(&descriptor, 0);
+    ropeCreate(&descriptor, 0);
     func_1500F9D0(-0x6E7, -0x46A, 0x421, -0x648, 1);
     func_1500F9D0(-0xA71, 0x71B, 0x82B, -0x602, 2);
     func_1500F9D0(-0x870, 0x36E, 0x4E1, -0x602, 2);

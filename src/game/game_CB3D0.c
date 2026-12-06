@@ -47,7 +47,7 @@ s32 func_1508A1BC(void);
 s32 func_1508A6FC(void);
 s32 func_1508BF14(void);
 s32 func_1508C194(s32);
-s32 func_1508CAD8(s32, s32, s32, s32, s32, s32);
+s32 actorAimAtTarget(s32, s32, s32, s32, s32, s32);
 s32 func_1508DA1C(void);
 s32 func_1508DC24(void);
 s32 func_1508DAEC(s32, s32);
@@ -58,7 +58,7 @@ s32 findPathNodeById(s32);
 s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 void func_1508B20C(f32, f32, f32, f32);
 void pathProgressCreate(s32, s32, s32);
-void func_15087350(s32, s32, f32);
+void pathProgressUpdate(s32, s32, f32);
 void pathProgressSetBranch(s32, s32);
 void pathProgressSetTargetLateral(s32, s32);
 void pathProgressSetActor(s32, s32);
@@ -98,7 +98,7 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
     case 8:
         return func_1508C194(arg2->first);
     case 9:
-        return func_1508CAD8(arg2->first, arg2->second, arg2->third, arg2->fourth, 0, 0);
+        return actorAimAtTarget(arg2->first, arg2->second, arg2->third, arg2->fourth, 0, 0);
     case 10:
         return func_1508DA1C();
     case 11:
@@ -127,7 +127,7 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         pathProgressCreate(arg2->first, arg2->second, arg2->third);
         break;
     case 18:
-        func_15087350(arg2->first, arg2->second, 0.1f);
+        pathProgressUpdate(arg2->first, arg2->second, 0.1f);
         break;
     case 19:
         pathProgressSetBranch(arg2->first, arg2->second);

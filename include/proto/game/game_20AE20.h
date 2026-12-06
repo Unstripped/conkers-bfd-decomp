@@ -68,8 +68,8 @@ void func_151E30C4(void);
 #ifndef PROTO_SKIP_menuLoadSavedGame
 void menuLoadSavedGame(void);
 #endif
-#ifndef PROTO_SKIP_func_151E3344
-void func_151E3344();
+#ifndef PROTO_SKIP_menuModeOptionsListUpdate
+void menuModeOptionsListUpdate();
 #endif
 #ifndef PROTO_SKIP_func_151E4264
 void func_151E4264(void);

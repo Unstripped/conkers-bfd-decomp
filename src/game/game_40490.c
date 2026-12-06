@@ -1015,7 +1015,7 @@ typedef struct Game40490BoundsRequest {
     u8 pad21[3];
 } Game40490BoundsRequest;
 
-void func_151ACBD4(Game40490BoundsRequest *, s32);
+void ropeCreate(Game40490BoundsRequest *, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
@@ -1051,6 +1051,6 @@ s32 func_150156F4(u8 *scenePoint) {
     request.lower = points[points[1].y < points[0].y];
     request.flag = 0;
     request.height = fabsf(points[1].y - points[0].y);
-    func_151ACBD4(&request, 0);
+    ropeCreate(&request, 0);
     return 1;
 }

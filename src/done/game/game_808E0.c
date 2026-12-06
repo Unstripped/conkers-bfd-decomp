@@ -11,7 +11,7 @@ s32 func_1507D754(u8 *);
 void func_15055B0C(u8 *, s32);
 void func_15053694(u8 *);
 void func_150536D0(u8 *);
-extern u16 *D_800D2110;
+extern u16 *descriptorSpawnTimers;
 extern u8 *modelInfoTable[];
 void actorDestroy(u8 *, s32);
 
@@ -43,7 +43,7 @@ s32 func_15053430(u8 *arg0) {
         } else if (flags & 1) {
             func_15053694(arg0);
         } else if (flags & 0x40) {
-            D_800D2110[arg0[0x13F]] = 0x4E2;
+            descriptorSpawnTimers[arg0[0x13F]] = 0x4E2;
             actorDestroy(arg0, 1);
         } else if (result == 1) {
             func_150536D0(arg0);

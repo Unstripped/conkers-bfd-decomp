@@ -243,7 +243,7 @@ void meshVerticalMoverUpdate(Game150BF21CObj *object) {
     }
 }
 void actorDestroy(u8 *, s32);
-void func_150825C0(s32, s32);
+void descriptorTrySpawnActor(s32, s32);
 s32 findDescriptorIndexById(u8);
 void *findActorByUniqueId(u8);
 void objectSwingUpdate(void *);
@@ -277,7 +277,7 @@ void func_150BF760(u8 *object) {
             if (actor == 0) {
                 index = findDescriptorIndexById(0x14);
                 actorDescriptors[index * 0x30 + 2] = 0;
-                func_150825C0(index, 0);
+                descriptorTrySpawnActor(index, 0);
                 actor = findActorByUniqueId(0x14);
             }
             if (actor[0x232] != 2) {
@@ -302,7 +302,7 @@ void func_150BF760(u8 *object) {
             if (actor == 0) {
                 index = findDescriptorIndexById(0x14);
                 actorDescriptors[index * 0x30 + 2] = 0;
-                func_150825C0(index, 0);
+                descriptorTrySpawnActor(index, 0);
                 actor = findActorByUniqueId(0x14);
             }
             /* Preserve the null test in the original US routine. */

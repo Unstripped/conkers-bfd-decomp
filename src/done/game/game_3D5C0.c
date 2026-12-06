@@ -18,7 +18,7 @@ typedef struct Game3D5C0Request {
 } Game3D5C0Request;
 
 void func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_151ACBD4(Game3D5C0Request *, s32);
+void ropeCreate(Game3D5C0Request *, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern s32 D_80090298[];
@@ -35,6 +35,6 @@ void func_15010110(void) {
         request.position = ((Game3D5C0PositionBlock *)D_800963A0)[i];
         request.enabled = i + 1;
         request.distance = fabsf(request.position.values[1] - request.position.values[4]);
-        func_151ACBD4(&request, 0);
+        ropeCreate(&request, 0);
     }
 }

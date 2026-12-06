@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_model_debris_family.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15175958
+ * - effectWanderUpdate
  * - func_1517685C
  * - func_15176DF0
  *
@@ -400,7 +400,7 @@ extern f32 viewFrustumScale, D_800D35E4;
 extern f32 nearClipDistance;
 extern f32 farClipDistance;
 
-void func_15175958(void *arg) {
+void effectWanderUpdate(void *arg) {
     D11GEffect *effect = arg;
     f32 dir[3];
     f32 rad[3];
@@ -691,7 +691,7 @@ typedef struct {
     f32 x, y, z;
 } Game17685CPosition;
 extern Game17685CPosition actors;
-void func_15175958(void *);
+void effectWanderUpdate(void *);
 
 void func_1517685C(Game17685CActor *effect) {
     if (effectGroupInUse[effect->group] != 0) {
@@ -746,7 +746,7 @@ void func_1517685C(Game17685CActor *effect) {
                 effect->flags |= 4;
                 effect->targetHeight = (s32)(randomU32() & 0x7F) + (300.0f + effect->baseHeight);
             }
-            func_15175958(effect);
+            effectWanderUpdate(effect);
             return;
         default:
         case 2:
@@ -756,7 +756,7 @@ void func_1517685C(Game17685CActor *effect) {
             } else if (effect->angle < 0) {
                 effect->velocity = 1.5f;
             }
-            func_15175958(effect);
+            effectWanderUpdate(effect);
             return;
         }
     } else {
@@ -834,7 +834,7 @@ void func_15176B84(Game176B84Actor *effect) {
     default:
     case 2:
     case 3:
-        func_15175958(effect);
+        effectWanderUpdate(effect);
         break;
     }
 }
