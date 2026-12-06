@@ -543,9 +543,13 @@ void func_80017714(struct sndstate *, s16, s32);
 void soundSetParam(u16 handle, s16 param, s32 value) {
     if ((handle >= 0x10) && (soundHandleIsActive(handle) != 0)) {
         if (param == 0x10) {
-            f32 pitch;
-            pitch = func_80019AB0(value);
-            value = *(s32 *)&pitch;
+            union {
+                f32 value;
+                s32 bits;
+            } pitch;
+
+            pitch.value = func_80019AB0(value);
+            value = pitch.bits;
         } else if (param == 0x11) {
             param = 0x10;
         }
@@ -904,19 +908,20 @@ s32 soundOwnerSecondaryIsPlaying(SoundOwnerState *owner) {
 void soundOwnerSetPrimaryVolume(SoundOwnerState *owner, s32 value) {
     s32 index;
 
-    if ((value != 0) && (owner->field0 != 0)) {
-        if (owner->field318 != 0) {
-            if (owner->handle8E != 0) {
-                soundSetParam(owner->handle8E, 8, (s32)((u32 *)&value)[0]);
-            }
-        } else {
-            index = soundRecordFindByCallback(D_1000EE70, owner, owner->field3B | 0x10000);
-            if (index != -1) {
-                soundRecords[index].valueC = value;
-                return;
-            }
-            owner->handle8E = 0;
+    if ((value == 0) || (owner->field0 == 0)) {
+        return;
+    }
+    if (owner->field318 != 0) {
+        if (owner->handle8E != 0) {
+            soundSetParam(owner->handle8E, 8, value);
         }
+    } else {
+        index = soundRecordFindByCallback(D_1000EE70, owner, owner->field3B | 0x10000);
+        if (index != -1) {
+            soundRecords[index].valueC = value;
+            return;
+        }
+        owner->handle8E = 0;
     }
 }
 void soundOwnerStopPrimary(SoundOwnerState *owner) {
@@ -1033,17 +1038,17 @@ u16 soundStart(u16 handle, s32 sound, u16 volume, u8 pan,
     return result;
 }
 
-u16 soundStartAtPosition(u16 handle, s32 sound, u16 baseVolume, s32 cents, s32 mix,
+u16 soundStartAtPosition(u16 handle, s32 sound, u16 baseVolume, s16 cents, s32 mix,
                  s32 unused, s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
     s32 value;
     u32 volume;
 
-    volume = soundListenerPanScale(unused, (s16)x, (s16)y,
-                           (s16)z, &value, (s16)nearDistance, (s16)farDistance);
+    volume = soundListenerPanScale(unused, x, y, z, &value,
+                                   (s16)nearDistance, (s16)farDistance);
     volume = ((u32)baseVolume * volume) >> 15;
     if (volume != 0) {
-        return soundStart(handle, sound, (u16)volume,
-                             value & 0x7F, ((s16 *)&cents)[1],
+        return soundStart(handle, sound, volume,
+                             value & 0x7F, cents,
                              (value & 0x80) | (u8)mix, defaultSoundBus);
     }
     return 0;
@@ -1240,10 +1245,10 @@ typedef s32 (*SoundRecordCallback)(void *, s32 *, s32 *, s32 *, s32 *,
                                     s32 *, u16 *);
 
 void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 end) {
-    SoundArrayRecord *record;
+    s32 approach;
     u32 flags;
     s32 pan;
-    s32 temporary;
+    s32 bus;
     s32 volume;
     s32 active;
     s32 distance;
@@ -1264,28 +1269,27 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
     f32 pitchDelta;
 
     for (index = start; (index < *count) && (index < end); index++) {
-        record = (SoundArrayRecord *)((u8 *)records + index * sizeof(*records)); // FAKE: byte-pointer sum keeps the base-first addu s0,t7,s8 at 0x2B9C; &records[index] adds offset-first
-        flags = record->flags;
-        if (record->flags & 0x80) {
+        flags = records[index].flags;
+        if (flags & 0x80) {
             continue;
         }
-        if (record->flags & 0x1000) {
-            record->flags &= ~0x1000;
+        if (flags & 0x1000) {
+            records[index].flags &= ~0x1000;
             continue;
         }
-        handle = record->handle;
+        handle = records[index].handle;
         if ((flags & 1) && (handle != 0) && (soundHandleIsActive(handle) == 0)) {
             handle = 0;
             flags &= ~1;
             if (!(flags & 8)) {
                 flags |= 0x80;
-                record->field0 = 0;
+                records[index].field0 = 0;
             }
-            record->field26 = 0;
-            record->field22 = 0;
-            record->handle = 0;
-            record->flags = flags;
-            record->pitch = 1.0f;
+            records[index].field26 = 0;
+            records[index].field22 = 0;
+            records[index].handle = 0;
+            records[index].flags = flags;
+            records[index].pitch = 1.0f;
         }
         if ((flags & 2) || (handle == 0)) {
             if (flags & 0x100) {
@@ -1295,33 +1299,33 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                 panOut = &pan;
             }
             if (flags & 0x40) {
-                active = soundComputePanGainOnPath(record->positionY,
+                active = soundComputePanGainOnPath(records[index].positionY,
                          soundSpatialRecords->xC, soundSpatialRecords->y10, soundSpatialRecords->z14,
                          soundSpatialRecords->field18, soundSpatialRecords->x0,
                          soundSpatialRecords->y4, soundSpatialRecords->z8,
-                         record->field8, record->fieldA, &pan,
+                         records[index].field8, records[index].fieldA, &pan,
                          &volume, &distance);
-                volume = (u32)(record->valueC * volume) >> 15;
+                volume = (u32)(records[index].valueC * volume) >> 15;
             } else {
-                active = soundListenerPanVolume(record->positionX, record->positionY,
-                         record->positionZ, record->valueC, record->field8,
-                         record->fieldA, panOut, &volume, &distance);
+                active = soundListenerPanVolume(records[index].positionX, records[index].positionY,
+                         records[index].positionZ, records[index].valueC, records[index].field8,
+                         records[index].fieldA, panOut, &volume, &distance);
             }
             if (levelChangeState != 0) {
                 volume = 0;
             }
-            cents = record->cents;
-            mix = record->field23;
-            sound = record->field0;
-            if ((flags & 0x10) && (record->callback != 0)) {
-                record->flags = flags;
-                if (((SoundRecordCallback)record->callback)((void *)(index * sizeof(*records) + (u32)records), // FAKE: integer record address keeps its own induction variable s8 (addu a0,s8,t9 at 0x2D80); passing record reuses s0
+            cents = records[index].cents;
+            mix = records[index].field23;
+            sound = records[index].field0;
+            if ((flags & 0x10) && (records[index].callback != 0)) {
+                records[index].flags = flags;
+                if (((SoundRecordCallback)records[index].callback)(&records[index],
                         &active, &volume, &pan, &cents, &mix, &sound) != 0) {
                     soundRecordStop(records, index, count);
                     continue;
                 }
-                handle = record->handle;
-                flags = record->flags;
+                handle = records[index].handle;
+                flags = records[index].flags;
             }
             if (sound != 0) {
                 if (volume != 0) {
@@ -1340,35 +1344,35 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                     if (handle == 0) {
                         if (flags & 0xC00) {
                             if ((flags & 0xC00) == 0x400) {
-                                temporary = 0;
+                                bus = 0;
                             } else {
-                                temporary = 1;
+                                bus = 1;
                             }
                         } else {
-                            temporary = defaultSoundBus;
+                            bus = defaultSoundBus;
                         }
-                        handle = soundStart(0, sound, (u16)volume,
-                                             (u8)pan, cents, fxmix, temporary);
+                        handle = soundStart(0, sound, volume,
+                                             pan, cents, fxmix, bus);
                         if (handle != 0) {
                             flags |= 1;
-                            record->field0 = sound;
+                            records[index].field0 = sound;
                         }
                     } else {
-                        if (volume != (u16)record->field26) {
+                        if (volume != (u16)records[index].field26) {
                             soundSetParam(handle, 8, volume);
                         }
-                        if (pan != (record->field22 & 0x7F)) {
+                        if (pan != (records[index].field22 & 0x7F)) {
                             soundSetParam(handle, 4, pan);
                         }
-                        if (fxmix != (record->field23 | (record->field22 & 0x80))) {
+                        if (fxmix != ((records[index].field22 & 0x80) | records[index].field23)) {
                             soundSetParam(handle, 0x100, fxmix);
                         }
                         if (flags & 4) {
-                            temporary = ((u16)record->field28 - distance) * frameTicks / 3;
-                            if (temporary >= 0x16F) {
+                            approach = ((u16)records[index].field28 - distance) * frameTicks / 3;
+                            if (approach >= 0x16F) {
                                 ratio = 2.0f;
                             } else {
-                                unclampedRatio = dopplerSoundSpeed / (f32)(0x16F - temporary);
+                                unclampedRatio = dopplerSoundSpeed / (f32)(0x16F - approach);
                                 ratio = unclampedRatio;
                                 if (unclampedRatio > 2.0f) {
                                     ratio = 2.0f;
@@ -1377,19 +1381,19 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                                 }
                             }
                             pitch.value *= ratio;
-                            pitchDelta = pitch.value - record->pitch;
-                            pitch.value = record->pitch + pitchDelta * dopplerPitchSmoothing;
+                            pitchDelta = pitch.value - records[index].pitch;
+                            pitch.value = records[index].pitch + pitchDelta * dopplerPitchSmoothing;
                         }
                         pitchBits = pitch.bits;
-                        if (pitch.value != record->pitch) {
+                        if (pitch.value != records[index].pitch) {
                             soundSetParam(handle, 0x11, pitchBits);
                         }
                     }
-                    record->field28 = distance;
-                    record->field26 = volume;
-                    record->field22 = pan | fxmix;
-                    record->field23 = mix;
-                    record->pitch = pitch.value;
+                    records[index].field28 = distance;
+                    records[index].field26 = volume;
+                    records[index].field22 = pan | fxmix;
+                    records[index].field23 = mix;
+                    records[index].pitch = pitch.value;
                 } else if (flags & 8) {
                     if (handle != 0) {
                         soundHandleRelease(handle);
@@ -1402,8 +1406,8 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                 }
             }
         }
-        record->handle = handle;
-        record->flags = flags;
+        records[index].handle = handle;
+        records[index].flags = flags;
     }
 }
 

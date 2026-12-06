@@ -63,7 +63,7 @@ s32 soundOwnerPlaySecondary(u16, void *, u32, s16, u16);
 u16 soundStart(u16, s32, u16, u8, s16, u8, u8);
 #endif
 #ifndef PROTO_SKIP_soundStartAtPosition
-u16 soundStartAtPosition(u16, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
+u16 soundStartAtPosition(u16, s32, u16, s16, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_soundStartNew
 s32 soundStartNew();
