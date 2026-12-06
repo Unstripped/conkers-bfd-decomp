@@ -26,7 +26,7 @@ f32 fabsf(f32);
 void func_151718F0(f32, f32, f32, f32, s32, f32, s32, s32, u8, s32);
 extern f32 D_800A6E90[][3];
 
-void func_15170B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
+void func_15170B90(s32 object, s32 baseKind, s32 arg2, s32 mode, u8 arg4, s32 arg5) {
     f32 originX;
     Game70F4CPacket packet;
     f32 originY;
@@ -36,9 +36,9 @@ void func_15170B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     s32 kind;
     f32 x;
 
-    originX = *(s16 *)(arg0 + 0x10);
-    originY = *(s16 *)(arg0 + 0x12);
-    originZ = *(s16 *)(arg0 + 0x14);
+    originX = *(s16 *)(object + 0x10);
+    originY = *(s16 *)(object + 0x12);
+    originZ = *(s16 *)(object + 0x14);
     packet.rotation[0] = 0.0f;
     packet.rotation[1] = 0.0f;
     packet.rotation[2] = 0.0f;
@@ -60,13 +60,13 @@ void func_15170B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     packet.flags[9] = 0;
     index = 0;
     do {
-        if (arg3 & 2) {
+        if (mode & 2) {
             const u8 kinds[6] = { 7, 2, 3, 8, 9, 10 };
             kind = kinds[index];
-        } else if (arg3 & 1) {
-            kind = arg1 + index;
+        } else if (mode & 1) {
+            kind = baseKind + index;
         } else {
-            kind = arg1;
+            kind = baseKind;
         }
         texture = displayListAcquire(kind);
         x = D_800A6E90[index][0];
@@ -89,20 +89,20 @@ void func_15170B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     } while (index != 6);
     func_151718F0(originX, originY - 80.0f, originZ, 70.0f, 500,
                   0.00457763671875f, 0, 10, arg4, arg5);
-    *(s8 *)(arg0 + 0x6E) = 1;
+    *(s8 *)(object + 0x6E) = 1;
 }
 
 
 void func_15170B90(s32, s32, s32, s32, u8, s32);
 extern s32 currentLevel;
 
-void func_15170EC4(s32 arg0, u8 arg1, s32 arg2) {
+void func_15170EC4(s32 object, u8 arg1, s32 arg2) {
     switch (currentLevel) {
     case 2:
-        func_15170B90(arg0, 1, 1, 1, (s32)arg1, arg2);
+        func_15170B90(object, 1, 1, 1, (s32)arg1, arg2);
         return;
     case 16:
-        func_15170B90(arg0, 0xA9, 8, 0, (s32)arg1, arg2);
+        func_15170B90(object, 0xA9, 8, 0, (s32)arg1, arg2);
         return;
     }
 }
@@ -117,7 +117,7 @@ f32 randomUnitFloat(void);
 f32 fabsf(f32);
 extern Game70F4CEntry D_800A6ED8[];
 
-void func_15170F4C(u8 *arg0, u8 arg1, s32 arg2) {
+void func_15170F4C(u8 *object, u8 arg1, s32 arg2) {
     f32 rate;
     Game70F4CPacket packet;
     s32 count;
@@ -135,9 +135,9 @@ void func_15170F4C(u8 *arg0, u8 arg1, s32 arg2) {
     count = 6;
     entry = D_800A6ED8;
     index = 0;
-    originX = *(s16 *)(arg0 + 0x10);
-    originY = *(s16 *)(arg0 + 0x12);
-    originZ = *(s16 *)(arg0 + 0x14);
+    originX = *(s16 *)(object + 0x10);
+    originY = *(s16 *)(object + 0x12);
+    originZ = *(s16 *)(object + 0x14);
     packet.rotation[0] = 0.0f;
     packet.rotation[1] = 0.0f;
     packet.rotation[2] = 0.0f;
@@ -174,21 +174,21 @@ void func_15170F4C(u8 *arg0, u8 arg1, s32 arg2) {
         index++;
         entry++;
     } while (index < count);
-    arg0[0x6E] = 1;
+    object[0x6E] = 1;
 }
 
 
 void func_150C3D5C(void);
 void actorDestroy(u8 *, s32);
 
-void func_151711C4(u8 *arg0) {
-    if (arg0[4] == 0x33) {
+void func_151711C4(u8 *actor) {
+    if (actor[4] == 0x33) {
         func_150C3D5C();
     }
-    actorDestroy(arg0, 1);
+    actorDestroy(actor, 1);
 }
-void func_15171200(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
-                   f32 arg8, s32 arg9, s32 arg10, f32 arg11, u8 arg12, s32 arg13) {
+void func_15171200(s32 count, s32 kind, f32 originX, f32 originY, f32 originZ, f32 arg5, f32 minSize, f32 maxSize,
+                   f32 scatter, s32 arg9, s32 life, f32 arg11, u8 arg12, s32 arg13) {
     s32 i;
     Game70F4CPacket packet;
     f32 range;
@@ -199,8 +199,8 @@ void func_15171200(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     f32 driftZ;
     f32 spread;
 
-    range = arg7 - arg6;
-    packet.life = arg10;
+    range = maxSize - minSize;
+    packet.life = life;
     packet.rotation[0] = 0.0f;
     packet.rotation[1] = 0.0f;
     packet.rotation[2] = 0.0f;
@@ -211,19 +211,19 @@ void func_15171200(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     packet.flags[2] = 0;
     packet.flags[3] = 0;
     packet.flags[4] = 0;
-    packet.flags[6] = arg1;
+    packet.flags[6] = kind;
     packet.flags[7] = arg9;
     packet.flags[8] = 1;
     packet.flags[9] = 1;
-    arg8 *= 1.5258789e-05f;
+    scatter *= 1.5258789e-05f;
     packet.color[2] = -0.2f;
     spread = arg5 * 6.1035157e-06f;
     arg5 *= 0.8f;
-    for (i = 0; i < arg0; i++) {
-        packet.position[0] = (f32)((s32)randomU32() >> 16) * arg8 + arg2;
-        packet.position[1] = (f32)((s32)randomU32() >> 16) * arg8 + arg3;
-        packet.position[2] = (f32)((s32)randomU32() >> 16) * arg8 + arg4;
-        texture = displayListAcquire(arg1);
+    for (i = 0; i < count; i++) {
+        packet.position[0] = (f32)((s32)randomU32() >> 16) * scatter + originX;
+        packet.position[1] = (f32)((s32)randomU32() >> 16) * scatter + originY;
+        packet.position[2] = (f32)((s32)randomU32() >> 16) * scatter + originZ;
+        texture = displayListAcquire(kind);
         packet.texture = texture;
         driftX = (f32)((s32)randomU32() >> 16) * 0.00022888184f;
         packet.velocity[0] = driftX;
@@ -234,9 +234,9 @@ void func_15171200(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         packet.random[0] = (f32)((s32)randomU32() >> 16) * 0.00015258789f;
         packet.random[1] = (f32)((s32)randomU32() >> 16) * 0.00015258789f;
         packet.random[2] = (f32)((s32)randomU32() >> 16) * 0.00015258789f;
-        packet.scale[0] = (f32)(randomU32() & 0xFFFF) * 1.5258789e-05f * range + arg6;
-        packet.scale[1] = (f32)(randomU32() & 0xFFFF) * 1.5258789e-05f * range + arg6;
-        size = (f32)(randomU32() & 0xFFFF) * 1.5258789e-05f * range + arg6;
+        packet.scale[0] = (f32)(randomU32() & 0xFFFF) * 1.5258789e-05f * range + minSize;
+        packet.scale[1] = (f32)(randomU32() & 0xFFFF) * 1.5258789e-05f * range + minSize;
+        size = (f32)(randomU32() & 0xFFFF) * 1.5258789e-05f * range + minSize;
         packet.flags[5] = (packet.scale[1] + packet.scale[0] + size) * 6.666667f + 20.0f;
         packet.scale[2] = size;
         func_15168BE4((struct Game1944C0State *)&packet, arg12, arg13);
