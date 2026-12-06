@@ -383,3 +383,4 @@
 {"type": "unit", "t": "2026-12-06T05:11:56Z", "unit": "2026-12-05: cleanup CleanA28B0", "commit": "024f2f7d23e83876f5390fd45022deedc0365d2b"}
 {"type": "unit", "t": "2026-12-06T05:38:03Z", "unit": "2026-12-05: cleanup CleanC9EC0", "commit": "2e799e57de9a048175dbdcc7aa69d1e0e9226b26"}
 {"type": "unit", "t": "2026-12-06T05:57:15Z", "unit": "2026-12-05: cleanup CleanEB00", "commit": "815e42c47633a4647340f16b57444088f556381a"}
+{"type": "unit", "t": "2026-12-06T06:10:26Z", "unit": "2026-12-05: continue unit (decomp-lead-5)", "commit": "16b1162996830c31c2bc63f3d8f5f4bd7f4c2789"}
