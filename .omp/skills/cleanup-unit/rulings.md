@@ -53,6 +53,12 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   typed views of a `void *` message in a dispatch switch, each used for every access in its arm (game_1FFF60, effects/light.c)
 - a type-correct pointer conversion that emits no code (`(u8 *)&word` passed to a `u8 *` parameter where the target stores the
   word and passes its address); casts are never `// ORIG:`
+- a union `{ s32 handle; T *data; }` over one field only when the code shows the field holds both kinds (a writer stores the
+  handle and a resolver the pointer, or readers use it as both, in matched C or target asm), cited in an evidence comment on the
+  union; a union that exists only to get two differently-typed loads is a respelled pun, `// FAKE` (game_F3270, 2026-12-05)
+- an accessor macro with a built-in index offset (`(t)[(i) + 1].header`) only when the table's entry 0 really is a non-entry
+  header (count/descriptor; entries 1-based in the data), the data/asm evidence in a comment on the macro; if entry 0 is an
+  ordinary entry and the offset only shapes the induction variable, `// FAKE:` on the macro (game_C9EC0, 2026-12-05)
 
 ## Steers (keep `// FAKE`)
 
@@ -102,6 +108,9 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   arms behind a real branch) is `// ORIG:` citing the executed instructions' offsets (recordCreate, blood, func_150DD640).
 - a 32-bit OR constant written as separate 16-bit terms (`| 0x21E8 | 1 | 0x10000`) is `// ORIG:` when the target keeps the
   term as1 could not merge as its own `move`/`or tN,src,zero` beside the merged `ori`; cite that offset (func_15150400, 17CAF0).
+- a non-void definition with no `return` is `// ORIG:` (keep the type) only when a caller's asm tests its v0 and the callee's asm
+  proves v0 is never set as a return value on some exit (cite both offsets; func_15052F9C, game_121A20.c:173); otherwise the
+  prototype is a steer (`// FAKE: callee prototype steer`) or the real return value must be written.
 
 The offset must show the tagged line's OWN executed operations (a wider call-site declaration's caller-side `andi`, an extra
 argument register), never register numbering alone, nor a computation a dead test keeps alive (stays FAKE, `diagnose nohit`);
@@ -120,3 +129,9 @@ or several steers merged into ONE construct are natural (untagged) only when eve
 (Q0844/Q0845); else it is invented code and the base sites stay (an added `case 0`, an `if (&flag) {}`, an extra `== -1` test).
 A merge of several steers whose added case values the target lacks stays one FAKE (as1 deletes their `li` loads; the compares
 cover only the target's values). The lead checks the compares in the expected asm.
+
+## Data layout
+
+A carve that defines a sub-object inside another record (D10P: `f32 D_800C3620[3]` inside the 0x38-byte camera command record
+D_800C3600) misstates the layout and never lands, even when link-exact: define the TU's whole `.bss` block in address order with
+the record's real type (game_49D30, 2026-12-05), else keep the function a draft.
