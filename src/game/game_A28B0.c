@@ -34,9 +34,13 @@ typedef struct GameA28B0State {
     f32 position_x;
     f32 position_y;
     f32 position_z;
-    u8 pad20[0x24];
+    u8 pad20[0x1C];
+    f32 speed;
+    u8 pad40[4];
     f32 field_44;
-    u8 pad48[0x1D];
+    u8 pad48[0x14];
+    s32 field_5C;
+    u8 pad60[5];
     u8 linkedSlot;
     u8 pad66[9];
     u8 field_6F;
@@ -54,11 +58,20 @@ typedef struct GameA28B0State {
     u8 field_A8;
     u8 padA9[7];
     u8 field_B0;
-    u8 padB1[0x5D];
+    u8 padB1[0x50];
+    u8 field_101;
+    u8 field_102;
+    u8 pad103;
+    u8 field_104;
+    u8 pad105[9];
     u8 field_10E;
-    u8 pad10F[0xD5];
+    u8 pad10F[0xBB];
+    u8 health;
+    u8 pad1CB[0x19];
     u8 field_1E4;
-    u8 pad1E5[0x39];
+    u8 pad1E5[0x33];
+    u8 *scriptPc;
+    s16 waitTimer;
     u8 pathIndex;
     u8 pad21F[3];
     u8 targetSlot;
@@ -72,7 +85,7 @@ typedef struct GameA28B0State {
     u8 pad237;
     u8 field_238;
     u8 field_239;
-    u8 pad23A;
+    u8 field_23A;
     u8 field_23B;
     u8 pad23C;
     u8 field_23D;
@@ -443,11 +456,11 @@ void func_150762D4(void) {
                   (s32)currentActor->position_z, 0.45f, 0xFF, 0);
 }
 void func_15076340(void) {
-    if (currentActor->padB1[0x56] == 0) {
+    if (currentActor->pad105[2] == 0) {
         scriptJump((s32) scriptOperand0);
     }
     if (scriptOperand1 != 0) {
-        currentActor->padB1[0x56] = 0;
+        currentActor->pad105[2] = 0;
     }
 }
 void func_15076394(void) {
@@ -638,12 +651,12 @@ void func_15076B94(void) {
         i = 25;
     }
     for (; i != 0; i--) {
-        if ((scriptOperand0 == actors[i - 1].modelIndex) && (*((u8 *)&actors[i - 1] + 0x1CA) != 0)) {
-                scriptBeginMove();
-                currentActor->pad223[0] = 9;
-                currentActor->targetSlot = i - 1;
-                *(s16 *)((u8 *)currentActor + 0x21C) = 1000;
-                return;
+        if ((scriptOperand0 == actors[i - 1].modelIndex) && (actors[i - 1].health != 0)) {
+            scriptBeginMove();
+            currentActor->pad223[0] = 9;
+            currentActor->targetSlot = i - 1;
+            currentActor->waitTimer = 1000;
+            return;
         }
     }
 }
@@ -680,7 +693,7 @@ void func_15076DF4(void) {
     currentActor->field_0 = scriptOperand0;
 }
 void func_15076E10(void) {
-    currentActor->pad10F[0xC1] = scriptOperand0;
+    currentActor->pad1CB[5] = scriptOperand0;
     *(u16 *)((u8 *)currentActor + 0x22C) = (u16) (*(u16 *)((u8 *)currentActor + 0x22C) | scriptOperand1);
 }
 void func_15076E48(void) {
@@ -725,8 +738,8 @@ void func_15076FA8(void) {
 extern f32 D_800CC30C;
 
 void scriptOpJumpIfTargetSpeedBelow(void) {
-    if (*(f32 *)((u8 *) &D_800CC30C + (currentActor->targetSlot * 0x32C)) < (f32)(u32)scriptOperand2) {
-        scriptJump((s32) scriptOperand3);
+    if (actors[currentActor->targetSlot].speed < (f32)(u32)scriptOperand2) {
+        scriptJump(scriptOperand3);
     }
 }
 void func_15077174(void) {
@@ -775,10 +788,10 @@ void func_150771F0(void) {
 void func_15077294(void) {
     switch (scriptOperand1) {                           /* irregular */
     case 0:
-        currentActor->pad10F[0xBB] = scriptOperand0;
+        currentActor->health = scriptOperand0;
         return;
     case 1:
-        currentActor->pad10F[0xBB] -= 1;
+        currentActor->health -= 1;
         return;
     }
 }
@@ -787,10 +800,10 @@ void func_150772E8(void) {
 }
 void func_15077318(void) {
     if (scriptOperand0 != 0) {
-        currentActor->padB1[0x50] |= 1;
+        currentActor->field_101 |= 1;
         return;
     }
-    currentActor->padB1[0x50] &= 0xFFFE;
+    currentActor->field_101 &= 0xFFFE;
 }
 void func_1507735C(void) {
 }
@@ -1018,8 +1031,8 @@ void scriptOpJumpIfAnyActorNear(void) {
 void scriptOpJumpIfTargetGone(void) {
     s32 index = currentActor->targetSlot;
 
-    if (*(s32 *) ((u8 *) &actors + index * 0x32C) == 0) {
-        scriptJump((s32) scriptOperand0);
+    if (actors[index].field_0 == 0) {
+        scriptJump(scriptOperand0);
     }
 }
 void func_150781A4(void) {
@@ -1221,7 +1234,7 @@ s32 scriptEvalActorCondition(s32 actorIndex) {
         value = actors[actorIndex].pad10F[0x2D];
         break;
     case 8:
-        value = actors[actorIndex].padB1[0x53];
+        value = actors[actorIndex].field_104;
         break;
     case 9: {
         u8 *nested = *(u8 **)((u8 *)&D_800CC5EC + actorIndex * 0x32C);
@@ -1242,7 +1255,7 @@ s32 scriptEvalActorCondition(s32 actorIndex) {
         value = *((u8 *)D_800CC5EC + 0x7D);
         break;
     case 13:
-        value = actors[0].padB1[0x51];
+        value = actors[0].field_102;
         break;
     case 14:
         value = D_800BE9EC;
@@ -1251,7 +1264,7 @@ s32 scriptEvalActorCondition(s32 actorIndex) {
         value = actors[currentActor->targetSlot].modelIndex;
         break;
     case 16:
-        value = actors[actorIndex].pad10F[0xBB];
+        value = actors[actorIndex].health;
         break;
     case 17:
         value = actors[currentActor->targetSlot].field_232;
@@ -1358,14 +1371,14 @@ void func_150792FC(void) {
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | scriptOperand0);
 }
 void func_15079334(void) {
-    u8 *target;
+    GameA28B0State *target;
     u32 selected;
 
     selected = currentActor->field_A8;
     if (selected != 0) {
-        target = (u8 *) &actors + ((selected & 0x7F) * 0x32C);
-        *(s32 *)((u8 *)target + 0x218) = 0;
-        *(u8 *)((u8 *)target + 0x232) = (u8) scriptOperand0;
+        target = &actors[selected & 0x7F];
+        target->scriptPc = NULL;
+        target->field_232 = scriptOperand0;
     }
 }
 /* Raw callee sign-extends arg1 to 16 bits and returns its result in v0. */
@@ -1428,25 +1441,16 @@ void scriptOpSetJumpVelocityToTarget(void) {
     *(f32 *)((u8 *)currentActor + 0x20) = (f32) (*(f32 *)((u8 *)currentActor + 0x24) * travelTime * 0.5f);
     *(f32 *)((u8 *)currentActor + 0x20) += 2.0f * ((actors[currentActor->targetSlot].position_y - currentActor->position_y) / travelTime);
 }
-typedef struct GameA28B0ResetState {
-    u8 pad0[0x218];
-    s32 timer;
-    u8 pad21C[0x16];
-    u8 mode;
-    u8 pad233[7];
-    s8 flag;
-} GameA28B0ResetState;
-
 void func_1507965C(void) {
     s32 index;
-    GameA28B0ResetState *state;
+    GameA28B0State *state;
 
     index = findActorIndexByUniqueId(scriptOperand0);
     if (index != -1) {
-        state = (GameA28B0ResetState *) ((u8 *) &actors + index * 0x32C);
-        state->mode = scriptOperand1;
-        state->timer = 0;
-        state->flag = 0;
+        state = &actors[index];
+        state->field_232 = scriptOperand1;
+        state->scriptPc = NULL;
+        state->field_23A = 0;
     }
 }
 
@@ -1590,8 +1594,7 @@ void func_1507A100(void) {
     s32 value;
 
     value = ((s8)scriptOperand2 << 8) | scriptOperand3;
-    ((s16 (*)[4]) &pathPointTables[currentActor->pad10F[0x30]][1])[scriptOperand0][scriptOperand1] =
-        value;
+    (&pathPointTables[currentActor->pad10F[0x30]][scriptOperand0 + 1].x)[scriptOperand1] = value;
 }
 
 void scriptOpMatchPlayerSpeed(void) {
@@ -1631,14 +1634,12 @@ void scriptOpTargetRandomActorOfKind(void) {
     s32 index;
     u32 count;
     u8 candidates[25];
-    u8 *state;
 
     count = 0;
-    for (index = 0, state = (u8 *) &actors; index < 25; index++) {
-        if (*(s32 *) state != 0 && scriptOperand0 == state[4]) {
+    for (index = 0; index < 25; index++) {
+        if (actors[index].field_0 != 0 && scriptOperand0 == actors[index].modelIndex) {
             candidates[count++] = index;
         }
-        state += 0x32C;
     }
     if (count != 0) {
         index = randomU32() % count;
@@ -1759,7 +1760,7 @@ void func_1507A808(void) {
     *(u16 *)((u8 *)currentActor + 0x22C) = (u16) ((*(u16 *)((u8 *)currentActor + 0x22C) & scriptOperand0) | scriptOperand1);
 }
 void func_1507A838(void) {
-    if (scriptOperand1 == currentActor->pad10F[0xBB]) {
+    if (currentActor->health == scriptOperand1) {
         scriptJump((s32) scriptOperand0);
     }
 }
@@ -1787,19 +1788,19 @@ void func_1507A8EC(void) {
 void *findActorByUniqueId(u8);
 
 void func_1507A984(void) {
-    void *target;
+    GameA28B0State *target;
 
     if (scriptOperand0 != 0) {
         target = findActorByUniqueId(scriptOperand0);
-        if (target != 0) {
+        if (target != NULL) {
             if (scriptOperand2 == 0) {
-                currentActor->padB1[0x50] |= 4;
+                currentActor->field_101 |= 4;
             }
             if (scriptOperand3 != 0) {
-                currentActor->padB1[0x50] |= 0x40;
+                currentActor->field_101 |= 0x40;
             }
-            currentActor->linkedSlot = ((s32) ((u8 *)target - (u8 *)&actors) / 812) + 1;
-            *(s32 *)((u8 *)currentActor + 0x5C) = (s32) scriptOperand1;
+            currentActor->linkedSlot = (target - actors) + 1;
+            currentActor->field_5C = scriptOperand1;
         }
     } else {
         currentActor->linkedSlot = 0;
@@ -2091,14 +2092,14 @@ void func_1507B7BC(void) {
     currentActor->pad223[0] = 0x11;
 }
 void func_1507B7E8(void) {
-    void *target;
+    GameA28B0State *target;
 
-    target = (u8 *)&actors + (currentActor->targetSlot * 0x32C);
-    if ((*(u8 *)((u8 *)target + 0x104) != 0) || (*(u8 *)((u8 *)target + 0x1CA) == 0)) {
+    target = &actors[currentActor->targetSlot];
+    if (target->field_104 != 0 || target->health == 0) {
         scriptOperand1 ^= 1;
     }
     if (scriptOperand1 != 0) {
-        scriptJump((s32) scriptOperand0);
+        scriptJump(scriptOperand0);
     }
 }
 typedef void (*GameA28B0Callback)(s32);
