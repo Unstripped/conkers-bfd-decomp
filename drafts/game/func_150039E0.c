@@ -1,4 +1,4 @@
-// func_150039E0 (src/game/game_30E90.c): stage 5: full=20 text=19 reloc=1 shape=16; D10W levers: loop2 'if (baseVertices == NULL) continue;' (LFTR, Q1374), drop pad2, origin chain after spin chain, separate counter k for search loop 2 (shared j raised its priority over the IV), type = records[i].type in asset path (t1), resource path unk9C before vertexCount, asset path vertexCount before baseVertices, effectFlags before resource=0. Open: const 1 not coloured s1 in loop 2, behavior v0/v1, trunc temp 88 vs 84, head-block .noalias schedule, prologue mflo
+// func_150039E0 (src/game/game_30E90.c): stage 6: full=15 text=14 reloc=1 shape=12 (741/741, frame/regs match; reloc=1 is D_800DBED0+16 vs D_800DBEE0 for the LFTR end pointer, same address); D10W levers (rules): loop2 'if (baseVertices == NULL) continue;' (Q1374 LFTR drops i, so const 1 can take s1), drop pad2, origin chain after spin chain (vertOff mtc1 last), own counter k for search loop 2 (a counter shared by several loops outranks the IV pointer: v0/v1 swap), type = records[i].type in the asset path (t1, ring), resource path unk9C before vertexCount, asset path vertexCount before baseVertices, effectFlags before resource=0, D10QObject.displayList u32 (constant 1 of the displayList==1 test leaves the int-1 class, so loop2's 1 range is colourable: s1). Open (13 lines): prologue mflo/lui order (as1probe scan 66-80, 2 rounds: no edit), trunc temp at 88 not 84 (records[i].type load item must precede the origin cvt item in bit order), loop-head lw placedObjects needs no .noalias (scan: delete record before lw), behavior load v1 then move v0 (target loads the local first, E copy)
 /* Draft for func_150039E0 (game_30E90.c), stage 4: same frame 0xB8 and s0-s7/fp set, 736 vs 741 insns.
  * Remaining (opcode diff vs expected): second loop keeps i in s1 (target: LFTR'd offset loop, constant 1
  * coloured in s1, `move a1,s1`), verticalOffset zero store order, prologue mflo/bne delay-slot schedule,
@@ -36,7 +36,7 @@ typedef struct D10QObject {
     /* 0x10 */ s16 position[3];
     /* 0x16 */ u16 vertexCount;
     /* 0x18 */ f32 verticalOffset;
-    /* 0x1C */ s32 displayList;
+    /* 0x1C */ u32 displayList;
     /* 0x20 */ Vtx *vertices[2];
     /* 0x28 */ Vtx *baseVertices;
     /* 0x2C */ f32 scale[3];
