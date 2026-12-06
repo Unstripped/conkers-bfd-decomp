@@ -15,7 +15,7 @@ extern u8 viewColorPhaseStep[4][3];
 extern u8 viewColorWaveAmplitude[4][3];
 extern u8 viewColorLevel[4][3];
 extern u8 viewColorDefaultTarget[3];
-extern u8 D_800D9EB8[4][3];
+extern u8 viewColorOverrideTarget[4][3];
 
 void func_15000940(s32 arg0) {
     s32 i;
@@ -30,7 +30,7 @@ void func_15000940(s32 arg0) {
             viewColorWaveAmplitude[i][j] = D_800A2CEC[D_800A2CD0[idx][1]][j];
             viewColorDefaultTarget[j] = D_800A2D04[D_800A2CD0[idx][2]][j];
             viewColorLevel[i][j] = viewColorDefaultTarget[j];
-            D_800D9EB8[i][j] = 0;
+            viewColorOverrideTarget[i][j] = 0;
         }
     }
 }

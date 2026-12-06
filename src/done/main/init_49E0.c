@@ -191,7 +191,7 @@ void func_80003330(u8 *);
 void func_8000349C(u8 *);
 extern SchedulerTask *D_8002AC58;
 extern s8 D_8003A580;
-extern OSMesgQueue *D_8003B230;
+extern OSMesgQueue *retraceMessageQueue;
 extern s32 frameTicks;
 extern u8 D_800C35EA;
 
@@ -209,7 +209,7 @@ void func_80004F00(void) {
         frameTicks = retracesSinceFrameStart;
         retracesSinceFrameStart = 0;
         gfxSchedulerState = 1;
-        func_80023580(D_8003B230, retraceMessage, 0);
+        func_80023580(retraceMessageQueue, retraceMessage, 0);
     }
 }
 void func_80004FE0(void) {

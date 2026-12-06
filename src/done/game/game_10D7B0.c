@@ -95,7 +95,7 @@ void func_150E03F8(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY, f32 veloci
     randomB = randomU32();
     func_151A26EC(&position[0], &acceleration[0], &direction[0], 0.986891f, (alphaRandom * 0.23f) + -0.337f, (sizeRandom * 200.0f) + 150.0f, (randomA % 26U) + 0x28, (randomB % 201U) + 0x37, 0x1E, 0x14, 0, -1, 0x34, 0x35, 0x34, (s32) *((u8 *)arg6 + 0xC), (s32) *((u8 *)arg6 + 1));
 }
-extern f32 D_800A0FD4;
+extern f32 fadeEndDistance;
 extern void *cameras;
 
 f32 sqrtf(f32);
@@ -112,10 +112,10 @@ void func_150E05F8(void *arg0) {
     distance = sqrtf((dz * dz) + ((dx * dx) + (dy * dy)));
     if (distance <= 2570.0f) {
         fade = 0xFF;
-    } else if (distance >= D_800A0FD4) {
+    } else if (distance >= fadeEndDistance) {
         fade = 0;
     } else {
-        fade = 255 - (distance - 2570.0f) * (1 / (D_800A0FD4 - 2570.0f)) * 255.0f;
+        fade = 255 - (distance - 2570.0f) * (1 / (fadeEndDistance - 2570.0f)) * 255.0f;
     }
     *(s8 *)((u8 *)arg0 + 0x8A) = fade;
 }

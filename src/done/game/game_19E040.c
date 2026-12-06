@@ -24,7 +24,7 @@ s32 displayListAcquire(s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 void func_151718F0(f32, f32, f32, f32, s32, f32, s32, s32, u8, s32);
-extern f32 D_800A6E90[][3];
+extern f32 breakPieceOffsets[][3];
 
 void func_15170B90(s32 object, s32 baseKind, s32 arg2, s32 mode, u8 arg4, s32 arg5) {
     f32 originX;
@@ -69,14 +69,14 @@ void func_15170B90(s32 object, s32 baseKind, s32 arg2, s32 mode, u8 arg4, s32 ar
             kind = baseKind;
         }
         texture = displayListAcquire(kind);
-        x = D_800A6E90[index][0];
+        x = breakPieceOffsets[index][0];
         packet.position[0] = x + originX;
-        packet.position[1] = D_800A6E90[index][1] + originY;
-        packet.position[2] = D_800A6E90[index][2] + originZ;
+        packet.position[1] = breakPieceOffsets[index][1] + originY;
+        packet.position[2] = breakPieceOffsets[index][2] + originZ;
         packet.flags[6] = kind;
         packet.velocity[0] = x * 0.08f;
-        packet.velocity[1] = fabsf(D_800A6E90[index][1]) * 0.08f + 7;
-        packet.velocity[2] = D_800A6E90[index][2] * 0.08f;
+        packet.velocity[1] = fabsf(breakPieceOffsets[index][1]) * 0.08f + 7;
+        packet.velocity[2] = breakPieceOffsets[index][2] * 0.08f;
         packet.velocity[0] += (f32)((s32)randomU32() >> 16) * 0.00006103515625f;
         packet.velocity[1] += (f32)((s32)randomU32() >> 16) * 0.00006103515625f;
         packet.velocity[2] += (f32)((s32)randomU32() >> 16) * 0.00006103515625f;
@@ -115,7 +115,7 @@ typedef struct Game70F4CEntry {
 
 f32 randomUnitFloat(void);
 f32 fabsf(f32);
-extern Game70F4CEntry D_800A6ED8[];
+extern Game70F4CEntry breakPieceTable[];
 
 void func_15170F4C(u8 *object, u8 arg1, s32 arg2) {
     f32 rate;
@@ -133,7 +133,7 @@ void func_15170F4C(u8 *object, u8 arg1, s32 arg2) {
     packet.flags[7] = 6;
     packet.flags[5] = 0;
     count = 6;
-    entry = D_800A6ED8;
+    entry = breakPieceTable;
     index = 0;
     originX = *(s16 *)(object + 0x10);
     originY = *(s16 *)(object + 0x12);

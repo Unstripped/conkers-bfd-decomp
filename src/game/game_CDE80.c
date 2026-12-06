@@ -73,7 +73,7 @@ extern s32 cameras;
 extern s32 maxPlayerIndex;
 extern GameCDE80Actor actors[];
 extern u8 D_800C35EA;
-extern u8 D_800DDF5C[];
+extern u8 effectGroupInUse[];
 s32 func_1000E46C(s32, s32, s32, s32);
 void func_1000FC18(s32, s16, s16, s16, s32);
 void func_150A23E4(void *);
@@ -126,7 +126,7 @@ void scenePointsUpdate(s32 unused) {
                     if (remaining == 0) {
                         zone = &((GameCDE80Zone *)scenePointTable)[index];
                         remaining = zone->packed.word;
-                        D_800DDF5C[(remaining >> 8) & 0xFF] = 0;
+                        effectGroupInUse[(remaining >> 8) & 0xFF] = 0;
                         zone->packed.word &= 0xFFFF0000;
                     }
                 }
@@ -687,7 +687,7 @@ void func_10010344(s32, void *, s32, s32, s32);
 void sightBeamNotifyActor(void *, s32);
 void func_1515F270(void *, void *);
 void func_151CE51C(void *, void *);
-extern GameA25D4Color D_800D9EB8[];
+extern GameA25D4Color viewColorOverrideTarget[];
 extern s32 frameTicks;
 
 void scenePointApplyMode(GameCDE80Zone *zone, void *actor, s32 cameraIndex, u64 previous) {
@@ -703,7 +703,7 @@ void scenePointApplyMode(GameCDE80Zone *zone, void *actor, s32 cameraIndex, u64 
         break;
     case 2:
         if (cameraIndex != 0xFF) {
-            color = &D_800D9EB8[cameraIndex];
+            color = &viewColorOverrideTarget[cameraIndex];
             color->r = zone->value.word;
             color->g = zone->packed.word;
             color->b = zone->state;

@@ -25,9 +25,9 @@ extern GameCollisionHeightActor actors[];
 void func_150CF530(s32 unused) {
     func_151CF898(&actors[0], actors[0].y + 300.0f, -10000.0f);
 }
-extern s32 D_80088890;
-extern s32 D_80088894;
-extern s32 D_80088898;
+extern s32 tileScrollS0;
+extern s32 tileScrollT0;
+extern s32 tileScrollS1;
 extern s32 frameTicks;
 
 void func_150CF578(s32 unused) {
@@ -35,12 +35,12 @@ void func_150CF578(s32 unused) {
     s32 scrollStep;
 
     ticks = frameTicks;
-    D_80088890 += ticks * 0x1A;
+    tileScrollS0 += ticks * 0x1A;
     scrollStep = ticks * 0x1C;
-    D_80088894 -= scrollStep;
-    D_80088898 -= scrollStep;
+    tileScrollT0 -= scrollStep;
+    tileScrollS1 -= scrollStep;
 }
-extern s32 D_8008889C;
+extern s32 tileScrollT1;
 
 typedef struct GameFC9E0Command {
     u32 w0;
@@ -48,8 +48,8 @@ typedef struct GameFC9E0Command {
 } GameFC9E0Command;
 
 GameFC9E0Command *func_150CF5E8(GameFC9E0Command *displayList) {
-    { GameFC9E0Command *command = displayList++; command->w0 = 0xF2000000 | (((D_80088890 >> 7) & 0xFFF) << 12) | ((D_80088894 >> 7) & 0xFFF); command->w1 = 0x47E47E; }
-    { GameFC9E0Command *command = displayList++; command->w0 = 0xF2000000 | (((D_80088898 >> 7) & 0xFFF) << 12) | ((D_8008889C >> 7) & 0xFFF); command->w1 = 0x0147E47E; }
+    { GameFC9E0Command *command = displayList++; command->w0 = 0xF2000000 | (((tileScrollS0 >> 7) & 0xFFF) << 12) | ((tileScrollT0 >> 7) & 0xFFF); command->w1 = 0x47E47E; }
+    { GameFC9E0Command *command = displayList++; command->w0 = 0xF2000000 | (((tileScrollS1 >> 7) & 0xFFF) << 12) | ((tileScrollT1 >> 7) & 0xFFF); command->w1 = 0x0147E47E; }
     return displayList;
 }
 void *func_10022EC0(void *, const void *, u32);

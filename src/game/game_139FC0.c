@@ -22,7 +22,7 @@ typedef struct Game139FC0LevelEntry {
 extern Game139FC0LevelEntry *cameras;
 extern s32 frameTicks;
 extern u16 viewColorPhase[][3];
-extern u8 viewColorPhaseStep[][3], viewColorWaveAmplitude[][3], viewColorLevel[][3], viewColorDefaultTarget[], D_800D9EB8[][3];
+extern u8 viewColorPhaseStep[][3], viewColorWaveAmplitude[][3], viewColorLevel[][3], viewColorDefaultTarget[], viewColorOverrideTarget[][3];
 extern u8 viewPrimColor[][3], viewEnvColor[][3];
 
 void func_1510CB10(s32 arg0) {
@@ -36,12 +36,12 @@ void func_1510CB10(s32 arg0) {
     s32 adjustment;
 
     if (cameras[arg0].flags5F0 & 1) {
-        enabled = D_800D9EB8[arg0][0];
+        enabled = viewColorOverrideTarget[arg0][0];
         step = frameTicks * 2;
         for (index = 0; index < 3; index++) {
             value = viewColorLevel[arg0][index];
             if (enabled != 0) {
-                target = D_800D9EB8[arg0][index];
+                target = viewColorOverrideTarget[arg0][index];
             } else {
                 target = viewColorDefaultTarget[index];
             }
@@ -76,7 +76,7 @@ void func_1510CB10(s32 arg0) {
             viewColorPhase[arg0][index] += viewColorPhaseStep[arg0][index];
             viewColorPhase[arg0][index] &= 0xFFF;
         }
-        D_800D9EB8[arg0][0] = 0;
+        viewColorOverrideTarget[arg0][0] = 0;
     }
 }
 

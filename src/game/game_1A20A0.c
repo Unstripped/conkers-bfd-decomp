@@ -388,7 +388,7 @@ extern Game17725CState D_8008D0B0[];
 extern u8 effectResourceSlots[];
 extern s32 frameTicks, effectDisplayLists[];
 extern s8 resourceSlotKeepAlive[];
-extern u8 D_800DDF5C[];
+extern u8 effectGroupInUse[];
 extern u8 D_800DDF60[];
 extern u8 D_800C35EA;
 extern u8 D_800C35E8;
@@ -445,7 +445,7 @@ void func_15175958(void *arg) {
         }
     }
     if (effect->fading == 0) {
-        if ((effect->flags & 8) && D_800DDF5C[effect->group] == 0) {
+        if ((effect->flags & 8) && effectGroupInUse[effect->group] == 0) {
             effect->fading = 1;
         } else if (alpha != 0xFF) {
             alpha += frameTicks * 4;
@@ -694,7 +694,7 @@ extern Game17685CPosition actors;
 void func_15175958(void *);
 
 void func_1517685C(Game17685CActor *effect) {
-    if (D_800DDF5C[effect->group] != 0) {
+    if (effectGroupInUse[effect->group] != 0) {
         resourceSlotKeepAlive[effect->model] = 1;
         switch (effect->phase) {
         case 0: {
@@ -795,7 +795,7 @@ void func_15176B84(Game176B84Actor *effect) {
     }
     alpha = effect->alpha;
     if (effect->fading == 0) {
-        if (D_800DDF5C[effect->group] == 0) {
+        if (effectGroupInUse[effect->group] == 0) {
             effect->fading = 1;
         } else if (alpha != 0xFF) {
             alpha += frameTicks * 4;

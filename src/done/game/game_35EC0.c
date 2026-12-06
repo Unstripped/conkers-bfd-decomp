@@ -6,16 +6,16 @@
  */
 
 void *findActorByUniqueId(u8);
-extern void *D_80088720;
-extern f32 D_80088724[];
-extern void *D_80088730;
+extern void *followTargetActor;
+extern f32 followTargetPosition[];
+extern void *proximityTargetActor;
 
 void func_15008A10(void) {
-    D_80088720 = findActorByUniqueId(1);
-    D_80088724[0] = 0.0f;
-    D_80088724[1] = 0.0f;
-    D_80088724[2] = 0.0f;
-    D_80088730 = findActorByUniqueId(1);
+    followTargetActor = findActorByUniqueId(1);
+    followTargetPosition[0] = 0.0f;
+    followTargetPosition[1] = 0.0f;
+    followTargetPosition[2] = 0.0f;
+    proximityTargetActor = findActorByUniqueId(1);
 }
 extern s8 screenFadeOut[4];
 extern s32 screenFadeElapsed[4];

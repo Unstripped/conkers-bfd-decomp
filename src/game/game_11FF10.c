@@ -29,7 +29,7 @@ void func_15145A50(u8 *);
 extern void **textureScrollControls;
 extern u8 actors;
 extern u8 D_800CC40C;
-extern s8 D_800CC49A;
+extern s8 healthSliceTarget;
 extern struct126 *D_800CC5EC;
 extern s32 placedObjects;
 extern u32 *placedObjectActorMasks;
@@ -52,7 +52,7 @@ void func_150F2A60(s32 unused) {
                 if (D_800CC40C != 0) {
                     actorDestroy(&actors + (D_800CC40C - 100) * 0x32C, 0);
                 }
-                D_800CC49A = 0;
+                healthSliceTarget = 0;
                 actorSpawnHitFragments((struct Blood36C3CActor *)&actors, 0, 0, 1, 1, 0, 0xFF, 1);
                 func_10010630(0x627, &actors, 0x6D60, 0x1F4, 0x3E8);
                 func_15145A50(&actors);

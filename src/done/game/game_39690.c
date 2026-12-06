@@ -7,7 +7,7 @@
 
 void func_100226F0(void *, s32);
 extern u8 effectResourceSlots;
-extern u8 D_800DDF5C[];
+extern u8 effectGroupInUse[];
 extern u8 D_800DDF60[];
 extern s8 resourceSlotKeepAlive[];
 extern s32 effectDisplayLists[];
@@ -16,7 +16,7 @@ void func_1500C1E0(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        D_800DDF5C[i] = D_800DDF60[i] = 0;
+        effectGroupInUse[i] = D_800DDF60[i] = 0;
     }
     for (i = 0; i < 11; i++) {
         resourceSlotKeepAlive[i] = -2;

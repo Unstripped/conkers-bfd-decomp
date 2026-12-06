@@ -156,9 +156,9 @@ void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32,
 void *func_10022EC0(void *, const void *, u32);
 void func_15151A38(D9SBurst *, u8, s32);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void *D_80088720;
-extern f32 D_80088724[];
-extern void *D_80088730;
+extern void *followTargetActor;
+extern f32 followTargetPosition[];
+extern void *proximityTargetActor;
 extern s32 D_80088740;
 extern f32 D_8009FDE0;
 extern f32 D_8009FDE4;
@@ -174,29 +174,29 @@ s32 func_150B963C(D9SObject *effect) {
     f32 distSq;
     Vec3f p;
 
-    if (D_80088730 == NULL || ((D9SActor *)D_80088730)->id == 0 || ((D9SActor *)D_80088730)->state != 1) {
-        D_80088730 = findActorByUniqueId(1);
+    if (proximityTargetActor == NULL || ((D9SActor *)proximityTargetActor)->id == 0 || ((D9SActor *)proximityTargetActor)->state != 1) {
+        proximityTargetActor = findActorByUniqueId(1);
     }
-    if (D_80088730 != NULL) {
-        p.x = ((D9SActor *)D_80088730)->position.x;
-        p.y = ((D9SActor *)D_80088730)->position.y;
-        p.z = ((D9SActor *)D_80088730)->position.z;
+    if (proximityTargetActor != NULL) {
+        p.x = ((D9SActor *)proximityTargetActor)->position.x;
+        p.y = ((D9SActor *)proximityTargetActor)->position.y;
+        p.z = ((D9SActor *)proximityTargetActor)->position.z;
         distSq = (effect->origin.x - p.x) * (effect->origin.x - p.x) + (effect->origin.y - p.y) * (effect->origin.y - p.y) + (effect->origin.z - p.z) * (effect->origin.z - p.z);
         if (distSq < effect->radius * effect->radius + D_8009FDE0) {
-            if (((D9SActor *)D_80088730)->speed > 15.0f && (randomU32() & 1)) {
+            if (((D9SActor *)proximityTargetActor)->speed > 15.0f && (randomU32() & 1)) {
                 f32 sine;
                 f32 cosine;
 
-                sine = byteAngleSin(((D9SActor *)D_80088730)->yaw >> 8);
-                cosine = byteAngleSin((((D9SActor *)D_80088730)->yaw >> 8) + 0x40);
+                sine = byteAngleSin(((D9SActor *)proximityTargetActor)->yaw >> 8);
+                cosine = byteAngleSin((((D9SActor *)proximityTargetActor)->yaw >> 8) + 0x40);
                 effect->field71 = 1;
                 effect->flags |= 0x7D;
                 effect->field73 = 1;
                 effect->field75 = 1;
                 effect->field78 = 0;
-                effect->velocity.x = ((D9SActor *)D_80088730)->speed * sine * D_8009FDE4;
+                effect->velocity.x = ((D9SActor *)proximityTargetActor)->speed * sine * D_8009FDE4;
                 effect->velocity.y = randomUnitFloat() * 15.0f + 10.0f;
-                effect->velocity.z = ((D9SActor *)D_80088730)->speed * cosine * D_8009FDE8;
+                effect->velocity.z = ((D9SActor *)proximityTargetActor)->speed * cosine * D_8009FDE8;
                 effect->field64 = 300;
                 effect->flags |= 0x80;
                 effect->position.x = 0.0f;
@@ -306,17 +306,17 @@ s32 func_150B963C(D9SObject *effect) {
             return 0;
         }
     }
-    if (D_80088720 == NULL || ((D9SActor *)D_80088720)->id == 0 || ((D9SActor *)D_80088720)->state != 1) {
-        D_80088720 = findActorByUniqueId(1);
+    if (followTargetActor == NULL || ((D9SActor *)followTargetActor)->id == 0 || ((D9SActor *)followTargetActor)->state != 1) {
+        followTargetActor = findActorByUniqueId(1);
     }
-    if (D_80088720 != NULL) {
-        D_80088724[0] = ((D9SActor *)D_80088720)->position.x;
-        D_80088724[1] = ((D9SActor *)D_80088720)->position.y + 50.0f;
-        D_80088724[2] = ((D9SActor *)D_80088720)->position.z;
+    if (followTargetActor != NULL) {
+        followTargetPosition[0] = ((D9SActor *)followTargetActor)->position.x;
+        followTargetPosition[1] = ((D9SActor *)followTargetActor)->position.y + 50.0f;
+        followTargetPosition[2] = ((D9SActor *)followTargetActor)->position.z;
     }
-    effect->position.x += 0.2f * (D_80088724[0] - effect->position.x);
-    effect->position.y += 0.2f * (D_80088724[1] - effect->position.y);
-    effect->position.z += 0.2f * (D_80088724[2] - effect->position.z);
+    effect->position.x += 0.2f * (followTargetPosition[0] - effect->position.x);
+    effect->position.y += 0.2f * (followTargetPosition[1] - effect->position.y);
+    effect->position.z += 0.2f * (followTargetPosition[2] - effect->position.z);
     return 1;
 }
 typedef struct {

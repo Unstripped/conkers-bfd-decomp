@@ -8,7 +8,7 @@
 
 typedef s32 (*Game1797A0Callback)(s32, s16, f32, f32, f32, f32,
                                   f32, f32, s32, s32, f32, s32, f32, s32, s32);
-extern Game1797A0Callback D_8008AA00[];
+extern Game1797A0Callback emitterCallbacks[];
 
 void func_1514C2F0(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
                    u8 startAngle, s8 angleStep, s16 count, u8 callbackIndex, s32 arg8,
@@ -28,7 +28,7 @@ void func_1514C2F0(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
         cosine = byteAngleSin(angle);
         x = radius * sine + centerX;
         z = radius * cosine + centerZ;
-        callback = D_8008AA00[callbackIndex];
+        callback = emitterCallbacks[callbackIndex];
         if (callback != 0 &&
             callback(1, index, x, y, z, centerX, centerY, centerZ,
                      angle, startAngle, radius, arg8, arg9, arg10, arg11) == 0) {
@@ -63,8 +63,8 @@ void func_1514C470(f32 startX, f32 startY, f32 startZ, f32 endX,
         y = startY;
         z = startZ;
         do {
-            if (D_8008AA00[(u8)callbackIndex] != 0 &&
-                D_8008AA00[(u8)callbackIndex](0, index, x, y, z, startX, startY, startZ,
+            if (emitterCallbacks[(u8)callbackIndex] != 0 &&
+                emitterCallbacks[(u8)callbackIndex](0, index, x, y, z, startX, startY, startZ,
                          0, 0, 0.0f, arg8, arg9, arg10, arg11) == 0) {
                 return;
             }
@@ -105,7 +105,7 @@ void func_1514C678(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
         cosine = byteAngleSin(angle);
         x = radius * sine + centerX;
         z = radius * cosine + centerZ;
-        callback = D_8008AA00[callbackIndex];
+        callback = emitterCallbacks[callbackIndex];
         if (callback != 0 &&
             callback(2, index, x, y, z, centerX, centerY, centerZ, angle, angleFrom, radius,
                      arg8, arg9, arg10, arg11) == 0) {
@@ -144,8 +144,8 @@ void func_1514C858(f32 centerX, f32 centerY, f32 centerZ, f32 radius,
         x = radius * baseCosine * sine + centerX;
         y = centerY - radius * cosine;
         z = radius * baseSine * sine + centerZ;
-        if (D_8008AA00[callbackIndex] != 0 &&
-            D_8008AA00[callbackIndex](3, index, x, y, z, centerX, centerY, centerZ, angle, baseAngle, radius,
+        if (emitterCallbacks[callbackIndex] != 0 &&
+            emitterCallbacks[callbackIndex](3, index, x, y, z, centerX, centerY, centerZ, angle, baseAngle, radius,
                      arg9, arg10, arg11, arg12) == 0) {
             return;
         }

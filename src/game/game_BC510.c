@@ -66,7 +66,7 @@ void func_10010F30(s32, s32, s32, s32, s32);
 void healthDebrisSpawn(void);
 void healthSliceAdd(void);
 extern u8 displayedHealthSlices;
-extern u8 D_800CC49A;
+extern u8 healthSliceTarget;
 extern s32 healthHudTimer;
 extern s16 healthHudPositions;
 extern s16 D_8009DCBA;
@@ -105,18 +105,18 @@ void healthHudUpdate(void) {
         }
         node = node->next;
     }
-    if (D_800CC49A < displayedHealthSlices) {
+    if (healthSliceTarget < displayedHealthSlices) {
         healthHudTimer = 240;
-        while (D_800CC49A != displayedHealthSlices) {
+        while (healthSliceTarget != displayedHealthSlices) {
             displayedHealthSlices--;
             if (healthHudPosition == (f32)D_8009DCBA) {
                 healthDebrisSpawn();
             }
         }
         func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
-    } else if (displayedHealthSlices < D_800CC49A) {
+    } else if (displayedHealthSlices < healthSliceTarget) {
         healthHudTimer = 240;
-        while (D_800CC49A != displayedHealthSlices) {
+        while (healthSliceTarget != displayedHealthSlices) {
             displayedHealthSlices++;
             if (healthHudPosition == (f32)D_8009DCBA) {
                 healthSliceAdd();
@@ -441,7 +441,7 @@ GameBC510Command *healthSlicesDraw(GameBC510Command *dl, s32 staticDisplay) {
         x = (f32)(&healthHudPositions)[3] - 54.0f;
         y = (f32)(&healthHudPositions)[4] - 52.0f;
         z = (f32)(&healthHudPositions)[5] - D_8009DD1C;
-        count = D_800CC49A;
+        count = healthSliceTarget;
         func_150A8050(panelMatrix, 50.0f, -20.0f, -20.0f);
         cmd = (GameBC510Command *)model;
         scale = 1.0f;

@@ -11,10 +11,10 @@ void func_15145A50(u8 *);
 void func_10010154(s32, void *, s32, s32, s32);
 void func_1507CD64(void *, s32);
 void func_151951E0(u8 *);
-extern s32 D_80088890;
-extern s32 D_80088894;
-extern s32 D_80088898;
-extern s32 D_8008889C;
+extern s32 tileScrollS0;
+extern s32 tileScrollT0;
+extern s32 tileScrollS1;
+extern s32 tileScrollT1;
 extern s32 frameTicks;
 extern u8 actors[];
 extern u8 *placedObjects;
@@ -24,10 +24,10 @@ void func_150D0E90(s32 arg0) {
     s32 i;
     s32 index;
 
-    D_80088890 += frameTicks * 0x28;
-    D_80088894 += frameTicks * -0x42;
-    D_80088898 += frameTicks * -8;
-    D_8008889C += frameTicks * 0x5C;
+    tileScrollS0 += frameTicks * 0x28;
+    tileScrollT0 += frameTicks * -0x42;
+    tileScrollS1 += frameTicks * -8;
+    tileScrollT1 += frameTicks * 0x5C;
     i = 0;
     if ((*(u8 **)(actors + 0x31C))[0x120] == 0) {
         do {

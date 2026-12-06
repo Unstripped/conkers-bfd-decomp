@@ -9,21 +9,21 @@ typedef struct D3ESchedulerClient {
     u32 flags;
 } D3ESchedulerClient;
 
-/* Stack of D_8003B6A0; its top is D_8003B660. */
+/* Stack of D_8003B6A0; its top is gfxTaskMessages. */
 u64 D_8003B260[0x80];
-OSMesg D_8003B660[4];
-OSMesg D_8003B670[4];
-OSMesg D_8003B680[8];
+OSMesg gfxTaskMessages[4];
+OSMesg audioTaskMessages[4];
+OSMesg schedulerEventMessages[8];
 ThreadState D_8003B6A0;
-/* Stack of D_8003B9F0; its top is D_8003B9D0. */
+/* Stack of preNmiThread; its top is preNmiQueue. */
 u64 D_8003B850[0x30];
-OSMesgQueue D_8003B9D0;
-OSMesg D_8003B9E8[2];
-ThreadState D_8003B9F0;
+OSMesgQueue preNmiQueue;
+OSMesg preNmiMessages[2];
+ThreadState preNmiThread;
 u8 D_8003BBA0[0x80];
 
 extern D3ESchedulerClient *schedulerClients;
-extern OSMesgQueue *D_8003B230;
+extern OSMesgQueue *retraceMessageQueue;
 extern u8 retracesSinceFrameStart;
 extern u8 D_8003B239;
 extern u8 D_8003B23A;
@@ -39,18 +39,18 @@ void func_80024EA0(OSMesgQueue *, OSMesg, s32);
 void func_800050A0(OSMesgQueue *messageQueue) {
     D_8003B260[0] = 0xFEFEFEFE;
     schedulerClients = NULL;
-    D_8003B230 = messageQueue;
+    retraceMessageQueue = messageQueue;
     retracesSinceFrameStart = 0xFF;
     D_8003B239 = 0;
     D_8003B23A = 0;
-    func_80023790(&gfxTaskQueue, D_8003B660, 3);
-    func_80023790(&audioTaskQueue, D_8003B670, 1);
-    func_80023790(&schedulerEventQueue, D_8003B680, 8);
+    func_80023790(&gfxTaskQueue, gfxTaskMessages, 3);
+    func_80023790(&audioTaskQueue, audioTaskMessages, 1);
+    func_80023790(&schedulerEventQueue, schedulerEventMessages, 8);
     func_800039C0();
     func_80024EA0(&schedulerEventQueue, NULL, 1);
     func_800237C0(9, &schedulerEventQueue, (OSMesg)1);
     func_800237C0(4, &schedulerEventQueue, (OSMesg)2);
-    func_800037F0(&D_8003B6A0, 0x14, D_100049E0, NULL, &D_8003B660, 0xD);
+    func_800037F0(&D_8003B6A0, 0x14, D_100049E0, NULL, &gfxTaskMessages, 0xD);
     func_80022A60(&D_8003B6A0);
 }
 
@@ -63,16 +63,16 @@ void func_800051C8(D3ESchedulerClient *client, OSMesgQueue *queue) {
 extern u8 retraceMessage[];
 
 void func_800051E8(void) {
-    func_80023580(D_8003B230, retraceMessage, 0);
+    func_80023580(retraceMessageQueue, retraceMessage, 0);
 }
 
 void D_100052A0(void *);
 
 void func_80005218(void) {
-    func_80023790(&D_8003B9D0, D_8003B9E8, 2);
-    func_800237C0(0xE, &D_8003B9D0, (OSMesg)5);
-    func_800037F0(&D_8003B9F0, 0x15, D_100052A0, NULL, &D_8003B9D0, 0xFA);
-    func_80022A60(&D_8003B9F0);
+    func_80023790(&preNmiQueue, preNmiMessages, 2);
+    func_800237C0(0xE, &preNmiQueue, (OSMesg)5);
+    func_800037F0(&preNmiThread, 0x15, D_100052A0, NULL, &preNmiQueue, 0xFA);
+    func_80022A60(&preNmiThread);
 }
 
 void func_80005298(void) {
@@ -114,7 +114,7 @@ void func_800052A0(void *unused) {
 
     msg = NULL;
     if (__osShutdown == 0) {
-        func_80023440(&D_8003B9D0, &msg, 1);
+        func_80023440(&preNmiQueue, &msg, 1);
     }
     prenmiReceived = 1;
     func_80022E00(&D_80035910);

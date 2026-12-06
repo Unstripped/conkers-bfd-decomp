@@ -251,7 +251,7 @@ s32 spriteLoadTexture();
 extern s32 D_800903F4;
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
-extern s16 D_800DCE40;
+extern s16 spriteLoadSlotOffset;
 extern s32 D_800DD220;
 extern s32 D_800DD224;
 extern void *D_800DD228;
@@ -261,13 +261,13 @@ void func_151668B8(void *arg0, s32 unused0, s32 unused1, s32 unused2) {
     u8 changed;
     s16 offset;
 
-    offset = D_800DCE40;
+    offset = spriteLoadSlotOffset;
     D_800DD228 = &D_800903F4;
-    D_800DCE40 = offset + 0x80;
+    spriteLoadSlotOffset = offset + 0x80;
     changed = 1;
     D_800DD220 = offset;
-    if (D_800DCE40 >= 0x500) {
-        D_800DCE40 = 0;
+    if (spriteLoadSlotOffset >= 0x500) {
+        spriteLoadSlotOffset = 0;
     }
     D_800DD224 = 1;
     effectGfxSetOtherMode((void *)spriteLoadTexture(arg0, D_800DD228, D_800DD220, &D_800DD230, 0, 0, 0, D_800DD224, 3),

@@ -497,7 +497,7 @@ void func_1505528C(u8 *actor) {
         }
     }
 }
-extern u16 D_8009919C[];
+extern u16 impactSoundIds[];
 
 void func_15055A2C(s32 unused, f32 x, f32 y, f32 z, s32 arg4) {
     s32 snd;
@@ -507,7 +507,7 @@ void func_15055A2C(s32 unused, f32 x, f32 y, f32 z, s32 arg4) {
     if (arg4 == 1) {
         vol = 100;
     } else {
-        snd = D_8009919C[randomU32() % 6];
+        snd = impactSoundIds[randomU32() % 6];
     }
     func_10010F88(snd, 0x7FBC, (s16)(randomU32() % 500), 0, 0, x, y, z, vol, 3000);
 }

@@ -16,7 +16,7 @@ void effectResourceSlotLoadPair(s32);
 void func_151839F0(s32, s32);
 void effectResourceSlotLoad(s32);
 s32 func_15184118(void *);
-extern u8 D_800DDF5C[];
+extern u8 effectGroupInUse[];
 extern u8 D_800CC2E4[];
 extern struct108 *cameras;
 
@@ -26,7 +26,7 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 type, s32 arg5, s3
     struct127 *target;
 
     for (i = 0; i < 4; i++) {
-        if (D_800DDF5C[i] == 0) {
+        if (effectGroupInUse[i] == 0) {
             break;
         }
     }
@@ -96,7 +96,7 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 type, s32 arg5, s3
         break;
     }
     if (type != 9) {
-        D_800DDF5C[i] = 1;
+        effectGroupInUse[i] = 1;
     }
     return i;
 }

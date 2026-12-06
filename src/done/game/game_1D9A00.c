@@ -63,7 +63,7 @@ void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32,
 extern s8 D_800A9023[];
 extern Game1D9A00EmitterConfig D_800A9180[];
 
-/* D_8008AA00[12] points here; its existing callback declaration fixes the slots. */
+/* emitterCallbacks[12] points here; its existing callback declaration fixes the slots. */
 s32 func_151AC61C(s32 arg0, s16 arg1, f32 arg2, f32 arg3, f32 arg4,
                    f32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9,
                    f32 arg10, s32 arg11, f32 arg12, Game1D9A00EmitterOwner *arg13,
