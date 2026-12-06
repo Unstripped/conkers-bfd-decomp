@@ -93,6 +93,7 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    runs 1-3 h on a busy host (~1.3-1.5 h per 250-400 renames): detach it with the tool's async bash (`timeout: 0`), never `nohup`
    (its shell loses `uv` from PATH), and watch the log for `NAMES_WINDOW_OK|FAIL`; split a large
    queue (fields + globals, functions, then very wide functions such as the RNG pair alone) and weigh a 200-file window against its debt.
+   Scripted windows (2026-12-05: three windows, 0 refused, 237/926/2123 carried events, 0 skips): wrap `names_window.py` in one gate-lock script that dry-runs first, stops unless the summary says `0 refused` and no line starts `REFUSE`/`rename: refused` (the summary line itself contains the word `refused`: never `grep -i refus`), runs the window, deletes the applied queue lines by old name from the tsv inputs and commits `drafts/quality` + the queue; a function rename leaves the old `drafts/<seg>/func_X.c` deletions staged (the new file is in the gate commit): commit them before the next window (it refuses a dirty tree).
 4. Macro uses: a field spelled as a macro argument at the call site (`MIN(p->unkD, x)`) or a global in
    a `#define` body is renamed only after reading that line: `--macro-arg` with the exact column,
    `--in-macros` per global. A field used inside a macro's own body stays unnamed (rename the macro).
