@@ -405,7 +405,8 @@ typedef struct Game204660Trail {
     s8 count;
     s8 start;
     s8 end;
-    u8 unknown2F[0x65];
+    u8 unknown2F[0x55];
+    void *buffers[4];
     Game204660TrailPoint *points;
     Game204660TrailState *state;
 } Game204660Trail;
@@ -609,7 +610,7 @@ typedef struct Game204660TrailVertex {
     u8 r, g, b, a;
 } Game204660TrailVertex;
 
-void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -642,7 +643,7 @@ Gfx *func_151D80C4(Game204660Trail *trail, Gfx *gdl, s16 viewIndex) {
     }
     points = trail->points;
     state = trail->state;
-    doubleBufferAcquire((u8 *)trail + 0x84, viewIndex, (trail->capacity * 2 + 10) * sizeof(Game204660TrailVertex), (void **)&vtx, NULL);
+    doubleBufferAcquire(trail->buffers, viewIndex, (trail->capacity * 2 + 10) * sizeof(Game204660TrailVertex), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return gdl;
     }
@@ -658,7 +659,7 @@ Gfx *func_151D80C4(Game204660Trail *trail, Gfx *gdl, s16 viewIndex) {
         }
         previous = trail->position;
         previousAlpha = 0;
-        previousS = *(f32 *)((u8 *)state + 0x18);
+        previousS = state->scroll;
     } else {
         s32 cursor;
 
@@ -680,7 +681,7 @@ Gfx *func_151D80C4(Game204660Trail *trail, Gfx *gdl, s16 viewIndex) {
     alpha = points[index].active;
     s = points[index].value18;
     if (*(u16 *)((u8 *)trail + 0x1E) & 8) {
-        scale = (u8)(*(s16 *)((u8 *)trail + 0x1C) * 12);
+        scale = *(s16 *)((u8 *)trail + 0x1C) * 12;
     } else {
         scale = 0xFF;
     }

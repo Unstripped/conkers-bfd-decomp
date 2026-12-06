@@ -75,7 +75,7 @@ s32 func_1515C388(D8CEffect *effect) {
     u8 failed;
     D8CEffectPoint *points;
     D8CEffectVec initial;
-    f32 velocity;
+    s32 pad;
     s32 index;
 
     settings = effect->settings;
@@ -86,11 +86,10 @@ s32 func_1515C388(D8CEffect *effect) {
         index = effect->head;
         if (index != effect->tail) {
             do {
-                velocity = points[index].vy;
                 points[index].pos.x += settings->vx * frameDelta;
-                points[index].pos.y += velocity * frameDelta + settings->gravity * frameDelta * frameDelta * 0.5f;
+                points[index].pos.y += points[index].vy * frameDelta + settings->gravity * frameDelta * frameDelta * 0.5f;
                 points[index].pos.z += settings->vz * frameDelta;
-                points[index].vy = (f32)velocity + settings->gravity * frameDelta; // FAKE: add.s operand order (velocity first, Q2090)
+                points[index].vy += settings->gravity * frameDelta;
                 index++;
                 if (index == effect->count) {
                     index = 0;

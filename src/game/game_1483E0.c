@@ -1336,7 +1336,7 @@ void func_1511DF6C(D9AQBobObject *obj) {
     void *flag;
     f32 dist2;
     f32 scale;
-    f32 y;
+    f32 sine;
 
     if (obj->state == NULL) {
         state = obj->state = func_10003C40(0x10, 1, 0, 0);
@@ -1365,10 +1365,10 @@ void func_1511DF6C(D9AQBobObject *obj) {
         /* fallthrough */
     default:
         obj->spin += frameTicks * D_800A32F0;
-        y = func_15047C00(state->phaseX * D_800A32F4); // FAKE: sine held in y (shared f32 local) puts the constant first in mul.s; a separate local grows the frame 0x78 -> 0x80
-        obj->bobX = 8.0f * y;
-        y = func_15047C00(state->phaseY * D_800A32F8);
-        obj->bobY = 12.0f * y;
+        sine = func_15047C00(state->phaseX * D_800A32F4);
+        obj->bobX = 8.0f * sine;
+        sine = func_15047C00(state->phaseY * D_800A32F8);
+        obj->bobY = 12.0f * sine;
         state->phaseX += frameTicks * D_800A32FC;
         state->phaseY += frameTicks * D_800A3300;
         break;
@@ -1401,8 +1401,7 @@ void func_1511DF6C(D9AQBobObject *obj) {
             radius *= scale;
             if (dist2 < radius * radius) {
                 func_1507C3E0(actor, &height, &unused1, &unused2);
-                y = obj->y;
-                if (y < actor->unk17C && actor->y < y + radius && y - radius < actor->y + height) {
+                if (obj->y < actor->unk17C && actor->y < obj->y + radius && obj->y - radius < actor->y + height) {
                     obj->collectorId = actor->id;
                     state->mode = 3;
                     objectKindSoundPlay((u8 *)obj, (u8 *)actor);

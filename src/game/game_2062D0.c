@@ -1010,12 +1010,7 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
     packet.variant = selector;
     packet.alpha = 0xFF;
     packet.position = *(Game2062D0Vector3 *)position;
-    if (D_800AB330[kind] != 0) {
-        mode = 0x40000000;
-    } else {
-        mode = 0;
-    }
-    packet.field40 = mode | 0x0CDC0009;
+    packet.field40 = (D_800AB330[kind] != 0 ? 0x40000000 : 0) | 0x0CDC0009;
     packet.direction[0] = 0.0f;
     packet.direction[1] = 0.0f;
     packet.direction[2] = 0.0f;
@@ -1043,7 +1038,7 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
     } else {
         flags = 0;
     }
-    mode = (u8)arg4;
+    mode = (u8)arg4; // FAKE: mode reused for the arg4 copy and the 0xFF/0 alpha after the 0x3B/0x22 flag byte (own alpha local full=50 under the s32 prototype; the u8 prototype header request removes it)
     if (mode != 0) {
         resource = 3;
     } else {
@@ -1055,7 +1050,7 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
         mode = 0;
     }
     effect = effectQuadCreate(&packet, defaultVertexColors, 0, 0x14, 0, 0xE,
-                           flags | 2, resource, mode, 0xC, (u8)arg5, arg6);
+                           flags | 2, resource, mode, 0xC, arg5, arg6);
     if (effect != 0) {
         func_10022EC0(effect + 0x110, &extension, 0xC);
     }
