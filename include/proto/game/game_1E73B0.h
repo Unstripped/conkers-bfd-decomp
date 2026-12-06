@@ -10,6 +10,9 @@ void *func_151B9F00(void *, u8, s32);
 #ifndef PROTO_SKIP_func_151BA468
 void func_151BA468(void *, u8 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_151BA518
+void func_151BA518(void *, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151BB044
 void func_151BB044(void *);
 #endif

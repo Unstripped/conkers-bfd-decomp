@@ -178,7 +178,8 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_11D830 | 0x0 | 0x4 | 0x800A1854 | pool (func_150F0A24) | `416E147B` (14.88) |
 | game_11D830 | 0x4 | 0x20 | 0x800A1878 | pool (func_150F1170) | `3DDF3B65 3E916873 3F7C82E0 3F83D19A 3EAA7EFA 3F039581 3F27EF9E 44008000` |
 | game_1E73B0 | 0x0 | 0x48 | 0x800AA718 | pool (func_151BB61C `const` arrays) | `4 4 7 8 18 19 1D 1E 20`, `3F800000 3F800000 3E19999A 3E19999A 3F800000 3F800000 3DC6A7F0 3F800000 3E4CCCCD` |
-| game_1E73B0 | 0x48 | 0x4 | 0x800AA7F4 | pool (func_151BB61C) | `3CA3D70B` (0.020000001) |
+| game_1E73B0 | 0x48 | 0x24 | 0x800AA7BC | pool (func_151BA518) | `44184000 43878000 3F44DD30 BE2D0E57 3F333333 3A83126F 46E18000 C6618000 3F0D0E56` ([record](game_1e73b0_float_constants.md); continue unit 2026-12-05) |
+| game_1E73B0 | 0x6C | 0x4 | 0x800AA7F4 | pool (func_151BB61C) | `3CA3D70B` (0.020000001; `.rodata.1e73b0_48` before func_151BA518's pool) |
 | game_13D350 | 0x0 | 0x108 | 0x800A2E00 | table (func_151108C4, HI16/LO16 at .text 0xA48/0xA50) | 66 words ([record](game_13d350_jump_table.md)) |
 | game_13D350 | 0x108 | 0x18 | 0x800A2F08 | pool (func_151108C4) | `C4898000 C4CE4000 455A7000 458F1000 44984000 44ED8000` |
 | game_13D350 | 0x120 | 0xC | 0x800A2F24 | pool (func_15111858) | `3C23D70A 393702D3 3C8EFA35` ([record](game_13d350_float_constants.md)) |
@@ -496,6 +497,14 @@ keep their runtime addresses.
   two ranges. The object `.rodata` is 0x50 bytes: 0x4C of payload and 4 zero
   alignment bytes; the HI16/LO16 sites are standalone text offsets
   0x394/0x398, 0x3B0/0x3B4 and 0x3E4/0x3E8.
+  Matching `func_151BA518` (continue unit 2026-12-05) puts its nine-word pool
+  0x800AA7BC..0x800AA7DF ([record](game_1e73b0_float_constants.md)) at object
+  offset 0x48, between the `const` arrays and the `0.020000001f`:
+  `.rodata.1e73b0_48` becomes that pool (0x24 at 0x800AA7BC) and the
+  `0.020000001f` moves to `.rodata.1e73b0_6c` (0x4 at 0x800AA7F4, base
+  `ADDR - 0x6C`). The object `.rodata` is 0x70 bytes with no alignment bytes;
+  in the full object `func_151BB61C`'s sites are `.text` 0x1A14/0x1A18,
+  0x1A30/0x1A34 and 0x1A64/0x1A68.
 
 - **game_209B50:** `func_151DC97C` picks spark colours from two block-scope
   `const u8 [3][3]` tables (EF E0 CD / 9E 9C A0 / 9E 9C A0 and 30 30 30 /
