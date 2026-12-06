@@ -387,3 +387,4 @@
 {"type": "unit", "t": "2026-12-06T06:37:55Z", "unit": "2026-12-05: continue unit close re-review (decomp-lead-5)", "commit": "d3ba7adbee9fdcac592c00832e396fc5c05e821e"}
 {"type": "unit", "t": "2026-12-06T07:11:51Z", "unit": "2026-12-05: names window A", "commit": "ca53e0d4734d832b17a4ae67de557511f2e9dd3d"}
 {"type": "unit", "t": "2026-12-06T07:37:15Z", "unit": "2026-12-05: names window B", "commit": "ba96704c5cff0d00e538c1db4c46b2f16814dfa8"}
+{"type": "unit", "t": "2026-12-06T08:15:12Z", "unit": "2026-12-05: names window C", "commit": "8b9095b76d02bcf78fcc64a80d9cf3ba8645d436"}
