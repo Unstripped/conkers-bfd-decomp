@@ -1,4 +1,4 @@
-// func_150039E0 (src/game/game_30E90.c): stage 4: full=188 text=187 reloc=1 shape=33; D10W: second loop written with 'if (object->baseVertices == NULL) continue;' (Q1374/Q1963: a continue path gives uopt's LFTR, the counter drops, 741/741 insns) and offset-first object = i + (T *)placedObjects; open: const 1 not coloured s1 in loop 2, prologue mflo, temp slots -4, loop-1 v0/v1 swaps, asset-path ring
+// func_150039E0 (src/game/game_30E90.c): stage 5: full=20 text=19 reloc=1 shape=16; D10W levers: loop2 'if (baseVertices == NULL) continue;' (LFTR, Q1374), drop pad2, origin chain after spin chain, separate counter k for search loop 2 (shared j raised its priority over the IV), type = records[i].type in asset path (t1), resource path unk9C before vertexCount, asset path vertexCount before baseVertices, effectFlags before resource=0. Open: const 1 not coloured s1 in loop 2, behavior v0/v1, trunc temp 88 vs 84, head-block .noalias schedule, prologue mflo
 /* Draft for func_150039E0 (game_30E90.c), stage 4: same frame 0xB8 and s0-s7/fp set, 736 vs 741 insns.
  * Remaining (opcode diff vs expected): second loop keeps i in s1 (target: LFTR'd offset loop, constant 1
  * coloured in s1, `move a1,s1`), verticalOffset zero store order, prologue mflo/bne delay-slot schedule,
@@ -153,7 +153,6 @@ void func_150039E0(s32 arg0, s32 arg1) {
     s32 isSpecial;
     D10QResource *asset;
     u32 behavior;
-    s32 pad2;
 
     D_800DBF88 = 0xFF;
     recordsA = NULL;
@@ -210,7 +209,6 @@ void func_150039E0(s32 arg0, s32 arg1) {
             object->actorCallback = 0;
         }
         object->unk40 = records[i].unk38;
-        object->origin[0] = object->origin[1] = object->origin[2] = object->verticalOffset = 0.0f;
         object->effectScale = 0;
         object->groupState = 0;
         object->unk84 = 0;
@@ -219,6 +217,7 @@ void func_150039E0(s32 arg0, s32 arg1) {
         object->effectFlags = 0;
         object->unk73 = 4;
         object->spin[0] = object->spin[1] = object->spin[2] = 0;
+        object->origin[0] = object->origin[1] = object->origin[2] = object->verticalOffset = 0.0f;
         object->alpha = 0xFF;
         object->playerAlpha[0] = object->playerAlpha[1] = object->playerAlpha[2] = object->playerAlpha[3] = 0xFF;
         object->index = i;
@@ -246,8 +245,8 @@ void func_150039E0(s32 arg0, s32 arg1) {
             } else {
                 object->baseVertices = resource->vertices;
                 object->displayList = resource->displayList;
-                object->vertexCount = (Vtx *)object->displayList - object->baseVertices;
                 object->unk9C = resource->unk8;
+                object->vertexCount = (Vtx *)object->displayList - object->baseVertices;
                 object->unk44 = resource->unk10;
             }
             if (i >= D_800DBF00) {
@@ -292,17 +291,18 @@ void func_150039E0(s32 arg0, s32 arg1) {
         } else {
             object->type = records[i].type | 0x8000;
             if (object->displayList == 1 || object->displayList == 2) {
-                for (j = 0; j < i; j++) {
-                    if (records[j].model == records[i].model && records[j].type == records[i].type &&
-                        ((D10QObject *)placedObjects)[j].displayList != 0) {
-                        found = j + 1;
+                for (k = 0; k < i; k++) {
+                    if (records[k].model == records[i].model && records[k].type == records[i].type &&
+                        ((D10QObject *)placedObjects)[k].displayList != 0) {
+                        found = k + 1;
                         break;
                     }
                 }
                 if (found == 0) {
-                    asset = levelAssetEntries[records[i].type].asset;
+                    type = records[i].type;
+                    asset = levelAssetEntries[type].asset;
+                    object->vertexCount = ((u32)asset->displayList - (u32)asset->vertices) >> 4;
                     object->baseVertices = asset->vertices;
-                    object->vertexCount = ((u32)asset->displayList - (u32)object->baseVertices) >> 4;
                     object->unk44 = asset->unk10;
                     object->unk9C = asset->unk8;
                 } else {
@@ -321,8 +321,8 @@ void func_150039E0(s32 arg0, s32 arg1) {
                 } else {
                     object->displayList = ((D10QObject *)placedObjects)[found - 1].displayList;
                 }
-                object->resource = 0;
                 object->effectFlags = records[i].effectFlags;
+                object->resource = 0;
             }
             object->cullRadiusX = records[i].cullRadiusX;
             object->cullRadiusY = records[i].cullRadiusY;
