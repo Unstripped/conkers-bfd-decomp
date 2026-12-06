@@ -1,4 +1,4 @@
-// func_150538CC (src/game/game_80B80.c): stage 3: full=400 text=392 reloc=10 shape=39; D11I first compiled pass. Frame 0xF8 and s0-only match, switch tables jtbl_80099378_game(17)/jtbl_800993C0_game(15) reproduce, 1027 vs 1028 insns: target keeps a dead 'move a0,v0' after the unk282 lhu (Q2136 var=CSE copy; u16/s32 timer local, bare/!=0 tests, field -= all fail: u16 var gives andi, s32 var is copy-propagated). Remaining: &pathProgressEntries coloured a0 from the join after if(target) in the target (draft: local at use, so target ptr a0 not v1; pointer-local p variants worse), x/y/z update block reload order (target reloads after z store), then cascaded regalloc. Declaration order fixed from slot map (done F7, obj F0, prevY EC .. vec 68).
+// func_150538CC (src/game/game_80B80.c): stage 3: full=381 text=373 reloc=8 shape=17; D11I first pass. Frame 0xF8/s0-only/slot map match (block-scoped locals: entry, progress-block, other/yaw, dist/pitch, hasHit, else-block nested, vec in else-arm; groundY in its own block = as1 barrier before func_15104634 args). Register-normalised diff = 71 lines: (1) target keeps a dead 'move a0,v0' after the unk282 lhu (1027 vs 1028 insns; Q2136 var=CSE copy, but u16/s32 timer locals, bare/!=0 tests, -= all fail); (2) &pathProgressEntries is coloured a0 from the join after if(target) (B14) in the target, draft builds it at the use (so target ptr is a0 not v1; pointer-local p variants worse); (3) jtbl lw addend 0 vs 68 (rodata order). Rest is cascaded regalloc. Floats D_80099368..D_80099404 interleave with the two jtbls in ROM in code-reference order = this function's literal pool (kept as externs per brief).
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 findProgressEntry(s32);
@@ -63,32 +63,6 @@ void func_150538CC(u8 *actor) {
     s32 state;
     s32 flags;
     s32 hasHit;
-    s32 entry;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 progress;
-    f32 maxStep;
-    f32 speed;
-    s32 sign;
-    s32 group;
-    u8 *target;
-    f32 groundY;
-    u8 *other;
-    s32 yaw;
-    f32 dist;
-    f32 pitch;
-    f32 dir[3];
-    f32 len;
-    f32 inv;
-    s32 result;
-    u8 *victim;
-    s32 roll;
-    s32 sfx;
-    s32 contact;
-    s32 slot;
-    struct127 *found;
-    f32 vec[3];
 
     obj = (struct127 *)actor;
     done = 0;
@@ -106,8 +80,20 @@ void func_150538CC(u8 *actor) {
         }
     }
     if (state == 0xD || state == 0xE) {
+        s32 entry;
+
         entry = findProgressEntry((s32)actor);
         if (entry != -1) {
+            f32 dx;
+            f32 dy;
+            f32 dz;
+            f32 progress;
+            f32 maxStep;
+            f32 speed;
+            s32 sign;
+            s32 group;
+            u8 *target;
+
             if (state == 0xD) {
                 progress = D_80099368;
                 sign = 1;
@@ -166,9 +152,13 @@ void func_150538CC(u8 *actor) {
             obj->x_position += dx;
             obj->y_position += dy;
             obj->z_position += dz;
-            if (func_15104634(obj->x_position, obj->z_position, obj->y_position + 50.0f, &groundY) > 0) {
-                if (obj->y_position < groundY + 50.0f) {
-                    obj->y_position = groundY + 50.0f;
+            {
+                f32 groundY;
+
+                if (func_15104634(obj->x_position, obj->z_position, obj->y_position + 50.0f, &groundY) > 0) {
+                    if (obj->y_position < groundY + 50.0f) {
+                        obj->y_position = groundY + 50.0f;
+                    }
                 }
             }
             obj->disable_run = 1;
@@ -189,6 +179,9 @@ void func_150538CC(u8 *actor) {
         }
     }
     if (obj->unk80 < 100) {
+        u8 *other;
+        s32 yaw;
+
         if (obj->unk102 != 0) {
             obj->unk82 = 40;
         }
@@ -196,6 +189,9 @@ void func_150538CC(u8 *actor) {
         yaw = yawFromXZDelta(*(f32 *)(other + 0x14) - obj->x_position, obj->z_position - *(f32 *)(other + 0x1C), 0);
         obj->unk78 = yaw;
         if ((u8)(((yaw - obj->movingAngle) >> 8) + obj->unk82) < obj->unk82 * 2) {
+            f32 dist;
+            f32 pitch;
+
             other = &actors + actor[0x126] * 0x32C;
             pitch = ((*(f32 *)(other + 0x18) + *(s16 *)(actor + 0x224)) - obj->y_position) * D_80099370;
             dist = actorDistance3D(other, actor);
@@ -273,10 +269,16 @@ void func_150538CC(u8 *actor) {
     func_15058898(actor, *(s32 *)(actor + 0x30));
     actorResolveGroundContact(actor, obj->unk180);
     if (hasHit != 0) {
+        f32 dir[3];
+        f32 len;
+        f32 inv;
+        s32 result;
+        u8 *victim;
+
         dir[0] = obj->x_position - obj->old_x_position;
         dir[1] = obj->y_position - obj->old_y_position;
         dir[2] = obj->z_position - obj->old_z_position;
-        len = sqrtf((dir[1] * dir[1] + dir[0] * dir[0]) + dir[2] * dir[2]);
+        len = sqrtf(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
         if (len != 0.0f) {
             inv = 1.0f / len;
         } else {
@@ -305,18 +307,22 @@ void func_150538CC(u8 *actor) {
                 flags = 1;
                 obj->xz_velocity *= 0.5f;
                 if (state == 0 && obj->xz_velocity > 20.0f && (obj->moveFlags & 0x10000)) {
-                    roll = randomU32() % 9;
-                    if (roll < 2) {
-                        sfx = roll + 0x18;
+                    s32 sound;
+
+                    sound = randomU32() % 9;
+                    if (sound < 2) {
+                        sound += 0x18;
                     } else {
-                        sfx = roll + 0x29;
+                        sound += 0x29;
                     }
-                    actorPlayTrackedSound(sfx, actor, 0x7530, 0, 0x1F4, 0x5DC, 5);
+                    actorPlayTrackedSound(sound, actor, 0x7530, 0, 0x1F4, 0x5DC, 5);
                     func_15174690(currentActorIndex, 0, 0x14, 0, 0x199, 4, 0xAA, 0xFF, 0);
                 }
             }
         }
         if (obj->unkD0 != 0) {
+            s32 contact;
+
             contact = func_1505C7D8(actor, currentActorIndex);
             if (contact != 0) {
                 D_800CC260 = contact;
@@ -324,20 +330,23 @@ void func_150538CC(u8 *actor) {
                 flags |= 8;
                 obj->xz_velocity *= D_80099400;
                 if (state == 0xF) {
+                    struct127 *found;
+
                     found = findActorByUniqueId(6);
                     if (found != NULL) {
                         if (found->stunned != 0) {
-                            obj->unk83 = 6;
                             obj->unkF8 |= 0x01000000;
+                            obj->unk83 = 6;
                         }
                         obj->movingAngle = yawFromXZDelta(found->x_position - obj->x_position, obj->z_position - found->z_position, 0);
                         obj->y_velocity *= D_80099404;
                     }
                 } else {
+                    s32 slot;
+
                     slot = actor[0x108] & 0x7F;
                     if (slot < 25) {
-                        other = &actors + slot * 0x32C;
-                        obj->movingAngle = yawFromXZDelta(obj->old_x_position - *(f32 *)(other + 0x14), *(f32 *)(other + 0x1C) - obj->old_z_position, 0);
+                        obj->movingAngle = yawFromXZDelta(obj->old_x_position - *(f32 *)(&actors + slot * 0x32C + 0x14), *(f32 *)(&actors + slot * 0x32C + 0x1C) - obj->old_z_position, 0);
                     }
                     obj->y_velocity = 35.0f;
                     obj->gravity = 6.0f;
@@ -345,6 +354,8 @@ void func_150538CC(u8 *actor) {
             }
         }
         if (state == 0xF) {
+            struct127 *found;
+
             actorApproachXZVelocity(0.0f, actor, 1.0f, 1.0f, 0);
             actorCollideWithActors(actor, currentActorIndex);
             if ((contactSlotMask >> 1) != 0) {
@@ -396,6 +407,8 @@ void func_150538CC(u8 *actor) {
                 if (flags & 8) {
                     func_150D7120((Vec3f *)(actor + 0x14), 0xFF, 1);
                 } else {
+                    f32 vec[3];
+
                     vec[0] = currentActorX - obj->old_x_position;
                     vec[1] = currentActorY - obj->old_y_position;
                     vec[2] = currentActorZ - obj->old_z_position;

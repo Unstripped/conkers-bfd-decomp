@@ -1,4 +1,4 @@
-// func_150F34F4 (src/game/game_120950.c): from .scratch/D11H/func_150F34F4_best.c
+// func_150F34F4 (src/game/game_120950.c): stage 6+ / text-identical reloc-only: full=6 text=2 reloc=4 shape=6; D11H first pass: fdiff TEXT OK + --reloc-ok RELOC-EQUIV OK; only diff = loop-2 bounds reloc actors+0x32C/actors+20300 vs splat labels D_800CC5FC/D_800D121C (same addresses). Keys: s32 index = field_13C-100 in arm-local blocks (keeps subtraction, .endb gives b/lw ra + nop), (s16) on the field_76 product (ring), tmp reused for stickX (f12), n reused as loop-1 counter and loop-2 count, int 0 for field_3C<0, field_7E store after field_76, loop1 p=&actors[n] in body (t0/t1).
 typedef struct Game120950Actor {
     s32 field_0;
     u8 field_4;
@@ -124,21 +124,17 @@ void func_150F34F4(Game120950Actor *actor) {
     u16 yaw;
     f32 speed;
     f32 decel;
-    f32 slope;
+    f32 tmp;
     f32 pitch;
     f32 accel;
     f32 animSpeed;
     s32 anim;
-    s32 count;
+    s32 j;
     f32 threshold;
-    f32 temp;
-    s32 i;
+    Game120950Actor *p;
+    s32 n;
     f32 dist;
     f32 best;
-    s32 index;
-    Game120950Actor *other;
-    s32 pad[2];
-    Game120950Actor *p;
 
     threshold = 0.0f;
     actor->field_AB = 1;
@@ -159,12 +155,13 @@ void func_150F34F4(Game120950Actor *actor) {
         actor->field_103--;
     }
     if (actor->field_104 != 0) {
-        s32 index;
-
         func_150585F0(actor, 0.25f);
         func_15059140(actor);
         actor->field_40 = ((s16)actor->field_7A + 0x4000) * 0.0054931640625f;
         if (actor->field_13C != 0) {
+            s32 index;
+            Game120950Actor *other;
+
             index = actor->field_13C - 100;
             other = &D11H_ACTORS[index];
             other->field_13D = 0;
@@ -225,12 +222,13 @@ void func_150F34F4(Game120950Actor *actor) {
             }
         } else {
             best = 1000.0f;
-            for (i = 0, p = D11H_ACTORS; i < 25; i++, p++) {
+            for (n = 0; n < 25; n++) {
+                p = &D11H_ACTORS[n];
                 if (p->field_0 != 0 && p->field_1CA != 0 && p->field_28 == 0.0f && p->field_232 != 0x21 &&
                     (p->field_4 == 0x9C || p->field_4 == 0x9D)) {
                     dist = actorDistanceXZ(currentActor, p);
                     if (dist < best) {
-                        actor->field_222 = i;
+                        actor->field_222 = n;
                         best = dist;
                     }
                 }
@@ -248,8 +246,8 @@ void func_150F34F4(Game120950Actor *actor) {
             }
             pitch = 40.0f;
         }
-        slope = D11H_PAD->stickX;
-        actor->field_C4 += (slope - actor->field_C4) * (D_800A1990 * actorFrameDelta);
+        tmp = D11H_PAD->stickX;
+        actor->field_C4 += (tmp - actor->field_C4) * (D_800A1990 * actorFrameDelta);
         actor->field_76 -= (s16)(actor->field_C4 * actorFrameDelta * D_800A1994 * ((100.0f - accel) * D_800A1998) * 220.0f);
         actor->field_7E = 25;
         func_150599C8(actor, 8, actor->field_76);
@@ -292,9 +290,9 @@ void func_150F34F4(Game120950Actor *actor) {
                 actor->field_20 = -34.0f;
             }
         }
-        slope = fabsf(pitch * 0.5f);
+        tmp = fabsf(pitch * 0.5f);
         if (actor->field_86 != 0) {
-            slope *= D_800A19B0;
+            tmp *= D_800A19B0;
             actor->field_24 *= D_800A19B4;
         }
         if (actor->field_24 == 0.0f) {
@@ -305,9 +303,9 @@ void func_150F34F4(Game120950Actor *actor) {
             } else {
                 actor->field_24 = D_800A19BC;
             }
-        } else if (slope * D_800A19C0 < actor->field_20 && actor->field_24 < 0.0f) {
+        } else if (tmp * D_800A19C0 < actor->field_20 && actor->field_24 < 0.0f) {
             actor->field_24 = 0.0f;
-        } else if (actor->field_20 < -slope * 1.5f && actor->field_24 > 0.0f) {
+        } else if (actor->field_20 < -tmp * 1.5f && actor->field_24 > 0.0f) {
             actor->field_24 = 0.0f;
         }
         actor->field_AD = 10;
@@ -343,6 +341,9 @@ void func_150F34F4(Game120950Actor *actor) {
             }
             if (actor->field_13C != 0) {
                 if (actor->field_25C & 2) {
+                    s32 index;
+                    Game120950Actor *other;
+
                     actor->field_25C &= ~2;
                     index = actor->field_13C - 100;
                     other = &D11H_ACTORS[index];
@@ -358,14 +359,14 @@ void func_150F34F4(Game120950Actor *actor) {
                     func_1506E8D8();
                 }
             } else if ((currentButtons & 0x2000) && actor->field_103 == 0) {
-                count = 0;
+                n = 0;
                 if (currentLevel == 0x3C) {
-                    for (i = 1; i < 25; i++) {
-                        if (D11H_ACTORS[i].field_0 != 0 && D11H_ACTORS[i].field_4 == 0x25) {
-                            count++;
+                    for (j = 1; j < 25; j++) {
+                        if (D11H_ACTORS[j].field_0 != 0 && D11H_ACTORS[j].field_4 == 0x25) {
+                            n++;
                         }
                     }
-                    if (count < 5) {
+                    if (n < 5) {
                         commandArg = 6;
                         actor->field_103 = 4;
                         func_15073FA0();

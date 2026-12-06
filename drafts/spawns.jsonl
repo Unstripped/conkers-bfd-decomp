@@ -527,3 +527,6 @@
 {"ts":"2026-12-06T03:07:37Z","spawn_key":"decomp-lead-5.D11I","agent":"D11I","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-06T03:24:52Z","spawn_key":"decomp-lead-5.D11J","agent":"D11J","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-06T03:27:26Z","spawn_key":"decomp-lead-5.CleanA28B0","agent":"CleanA28B0","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-06T03:48:15Z","spawn_key":"decomp-lead-5.W11G","agent":"W11G","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-06T03:48:41Z","spawn_key":"decomp-lead-5.D11K","agent":"D11K","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-06T03:49:13Z","spawn_key":"decomp-lead-5.CleanC9EC0","agent":"CleanC9EC0","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
