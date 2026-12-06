@@ -116,7 +116,7 @@ s32 func_151DA938(u8 *, s32, s32, s32, f32, s32);
 s32 func_151DAA88(void *, s32, s32, s32, f32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151DAB58
-void func_151DAB58(u8, f32, u8, f32 *, s32, u8, s32);
+void func_151DAB58(u8, f32, u8, f32 *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_particleUpdateSquashStretch
 s32 particleUpdateSquashStretch(void *);

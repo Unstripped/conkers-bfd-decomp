@@ -11,7 +11,7 @@ s32 func_1507D754(u8 *);
 void func_15055B0C(u8 *, s32);
 void func_15053694(u8 *);
 void func_150536D0(u8 *);
-extern s16 *D_800D2110;
+extern u16 *D_800D2110;
 extern u8 *modelInfoTable[];
 void actorDestroy(u8 *, s32);
 

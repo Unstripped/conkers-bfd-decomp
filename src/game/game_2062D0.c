@@ -987,21 +987,16 @@ extern u8 defaultVertexColors[0x28];
 extern f32 D_800AB4A0, D_800AB4A4, D_800AB4A8, D_800AB4AC;
 void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 
-void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 arg5, s32 arg6) {
+void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, u8 arg4, u8 arg5, s32 arg6) {
     s32 resource;
     Game1DAB58Packet packet;
     Game1DAB58Extension extension;
-    s32 mode;
+    s32 alpha;
     s32 flags;
     u8 *effect;
 
     packet.kind = D_8008FCD0[kind]();
-    if (((u8 *)&arg4)[3] != 0) {
-        mode = 0x3B;
-    } else {
-        mode = 0x22;
-    }
-    packet.flags = (mode << 8) + 3;
+    packet.flags = ((arg4 ? 0x3B : 0x22) << 8) + 3;
     packet.lifetime = 0x64;
     packet.color[2] = 0;
     packet.color[1] = 0;
@@ -1038,19 +1033,10 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
     } else {
         flags = 0;
     }
-    mode = (u8)arg4; // FAKE: mode reused for the arg4 copy and the 0xFF/0 alpha after the 0x3B/0x22 flag byte (own alpha local full=50 under the s32 prototype; the u8 prototype header request removes it)
-    if (mode != 0) {
-        resource = 3;
-    } else {
-        resource = 0;
-    }
-    if (mode != 0) {
-        mode = 0xFF;
-    } else {
-        mode = 0;
-    }
+    resource = arg4 ? 3 : 0;
+    alpha = arg4 ? 0xFF : 0;
     effect = effectQuadCreate(&packet, defaultVertexColors, 0, 0x14, 0, 0xE,
-                           flags | 2, resource, mode, 0xC, arg5, arg6);
+                           flags | 2, resource, alpha, 0xC, arg5, arg6);
     if (effect != 0) {
         func_10022EC0(effect + 0x110, &extension, 0xC);
     }

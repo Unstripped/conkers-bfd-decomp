@@ -12,7 +12,7 @@ extern void *dialogueScenePoint;
 extern u8 dialogueSeenFlags[];
 extern s32 scenePointTable;
 
-void dialogueRequest(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) {
+void dialogueRequest(struct127 *actor, void *scenePoint, s32 slot, s32 messageId, s32 unused) {
     u8 *playerData;
 
     if ((actor != 0) && (actor->interaction_state != 0) && (actor->playerIndex != 0xFF)) {

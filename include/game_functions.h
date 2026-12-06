@@ -113,7 +113,7 @@ void *func_15167D84(void *, s32, s32, s8, u8, s32);
 void lightBroadcastMessage(u8, u8, s32);
 void func_151D5404(void *, f32, f32, f32, s16, s16, s32, s32);
 void func_151D3FF4(f32 *, u8, s32);
-void func_151DAB58(u8, f32, u8, f32 *, s32, u8, s32);
+void func_151DAB58(u8, f32, u8, f32 *, u8, u8, s32);
 void hudLayoutSetPrimaryColor(u8, u8, u8, u8);
 void effectEmbeddedQuadSetCallbacks(void *, u8, u8);
 void effectBroadcastObjectColumn(s32, void *, u8);
