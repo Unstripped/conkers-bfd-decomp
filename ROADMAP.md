@@ -44,7 +44,7 @@ the code totals.
 
 Starting point of the pipeline (2026-11-25): 698 unmatched functions — game 686 (656 raw, 30
 blocked), main 12. At the 2026-12-01 close: 352 (game 347, main 5); at the 2026-12-02 close: 241 (game 239, main 2);
-at the 2026-12-03 close: 193 (game 191, main 2).
+at the 2026-12-03 close: 193 (game 191, main 2); at the 2026-12-05 close: 169 (game 167, main 2).
 The table below is `python3 tools/unit_check.py left` over every linked source, hand-written functions excluded
 (`handwritten_asm.json`; `left` itself still lists the game's 75): `(stage N)`
 is the stored draft's stage, `parked` a `NON_MATCHING` park; blocked reasons are in `drafts/attempts.jsonl`
@@ -86,6 +86,14 @@ back to one object at `0x800AAFC0`; literal pools or moved mappings in `game_10C
 (`0x800A05A0`), `game_105FC0` (`0x800A0B68`), `game_1BDC20` (`0x800A8014`), `game_15D730` (`0x800A37FC`) and
 `game_1028F0` (a template and literals from `0x800A0A30`, extent `0x80`); `.data` tables in `game_1EF500`
 (`0x800AA9D0`).
+Placements added 2026-12-05 (with their matches): split ranges in `game_1483E0` (literals at `0x800A31CC`/`0x800A3200`,
+sound table renamed `_2c`), `game_127060` (`0x800A1D94` joins range 0), `game_144C70` and `game_1ED0F0` (now split units),
+`game_1B1600` (pool at `0x800A7350`), `game_49D30` (literal range `0x800969F0`), `game_197F20` (`jtbl_800A6CD8` plus
+the 1/3 literal; `func_1516CC58`'s pool joins one range), `game_156160` (now split: literals and `jtbl_800A35D8` from
+`0x800A35D0`, a hidden TU boundary before `func_151298C0`'s pool at `0x800A3610`), `game_1A20A0` (range `_4` moves to
+`0x800A717C`, 0x40), `game_1E73B0` (pool at `0x800AA7BC`) and `game_CDE80` (`jtbl_8009F5B0`, `jtbl_8009F618`, literal
+`0x8009F640`); whole-object pools in `game_125A50` (`0x800A1C70`) and `game_20AE20` (rodata to 0x98 bytes); `.data` static
+`D_8008FF3C` in `game_20AE20`; `game_49D30` defines its whole cutscene `.bss` block `0x800C3510`-`0x800C3D50`.
 
 Pending declaration/data work to apply in the same merge as a function's C: `func_1507C3E0` owns one switch split
 into three tables at `0x8009B4A0`/`0x8009B5B8`/`0x8009B674` plus `257.0f` at `0x8009B688` (one whole-section
@@ -96,125 +104,118 @@ a range to the `game_13D350` rodata split (`func_15111AF4`'s draft is stage 6, f
 (`.bss` at `0x800C3FE8`: the target shares one `lui` for its elements); `func_151DF574` needs its statics
 `D_8008FF24..D_8008FF30` placed in `game_20AE20`'s `.data`. Declaration levers: `func_1505C7D8` is declared
 `s32 func_1505C7D8(s32 *, s32)`; `func_151B03B8` calls `particleSplatSpawn(u8, f32, u8, s32, f32 *, s16, u8, u8, u8,
-u8, s32)`; `func_151E43DC` needs a varargs `hudLayoutQueueAt` prototype (header); `func_1509093C` needs `void
-func_1509093C(void);` above `hudUpdate`; `func_1513FAB4` needs the file prototype `void *func_1513FAB4(void *, s32,
-f32 *, s16)`. Near misses, levers and cleanup follow-ups: `drafts/cleanup/pending.md` "Follow-ups (2026-11-30
-continue unit, decomp lead)", "Follow-ups (2026-12-01 close, ...)", "Follow-ups (2026-12-02 continue unit close,
-decomp-lead-3)" and "Follow-ups (2026-12-03 continue unit close, decomp-lead-4 re-reviews and leftovers)" (levers for
-`func_150169A0`, `func_151AD174`, `func_1514803C` and `func_150D7928`).
+u8, s32)`; `func_1509093C` needs `void func_1509093C(void);` above `hudUpdate`; `func_1513FAB4` needs the file
+prototype `void *func_1513FAB4(void *, s32, f32 *, s16)`. Near misses, levers and cleanup follow-ups:
+`drafts/cleanup/pending.md` "Follow-ups (2026-11-30 continue unit, decomp lead)", "Follow-ups (2026-12-01 close, ...)",
+"Follow-ups (2026-12-02 continue unit close, decomp-lead-3)", "Follow-ups (2026-12-03 continue unit close, decomp-lead-4
+re-reviews and leftovers)" (levers for `func_150169A0` and `ropeUpdate`) and "Follow-ups (2026-12-05 continue unit
+close, decomp-lead-5 re-reviews and leftovers)" (levers for `func_1503B9BC`, `hudRadarDraw`, `func_150538CC`,
+`func_150039E0`, `func_15180580` and `func_150417AC`).
 Draft notes (`python3 tools/drafts.py show game <FUNC>`) hold each near-miss's closest diff; parks
 count as unmatched.
 
 |Segment|File|Unmatched|Functions|
 |---|---|--:|---|
-|game|`src/game/camera/camera_camera.c`|2|func_15123A54, func_15126378|
+|game|`src/game/camera/camera_camera.c`|1|func_15126378|
 |game|`src/game/effects/characterflamethrower.c`|2|func_15196748 (stage 6, parked), func_15196B4C (stage 3)|
 |game|`src/game/effects/colourframebuffer.c`|1|func_1515FDA0 (stage 3)|
-|game|`src/game/game_104AE0.c`|1|func_150D7928 (stage 5)|
 |game|`src/game/game_109220.c`|1|func_150DC558 (stage 6)|
-|game|`src/game/game_10EF60.c`|1|func_150E1D14|
+|game|`src/game/game_10EF60.c`|1|func_150E1D14 (stage 4)|
 |game|`src/game/game_1104D0.c`|1|func_150E3738 (stage 3)|
 |game|`src/game/game_111670.c`|1|func_150E4928 (stage 3)|
 |game|`src/game/game_1136E0.c`|1|func_150E63A0 (stage 2)|
 |game|`src/game/game_11A680.c`|1|func_150ED748|
 |game|`src/game/game_11D830.c`|1|func_150F16DC (stage 3)|
-|game|`src/game/game_120950.c`|1|func_150F34F4|
 |game|`src/game/game_124920.c`|2|func_150F78B4 (stage 3), func_150F81BC (stage 6)|
-|game|`src/game/game_125A50.c`|1|func_150F892C|
-|game|`src/game/game_127060.c`|3|func_150FA1B8 (stage 1), func_150FA520 (stage 5, parked), func_150FAAEC (stage 3)|
-|game|`src/game/game_128D70.c`|1|func_150FB8C0|
+|game|`src/game/game_127060.c`|2|func_150FA520 (stage 5, parked), func_150FAAEC (stage 3)|
+|game|`src/game/game_128D70.c`|1|func_150FB8C0 (stage 6)|
 |game|`src/game/game_12DAB0.c`|1|func_15100600|
 |game|`src/game/game_12E540.c`|2|func_15101378 (stage 3), func_151019C4 (stage 3)|
 |game|`src/game/game_1368C0.c`|2|func_151094FC (stage 4), func_15109FB8 (stage 3)|
-|game|`src/game/game_139FC0.c`|2|textureResourceLoad (stage 6, parked), func_1510D404 (stage 3)|
-|game|`src/game/game_13BB20.c`|1|func_1510E950|
+|game|`src/game/game_139FC0.c`|2|func_1510D404 (stage 3), textureResourceLoad (stage 6, parked)|
+|game|`src/game/game_13BB20.c`|1|func_1510E950 (stage 3)|
 |game|`src/game/game_13D350.c`|2|func_15110CFC (stage 4), func_15111AF4 (stage 6)|
 |game|`src/game/game_13F9D0.c`|1|func_15114A1C (stage 3)|
 |game|`src/game/game_142A70.c`|2|func_1511575C (stage 1), func_15116058 (stage 6)|
-|game|`src/game/game_144C70.c`|1|func_15117F3C|
 |game|`src/game/game_1478C0.c`|1|func_1511A410 (stage 6)|
-|game|`src/game/game_1483E0.c`|3|func_1511B7D4 (stage 4), func_1511BEBC (stage 2), func_1511CB44|
-|game|`src/game/game_14D110.c`|1|func_15120158|
+|game|`src/game/game_1483E0.c`|1|func_1511BEBC (stage 2)|
+|game|`src/game/game_14D110.c`|1|func_15120158 (stage 3)|
 |game|`src/game/game_14F8F0.c`|1|func_15122440 (stage 5, parked)|
-|game|`src/game/game_156160.c`|1|func_15128CB0|
 |game|`src/game/game_1570E0.c`|1|func_15129C30 (stage 6)|
 |game|`src/game/game_157840.c`|1|func_1512AD54 (stage 6)|
-|game|`src/game/game_159940.c`|1|func_1512C490|
+|game|`src/game/game_159940.c`|1|func_1512C490 (stage 4)|
 |game|`src/game/game_15BD90.c`|1|func_1512E8E0|
 |game|`src/game/game_15F680.c`|1|func_15132B80 (stage 6)|
 |game|`src/game/game_168A90.c`|1|func_1513B5E0 (stage 6)|
 |game|`src/game/game_169510.c`|2|func_1513E2AC (stage 4), func_1513FAB4 (stage 5)|
 |game|`src/game/game_16DC80.c`|1|func_151408A4 (stage 3)|
 |game|`src/game/game_16EE20.c`|1|actorGetFacingBasis (stage 4)|
-|game|`src/game/game_175250.c`|2|func_15147EB8 (stage 3), func_1514803C (stage 3)|
 |game|`src/game/game_177B50.c`|1|func_1514A6A0 (stage 3)|
 |game|`src/game/game_183640.c`|1|streakDraw (stage 6)|
 |game|`src/game/game_1944C0.c`|1|func_15168118 (stage 4, parked)|
-|game|`src/game/game_197F20.c`|3|func_1516AA70, func_1516B6BC, func_1516C934 (stage 6)|
-|game|`src/game/game_19A8B0.c`|3|func_1516D738 (stage 6), func_1516DB90, func_151700D8 (stage 3)|
+|game|`src/game/game_197F20.c`|2|func_1516B6BC, func_1516C934 (stage 6)|
+|game|`src/game/game_19A8B0.c`|3|func_1516D738 (stage 6), func_1516DB90 (stage 3), func_151700D8 (stage 3)|
 |game|`src/game/game_19F150.c`|2|func_15171D4C (stage 3), func_151725FC (stage 3)|
 |game|`src/game/game_1A0E60.c`|1|func_151739B0 (stage 5)|
 |game|`src/game/game_1A11B0.c`|1|func_151742EC|
 |game|`src/game/game_1A1B40.c`|1|func_15174690 (stage 3)|
-|game|`src/game/game_1A20A0.c`|2|func_15175958, func_15176DF0 (stage 3)|
-|game|`src/game/game_1A89B0.c`|1|func_1517BBAC|
-|game|`src/game/game_1AC2F0.c`|3|func_1517FB9C, func_15180580, func_15181EE0 (stage 3)|
-|game|`src/game/game_1B1600.c`|3|func_15184368, func_15185F24 (stage 2), func_15186794|
+|game|`src/game/game_1A20A0.c`|1|func_15176DF0 (stage 3)|
+|game|`src/game/game_1A89B0.c`|1|recordBillboardsBuild (stage 3)|
+|game|`src/game/game_1AC2F0.c`|3|func_1517FB9C (stage 3), func_15180580 (stage 3), func_15181EE0 (stage 3)|
+|game|`src/game/game_1B1600.c`|2|func_15185F24 (stage 2), func_15186794 (stage 4)|
 |game|`src/game/game_1B5CC0.c`|1|func_15189118 (stage 3)|
 |game|`src/game/game_1BA1D0.c`|1|func_1518CD20 (stage 6)|
-|game|`src/game/game_1BA670.c`|1|func_1518D6E0|
 |game|`src/game/game_1C1150.c`|1|func_151951E0|
 |game|`src/game/game_1CC440.c`|1|func_1519FE6C (stage 5)|
 |game|`src/game/game_1CE2F0.c`|1|func_151A1010 (stage 4)|
 |game|`src/game/game_1D3800.c`|1|func_151A6350 (stage 6)|
 |game|`src/game/game_1D4E00.c`|1|func_151A7A90 (stage 1)|
-|game|`src/game/game_1D9F10.c`|2|func_151ACBD4 (stage 3), func_151AD174 (stage 3)|
+|game|`src/game/game_1D9F10.c`|2|ropeCreate (stage 3), ropeUpdate (stage 3)|
 |game|`src/game/game_1DC150.c`|1|func_151AECA0 (stage 2)|
 |game|`src/game/game_1DD500.c`|1|func_151B03B8 (stage 3)|
 |game|`src/game/game_1E37D0.c`|1|func_151B7328 (stage 6, parked)|
 |game|`src/game/game_1E6B40.c`|1|func_151B9690 (stage 1)|
-|game|`src/game/game_1E73B0.c`|2|func_151BA084 (stage 5), func_151BA518|
+|game|`src/game/game_1E73B0.c`|1|func_151BA084 (stage 5)|
 |game|`src/game/game_1E9A30.c`|1|func_151BDD8C (stage 6)|
-|game|`src/game/game_1ED0F0.c`|1|func_151C0698|
 |game|`src/game/game_1FC830.c`|2|func_151CFA4C (stage 5), func_151D014C (stage 1)|
-|game|`src/game/game_20AE20.c`|10|func_151DDC20, func_151DE8F0 (stage 5), func_151DF574 (stage 4), func_151E1744 (stage 3), func_151E2834 (stage 3), func_151E3344, func_151E43DC (stage 4), func_151E565C, func_151E5FF4, func_151E6C1C|
-|game|`src/game/game_215960.c`|5|func_151E89A0, func_151E966C (stage 5), func_151EA15C, func_151EC648 (stage 4), func_151EE184|
-|game|`src/game/game_30E90.c`|1|func_150039E0|
+|game|`src/game/game_20AE20.c`|7|func_151DDC20, func_151DE8F0 (stage 5), func_151DF574 (stage 4), func_151E1744 (stage 3), func_151E2834 (stage 3), func_151E565C (stage 4), func_151E6C1C|
+|game|`src/game/game_215960.c`|5|func_151E89A0, func_151E966C (stage 5), func_151EA15C (stage 6), func_151EC648 (stage 4), func_151EE184|
+|game|`src/game/game_30E90.c`|1|func_150039E0 (stage 5)|
 |game|`src/game/game_33990.c`|1|saveGameLoad (stage 2)|
 |game|`src/game/game_40490.c`|1|func_150130B4 (stage 6)|
 |game|`src/game/game_43D00.c`|1|func_150169A0 (stage 3)|
 |game|`src/game/game_45B80.c`|1|func_15019F20 (stage 5, parked)|
 |game|`src/game/game_48FD0.c`|1|func_1501BBB8 (stage 3)|
-|game|`src/game/game_49D30.c`|3|func_1501EC38, func_15020EC4, func_15022BA4 (stage 3)|
-|game|`src/game/game_50D80.c`|5|func_150238D8 (stage 6), func_150242F8 (stage 2), func_1502460C, func_150265CC, func_15029BB8|
+|game|`src/game/game_49D30.c`|2|func_1501EC38, func_15022BA4 (stage 3)|
+|game|`src/game/game_50D80.c`|5|func_150238D8 (stage 6), func_150242F8 (stage 2), func_1502460C, func_150265CC, func_15029BB8 (stage 5)|
 |game|`src/game/game_58F80.c`|2|func_1502D824 (stage 6), func_1502DB84 (stage 1)|
 |game|`src/game/game_5D2C0.c`|1|func_15031FC8|
 |game|`src/game/game_61D10.c`|1|func_15034860 (stage 6)|
 |game|`src/game/game_64120.c`|3|func_150379DC (stage 5), func_15038620, func_1503A830 (stage 3)|
-|game|`src/game/game_68C70.c`|2|func_1503B9BC, func_1503CB98 (stage 4)|
-|game|`src/game/game_6EA90.c`|2|func_150417AC, func_150428D4 (stage 3)|
+|game|`src/game/game_68C70.c`|2|func_1503B9BC (stage 3), func_1503CB98 (stage 4)|
+|game|`src/game/game_6EA90.c`|2|func_150417AC (stage 3), func_150428D4 (stage 3)|
 |game|`src/game/game_70200.c`|1|func_15043384 (stage 3)|
 |game|`src/game/game_71820.c`|1|func_15044660 (stage 3)|
 |game|`src/game/game_77BE0.c`|1|func_1504B0FC|
-|game|`src/game/game_79F10.c`|3|func_1504CB98, func_150511E8 (stage 3), func_15051558|
-|game|`src/game/game_80B80.c`|2|func_150538CC, func_15054F74 (stage 6)|
-|game|`src/game/game_83300.c`|10|func_150562FC (stage 6, parked), func_15056B08, func_15058898 (stage 3), func_1505A9AC, func_1505B9C4 (stage 3), func_1505C1E4 (stage 4), func_1505C7D8 (stage 6), func_1505E874 (stage 3), func_1505F298, func_150611E8 (stage 2)|
+|game|`src/game/game_79F10.c`|3|func_1504CB98, func_150511E8 (stage 3), func_15051558 (stage 3)|
+|game|`src/game/game_80B80.c`|2|func_150538CC (stage 3), func_15054F74 (stage 6)|
+|game|`src/game/game_83300.c`|9|func_150562FC (stage 6, parked), func_15056B08, func_15058898 (stage 3), func_1505A9AC (stage 5), func_1505B9C4 (stage 3), func_1505C1E4 (stage 4), func_1505C7D8 (stage 6), func_1505E874 (stage 3), func_1505F298|
 |game|`src/game/game_90840.c`|1|func_15065A5C|
 |game|`src/game/game_981E0.c`|1|func_15073FA0 (stage 5)|
 |game|`src/game/game_A28B0.c`|3|func_15077508 (stage 3), func_15079B30 (stage 5), func_1507AA48 (stage 6)|
 |game|`src/game/game_A9820.c`|1|func_1507C3E0 (stage 3)|
 |game|`src/game/game_AE1D0.c`|1|func_15080D20 (stage 4)|
-|game|`src/game/game_B21B0.c`|2|func_15084D70 (stage 1), actorPlaceAtEntry (stage 4, parked)|
+|game|`src/game/game_B21B0.c`|2|actorPlaceAtEntry (stage 4, parked), func_15084D70 (stage 1)|
 |game|`src/game/game_B3020.c`|1|func_15086098 (stage 6)|
-|game|`src/game/game_B4080.c`|12|func_15086D94 (stage 5), func_15087350, func_150888A8 (stage 6), func_1508907C (stage 5, parked), func_150891E8 (stage 3), func_1508A1BC (stage 3), func_1508A6FC, func_1508B3F8 (stage 6), func_1508BF14 (stage 4), func_1508C5B8 (stage 3), func_1508CAD8, func_1508DC24|
-|game|`src/game/game_BC510.c`|3|func_1509093C (stage 5), func_150918EC, func_15093B58|
+|game|`src/game/game_B4080.c`|11|func_15086D94 (stage 5), func_150888A8 (stage 6), func_1508907C (stage 5, parked), func_150891E8 (stage 3), func_1508A1BC (stage 3), func_1508A6FC, func_1508B3F8 (stage 6), func_1508BF14 (stage 4), func_1508C5B8 (stage 3), func_1508DC24, pathProgressUpdate (stage 3)|
+|game|`src/game/game_BC510.c`|3|func_1509093C (stage 5), func_150918EC, hudRadarDraw (stage 4)|
 |game|`src/game/game_C2350.c`|1|func_1509629C (stage 3)|
 |game|`src/game/game_C4DC0.c`|2|func_15097A8C, func_15099C14|
-|game|`src/game/game_CDE80.c`|2|func_150A11C4 (stage 1), func_150A1DA0 (stage 3)|
+|game|`src/game/game_CDE80.c`|1|func_150A1DA0 (stage 3)|
 |game|`src/game/game_D0960.c`|1|func_150A3504 (stage 3)|
 |game|`src/game/game_EC420.c`|1|func_150BFA7C (stage 3)|
 |game|`src/game/game_F2820.c`|1|func_150C56A4 (stage 3)|
-|game|`src/game/game_F5D80.c`|2|func_150C8A68 (stage 3), func_150C8DB8|
+|game|`src/game/game_F5D80.c`|2|func_150C8A68 (stage 3), func_150C8DB8 (stage 3)|
 |game|`src/game/game_FBBF0.c`|1|func_150CE740 (stage 2)|
 |main|`src/main/init_3C40.c`|1|func_80003C6C (stage 4)|
 |main|`src/main/init_B1B0.c`|1|func_8000CEAC (stage 3)|
