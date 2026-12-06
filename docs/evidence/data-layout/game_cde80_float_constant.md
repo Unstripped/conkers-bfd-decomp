@@ -26,8 +26,10 @@ or verifier change is involved.
 checksum-validated ROM. With the real `switch` the function is text-identical to the target. The object rodata is now
 the `0.2f` word of `func_150A0D8C` followed by the table (0x30 with no alignment bytes), so game_CDE80 is a split unit:
 `scripts/split_game_rodata.py` splits it into `.rodata.cde80_0` (0x4 at `0x8009F5A8`) and `.rodata.cde80_4` (the table,
-0x2C at `0x8009F648`), each with an exact linker size assertion. `0x8009F5B0:0x8009F648` holds `func_150A11C4`'s two
-jump tables and `D_8009F640`/`D_8009F644`, still owned by its assembly.
+0x2C at `0x8009F648`), each with an exact linker size assertion. Since `func_150A11C4` was matched (continue unit
+2026-12-05), its two jump tables and `182.04445f` precede this table in the object, which is now
+`.rodata.cde80_98` (object offset 0x98, base `ADDR - 0x98`, same address and size;
+[record](game_cde80_jump_tables.md)). `D_8009F644` stays owned by the assembly of `func_150A1DA0`.
 
 The same function keeps a one-byte timer `D_800D3090` (`lbu`/`sb`, `sb $zero` on reset; referenced only by
 `func_150A25D4` in `A09D0.s`). It is a function-local `static u8` in C, so the TU defines its own `.bss`:

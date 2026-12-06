@@ -171,7 +171,10 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_B4080 | 0x48 | 0xFC | 0x8009DA94 | table, sites 0x7B10 / 0x7B18 | unchanged |
 | game_B4080 | 0x144 | 0xE4 | 0x8009DB90 | table, sites 0x7BD4 / 0x7BDC | unchanged |
 | game_CDE80 | 0x0 | 0x4 | 0x8009F5A8 | pool (func_150A0D8C) | `3E4CCCCD` (0.2, [record](game_cde80_float_constant.md)) |
-| game_CDE80 | 0x4 | 0x2C | 0x8009F648 | table, sites 0x1C30 / 0x1C38 (func_150A25D4, continue unit 2026-11-30) | 11 entries |
+| game_CDE80 | 0x4 | 0x68 | 0x8009F5B0 | table, sites 0xD5C / 0xD64 | 26 words `jtbl_8009F5B0_game` `150A1740` ... `150A1B28` (func_150A11C4 zone kind; [record](game_cde80_jump_tables.md); continue unit 2026-12-05) |
+| game_CDE80 | 0x6C | 0x28 | 0x8009F618 | table, sites 0xDB4 / 0xDBC | 10 words `jtbl_8009F618_game` `150A1798` ... `150A1A34` (func_150A11C4 zone mode; continue unit 2026-12-05) |
+| game_CDE80 | 0x94 | 0x4 | 0x8009F640 | pool (func_150A11C4) | `43360B61` (182.04445; continue unit 2026-12-05) |
+| game_CDE80 | 0x98 | 0x2C | 0x8009F648 | table, sites 0x1C30 / 0x1C38 (func_150A25D4, continue unit 2026-11-30) | 11 entries (object offset 0x4 before func_150A11C4's tables) |
 | game_BC510 | 0x0 | 0x18 | 0x8009DD04 | pool (func_1508F0D4) | `3F59999A BDCCCCCD 3C23D70A 3DCCCCCD 3CF5C28F 3CF5C28F` (0.85, -0.1, 0.01, 0.1, 0.03 x2) |
 | game_BC510 | 0x18 | 0x8 | 0x8009DD20 | pool (func_15090630) | `BE4CCCCD 3E4CCCCD` (-0.2, 0.2; [record](game_bc510_float_constants.md)) |
 | game_BC510 | 0x20 | 0xC | 0x8009DD40 | pool (func_150911F4) | `4081999A 4426C000 C4D08000` (4.05, 667.0, -1668.0) |

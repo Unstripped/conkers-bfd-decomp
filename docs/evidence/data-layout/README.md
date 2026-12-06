@@ -114,6 +114,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game rodata literal sub-pools](game_rodata_literal_sub_pools.md)
 - [US game_97AA0 float constants](game_97aa0_float_constants.md)
 - [US game_CDE80 zone edge float constant](game_cde80_float_constant.md)
+- [US game_CDE80 func_150A11C4 zone switch tables and angle literal](game_cde80_jump_tables.md)
 - [US game_144C70 group-angle scale constant and func_15117F3C switch table](game_144c70_float_constant.md)
 - [US game_1B4A90 degrees-to-radians constant](game_1b4a90_float_constant.md)
 - [US game_DE5A0 float constants](game_de5a0_float_constants.md)
