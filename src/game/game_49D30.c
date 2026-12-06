@@ -15,7 +15,6 @@
  * - func_1501EC38
  * - cutsceneTrackBuildLengths
  * - cutsceneTrackBuildKeySamples
- * - func_15020EC4
  * - cutsceneApplyTrackToActor
  * - func_15022BA4
  *
@@ -53,10 +52,109 @@ typedef struct {
     u8 pad3D[3];
 } Game49D30Spline;
 
+typedef struct {
+    s16 field_0;
+    s16 field_2;
+    s16 field_4;
+} Game49D30Position;
+
+typedef struct {
+    u8 pad0[6];
+    s16 unk6;
+} Func1501CE54Pair;
+
+/* The camera command record passed with cameraQueueCommand commands 7, 8 and 0xA. */
+typedef struct Game49D30CameraCommand {
+    s32 useAngles;      /* 0x00: 1: orientation[0..2] are angles; 0: a look-at point */
+    s32 set;            /* 0x04 */
+    f32 fov;            /* 0x08 */
+    f32 fieldC;         /* 0x0C: commands 8 and 0xA */
+    s32 field10;        /* 0x10: command 0xA */
+    f32 position[3];    /* 0x14 */
+    f32 orientation[6]; /* 0x20: angles or a look-at point, then the roll/zoom parameters */
+} Game49D30CameraCommand;
+
+/* The cutscene state: this unit's .bss (0x800C3510..0x800C3D50), in address order. */
+u8 D_800C3510[2];
+u8 cutsceneSpawnedActorIndices[2 * 25];
+u8 D_800C354A[2];
+u8 cutsceneSuspendedObjectIds[2][30];
+Game49D30Position D_800C358C;
+f32 D_800C3594;
+s16 D_800C3598[3];
+f32 D_800C35A0;
+f32 cutsceneHeadingOffset;
+u8 D_800C35A8;
+u8 D_800C35A9;
+u8 cutsceneKeepsPlayerState;
+s32 cutsceneTime[2];
+s32 cutscenePreviousTime[2];
+u8 cutsceneEventsDispatched[2];
+u8 followUpCutscene;
+u8 followUpCutsceneLevel;
+u8 pendingCutscene;
+u8 pendingCutsceneFromIdle;
+u16 *cutsceneTrackKeyCounts[2];
+u16 *D_800C35D0[2];
+u16 *cutsceneTrackEventCounts[2];
+s32 D_800C35E0[2];
+u8 D_800C35E8[2];
+u8 D_800C35EA[2];
+Game49D30Selection *cutsceneTrackTargets[2];
+u8 cutsceneCameraTrack;
+Game49D30CameraCommand D_800C3600;
+u8 cutsceneTrackedActorsOnly;
+u8 cutsceneTrackCount[2];
+s32 cutsceneDuration[2];
+f32 cutsceneFovOffset;
+f32 cutsceneNearClip;
+f32 cutsceneFarClip;
+u8 cutsceneRunsNormalActorUpdate[2];
+u8 cutsceneUntrackedActorsVisible[2];
+u8 cutsceneUntrackedObjectsActive[2];
+u8 cutsceneKeepsSpawnedActors[2];
+u8 D_800C365C[2];
+u8 cutsceneActorEventsRun[2];
+u8 D_800C3660[2];
+u8 cutsceneHidesLevel;
+s8 cutsceneStartOverrideSet;
+s32 cutsceneResource[2];
+u8 cutsceneViewedOverride;
+s8 D_800C3671;
+s8 cutsceneWasSkipped;
+f32 D_800C3674;
+f32 D_800C3678;
+s32 D_800C367C;
+u8 cutsceneSkipsCameraRestore;
+u8 cutsceneHidesSky;
+u8 cutsceneSkyFill;
+s8 cutscenePauseDisabled;
+void *cutsceneTrackEvents[2][30];
+Func1501CE54Pair *D_800C3778[2][30];
+Game1FFE8Key *cutsceneTrackKeys[2][30];
+u8 *D_800C3958[2];
+u8 *D_800C3960[2][30];
+Game49D30Spline *trackSplines[2];
+u8 postCutsceneFrames;
+u64 cutsceneViewedBits[69];
+u8 cutsceneSkipState;
+u8 cutsceneSkipTimer;
+s8 cutsceneLastFadeToBlack;
+u8 D_800C3C8B;
+u8 cutsceneEndHoldState;
+u8 D_800C3C8D;
+u16 cutsceneStartTime;
+u8 cutsceneStartMode;
+s32 D_800C3C94;
+u8 D_800C3C98;
+u8 cutsceneHasFollowUp;
+u16 D_800C3C9A;
+u8 cutsceneSkipBlocked;
+u8 D_800C3C9D;
+s16 D_800C3C9E;
+Game49D30Record cutsceneResourceSlots[3];
+
 void func_1516D328(Game49D30Resource *);
-extern u8 *D_800C3960[][30];
-extern u8 cutsceneTrackCount[];
-extern s32 cutsceneDuration[];
 
 typedef struct Game1C880Task {
     struct Game1C880Task *next;
@@ -207,10 +305,6 @@ void func_1501CDC0(s32 set) {
         }
     }
 }
-extern u16 *cutsceneTrackEventCounts[];
-extern u16 *cutsceneTrackKeyCounts[];
-extern u16 *D_800C35D0[];
-extern void *cutsceneTrackEvents[][30];
 
 typedef struct {
     u8 pad0[0xA];
@@ -218,13 +312,6 @@ typedef struct {
     u8 padC[6];
     s16 unk12;
 } Func1501CE54Entry;
-
-typedef struct {
-    u8 pad0[6];
-    s16 unk6;
-} Func1501CE54Pair;
-
-extern Func1501CE54Pair *D_800C3778[][30];
 
 void cutsceneComputeDuration(s32 set) {
     u16 *codes;
@@ -283,41 +370,8 @@ s32 cutsceneCountEvents(s32 set) {
     }
     return sum;
 }
-extern s32 cutscenePreviousTime[];
-extern s32 cutsceneTime[];
-extern u8 cutsceneEventsDispatched[];
-extern u16 cutsceneStartTime;
-extern u8 D_800C35EA[];
 extern s32 cutsceneEventQueue;
-extern u8 cutsceneCameraTrack;
-extern f32 cutsceneFovOffset;
-extern f32 cutsceneNearClip;
-extern f32 cutsceneFarClip;
-extern u8 cutsceneRunsNormalActorUpdate;
-extern u8 cutsceneUntrackedActorsVisible[];
-extern u8 cutsceneUntrackedObjectsActive[];
-extern u8 cutsceneKeepsSpawnedActors[];
-extern u8 D_800C365C[];
-extern u8 cutsceneActorEventsRun[];
-extern u8 D_800C3660[];
-extern u8 cutsceneTrackedActorsOnly;
-extern u8 cutsceneHidesLevel;
-extern u8 cutsceneEndHoldState;
-extern u8 D_800C3C8D;
-extern u8 followUpCutscene;
-extern u8 postCutsceneFrames;
-extern f32 cutsceneHeadingOffset;
-extern s8 cutsceneLastFadeToBlack;
-extern u8 D_800C3C8B;
-extern f32 D_800C3674;
-extern f32 D_800C3678;
-extern s32 D_800C367C;
-extern u8 cutsceneSkipsCameraRestore;
-extern s8 cutsceneWasSkipped;
-extern u8 D_800C3C9D;
-extern s16 D_800C3C9E;
 extern s8 menuCutsceneSkipRequest;
-extern u8 cutsceneViewedOverride;
 void cutsceneResourceSlotsClear(void);
 
 void cutsceneReset(s32 set) {
@@ -335,7 +389,7 @@ void cutsceneReset(s32 set) {
     cutsceneFovOffset = zero;
     cutsceneNearClip = zero;
     cutsceneFarClip = zero;
-    (&cutsceneRunsNormalActorUpdate)[set] = 0;
+    cutsceneRunsNormalActorUpdate[set] = 0;
     cutsceneUntrackedActorsVisible[set] = 0;
     cutsceneUntrackedObjectsActive[set] = 1;
     cutsceneKeepsSpawnedActors[set] = 0;
@@ -362,7 +416,6 @@ void cutsceneReset(s32 set) {
     menuCutsceneSkipRequest = 0;
     cutsceneViewedOverride = 0;
 }
-extern s32 cutsceneResource[];
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32, s32);
 
 s32 cutsceneLoadResource(s32 arg0, s32 arg1, s32 set) {
@@ -379,14 +432,12 @@ s32 cutsceneLoadResource(s32 arg0, s32 arg1, s32 set) {
     return result;
 }
 u64 func_100268A4(u64, u64); /* __ll_lshift */
-extern u64 cutsceneViewedBits[];
 
 void cutsceneMarkViewed(s32 level, s32 bit) {
     if (cutsceneViewedOverride == 0) {
         cutsceneViewedBits[level] |= func_100268A4(1, bit);
     }
 }
-extern u8 D_800C3A64;
 
 s32 cutsceneIsViewed(s32 level, s32 bit) {
     if (cutsceneViewedOverride != 0) {
@@ -397,17 +448,8 @@ s32 cutsceneIsViewed(s32 level, s32 bit) {
     }
     return 0;
 }
-extern u8 pendingCutscene;
 extern s8 D_800DBFF4;
 extern s32 currentLevel;
-extern u8 D_800C35E8;
-extern s32 D_800C35E0[];
-extern Game49D30Spline *trackSplines[];
-extern u8 *D_800C3958[];
-extern Game49D30Selection *cutsceneTrackTargets[];
-extern u8 cutsceneStartMode;
-extern s32 D_800C3C94;
-extern Game1FFE8Key *cutsceneTrackKeys[][30];
 void func_150242F8(s32, s32);
 void func_1501EC38(s32);
 void func_15020EC4(s32);
@@ -430,10 +472,6 @@ void func_15022848(s32);
 void cutsceneSuspendTrackObjects(s32);
 void func_15022528(s32);
 void func_1501DAAC(s32);
-extern u8 pendingCutsceneFromIdle;
-extern u8 D_800C35A8;
-extern u8 D_800C3C98;
-extern u16 D_800C3C9A;
 extern void (*D_800840FC[])(s32, s32, s32, s32);
 
 void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
@@ -459,7 +497,7 @@ void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
         }
         return;
     }
-    (&D_800C35E8)[set] = index;
+    D_800C35E8[set] = index;
     if (D_800C35EA[set] != 2) {
         D_800C35A8 = currentLevel;
         D_800C3C98 = index;
@@ -567,10 +605,6 @@ typedef struct Game49D30ColorEvent {
 
 s32 func_15023BB0(u32, s32, s32, void **, s32, s32, s32, s32, s32, s32, s32);
 extern u8 cutsceneFadeColors[];
-extern u8 cutsceneHasFollowUp;
-extern u8 D_800C35A9;
-extern u8 cutsceneSkipBlocked;
-extern u8 cutsceneKeepsPlayerState;
 
 void func_1501DAAC(s32 set) {
     s32 i;
@@ -658,10 +692,7 @@ void func_151F2BA8(void);
 void *findOwnedActor(void *, s32);
 void actorDestroy(u8 *, s32);
 void func_1000E17C(void);
-extern u8 D_800C35A9;
-extern u8 D_800C3C8D;
 extern u8 D_800D121C;
-extern s8 cutsceneStartOverrideSet;
 
 void cutsceneSkip(s32 set) {
     u8 *found;
@@ -711,7 +742,7 @@ s32 cutsceneSkipRequested(s32 set) {
             menuCutsceneSkipRequest = 0;
             return 1;
         }
-        if (D_800C35E8 != 5) {
+        if (D_800C35E8[0] != 5) {
             return 0;
         }
     }
@@ -736,9 +767,6 @@ void func_1000E17C(void);
 void cutsceneSkip(s32);
 s32 cutsceneSkipRequested(s32);
 void func_151F2D6C(s32, s32);
-extern u8 cutsceneSkipState;
-extern u8 cutsceneSkipTimer;
-extern u8 D_800C35EA[];
 
 s32 func_151F2CDC(void);
 
@@ -903,9 +931,6 @@ void cutsceneRestoreAfterEnd(s32);
 void cutsceneResourceSlotsFree(void);
 void viewSetFovPending(s32, f32, f32, f32);
 void effectBroadcastAll(s32, u8);
-extern u8 followUpCutsceneLevel;
-extern s8 D_800C3671;
-extern s8 cutscenePauseDisabled;
 extern void *cameras;
 
 void func_150235DC(s32);
@@ -919,13 +944,13 @@ void cutsceneEnd(s32 jumpedToEnd, s32 set) {
             u8 event[1];
             s32 code;
 
-            event[0] = (&D_800C35E8)[set];
+            event[0] = D_800C35E8[set];
             code = jumpedToEnd != 0 ? 0xF : 0x10;
             effectBroadcastAll((s32)event, code);
         }
         cutscenePreviousTime[set] = -0x64;
         cutsceneTime[set] = cutsceneStartTime;
-        cutsceneMarkViewed(currentLevel, (&D_800C35E8)[set]);
+        cutsceneMarkViewed(currentLevel, D_800C35E8[set]);
         D_800C35EA[set] = 0;
         cutsceneTrackedActorsOnly = 0;
         func_1501E73C(set);
@@ -966,27 +991,6 @@ void cutsceneEnd(s32 jumpedToEnd, s32 set) {
         D_800C3671 = 0;
     }
 }
-typedef struct {
-    s16 field_0;
-    s16 field_2;
-    s16 field_4;
-} Game49D30Position;
-
-extern Game49D30Position D_800C358C;
-extern f32 D_800C3594;
-extern s16 D_800C3598[];
-extern f32 D_800C35A0;
-
-typedef struct Game49D30Event {
-    s32 field0, field4;
-    u8 pad8[4];
-    f32 fieldC;
-    s32 field10;
-    f32 position[3];
-    f32 field20, field24, field28;
-} Game49D30Event;
-
-extern Game49D30Event D_800C3600;
 extern f32 D_800969C4, D_800969C8;
 void cameraQueueCommand();
 void cutsceneSpawnedActorsDestroy(s32);
@@ -998,14 +1002,14 @@ void cutsceneRestoreAfterEnd(s32 set) {
     s32 i;
 
     owner = cameras;
-    D_800C3600.field0 = 1;
-    D_800C3600.field4 = set;
+    D_800C3600.useAngles = 1;
+    D_800C3600.set = set;
     D_800C3600.position[0] = *(f32 *)(owner + 0x2F8);
     D_800C3600.position[1] = *(f32 *)(owner + 0x2FC);
     D_800C3600.position[2] = *(f32 *)(owner + 0x300);
-    D_800C3600.field20 = 0.0f;
-    D_800C3600.field24 = *(f32 *)(owner + 0x388);
-    D_800C3600.field28 = *(f32 *)(owner + 0x37C);
+    D_800C3600.orientation[0] = 0.0f;
+    D_800C3600.orientation[1] = *(f32 *)(owner + 0x388);
+    D_800C3600.orientation[2] = *(f32 *)(owner + 0x37C);
     if ((u8)D_800C3671 == 0) {
         cameraQueueCommand(owner, 7, &D_800C3600);
         if (D_800C3674 != D_800969C4) {
@@ -1378,7 +1382,219 @@ void cutsceneTrackBuildKeySamples(s32 track, s32 key, s32 set) {
     trackSplines[set][track].cachedKey = key;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_15020EC4.s")
+typedef struct D10UTrackKey {
+    f32 pos[3];
+    f32 rot[3];
+    f32 scale[3];
+    u8 pad24[0x10];
+    f32 alpha;
+    f32 height;
+    f32 roll;
+    f32 zoom;
+} D10UTrackKey;
+
+typedef struct D10UCameraTarget {
+    u16 kind;
+    u8 mode;
+    s8 index;
+    s16 height;
+} D10UCameraTarget;
+
+typedef struct D10UPlacedObject {
+    f32 rotation[3];
+    u8 padC[4];
+    s16 x, y, z;
+    u8 pad16[0x16];
+    f32 scale[3];
+    u8 pad38[0x16];
+    u8 field4E;
+    u8 pad4F[0x20];
+    u8 flags6F;
+    u8 pad70[0x1A];
+    u8 alpha;
+} D10UPlacedObject;
+
+typedef struct D10UActor {
+    u8 pad0[0x14];
+    f32 x, y, z;
+} D10UActor;
+
+#define D10U_KEY(set, i) ((D10UTrackKey *)(D_800C3958[set] + (i) * 0x44))
+#define D10U_TARGET(set, i) ((D10UCameraTarget *)((u8 *)cutsceneTrackTargets[set] + (i) * 8))
+
+s32 func_15023264(s32, s32);
+void func_15128CB0(void *);
+void billboardQueuePushForCamera(s16, s16, s16, s32, s32, s32);
+
+void func_15020EC4(s32 set) {
+    s32 i;
+    s32 pass;
+    u8 *camera;
+    f32 roll;
+    f32 zoom;
+    s32 alpha;
+    D10UActor *actor;
+    D10UPlacedObject *object;
+
+    if (D_800C35EA[set] != 1) {
+        return;
+    }
+    cutsceneTrackedActorsOnly = 0;
+    if (cutsceneCameraTrack == 0xFF) {
+        cutsceneCameraTrack = func_15023264(set, cutsceneTime[set]);
+    }
+    for (pass = 0; pass < 2; pass++) {
+        for (i = 0; i < cutsceneTrackCount[set]; i++) {
+            if (D_800C35D0[set][i] == 0 || cutsceneTrackKeyCounts[set][i] == 0) {
+                continue;
+            }
+            if (pass == 0) {
+                if (D10U_TARGET(set, i)->kind == 1) {
+                    continue;
+                }
+            } else {
+                if (D10U_TARGET(set, i)->kind != 1) {
+                    continue;
+                }
+            }
+            if (D10U_TARGET(set, i)->kind == 1) {
+                camera = cameras;
+                if (i != cutsceneCameraTrack) {
+                    continue;
+                }
+                if (!(*(s32 *)(camera + 0x2C) & 0x40000)) {
+                    if ((u8)D_800C3671 == 0) {
+                        cameraQueueCommand(camera, 5, set);
+                    }
+                    func_15128CB0(camera);
+                }
+                if (D10U_KEY(set, i)->alpha == -9999.0f) {
+                    D_800C3600.fov = 0.0f;
+                } else {
+                    D10U_KEY(set, i)->alpha = (D10U_KEY(set, i)->alpha < -20.0f) ? -20.0f
+                                            : ((D10U_KEY(set, i)->alpha > 40.0f) ? 40.0f : D10U_KEY(set, i)->alpha);
+                    D_800C3600.fov = D10U_KEY(set, i)->alpha;
+                }
+                if (D10U_KEY(set, i)->roll == -9999.0f) {
+                    roll = 0.0f;
+                } else {
+                    D10U_KEY(set, i)->roll = (D10U_KEY(set, i)->roll < -20.0f) ? -20.0f
+                                            : ((D10U_KEY(set, i)->roll > 40.0f) ? 40.0f : D10U_KEY(set, i)->roll);
+                    roll = D10U_KEY(set, i)->roll;
+                }
+                if (D10U_KEY(set, i)->zoom == -9999.0f) {
+                    zoom = 0.0f;
+                    if ((u8 *)D10U_TARGET(set, i) != D_800C3958[set]) {} // FAKE: target-address occurrence before the set store (uopt PRE order); key-base use keeps its priority over the mode load
+                    D_800C3600.set = set;
+                } else {
+                    D10U_KEY(set, i)->zoom = (D10U_KEY(set, i)->zoom < -20.0f) ? -20.0f
+                                            : ((D10U_KEY(set, i)->zoom > 40.0f) ? 40.0f : D10U_KEY(set, i)->zoom);
+                    zoom = D10U_KEY(set, i)->zoom;
+                    if ((u8 *)D10U_TARGET(set, i) != D_800C3958[set]) {} // FAKE: as above (the clamp stores kill the address on every path into this arm)
+                    D_800C3600.set = set;
+                }
+                D_800C3600.position[0] = D10U_KEY(set, i)->pos[0];
+                D_800C3600.position[1] = D10U_KEY(set, i)->pos[1];
+                D_800C3600.position[2] = D10U_KEY(set, i)->pos[2];
+                if (D10U_TARGET(set, i)->mode == 1) {
+                    D_800C3600.useAngles = 0;
+                    D_800C3600.orientation[0] = ((D10UTrackKey *)D_800C3958[set])[D10U_TARGET(set, i)->index].pos[0];
+                    D_800C3600.orientation[1] = (((D10UTrackKey *)D_800C3958[set])[D10U_TARGET(set, i)->index].pos[1] + D10U_TARGET(set, i)->height) + D10U_KEY(set, i)->height;
+                    D_800C3600.orientation[2] = ((D10UTrackKey *)D_800C3958[set])[D10U_TARGET(set, i)->index].pos[2];
+                    D_800C3600.orientation[3] = -D10U_KEY(set, i)->rot[2];
+                    D_800C3600.orientation[4] = roll;
+                    D_800C3600.orientation[5] = zoom;
+                } else if (D10U_TARGET(set, i)->mode == 2) {
+                    D10UActor *focus;
+
+                    focus = findActorByUniqueId(D10U_TARGET(set, i)->index);
+                    if (focus == NULL) {
+                        continue;
+                    }
+                    D_800C3600.useAngles = 0;
+                    D_800C3600.orientation[0] = focus->x;
+                    D_800C3600.orientation[1] = (focus->y + D10U_TARGET(set, i)->height) + D10U_KEY(set, i)->height;
+                    D_800C3600.orientation[2] = focus->z;
+                    D_800C3600.orientation[3] = -D10U_KEY(set, i)->rot[2];
+                    D_800C3600.orientation[4] = roll;
+                    D_800C3600.orientation[5] = zoom;
+                } else if (D10U_TARGET(set, i)->mode == 3) {
+                    D10UPlacedObject *anchor;
+
+                    anchor = placedObjectFindById(D10U_TARGET(set, i)->index);
+                    if (anchor == NULL) {
+                        continue;
+                    }
+                    D_800C3600.useAngles = 0;
+                    D_800C3600.orientation[0] = anchor->x;
+                    D_800C3600.orientation[1] = (anchor->y + D10U_TARGET(set, i)->height) + D10U_KEY(set, i)->height;
+                    D_800C3600.orientation[2] = anchor->z;
+                    D_800C3600.orientation[3] = -D10U_KEY(set, i)->rot[2];
+                    D_800C3600.orientation[4] = roll;
+                    D_800C3600.orientation[5] = zoom;
+                } else if (D10U_TARGET(set, i)->mode == 0) {
+                    D_800C3600.useAngles = 1;
+                    D_800C3600.orientation[0] = -D10U_KEY(set, i)->rot[2];
+                    D_800C3600.orientation[1] = D10U_KEY(set, i)->rot[0];
+                    D_800C3600.orientation[2] = D10U_KEY(set, i)->rot[1];
+                    D_800C3600.position[1] += D10U_KEY(set, i)->height;
+                    D_800C3600.orientation[3] = roll;
+                    D_800C3600.orientation[4] = zoom;
+                }
+                if ((u8)D_800C3671 == 0) {
+                    cameraQueueCommand(camera, 7, &D_800C3600);
+                }
+            } else if (D10U_TARGET(set, i)->kind == 3) {
+                object = placedObjectFindById(D10U_TARGET(set, i)->mode);
+                if (object == NULL) {
+                    continue;
+                }
+                object->field4E = 0;
+                object->flags6F &= ~0x80;
+                object->flags6F |= 0; // ORIG: second store of the cleared byte (sb t0,0x6F(v0) twice at 0x15021498)
+                object->x = D10U_KEY(set, i)->pos[0];
+                object->y = D10U_KEY(set, i)->pos[1] + D10U_KEY(set, i)->height;
+                object->z = D10U_KEY(set, i)->pos[2];
+                object->rotation[0] = D10U_KEY(set, i)->rot[0];
+                object->rotation[1] = D10U_KEY(set, i)->rot[1];
+                object->rotation[2] = D10U_KEY(set, i)->rot[2];
+                if (D10U_KEY(set, i)->scale[0] != -9999.0f) {
+                    object->scale[0] = D10U_KEY(set, i)->scale[0] * 0.01f;
+                }
+                if (D10U_KEY(set, i)->scale[1] != -9999.0f) {
+                    object->scale[1] = D10U_KEY(set, i)->scale[1] * 0.01f;
+                }
+                if (D10U_KEY(set, i)->scale[2] != -9999.0f) {
+                    object->scale[2] = D10U_KEY(set, i)->scale[2] * 0.01f;
+                }
+                alpha = D10U_KEY(set, i)->alpha;
+                if (alpha > 0xFF) {
+                    object->alpha = 0xFF;
+                } else if (alpha < 0) {
+                    object->alpha = 0;
+                } else {
+                    object->alpha = alpha;
+                }
+            } else if (D10U_TARGET(set, i)->kind == 2) {
+                actor = findActorByUniqueId(D10U_TARGET(set, i)->mode);
+                cutsceneApplyTrackToActor(actor, set, i);
+            } else if (D10U_TARGET(set, i)->kind == 4) {
+                s32 color[3];
+
+                color[0] = D10U_TARGET(set, i)->mode;
+                color[1] = D10U_TARGET(set, i)->mode;
+                color[2] = D10U_TARGET(set, i)->mode;
+            } else if (D10U_TARGET(set, i)->kind == 5) {
+                if (D10U_KEY(set, i)->alpha >= 1.0f) {
+                    billboardQueuePushForCamera(D10U_KEY(set, i)->pos[0], D10U_KEY(set, i)->pos[1],
+                                                D10U_KEY(set, i)->pos[2], 0, D10U_KEY(set, i)->scale[0],
+                                                D10U_KEY(set, i)->scale[1]);
+                }
+            }
+        }
+    }
+    cutsceneTrackedActorsOnly = 1;
+}
 
 extern u8 D_800D35DC;
 extern f32 D_80096A0C;
@@ -1499,8 +1715,6 @@ void cutsceneApplyTrackToActor(void *trackedActor, s32 set, s32 index) {
         cutsceneTrackedActorsOnly = 1;
     }
 }
-extern u8 D_800C35EA[];
-extern u8 *D_800C3958[];
 extern f32 D_80096A10;
 
 s32 func_15021DB8(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, s32 actorIndex, s32 set) {
@@ -1559,7 +1773,6 @@ s32 func_15021DB8(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, s32 actorIndex, s3
     }
     return 0;
 }
-extern u8 *D_800C3958[];
 
 s32 func_15022024(f32 *arg0, f32 *arg1, s32 actorIndex, s32 set) {
     s32 index;
@@ -1599,8 +1812,6 @@ void func_15022190(s16 x, s16 y, s16 z, f32 arg3) {
     D_800C358C.field_4 = z;
     cutsceneStartOverrideSet = 1;
 }
-extern s16 D_800C3598[];
-extern f32 D_800C35A0;
 
 void func_150221E8(s16 x, s16 y, s16 z, f32 arg3) {
     D_800C35A0 = arg3;
@@ -1608,17 +1819,14 @@ void func_150221E8(s16 x, s16 y, s16 z, f32 arg3) {
     D_800C3598[1] = y;
     D_800C3598[2] = z;
 }
-extern u8 D_800C3510[];
 
 void cutsceneSpawnedActorsClear(s32 set) {
     D_800C3510[set] = 0;
 }
-extern u8 D_800C354A[];
 
 void cutsceneSuspendedObjectsClear(s32 set) {
     D_800C354A[set] = 0;
 }
-extern u8 cutsceneSpawnedActorIndices[];
 
 void cutsceneSpawnedActorAdd(s32 actorIndex, s32 set) {
     s32 i;
@@ -1741,7 +1949,6 @@ void func_15022528(s32 set) {
     }
 }
 
-extern u8 cutsceneSuspendedObjectIds[][0x1E];
 
 void cutsceneSuspendedObjectAdd(s32 id, s32 set) {
     s32 i;
@@ -1799,7 +2006,6 @@ void cutsceneRestoreSuspendedObjects(s32 set) {
     }
 }
 void cutsceneSpawnTrackActor(s32, s32);
-extern u8 D_800C35EA[];
 
 void func_15022848(s32 set) {
     s32 index;
@@ -1958,7 +2164,6 @@ s32 func_15023264(s32 set, s32 arg1) {
     }
     return best;
 }
-extern u8 cutsceneResourceSlots;
 
 void cutsceneResourceSlotsClear(void) {
     func_100226F0(&cutsceneResourceSlots, 0xA8);
@@ -1969,7 +2174,7 @@ void cutsceneResourceSlotsFree(void) {
     u8 *record;
     u8 *end;
 
-    end = (record = &cutsceneResourceSlots, &D_800C3D48);
+    end = (record = (u8 *)cutsceneResourceSlots, &D_800C3D48);
     do {
         if (*(s16 *)record != 0) {
             func_1516D2E0(*(void **)(record + 0x34));
@@ -2157,7 +2362,7 @@ void func_1502378C(void) {
     u8 *actor = (u8 *)actors;
     s32 i;
 
-    if (cutsceneRunsNormalActorUpdate != 0) {
+    if (cutsceneRunsNormalActorUpdate[0] != 0) {
         func_1504A730();
         return;
     }

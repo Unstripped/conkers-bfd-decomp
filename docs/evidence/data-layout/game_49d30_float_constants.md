@@ -31,3 +31,21 @@ address. `scripts/split_game_rodata.py` adds `.rodata.49d30_8` (0xC at `0x800969
 `.rodata.49d30_24` (`0x80096A14`). `config/game/us-rodata.ld` maps each with an exact extent assertion and
 `config/data/us.json` records the owners; see
 [game_rodata_literal_sub_pools.md](game_rodata_literal_sub_pools.md).
+
+## func_15020EC4 literals (continue unit 2026-12-05)
+
+`func_15020EC4` plays a cutscene's camera, object, actor and billboard tracks. It compares key fields with the
+`-9999.0f` "unset" sentinel, loaded once into `$f24` through the HI16/LO16 pair at raw `0x15020F7C`/`0x15020F94`
+(`D_800969F0`), and scales a placed object's three scale keys by `0.01f`, one word per axis: `0x150214BC`/`0x15021560`
+(`D_800969F4`), `0x15021578`/`0x1502158C` (`D_800969F8`) and `0x150215A4`/`0x150215B8` (`D_800969FC`). No other
+function reads the four words. The checksum-validated ROM holds `C61C3C00 3C23D70A 3C23D70A 3C23D70A` at
+`0x800969F0..0x800969FF`. Written as literals, with the TU's own `.bss` ([record](game_49d30_bss.md); the camera
+command record `D_800C3600`), the function is text-identical (continue unit 2026-12-05, D10P; D10U).
+
+IDO emits the words after `func_15020878`'s, so the generated `game_49D30.o` `.rodata` is now 0x40 bytes: the 0x18
+bytes before, `C61C3C00 3C23D70A 3C23D70A 3C23D70A` (func_15020EC4), `C61C3C00 C61C4000 3C23D70A` (func_1502178C),
+`C61C3C00` (func_15022024) and 8 zero alignment bytes; every word equals the ROM word at its address.
+`scripts/split_game_rodata.py` maps the new words as `.rodata.49d30_18` (0x10 at `0x800969F0`); func_1502178C's and
+func_15022024's ranges move to object offsets 0x28 and 0x34 (`.rodata.49d30_28` at `0x80096A00`, `.rodata.49d30_34`
+at `0x80096A14`, bases `ADDR - 0x28` / `ADDR - 0x34`) at unchanged addresses. The words `0x800969C4..0x800969CF`,
+`0x800969D4..0x800969DF`, `0x80096A0C` and `0x80096A10` stay extern reads of other members.

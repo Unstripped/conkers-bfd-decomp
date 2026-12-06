@@ -231,6 +231,7 @@ record when extending the same claim.
 - [Light nested switch tables](effects_light_jump_tables.md): both ROM-backed dispatch tables for `func_151604A0`.
 - [US game_20AE20 TU .bss](game_20ae20_bss.md): the merged TU's 51 objects defined in C and placed at `0x800E0A80`.
 - [US game_33990 TU .bss](game_33990_bss.md): its 12 objects defined in C and placed at `0x800BE2F0`; one TU's extent.
+- [US game_49D30 TU .bss](game_49d30_bss.md): the cutscene state's 78 objects, with the camera command record `D_800C3600`, defined in C and placed at `0x800C3510`.
 - [US game_C8950 `.bss` (commandWords)](game_c8950_bss.md)
 - [US game_CD5A0 TU .bss](game_cd5a0_bss.md): its 10-record table `D_800D3010` defined in C and placed at `0x800D3010`.
 - [US game_E4070 TU .bss](game_e4070_bss.md): its 3 objects (state byte, handle, 10-slot handle table) defined in C and placed at `0x800D9890`.

@@ -458,8 +458,11 @@ SECTIONS
     .game_rodata_49d30_4 0x800969D0 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_4) }
     .game_rodata_49d30_8 0x800969E0 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_8) }
     .game_rodata_49d30_14 0x800969EC (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_14) }
-    .game_rodata_49d30_18 0x80096A00 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_18) }
-    .game_rodata_49d30_24 0x80096A14 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_24) }
+    .game_rodata_49d30_18 0x800969F0 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_18) }
+    .game_rodata_49d30_28 0x80096A00 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_28) }
+    .game_rodata_49d30_34 0x80096A14 (INFO) : SUBALIGN(4) { *game_49D30.o(.rodata.49d30_34) }
+    /* The TU's own .bss (the cutscene state), defined in C: docs/evidence/data-layout/game_49d30_bss.md. */
+    .game_bss_49d30 0x800C3510 (NOLOAD) : SUBALIGN(16) { *game_49D30.o(.bss) }
     /* Camera literals with an aligned double: docs/evidence/data-layout/game_rodata_literal_sub_pools.md. */
     .game_rodata_197f20_0 0x800A6DBC (INFO) : SUBALIGN(4) { *game_197F20.o(.rodata.197f20_0) }
     .game_rodata_197f20_8 0x800A6DC8 (INFO) : SUBALIGN(4) { *game_197F20.o(.rodata.197f20_8) }
@@ -895,7 +898,8 @@ __game_rodata_49d30_4_base = ADDR(.game_rodata_49d30_4) - 0x4;
 __game_rodata_49d30_8_base = ADDR(.game_rodata_49d30_8) - 0x8;
 __game_rodata_49d30_14_base = ADDR(.game_rodata_49d30_14) - 0x14;
 __game_rodata_49d30_18_base = ADDR(.game_rodata_49d30_18) - 0x18;
-__game_rodata_49d30_24_base = ADDR(.game_rodata_49d30_24) - 0x24;
+__game_rodata_49d30_28_base = ADDR(.game_rodata_49d30_28) - 0x28;
+__game_rodata_49d30_34_base = ADDR(.game_rodata_49d30_34) - 0x34;
 __game_rodata_197f20_0_base = ADDR(.game_rodata_197f20_0);
 __game_rodata_197f20_8_base = ADDR(.game_rodata_197f20_8) - 0x8;
 __game_rodata_1865d0_0_base = ADDR(.game_rodata_1865d0_0);
@@ -1526,10 +1530,13 @@ ASSERT(SIZEOF(.game_rodata_49d30_8) == 0xC,
        "game_49D30 func_15020388 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_49d30_14) == 0x4,
        "game_49D30 func_15020878 literal extent changed")
-ASSERT(SIZEOF(.game_rodata_49d30_18) == 0xC,
+ASSERT(SIZEOF(.game_rodata_49d30_18) == 0x10,
+       "game_49D30 func_15020EC4 literal extent changed")
+ASSERT(SIZEOF(.game_rodata_49d30_28) == 0xC,
        "game_49D30 func_1502178C literal extent changed")
-ASSERT(SIZEOF(.game_rodata_49d30_24) == 0x4,
+ASSERT(SIZEOF(.game_rodata_49d30_34) == 0x4,
        "game_49D30 func_15022024 literal extent changed")
+ASSERT(SIZEOF(.game_bss_49d30) == 0x840, "game_49D30 .bss extent changed")
 ASSERT(SIZEOF(.game_rodata_197f20_0) == 0x8, "game_197F20 func_1516CC58 float literal extent changed")
 ASSERT(SIZEOF(.game_rodata_197f20_8) == 0x1C, "game_197F20 func_1516CC58 double literal extent changed")
 ASSERT(SIZEOF(.game_rodata_40490) == 0x30,

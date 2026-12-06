@@ -84,6 +84,9 @@ void cutsceneTrackBuildLengths(s32, s32);
 #ifndef PROTO_SKIP_cutsceneTrackBuildKeySamples
 void cutsceneTrackBuildKeySamples(s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15020EC4
+void func_15020EC4(s32);
+#endif
 #ifndef PROTO_SKIP_cutsceneApplyTrackToActor
 void cutsceneApplyTrackToActor(void *, s32, s32);
 #endif
