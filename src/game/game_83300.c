@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_path.h"
 
 /*
  * Reviewed source unit: src/game/game_83300.c
@@ -140,7 +141,6 @@ void actorConfineToZone(u8 *actor, s32 zoneId) {
 }
 
 extern f32 D_80099440;
-extern u8 **pathPointTables;
 
 void actorLeashToPathPoint(void *actor) {
     u8 *point;

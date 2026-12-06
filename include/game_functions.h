@@ -196,7 +196,7 @@ void func_1513FA70(void *, s16);
 void matrixBuildFixedScaledRotationAxes(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 func_1514BC08(void *, void *);
 struct Game182C30Effect *func_15155780(s32, s32);
-void func_15157DEC(u8 *, u8 *);
+void func_15157DEC(void *, void *);
 s32 func_1515A920(struct Game1865D0State *, s32 *);
 s32 func_1515C0F8(struct Game1890A0State *, u8 **);
 s32 func_1515D088(void *);

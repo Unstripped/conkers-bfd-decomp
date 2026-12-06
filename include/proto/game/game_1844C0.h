@@ -41,7 +41,7 @@ void func_15157D88(struct Game1844C0Effect *, void *, u8);
 s32 func_15157DC8(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157DEC
-void func_15157DEC(u8 *, u8 *);
+void func_15157DEC(void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_15157F80
 Gfx *func_15157F80(Gfx *, s32, s32, s32, u8 *);

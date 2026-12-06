@@ -847,7 +847,7 @@ s32 func_150FB188(Game127060State *state) {
     transform.field8 = 0.0f;
     transform.fieldC = 0.3f;
     transform.field10 = 0.3f;
-    func_15157DEC((u8 *)state, (u8 *)&transform);
+    func_15157DEC(state, &transform);
     return 1;
 }
 

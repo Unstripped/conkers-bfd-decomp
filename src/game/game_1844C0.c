@@ -412,15 +412,15 @@ void func_15157D88(Game1844C0Effect *effect, void *target, u8 arg2) {
     effectOwnerLinkMessage(target, arg2, &effect->payload.owner, &effect->payload.generation, effect);
 }
 s32 func_15157DC8(Game1844C0Effect *effect) {
-    func_15157DEC((u8 *)effect, (u8 *)effect->ext.orient.rotation);
+    func_15157DEC(effect, effect->ext.orient.rotation);
     return 1;
 }
-void func_15157DEC(u8 *arg0, u8 *arg1) {
+void func_15157DEC(void *arg0, void *arg1) {
     Game1844C0Effect *effect;
     Game1844C0Orient *orient;
 
-    effect = (Game1844C0Effect *)arg0;
-    orient = (Game1844C0Orient *)arg1;
+    effect = arg0;
+    orient = arg1;
     func_150A8050(effect->matrix[drawBufferIndex], orient->rotation[0], orient->rotation[1], orient->rotation[2]);
     effect->matrix[drawBufferIndex][12] = effect->payload.position.x;
     effect->matrix[drawBufferIndex][13] = effect->payload.position.y;
