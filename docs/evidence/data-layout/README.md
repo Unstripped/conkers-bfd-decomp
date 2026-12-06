@@ -84,6 +84,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_131F30 spark float constants](game_131f30_float_constants.md)
 - [US game_123D40 spawn float constants](game_123d40_float_constants.md)
 - [US game_124260 sprite scale constant](game_124260_float_constant.md)
+- [US game_125A50 func_150F892C emitter float constants](game_125a50_float_constants.md)
 - [US game_133190 float constants](game_133190_float_constants.md)
 - [US game_1355D0 particle constants](game_1355d0_float_constants.md)
 - [US game_135780 timer constants](game_135780_float_constants.md)

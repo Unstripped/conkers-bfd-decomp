@@ -14,4 +14,7 @@ void func_150F884C(s32, s32);
 #ifndef PROTO_SKIP_func_150F887C
 void func_150F887C(struct Game125A50Owner *, struct Game125A50Message *, u8);
 #endif
+#ifndef PROTO_SKIP_func_150F892C
+void func_150F892C(struct Game125A50Owner *);
+#endif
 #endif

@@ -537,6 +537,8 @@ SECTIONS
     }
     /* Sprite scale literal: docs/evidence/data-layout/game_124260_float_constant.md. */
     .game_rodata_124260 0x800A1BB0 (INFO) : SUBALIGN(4) { *game_124260.o(.rodata) }
+    /* func_150F892C emitter literals: docs/evidence/data-layout/game_125a50_float_constants.md. */
+    .game_rodata_125a50 0x800A1C70 (INFO) : SUBALIGN(4) { *game_125A50.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_1dbd40_float_constants.md. */
     .game_rodata_1dbd40 0x800A9D8C (INFO) : SUBALIGN(4)
     {
@@ -1485,6 +1487,8 @@ ASSERT(SIZEOF(.game_rodata_123d40) == 0x10,
 __game_rodata_123d40_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_124260) == 0x10, "game_124260 func_150F6DE4 literal extent changed")
 __game_rodata_124260_payload_size = 0x4;
+ASSERT(SIZEOF(.game_rodata_125a50) == 0x50, "game_125A50 func_150F892C literal extent changed")
+__game_rodata_125a50_payload_size = 0x4C;
 ASSERT(SIZEOF(.game_rodata_1dbd40) == 0x10,
        "game_1DBD40 emission literal extent changed")
 __game_rodata_1dbd40_payload_size = 0xC;
