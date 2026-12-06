@@ -5,86 +5,96 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_callback_table_runs.md
  */
 
-void func_150D7420(void *arg0, u8 *arg1, u8 arg2) {
+typedef struct Game1048D0Effect {
+    u8 pad0[0x28];
+    u8 channels[3];
+    u8 pad2B[0x2D];
+    s32 flags;
+} Game1048D0Effect;
+
+void func_150D7420(void *effect, u8 *message, u8 messageType) {
+    Game1048D0Effect *state = effect;
     u8 temp_v0;
 
-    if (arg2 == 0x36) {
-        temp_v0 = *arg1;
+    if (messageType == 0x36) {
+        temp_v0 = *message;
         switch (temp_v0) {                          /* irregular */
         case 1:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
-            *(u8 *)((u8 *)arg0 + 0x28) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x29) = 0;
-            *(s8 *)((u8 *)arg0 + 0x2A) = 0;
+            state->flags = state->flags | 2;
+            state->channels[0] = 0xFF;
+            state->channels[1] = 0;
+            state->channels[2] = 0;
             return;
         case 2:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
-            *(u8 *)((u8 *)arg0 + 0x28) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x29) = 0;
-            *(s8 *)((u8 *)arg0 + 0x2A) = 0;
+            state->flags = state->flags | 2;
+            state->channels[0] = 0xFF;
+            state->channels[1] = 0;
+            state->channels[2] = 0;
             return;
         case 3:
-            *(s8 *)((u8 *)arg0 + 0x28) = 0;
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
-            *(u8 *)((u8 *)arg0 + 0x29) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x2A) = 0;
+            state->channels[0] = 0;
+            state->flags = state->flags | 2;
+            state->channels[1] = 0xFF;
+            state->channels[2] = 0;
             return;
         default:
         case 0:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+            state->flags = state->flags & ~2;
             break;
         }
     }
 }
-void func_150D74DC(void *arg0, u8 *arg1, u8 arg2) {
+void func_150D74DC(void *effect, u8 *message, u8 messageType) {
+    Game1048D0Effect *state = effect;
     u8 temp_v0;
 
-    if (arg2 == 0x36) {
-        temp_v0 = *arg1;
+    if (messageType == 0x36) {
+        temp_v0 = *message;
         switch (temp_v0) {                          /* irregular */
         case 1:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+            state->flags = state->flags & ~2;
             return;
         case 2:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
-            *(u8 *)((u8 *)arg0 + 0x28) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x29) = 0;
-            *(s8 *)((u8 *)arg0 + 0x2A) = 0;
+            state->flags = state->flags | 2;
+            state->channels[0] = 0xFF;
+            state->channels[1] = 0;
+            state->channels[2] = 0;
             return;
         case 3:
-            *(s8 *)((u8 *)arg0 + 0x28) = 0;
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
-            *(u8 *)((u8 *)arg0 + 0x29) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x2A) = 0;
+            state->channels[0] = 0;
+            state->flags = state->flags | 2;
+            state->channels[1] = 0xFF;
+            state->channels[2] = 0;
             return;
         default:
         case 0:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+            state->flags = state->flags & ~2;
             break;
         }
     }
 }
-void func_150D758C(void *arg0, u8 *arg1, u8 arg2) {
+void func_150D758C(void *effect, u8 *message, u8 messageType) {
+    Game1048D0Effect *state = effect;
     u8 temp_v0;
 
-    if (arg2 == 0x36) {
-        temp_v0 = *arg1;
+    if (messageType == 0x36) {
+        temp_v0 = *message;
         switch (temp_v0) {                          /* irregular */
         case 1:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+            state->flags = state->flags & ~2;
             return;
         case 2:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+            state->flags = state->flags & ~2;
             return;
         case 3:
-            *(s8 *)((u8 *)arg0 + 0x28) = 0;
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 2);
-            *(u8 *)((u8 *)arg0 + 0x29) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x2A) = 0;
+            state->channels[0] = 0;
+            state->flags = state->flags | 2;
+            state->channels[1] = 0xFF;
+            state->channels[2] = 0;
             return;
         default:
         case 0:
-            *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) & ~2);
+            state->flags = state->flags & ~2;
             break;
         }
     }
