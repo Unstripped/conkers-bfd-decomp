@@ -395,9 +395,9 @@ void func_15030468(void) {
             }
             if (node->field_48 != NULL) {
                 if (node->field_34 != NULL) {
-                    ((s32 *)&node->field_48->matrix0)[drawBufferIndex] = dst;
+                    node->field_48->matrices[drawBufferIndex] = (f32 *)dst;
                 } else {
-                    ((s32 *)&node->field_48->matrix0)[drawBufferIndex] = (s32)src;
+                    node->field_48->matrices[drawBufferIndex] = *src;
                 }
                 func_1503F4B0(node->field_48);
             }

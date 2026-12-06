@@ -5,7 +5,7 @@
 
 /* Game6C960Actor is the 0x3F8-byte object func_1503F62C (game_6C960.c) allocates with
  * func_10003C40(0x3F8, ...) into its Game6C960Actor ** out parameter; game_215960.c passes
- * &object->actor to that same call and then stores matrix0/matrix1 at 0x3E0/0x3E4 of it.
+ * &object->actor to that same call and then stores matrices[0]/matrices[1] at 0x3E0/0x3E4 of it.
  * animTime/animEnd: func_1503327C reports done when (animEnd - 1.0f) <= animTime and
  * func_150331B8 clamps animTime to animEnd - 1.0f (game_5D2C0.c).
  */
@@ -19,8 +19,7 @@ typedef struct Game6C960Actor {
     u8 pad46[0x215 - 0x46];
     u8 field_215;
     u8 pad216[0x3E0 - 0x216];
-    f32 *matrix0;
-    f32 *matrix1;
+    f32 *matrices[2]; /* indexed by drawBufferIndex (func_15030468, func_15031070, func_1503F4B0) */
     void *field_3E8;
     void *field_3EC;
     s32 field_3F0;

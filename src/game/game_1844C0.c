@@ -142,8 +142,8 @@ s32 effectModelSpawn(s32 payload, s32 animation, f32 animationSpeed, s32 viewMod
     func_1503F62C(effect->payload.handle, effect->payload.field_C, &effect->lists, &effect->listCount, &effect->segment4, &effect->field_78, &effect->actor);
     func_150A7BC0(effect->matrix[0]);
     func_150A7BC0(effect->matrix[1]);
-    effect->actor->matrix0 = effect->matrix[0];
-    effect->actor->matrix1 = effect->matrix[1];
+    effect->actor->matrices[0] = effect->matrix[0];
+    effect->actor->matrices[1] = effect->matrix[1];
     func_1503F5B8(effect->actor, 1, animation, animationSpeed, 0.0f, 0);
     effect->attachment.viewMode = viewMode;
     effect->field_118 = arg4;

@@ -1109,8 +1109,8 @@ Game1ED90CObject *func_151ED90C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     func_150A7BC0(matrix0);
     matrix1 = object->matrices[1];
     func_150A7BC0(matrix1);
-    object->actor->matrix0 = matrix0;
-    object->actor->matrix1 = matrix1;
+    object->actor->matrices[0] = matrix0;
+    object->actor->matrices[1] = matrix1;
     func_1503F5B8(object->actor, 1, arg2, arg3, 0.0f, 0);
     for (i = 0; i < object->count; i++) {
         size = 0;
