@@ -40,7 +40,7 @@ typedef struct Game120950Actor {
     u8 pad48[0x2E];
     u16 field_76;
     u16 field_78;
-    s16 field_7A;
+    u16 field_7A;
     u8 pad7C[0x2];
     u8 field_7E;
     u8 pad7F[0x1];
@@ -85,11 +85,11 @@ typedef struct Game120950Actor {
 } Game120950Actor;
 typedef struct { u16 buttons; s8 stickX; s8 stickY; } Game120950Input;
 
-void func_150585F0(u8 *, f32);
-void func_15059140(u8 *);
+void func_150585F0(void *, f32);
+void func_15059140(void *);
 /* Raw callee overwrites a2 at 15059628 before reading it. */
 void actorBeginPickedUp(void *, s32);
-u8 func_150599C8(u8 *, u8, u16);
+u8 func_150599C8(void *, u8, u16);
 void actorApproachXZVelocity(f32, void *, f32, f32, u8);
 f32 padStickSpeed(void *);
 s32 yawFromXZDelta(f32, f32, s32);
@@ -97,7 +97,7 @@ void func_1506E5FC(void);
 void func_1506E8D8(void);
 f32 func_150F34A0(s32, f32);
 
-void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
 /* Raw callee consumes global commandArg, not incoming arguments. */
 void func_15073FA0(void);
 f32 fabsf(f32);
@@ -133,8 +133,6 @@ extern s32 D_800CC280;
 extern void *currentControllerPad;
 extern s32 currentButtons;
 extern u8 actors[];                             /* unknown layout; byte-addressed storage */
-extern u8 D_800CC5FC[];                             /* unknown layout; byte-addressed storage */
-extern u8 D_800D121C[];                             /* unknown layout; byte-addressed storage */
 extern void *currentActor;
 extern f32 actorFrameDelta;
 extern s32 commandArg;
@@ -142,375 +140,319 @@ extern f32 D_800DDDC8[];                             /* unknown layout; byte-add
 extern u8 D_800DDE3C[];                             /* unknown layout; byte-addressed storage */
 extern u8 menuState;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F34F4 CURRENT (17895) */
-void func_150F34F4(u8 *arg0) {
-    u16 sp7E;
-    f32 sp6C;
-    f32 sp68;
-    f32 sp58;
-    s32 sp50;
-    f32 sp48;
-    u8 *sp34;
-    u8 *var_a1;
-    u8 *var_v0_2;
-    f32 temp_ft0;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 temp_fv0_5;
-    f32 temp_fv0_6;
-    f32 temp_fv0_7;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 var_fa0;
-    f32 var_fv0;
-    f32 var_fv1;
-    f32 var_fv1_2;
-    f32 var_fv1_3;
-    s32 temp_a1;
-    s32 temp_cond;
-    s32 temp_t4;
-    s32 temp_t6;
-    s32 temp_t9_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_v0_3;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 temp_t9;
-    u16 var_v0;
-    void *temp_a2;
-    void *temp_t2;
-    void *temp_v0_3;
-    void *temp_v0_6;
+#define D11H_ACTORS ((Game120950Actor *)actors)
+#define D11H_PAD ((Game120950Input *)currentControllerPad)
 
-    sp58 = 0.0f;
-    ((Game120950Actor *) arg0)->field_AB = 1;
-    ((Game120950Actor *) arg0)->field_80 = 1;
-    ((Game120950Actor *) arg0)->field_222 = 0;
-    currentButtons = (s32) playerButtonsPressed;
-    temp_t2 = *playerPadTable;
-    temp_v0 = currentActorIndex;
-    currentControllerPad = temp_t2;
-    if ((maxPlayerIndex >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (menuState != 2)) {
-        ((Game120950Input *) temp_t2)->stickX = 0;
-        ((Game120950Input *) currentControllerPad)->stickY = 0;
-        ((Game120950Input *) currentControllerPad)->buttons = 0U;
+void func_150F34F4(Game120950Actor *actor) {
+    u16 yaw;
+    f32 speed;
+    f32 decel;
+    f32 tmp;
+    f32 pitch;
+    f32 accel;
+    f32 animSpeed;
+    s32 anim;
+    s32 j;
+    f32 threshold;
+    Game120950Actor *p;
+    s32 n;
+    f32 dist;
+    f32 best;
+
+    threshold = 0.0f;
+    actor->field_AB = 1;
+    actor->field_80 = 1;
+    actor->field_222 = 0;
+    currentButtons = playerButtonsPressed;
+    currentControllerPad = *playerPadTable;
+    if (maxPlayerIndex >= currentActorIndex && D_800DDE3C[currentActorIndex] != 0 &&
+        D_800DDDC8[currentActorIndex] > 0.75f && menuState != 2) {
+        D11H_PAD->stickX = 0;
+        D11H_PAD->stickY = 0;
+        D11H_PAD->buttons = 0;
         currentButtons = 0;
     }
-    temp_v0_2 = ((Game120950Actor *) arg0)->field_103;
-    ((Game120950Actor *) arg0)->field_F8 = (s32) (((Game120950Actor *) arg0)->field_F8 | 0x40);
-    ((Game120950Actor *) arg0)->field_1CC = (f32) ((Game120950Actor *) arg0)->field_18;
-    if (temp_v0_2 != 0) {
-        ((Game120950Actor *) arg0)->field_103 = (u8) (temp_v0_2 - 1);
+    actor->field_F8 |= 0x40;
+    actor->field_1CC = actor->field_18;
+    if (actor->field_103 != 0) {
+        actor->field_103--;
     }
-    if (((Game120950Actor *) arg0)->field_104 != 0) {
-        func_150585F0(arg0, 0.25f);
-        func_15059140(arg0);
-        temp_v1 = ((Game120950Actor *) arg0)->field_13C;
-        ((Game120950Actor *) arg0)->field_40 = (f32) ((f32) (((Game120950Actor *) arg0)->field_7A + 0x4000) * 0.005493164f);
-        if (temp_v1 != 0) {
-            temp_v0_3 = ((temp_v1 - 0x64) * 0x32C) + ((u8 *) actors);
-            ((Game120950Actor *) temp_v0_3)->field_13D = 0;
-            temp_t4 = ((Game120950Actor *) temp_v0_3)->field_F8 & ~0x400;
-            ((Game120950Actor *) temp_v0_3)->field_232 = 0x21;
-            ((Game120950Actor *) temp_v0_3)->field_218 = 0;
-            ((Game120950Actor *) temp_v0_3)->field_104 = 0;
-            ((Game120950Actor *) temp_v0_3)->field_F8 = temp_t4;
-            ((Game120950Actor *) temp_v0_3)->field_3C = (f32) ((Game120950Actor *) arg0)->field_3C;
-            ((Game120950Actor *) arg0)->field_13C = 0U;
+    if (actor->field_104 != 0) {
+        func_150585F0(actor, 0.25f);
+        func_15059140(actor);
+        actor->field_40 = ((s16)actor->field_7A + 0x4000) * 0.0054931640625f;
+        if (actor->field_13C != 0) {
+            s32 index;
+            Game120950Actor *other;
+
+            index = actor->field_13C - 100;
+            other = &D11H_ACTORS[index];
+            other->field_13D = 0;
+            other->field_3C = actor->field_3C;
+            other->field_232 = 0x21;
+            other->field_218 = 0;
+            other->field_104 = 0;
+            other->field_F8 &= ~0x400;
+            actor->field_13C = 0;
         }
-    } else if (((Game120950Actor *) arg0)->field_102 == 0) {
-        ((Game120950Actor *) arg0)->field_AD = 0;
-        sp7E = yawFromXZDelta((f32) ((Game120950Input *) currentControllerPad)->stickX, (f32) ((Game120950Input *) currentControllerPad)->stickY, 0);
-        var_fv1 = padStickSpeed(currentControllerPad);
-        if (((Game120950Input *) currentControllerPad)->buttons & 0x10) {
-            var_fv1 = 0.0f;
+    } else if (actor->field_102 == 0) {
+        actor->field_AD = 0;
+        yaw = yawFromXZDelta(D11H_PAD->stickX, D11H_PAD->stickY, 0);
+        speed = padStickSpeed(currentControllerPad);
+        if (D11H_PAD->buttons & 0x10) {
+            speed = 0.0f;
         }
-        ((Game120950Actor *) arg0)->field_78 = (u16) ((Game120950Actor *) arg0)->field_7A;
-        if (var_fv1 > 1.0f) {
-            ((Game120950Actor *) arg0)->field_78 = (u16) ((sp7E + D_800CC280) & 0xFFFF);
+        yaw += D_800CC280;
+        actor->field_78 = actor->field_7A;
+        if (speed > 1.0f) {
+            actor->field_78 = yaw;
         }
-        ((Game120950Actor *) arg0)->field_232 = 7;
-        ((Game120950Actor *) arg0)->field_218 = 0;
-        ((Game120950Actor *) arg0)->field_44 = (f32) (var_fv1 * D_800A1988);
-        if ((currentButtons & 0xC000) || (((Game120950Actor *) arg0)->field_28 > 100.0f)) {
-            ((Game120950Actor *) arg0)->field_232 = 8;
-            ((Game120950Actor *) arg0)->field_102 = 1U;
+        actor->field_44 = speed * D_800A1988;
+        actor->field_232 = 7;
+        actor->field_218 = 0;
+        if ((currentButtons & 0xC000) || actor->field_28 > 100.0f) {
+            actor->field_232 = 8;
+            actor->field_102 = 1;
         }
-        func_15052590(arg0);
+        func_15052590((void *)actor);
         if (pickUpCandidateTag != 0) {
-            if (((Game120950Actor *) arg0)->field_28 > 30.0f) {
+            if (actor->field_28 > 30.0f) {
                 commandArg = 0xFF010074;
                 func_1506E8D8();
-                actorBeginPickedUp(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
-                ((Game120950Actor *) arg0)->field_102 = 1U;
-                ((Game120950Actor *) arg0)->field_13C = (u8) pickUpCandidateTag;
+                actorBeginPickedUp(&D11H_ACTORS[pickUpCandidateTag - 100], currentActorIndex);
+                actor->field_13C = pickUpCandidateTag;
+                actor->field_102 = 1;
             }
-            ((Game120950Actor *) arg0)->field_20 = 23.0f;
+            actor->field_20 = 23.0f;
         }
-        if (((Game120950Actor *) arg0)->field_18 < ((Game120950Actor *) arg0)->field_118) {
-            ((Game120950Actor *) arg0)->field_102 = 1U;
-            ((Game120950Actor *) arg0)->field_86 = 1U;
-            ((Game120950Actor *) arg0)->field_20 = -6.0f;
+        if (actor->field_18 < actor->field_118) {
+            actor->field_102 = 1;
+            actor->field_86 = 1;
+            actor->field_20 = -6.0f;
         }
     } else {
-        sp68 = ((Game120950Actor *) arg0)->field_3C;
-        if (sp68 > 60.0f) {
-            sp68 = 60.0f;
+        accel = actor->field_3C;
+        if (accel > 60.0f) {
+            accel = 60.0f;
         }
-        sp6C = (f32) ((Game120950Input *) currentControllerPad)->stickY * 1.25f;
-        temp_t6 = ((Game120950Input *) currentControllerPad)->buttons & 0x10;
-        if (temp_t6 != 0) {
-            sp6C = 0.0f;
+        pitch = D11H_PAD->stickY * 1.25f;
+        if (D11H_PAD->buttons & 0x10) {
+            pitch = 0.0f;
         }
-        if (((Game120950Actor *) arg0)->field_13C != 0) {
-            if (temp_t6 == 0) {
-                ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) arg0)->field_18 - (16.0f * actorFrameDelta));
+        if (actor->field_13C != 0) {
+            if (!(D11H_PAD->buttons & 0x10)) {
+                actor->field_18 -= 16.0f * actorFrameDelta;
             }
         } else {
-            var_fv1_2 = 1000.0f;
-            var_a1 = (u8 *) actors;
-            var_v1 = 0;
-            do {
-                if ((((Game120950Actor *) var_a1)->field_0 != 0) && (((Game120950Actor *) var_a1)->field_1CA != 0) && (((Game120950Actor *) var_a1)->field_28 == 0.0f) && (((Game120950Actor *) var_a1)->field_232 != 0x21) && ((temp_v0_4 = ((Game120950Actor *) var_a1)->field_4, (temp_v0_4 == 0x9C)) || (temp_v0_4 == 0x9D))) {
-                    sp50 = var_v1;
-                    sp34 = var_a1;
-                    sp48 = var_fv1_2;
-                    temp_fv0 = actorDistanceXZ(currentActor, var_a1);
-                    temp_cond = temp_fv0 < var_fv1_2;
-                    if (temp_cond) {
-                        ((Game120950Actor *) arg0)->field_222 = (s8) var_v1;
-                        var_fv1_2 = temp_fv0;
+            best = 1000.0f;
+            for (n = 0; n < 25; n++) {
+                p = &D11H_ACTORS[n];
+                if (p->field_0 != 0 && p->field_1CA != 0 && p->field_28 == 0.0f && p->field_232 != 0x21 &&
+                    (p->field_4 == 0x9C || p->field_4 == 0x9D)) {
+                    dist = actorDistanceXZ(currentActor, p);
+                    if (dist < best) {
+                        actor->field_222 = n;
+                        best = dist;
                     }
                 }
-                var_v1 += 1;
-                var_a1 += 0x32C;
-            } while (var_v1 != 0x19);
-        }
-        if (sp6C < -90.0f) {
-            sp6C = -90.0f;
-        }
-        if (sp6C > 90.0f) {
-            sp6C = 90.0f;
-        }
-        if (D_800A198C < ((Game120950Actor *) arg0)->field_18) {
-            temp_fv1 = ((Game120950Actor *) arg0)->field_20;
-            if (temp_fv1 > -30.0f) {
-                ((Game120950Actor *) arg0)->field_20 = (f32) (temp_fv1 - 1.5f);
             }
-            sp6C = 40.0f;
         }
-        temp_fv0_2 = ((Game120950Actor *) arg0)->field_C4;
-        ((Game120950Actor *) arg0)->field_C4 = (f32) (temp_fv0_2 + (((f32) ((Game120950Input *) currentControllerPad)->stickX - temp_fv0_2) * (D_800A1990 * actorFrameDelta)));
-        temp_ft0 = ((Game120950Actor *) arg0)->field_C4 * actorFrameDelta * D_800A1994;
-        ((Game120950Actor *) arg0)->field_7E = 0x19;
-        temp_t9 = ((Game120950Actor *) arg0)->field_76 - (s32) (temp_ft0 * ((100.0f - sp68) * D_800A1998) * 220.0f);
-        ((Game120950Actor *) arg0)->field_76 = temp_t9;
-        func_150599C8(arg0, 8, temp_t9 & 0xFFFF);
-        ((Game120950Actor *) arg0)->field_C0 = 0.0f;
-        sp68 = 0.0f;
-        var_fv0 = D_800A199C;
-        if (((Game120950Actor *) arg0)->field_18 < ((Game120950Actor *) arg0)->field_118) {
-            if (((Game120950Actor *) arg0)->field_86 == 0) {
-                ((Game120950Actor *) arg0)->field_86 = 1U;
-                ((Game120950Actor *) arg0)->field_3C = 0.0f;
-                ((Game120950Actor *) arg0)->field_20 = -6.0f;
-            }
-        } else if (((Game120950Actor *) arg0)->field_86 != 0) {
-            ((Game120950Actor *) arg0)->field_86 = 0U;
-            ((Game120950Actor *) arg0)->field_20 = 9.0f;
+        if (pitch < -90.0f) {
+            pitch = -90.0f;
         }
-        var_v0 = ((Game120950Input *) currentControllerPad)->buttons;
-        if (!(var_v0 & 0x10)) {
-            if (var_v0 & 0x8000) {
-                ((Game120950Actor *) arg0)->field_C0 = -22.0f;
-                sp68 = 1.0f;
-                var_fv0 = D_800A19A0;
-                var_v0 = ((Game120950Input *) currentControllerPad)->buttons;
+        if (pitch > 90.0f) {
+            pitch = 90.0f;
+        }
+        if (actor->field_18 > D_800A198C) {
+            if (actor->field_20 > -30.0f) {
+                actor->field_20 -= 1.5f;
             }
-            if (var_v0 & 0x4000) {
-                temp_fv1_2 = ((Game120950Actor *) arg0)->field_20;
-                ((Game120950Actor *) arg0)->field_C0 = 30.0f;
-                if (temp_fv1_2 < 0.0f) {
-                    ((Game120950Actor *) arg0)->field_C0 = (f32) (((Game120950Actor *) arg0)->field_C0 - (temp_fv1_2 * D_800A19A4));
+            pitch = 40.0f;
+        }
+        tmp = D11H_PAD->stickX;
+        actor->field_C4 += (tmp - actor->field_C4) * (D_800A1990 * actorFrameDelta);
+        actor->field_76 -= (s16)(actor->field_C4 * actorFrameDelta * D_800A1994 * ((100.0f - accel) * D_800A1998) * 220.0f);
+        actor->field_7E = 25;
+        func_150599C8(actor, 8, actor->field_76);
+        actor->field_C0 = 0.0f;
+        accel = 0.0f;
+        decel = D_800A199C;
+        if (actor->field_18 < actor->field_118) {
+            if (actor->field_86 == 0) {
+                actor->field_86 = 1;
+                actor->field_3C = 0.0f;
+                actor->field_20 = -6.0f;
+            }
+        } else if (actor->field_86 != 0) {
+            actor->field_86 = 0;
+            actor->field_20 = 9.0f;
+        }
+        if (!(D11H_PAD->buttons & 0x10)) {
+            if (D11H_PAD->buttons & 0x8000) {
+                actor->field_C0 = -22.0f;
+                accel = 1.0f;
+                decel = D_800A19A0;
+            }
+            if (D11H_PAD->buttons & 0x4000) {
+                actor->field_C0 = 30.0f;
+                if (actor->field_20 < 0.0f) {
+                    actor->field_C0 -= actor->field_20 * D_800A19A4;
                 }
-                sp68 = 1.5f;
-                var_fv0 = D_800A19A8;
+                accel = 1.5f;
+                decel = D_800A19A8;
             }
         }
-        actorApproachXZVelocity(((Game120950Actor *) arg0)->field_C0, arg0, sp68, var_fv0, 1U);
-        ((Game120950Actor *) arg0)->field_40 = (f32) ((f32) (((Game120950Actor *) arg0)->field_7A + 0x4000) * 0.005493164f);
-        ((Game120950Actor *) arg0)->field_24 = (f32) (sp6C * D_800A19AC * (200.0f - ((Game120950Actor *) arg0)->field_3C));
-        if (((Game120950Actor *) arg0)->field_13C == 0) {
-            if (((Game120950Actor *) arg0)->field_20 > 26.0f) {
-                ((Game120950Actor *) arg0)->field_20 = 26.0f;
+        actorApproachXZVelocity(actor->field_C0, actor, accel, decel, 1);
+        actor->field_40 = ((s16)actor->field_7A + 0x4000) * 0.0054931640625f;
+        actor->field_24 = pitch * D_800A19AC * (200.0f - actor->field_3C);
+        if (actor->field_13C == 0) {
+            if (actor->field_20 > 26.0f) {
+                actor->field_20 = 26.0f;
             }
-            if (((Game120950Actor *) arg0)->field_20 < -34.0f) {
-                ((Game120950Actor *) arg0)->field_20 = -34.0f;
+            if (actor->field_20 < -34.0f) {
+                actor->field_20 = -34.0f;
             }
         }
-        temp_fv0_3 = fabsf(sp6C * 0.5f);
-        var_fa0 = temp_fv0_3;
-        if (((Game120950Actor *) arg0)->field_86 != 0) {
-            var_fa0 = temp_fv0_3 * D_800A19B0;
-            ((Game120950Actor *) arg0)->field_24 = (f32) (((Game120950Actor *) arg0)->field_24 * D_800A19B4);
+        tmp = fabsf(pitch * 0.5f);
+        if (actor->field_86 != 0) {
+            tmp *= D_800A19B0;
+            actor->field_24 *= D_800A19B4;
         }
-        temp_fv0_4 = ((Game120950Actor *) arg0)->field_24;
-        temp_fv1_3 = ((Game120950Actor *) arg0)->field_20;
-        if (temp_fv0_4 == 0.0f) {
-            if (fabsf(temp_fv1_3) < 1.5f) {
-                ((Game120950Actor *) arg0)->field_20 = 0.0f;
-            } else if (temp_fv1_3 > 0.0f) {
-                ((Game120950Actor *) arg0)->field_24 = (f32) D_800A19B8;
+        if (actor->field_24 == 0.0f) {
+            if (fabsf(actor->field_20) < 1.5f) {
+                actor->field_20 = 0.0f;
+            } else if (actor->field_20 > 0.0f) {
+                actor->field_24 = D_800A19B8;
             } else {
-                ((Game120950Actor *) arg0)->field_24 = (f32) D_800A19BC;
+                actor->field_24 = D_800A19BC;
             }
+        } else if (tmp * D_800A19C0 < actor->field_20 && actor->field_24 < 0.0f) {
+            actor->field_24 = 0.0f;
+        } else if (actor->field_20 < -tmp * 1.5f && actor->field_24 > 0.0f) {
+            actor->field_24 = 0.0f;
+        }
+        actor->field_AD = 10;
+        if (D11H_PAD->buttons & 0x10) {
+            actor->field_B8 += (D11H_PAD->stickY - actor->field_B8) * D_800A19C4;
+            actor->field_20 = 0.0f;
+            actor->field_24 = 0.0f;
         } else {
-            if (((var_fa0 * D_800A19C0) < temp_fv1_3) && (temp_fv0_4 < 0.0f)) {
-                goto block_80;
-            }
-            if ((temp_fv1_3 < (-var_fa0 * 1.5f)) && (temp_fv0_4 > 0.0f)) {
-block_80:
-                ((Game120950Actor *) arg0)->field_24 = 0.0f;
+            actor->field_B8 = (actor->field_20 - threshold) * -2.0f;
+            if (actor->field_B8 > 40.0f) {
+                actor->field_B8 = 40.0f;
+            } else if (actor->field_B8 < -55.0f) {
+                actor->field_B8 = -55.0f;
             }
         }
-        ((Game120950Actor *) arg0)->field_AD = 0xA;
-        if (((Game120950Input *) currentControllerPad)->buttons & 0x10) {
-            temp_fv0_5 = ((Game120950Actor *) arg0)->field_B8;
-            ((Game120950Actor *) arg0)->field_20 = 0.0f;
-            ((Game120950Actor *) arg0)->field_24 = 0.0f;
-            ((Game120950Actor *) arg0)->field_B8 = (f32) (temp_fv0_5 + (((f32) ((Game120950Input *) currentControllerPad)->stickY - temp_fv0_5) * D_800A19C4));
-        } else {
-            temp_fv0_6 = (((Game120950Actor *) arg0)->field_20 - 0.0f) * -2.0f;
-            ((Game120950Actor *) arg0)->field_B8 = temp_fv0_6;
-            if (temp_fv0_6 > 40.0f) {
-                ((Game120950Actor *) arg0)->field_B8 = 40.0f;
-            } else if (((Game120950Actor *) arg0)->field_B8 < -55.0f) {
-                ((Game120950Actor *) arg0)->field_B8 = -55.0f;
-            }
-        }
-        sp68 = ((Game120950Actor *) arg0)->field_20;
+        accel = actor->field_20;
         D_800CBDD3 = 1;
-        func_15059140(arg0);
+        func_15059140(actor);
         D_800CBDD3 = 0;
-        temp_v1_2 = ((Game120950Actor *) arg0)->field_13C;
-        if ((temp_v1_2 != 0) && (((Game120950Actor *) arg0)->field_28 < 50.0f)) {
-            sp58 = 50.0f;
+        if (actor->field_13C != 0 && actor->field_28 < 50.0f) {
+            threshold = 50.0f;
         }
-        if (!(((Game120950Input *) currentControllerPad)->buttons & 0x10)) {
-            temp_v0_5 = pickUpCandidateTag;
-            if ((temp_v0_5 != 0) && (temp_v1_2 == 0)) {
-                temp_a2 = actors + ((temp_v0_5 - 100) * 0x32C);
-                if (((Game120950Actor *) temp_a2)->field_28 == 0.0f) {
-                    ((Game120950Actor *) arg0)->field_20 = 20.0f;
-                    ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) temp_a2)->field_18 + 70.0f);
-                    actorBeginPickedUp(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
-                    ((Game120950Actor *) arg0)->field_13C = (u8) pickUpCandidateTag;
+        if (!(D11H_PAD->buttons & 0x10)) {
+            if (pickUpCandidateTag != 0 && actor->field_13C == 0) {
+                if (D11H_ACTORS[pickUpCandidateTag - 100].field_28 == 0.0f) {
+                    actor->field_18 = D11H_ACTORS[pickUpCandidateTag - 100].field_18 + 70.0f;
+                    actor->field_20 = 20.0f;
+                    actorBeginPickedUp(&D11H_ACTORS[pickUpCandidateTag - 100], currentActorIndex);
+                    actor->field_13C = pickUpCandidateTag;
                     commandArg = 0xFF010074;
                     func_1506E8D8();
                 }
             }
-            if (((Game120950Actor *) arg0)->field_13C != 0) {
-                temp_a1 = ((Game120950Actor *) arg0)->field_25C;
-                if (temp_a1 & 2) {
-                    ((Game120950Actor *) arg0)->field_25C = (s32) (temp_a1 & ~2);
-                    temp_v0_6 = ((u8 *) actors) + ((((Game120950Actor *) arg0)->field_13C - 0x64) * 0x32C);
-                    ((Game120950Actor *) temp_v0_6)->field_13D = 0;
-                    temp_t9_2 = ((Game120950Actor *) temp_v0_6)->field_F8;
-                    ((Game120950Actor *) temp_v0_6)->field_232 = 0x21;
-                    ((Game120950Actor *) temp_v0_6)->field_218 = 0;
-                    ((Game120950Actor *) temp_v0_6)->field_104 = 0;
-                    ((Game120950Actor *) temp_v0_6)->field_F8 = (s32) (temp_t9_2 & ~0x400);
-                    ((Game120950Actor *) temp_v0_6)->field_3C = (f32) ((Game120950Actor *) arg0)->field_3C;
-                    ((Game120950Actor *) arg0)->field_13C = 0U;
-                    ((Game120950Actor *) arg0)->field_20 = 0.0f;
+            if (actor->field_13C != 0) {
+                if (actor->field_25C & 2) {
+                    s32 index;
+                    Game120950Actor *other;
+
+                    actor->field_25C &= ~2;
+                    index = actor->field_13C - 100;
+                    other = &D11H_ACTORS[index];
+                    other->field_13D = 0;
+                    other->field_3C = actor->field_3C;
+                    other->field_232 = 0x21;
+                    other->field_218 = 0;
+                    other->field_104 = 0;
+                    other->field_F8 &= ~0x400;
+                    actor->field_13C = 0;
+                    actor->field_20 = 0.0f;
                     commandArg = 0x76;
                     func_1506E8D8();
                 }
-            } else if ((currentButtons & 0x2000) && (((Game120950Actor *) arg0)->field_103 == 0)) {
-                var_v1_2 = 0;
+            } else if ((currentButtons & 0x2000) && actor->field_103 == 0) {
+                n = 0;
                 if (currentLevel == 0x3C) {
-                    var_v0_2 = (u8 *) D_800CC5FC;
-                    do {
-                        if ((((Game120950Actor *) var_v0_2)->field_0 != 0) && (((Game120950Actor *) var_v0_2)->field_4 == 0x25)) {
-                            var_v1_2 += 1;
+                    for (j = 1; j < 25; j++) {
+                        if (D11H_ACTORS[j].field_0 != 0 && D11H_ACTORS[j].field_4 == 0x25) {
+                            n++;
                         }
-                        var_v0_2 += 0x32C;
-                    } while (var_v0_2 != ((u8 *) D_800D121C));
-                    if (var_v1_2 < 5) {
+                    }
+                    if (n < 5) {
                         commandArg = 6;
-                        ((Game120950Actor *) arg0)->field_103 = 4U;
+                        actor->field_103 = 4;
                         func_15073FA0();
                     }
                 }
             }
         }
-        if (((Game120950Actor *) arg0)->field_28 <= sp58) {
-            ((Game120950Actor *) arg0)->field_3C = (f32) (((Game120950Actor *) arg0)->field_3C * D_800A19C8);
-            if ((((Game120950Input *) currentControllerPad)->buttons & 0x4000) || (((Game120950Actor *) arg0)->field_86 != 0) || (((Game120950Actor *) arg0)->field_13C != 0)) {
-                if (((Game120950Actor *) arg0)->field_13C != 0) {
-                    if (((Game120950Actor *) arg0)->field_20 < -10.0f) {
+        if (actor->field_28 <= threshold) {
+            actor->field_3C *= D_800A19C8;
+            if ((D11H_PAD->buttons & 0x4000) || actor->field_86 != 0 || actor->field_13C != 0) {
+                if (actor->field_13C != 0) {
+                    if (actor->field_20 < -10.0f) {
                         commandArg = 0xFF0100A7;
                         func_1506E5FC();
                         commandArg = 0xFF060372;
                         func_1506E8D8();
                     }
-                } else if (((Game120950Actor *) arg0)->field_18 < 0.0f) {
+                } else if (actor->field_18 < 0.0f) {
                     commandArg = 0xFF010072;
                     func_1506E8D8();
                 }
-                if (((Game120950Actor *) arg0)->field_13C == 0) {
-                    ((Game120950Actor *) arg0)->field_20 = 20.0f;
-                } else if (((Game120950Actor *) arg0)->field_86 == 0) {
-                    ((Game120950Actor *) arg0)->field_20 = 38.0f;
+                if (actor->field_13C == 0) {
+                    actor->field_20 = 20.0f;
+                } else if (actor->field_86 == 0) {
+                    actor->field_20 = 38.0f;
                 }
-                sp6C = -80.0f;
+                pitch = -80.0f;
             } else {
-                ((Game120950Actor *) arg0)->field_102 = 0U;
-                ((Game120950Actor *) arg0)->field_20 = (f32) (sp68 * -1.0f);
-                ((Game120950Actor *) arg0)->field_B8 = 0.0f;
-                ((Game120950Actor *) arg0)->field_28 = (f32) D_800A19CC;
+                actor->field_20 = accel * -1.0f;
+                actor->field_102 = 0;
+                actor->field_28 = D_800A19CC;
+                actor->field_B8 = 0.0f;
             }
         }
-        if (!(((Game120950Input *) currentControllerPad)->buttons & 0x10)) {
-            ((Game120950Actor *) arg0)->field_B8 = (f32) (((Game120950Actor *) arg0)->field_B8 + 20.0f);
+        if (!(D11H_PAD->buttons & 0x10)) {
+            actor->field_B8 += 20.0f;
         } else {
-            ((Game120950Actor *) arg0)->field_20 = (f32) (((Game120950Actor *) arg0)->field_B8 * D_800A19D0);
+            actor->field_20 = actor->field_B8 * D_800A19D0;
         }
-        if (((Game120950Actor *) arg0)->field_86 != 0) {
-            ((Game120950Actor *) arg0)->field_83 = 0;
-            if ((fabsf(sp6C) > 8.0f) || (((Game120950Actor *) arg0)->field_C0 > 7.0f)) {
-                var_fv1_3 = 1.0f;
+        if (actor->field_86 != 0) {
+            actor->field_83 = 0;
+            if (fabsf(pitch) > 8.0f || actor->field_C0 > 7.0f) {
+                animSpeed = 1.0f;
             } else {
-                var_fv1_3 = 0.5f;
+                animSpeed = 0.5f;
             }
         } else {
-            var_fv1_3 = func_150F34A0((s32) arg0, sp6C);
+            animSpeed = func_150F34A0((s32)actor, pitch);
         }
-        var_v0_3 = 0xF;
-        if ((((Game120950Actor *) arg0)->field_B8 > 40.0f) && (sp6C > 20.0f)) {
-            var_v0_3 = 0x11;
+        anim = 15;
+        if (actor->field_B8 > 40.0f && pitch > 20.0f) {
+            anim = 17;
         }
-        temp_fv0_7 = ((Game120950Actor *) arg0)->field_3C;
-        if ((temp_fv0_7 < 20.0f) && (((Game120950Actor *) arg0)->field_C0 <= 0.0f) && (sp6C == 0.0f)) {
-            var_v0_3 = 0x18;
+        if (actor->field_3C < 20.0f && actor->field_C0 <= 0.0f && pitch == 0.0f) {
+            anim = 24;
         }
-        if (temp_fv0_7 < 0.0f) {
-            var_v0_3 = 0x1F;
+        if (actor->field_3C < 0) {
+            anim = 31;
         }
-        if (((Game120950Actor *) arg0)->field_13C != 0) {
-            var_v0_3 = 0x17;
-            var_fv1_3 += D_800A19D4;
+        if (actor->field_13C != 0) {
+            anim = 23;
+            animSpeed += D_800A19D4;
         }
-        actorStartAnimation(arg0, var_v0_3 & 0xFFFF, var_fv1_3, 9.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(actor, anim, animSpeed, 9.0f, 0.0f, 0.0f, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F34F4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_120950/func_150F34F4.s")
