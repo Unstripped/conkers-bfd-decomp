@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_2DF70_H
 #define PROTO_GAME_GAME_2DF70_H
 #include "types.h"
+struct Game2DF70DlCommand;
 #ifndef PROTO_SKIP_func_15000AC0
 void func_15000AC0(void);
 #endif
@@ -58,6 +59,9 @@ void collisionSetAddCommands(s32);
 #endif
 #ifndef PROTO_SKIP_func_15002754
 void func_15002754(void);
+#endif
+#ifndef PROTO_SKIP_func_150027F8
+s32 func_150027F8(struct Game2DF70DlCommand *);
 #endif
 #ifndef PROTO_SKIP_func_15002878
 s32 func_15002878(void);

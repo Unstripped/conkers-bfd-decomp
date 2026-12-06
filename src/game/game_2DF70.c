@@ -867,7 +867,14 @@ void func_15002754(void) {
     collisionSelectSet(D_800DBE50);
     pendingTriangleCount = 0;
 }
-s32 func_150027F8(ConkerGfx *commands) {
+/* One 8-byte F3DEX2 display-list command: opcode byte, parameter bytes, second word. */
+typedef struct Game2DF70DlCommand {
+    s8 opcode;
+    u8 params[3];
+    u32 w1;
+} Game2DF70DlCommand;
+
+s32 func_150027F8(Game2DF70DlCommand *commands) {
     s32 index;
     s32 count;
     s32 opcode;
@@ -878,7 +885,7 @@ s32 func_150027F8(ConkerGfx *commands) {
 
     index = 0;
     count = 0;
-    for (opcode = *(s8 *)commands; opcode != -0x21; opcode = *(s8 *)&commands[index]) {
+    for (opcode = commands->opcode; opcode != -0x21; opcode = (commands + index)->opcode) {
         if ((opcode >> 4) == 1) {
             count += 4;
         } else if (opcode == 6) {

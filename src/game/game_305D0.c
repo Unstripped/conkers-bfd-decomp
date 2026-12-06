@@ -81,9 +81,9 @@ s32 textureResourceLoad(s32, s32 *, s32, s32);
 
 void levelAssetsLoad(s32 level) {
     Game305D0AssetEntry *entries;
-    Game305D0AssetEntry *entry;
+    s32 pad;
     s32 count;
-    s32 success;
+    u32 success;
     Game305D0Asset *asset;
     u32 index;
     s32 value;
@@ -94,7 +94,7 @@ void levelAssetsLoad(s32 level) {
     if (level >= 0x45) {
         level = 0;
     }
-    entries = func_1502B6BC((u32 *)&success, 0, &count, 2, 4, level);
+    entries = func_1502B6BC(&success, 0, &count, 2, 4, level);
     levelAssetEntries = entries;
     for (i = 1; i != 4; i++) {
         levelAssetCommands[i] = 0;
@@ -175,8 +175,8 @@ void func_10004074(s32);
 void *func_10003C40(s32, s32, s32, s32);
 void func_10004514(s32, s32, s32, s32);
 extern u8 D_1A37E0;
-extern u16 textureResourceStoredSizes;
-extern s16 textureResourceDecompressedSizes;
+extern u16 textureResourceStoredSizes[];
+extern u16 textureResourceDecompressedSizes[];
 extern s16 D_800BC444;
 
 void textureResourceSizesLoad(void) {
@@ -186,13 +186,13 @@ void textureResourceSizesLoad(void) {
     s32 odd;
     u8 *p;
     s32 val;
-    s16 *dst;
+    u16 *dst;
 
     buf = func_10003C40(0x10, 1, 2, 0);
     rom = (u32)&D_1A37E0;
-    dst = &textureResourceDecompressedSizes;
+    dst = textureResourceDecompressedSizes;
     for (i = 0; i < 0x1E52; i++) {
-        if ((&textureResourceStoredSizes)[i]) {} // FAKE: extra size-IV reference ties its priority with the store IV (lower bit wins: size IV s2, store IV s3)
+        if (textureResourceStoredSizes[i]) {} // FAKE: extra size-IV reference ties its priority with the store IV (lower bit wins: size IV s2, store IV s3)
         if (rom & 1) {
             rom--;
             odd = 1;
@@ -203,7 +203,7 @@ void textureResourceSizesLoad(void) {
         p = odd + buf;
         val = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
         dst[i] = val;
-        rom += (&textureResourceStoredSizes)[i] + odd;
+        rom += textureResourceStoredSizes[i] + odd;
     }
     func_10004074((s32)buf);
 }

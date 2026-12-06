@@ -102,7 +102,7 @@ typedef struct Game70200TextNode {
 void *func_10003C40(s32, s32, s32, s32);
 s32 func_151EFF94(u8 *, const u8 *, ...);
 extern u8 D_80085CC0[];
-extern u8 D_80085CC4;
+extern u8 D_80085CC4[];
 extern s8 humanPlayerCount;
 extern s32 D_80098B90;
 extern s32 D_80098B94;
@@ -121,43 +121,39 @@ extern f32 hudLayoutScale;
 
 /* hud_parse_and_queue_layout: append text or 1-based HUD sprite-selector nodes. */
 void hudLayoutParseAndQueue(u8 *format, s32 *argumentWords) {
-    struct {
-        Game70200TextNode *node;
-        s32 pad;
-        s32 finished;
-        s32 pad2;
-    } local;
+    s32 pad2;
+    s32 finished;
+    s32 pad;
     Game70200TextNode *node;
     u8 *out;
     s32 argumentIndex;
     s32 conversionIndex;
     u8 ch;
-    u8 flags;
     u8 *conversion;
 
     argumentIndex = 0;
-    conversion = &D_80085CC4;
+    conversion = D_80085CC4;
     while (*format != 0) {
-        local.node = func_10003C40(sizeof(Game70200TextNode), 1, 0, 1);
-        if (local.node == 0) {
+        node = func_10003C40(sizeof(Game70200TextNode), 1, 0, 1);
+        if (node == 0) {
             return;
         }
-        local.node->next = 0;
-        local.finished = 0;
+        node->next = 0;
+        finished = 0;
         if (hudLayoutQueueTail == 0) {
-            hudLayoutQueueHead = (s32)local.node;
+            hudLayoutQueueHead = (s32)node;
         } else {
-            hudLayoutQueueTail->next = local.node;
+            hudLayoutQueueTail->next = node;
         }
-        out = local.node->text;
-        local.node->kindSelector = 0;
+        out = node->text;
+        node->kindSelector = 0;
         do {
             ch = *format;
             if (ch == '%') {
                 format++;
                 *conversion = '%';
                 for (conversionIndex = 1; conversionIndex != 0; conversionIndex++, format++) {
-                    u8 *destination = &(&D_80085CC4)[conversionIndex];
+                    u8 *destination = &conversion[conversionIndex];
 
                     destination[0] = *format;
                     destination[1] = 0;
@@ -165,7 +161,7 @@ void hudLayoutParseAndQueue(u8 *format, s32 *argumentWords) {
                     case 'X':
                     case 'd':
                     case 'x':
-                        func_151EFF94(out, &D_80085CC4,
+                        func_151EFF94(out, conversion,
                                      argumentWords[argumentIndex++]);
                         while (*out != 0) {
                             out++;
@@ -187,7 +183,7 @@ void hudLayoutParseAndQueue(u8 *format, s32 *argumentWords) {
                         break;
                     }
                     case 's':
-                        func_151EFF94(out, &D_80085CC4,
+                        func_151EFF94(out, conversion,
                                      argumentWords[argumentIndex++]);
                         while (*out != 0) {
                             out++;
@@ -199,33 +195,32 @@ void hudLayoutParseAndQueue(u8 *format, s32 *argumentWords) {
                         *out = 0;
                         conversionIndex = -1;
                         break;
-                    default:
+                    default: // FAKE: empty default at the join (bound check to 0x150430D4) adds CFG blocks that give argumentWords s4 and the conversion buffer s3; without it they swap
                         break;
                     }
                 }
             } else if (ch == '#') {
-                local.node->kindSelector = argumentWords[argumentIndex++];
+                node->kindSelector = argumentWords[argumentIndex++];
                 format += 2;
             } else if (ch == '\n') {
                 format++;
-                local.finished = 1;
+                finished = 1;
             } else if (ch == 0) {
-                local.finished = 1;
+                finished = 1;
             } else {
                 *out = ch;
                 format++;
                 out++;
                 *out = 0;
             }
-        } while (local.finished == 0);
+        } while (finished == 0);
 
-        node = local.node;
         node->flagsRaw = hudLayoutFlags;
         node->attachedObject = (Game70200Anchor *)hudLayoutAttachedObject;
         if (node->attachedObject != 0) {
             node->yOrVerticalOffset = hudLayoutVerticalOffset;
-            flags = node->flagsRaw | 1;
-            node->flagsRaw = (node->flagsRaw = flags); // FAKE: self-assignment of the stored flags, the target stores them twice
+            node->flagsRaw |= 1;
+            node->flagsRaw = node->flagsRaw; // ORIG: the target stores the or-ed flags twice (sb t6,0xC(v0) at 0x1504317C and again at 0x15043180)
             if (humanPlayerCount >= 2) {
                 node->scale = hudLayoutScale + hudLayoutScale;
             } else {
@@ -263,7 +258,8 @@ void hudLayoutSetScale(f32 scale) {
 
 /* hud_attach_layout_to_object: set the object and pre-projection vertical offset. */
 void hudLayoutAttachToObject(s32 attachedObject, s32 verticalOffset) {
-    hudLayoutFlags = (hudLayoutFlags |= 1); // FAKE: self-assignment of the compound result, the target stores the or-ed flags twice
+    hudLayoutFlags |= 1;
+    hudLayoutFlags = hudLayoutFlags; // ORIG: the target stores the or-ed flags twice (sb t8,0(v0) at 0x150432E0 and again at 0x150432E4)
     hudLayoutVerticalOffset = verticalOffset;
     hudLayoutAttachedObject = attachedObject;
 }
