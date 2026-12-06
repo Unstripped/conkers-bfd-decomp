@@ -28,10 +28,13 @@ declarations (`fp_hdr2`). Gate a field TYPE change apart from carves/moves: `car
 then plain `carry --rev <commit before> <files>` re-stamp carves, moved types, respelled declarations
 and pure typedef renames, never a type change. Before committing a widely reached change, measure the stale cost with the
 header AND its user copies temp-swapped (header alone: users stop compiling) — full `status` before/after, then `carry
---dry-run` in a temp worktree holding the commit (`cp -r asm/`: a symlink fails under dk; worktree `status` without a build
-ELF fails, use per-file status): functions losing fresh non-sweep rungs AND EXHAUSTED→OPEN. Hold above ~100 non-sweep
-losses; sweep the rest. A header change bundled with ANY body edit stales that body's agent rungs: measure even
-"automatic-only" changes.
+--dry-run --header-carve` over EVERY src file mentioning the changed type or global (grep, never a sample) in a temp
+worktree holding the commit with its own regenerated `compile_commands.json` (`uv run tools/clint.py compdb` there;
+`cp -r asm/`: a symlink fails under dk; worktree `status` without a build ELF fails, use per-file status): functions losing
+fresh non-sweep rungs AND EXHAUSTED→OPEN. A plain `carry --dry-run` and EXHAUSTED counts miss layout/type staleness
+(2026-12-05: a first simulation reported 0 for a carve that staled reviews). Stop and report when a measurement
+contradicts the plan. Hold above ~100 non-sweep losses; sweep the rest. A header change bundled with ANY body edit stales
+that body's agent rungs: measure even "automatic-only" changes.
 
 ## Callee-prototype batches
 

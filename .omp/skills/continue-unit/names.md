@@ -63,7 +63,9 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
 `- [field|global|func] <seg or include/h.h> <Record|-> <old> -> <new> | <evidence, file:line> | <worker>`
 `- [enum] <enums batch line> | <evidence per constant, file:line> | <worker>`
 `- [numeric] <file>:<line> <reason> | <evidence> | <worker>`
-`held:` lines keep an item out of the queue until new evidence arrives.
+`held:` lines keep an item out of the queue until new evidence arrives. They pile up (279 at the 2026-12-05 close, most of
+the queue): every few units run one triage pass that re-checks each held line against the tree (queue it, drop it, or keep
+it with a dated reason).
 
 ## Apply (names window)
 
